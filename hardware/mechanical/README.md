@@ -1,6 +1,6 @@
 # Mechanical sources
 
-Each drawing and tray is dimensioned in millimeters. CAD looks down +Z with USB at the rear. A PCB coordinate (x, y) becomes (x, board height − y) in CAD. The insulating tray starts at Z=0. Its 3 mm floor and 6 mm internal standoffs put the PCB bottom at Z=9. On builds with a plate, its bottom is 3.5 mm above the PCB top for MX or magnetic switches and 1.0 mm for the low-profile edition. All 1u key positions are 19.05 mm apart.
+Each drawing and tray is dimensioned in millimeters. CAD looks down +Z with USB at the rear. A PCB coordinate (x, y) becomes (x, board height − y) in CAD. The insulating tray starts at Z=0. Its 3 mm floor and 6 mm internal standoffs put the PCB bottom at Z=9. On builds with a flat plate, its bottom is 3.5 mm above the PCB top for MX or magnetic switches and 1.0 mm for the low-profile edition. Primary 1u columns use a nominal 19.05 mm pitch.
 
 | Keyboard | Tray | Plate and DXF | Printed alternative |
 | --- | --- | --- | --- |
@@ -12,6 +12,7 @@ Each drawing and tray is dimensioned in millimeters. CAD looks down +Z with USB 
 | Cedar60 | cedar60_tray | cedar60_plate, cedar60_cut | cedar60_left + cedar60_right |
 | Cedar72 | cedar72_tray | cedar72_plate, cedar72_cut | cedar72_left + cedar72_right |
 | Duo48 | duo48l_tray and duo48r_tray | duo48l_plate and duo48r_plate, both cut files | Two separate halves |
+| Grove42 Arc | grove42l_tray and grove42r_tray | Arc/STEP and Arc/STL with tilted seats | Printed decks, no DXF, 3 mm spacers |
 | Grove42 | grove42l_tray and grove42r_tray | grove42l_plate and grove42r_plate with matching cut files | Matched rise05 or rise10 supports, or flat feet |
 | Classic61 | classic61_tray | No plate | classic61_left + classic61_middle + classic61_right |
 | Classic87 | classic87_tray | No plate | classic87_left + classic87_middle + classic87_right |
@@ -26,3 +27,13 @@ From this directory, with cadgen 0.6.6, build123d 0.11.1 and trimesh, run `pytho
 Grove42 uses a 6 mm PCB corner radius, mirrored finger stagger, a radius-86 mm thumb fan and tilted removable frames. Rev D trays measure 168.8 × 178.19 × 16.8 mm. The STL and STEP files named grove42_sample contain a 62 mm wide contact sample. The main profile uses two quintics with horizontal, zero-curvature endpoints. Eight de Casteljau spans per ramp improve triangulation at the inflections. The casing and cradles receive tangent fillets. A Rev C PCB and plate fit the new tray. Do not mix tray and support revisions. Print either matching support pair with its flat underside down. Review/grove42_assembly.step is a 5° visual check only. It omits assembly hardware, drilling detail and the cable. Its keycaps, controller and switches are illustrative.
 
 Trays have no commercial switch models embedded. A parts catalog lookup did not return matching controller or switch CAD. Preview renders use the CAD tray and plate, plus illustrative keycaps, USB connector, module, fasteners and switches. Validate actual component clearances before manufacturing. The open controller pocket is intentional. Operate away from conductive surfaces and use insulating feet.
+
+## Rev E · Grove42 Arc
+
+[Build and fitting instructions](../../ARC.md) · [繁體中文](../../ARC.zh-TW.md) · [3D studio](https://bally65.github.io/cedar-keyboards/arc.html)
+
+The Arc assemblies place switches along a circular arc above each rigid backplane. The [layout](src/arc_layout.py) works in tray coordinates. Elevations refer to the contact center, 12.8 mm above the seat along the switch axis. [Solids](src/arc_design.py) are oriented for printing. Add 13.6 mm to deck Z for assembly. Cap files have the bottom edge of the skirt at Z=0. In service, place it 5.7 mm up the local switch axis from the seat. The optional palm lift prints on one short end. Use boost_position for assembly.
+
+Use [Arc/Arc-BOM.csv](Arc/Arc-BOM.csv) for the whole keyboard. The two PCB bills contain the flat mounting hardware. The original 1.5 mm flat plates and 3.5 mm standoffs do not go in the Arc stack. The switch aperture itself still has a 1.5 mm retaining lip. The [review assembly](Arc/Review/grove42_arc_view.step) includes 42 modeled keycaps and simplified electronics, with the case on 5° supports. It omits the optional lifts, wiring and fasteners. Use individual solids for fabrication.
+
+Run `python checks/arc.py` for the default parts and `python checks/arc_range.py` for slider envelopes. From the repository root `python tools/arc_profile.py` regenerates the mechanical settings, 42 poses and 84 wire assignments. Use tools/arc_custom.py for personal parts in a new location. Use tools/arc_trials.py to rebuild the downloadable sample library.

@@ -358,6 +358,7 @@ def add_board(code, offset):
     return w, h
 
 
+arcMode = "--arc" in sys.argv
 if family == "Grove":
     sys.path.insert(0, str(base / "tools"))
     from grove_scene import build
@@ -421,6 +422,32 @@ if family == "Grove":
         scene.render.resolution_y = 680
     if tilt == 10:
         scene.render.resolution_y = 626
+if arcMode:
+    variant = "Arc"
+    scene.cycles.samples = 22
+    if "--column" in sys.argv:
+        variant = "Arc-column"
+        cam.location = (260, -36, 90)
+        look(cam, (0, 0, 13))
+        cam.data.ortho_scale = 89
+        scene.render.resolution_y = 782
+    elif "--well" in sys.argv:
+        variant = "Arc-well"
+        cam.location = (-473, -174, 204)
+        look(cam, (-118, -2, 26))
+        cam.data.ortho_scale = 228
+        scene.render.resolution_y = 968
+    elif "--tilt" in sys.argv:
+        variant = "Arc-tilt"
+        cam.location = (25, -545, 198)
+        look(cam, (0, -11, 28))
+        cam.data.ortho_scale = 464
+        scene.render.resolution_y = 692
+    else:
+        cam.location = (85, -398, 540)
+        look(cam, (0, -15, 25))
+        cam.data.ortho_scale = 469
+    scene.render.filepath = str(out / ("Grove42-" + variant + ".png"))
 cam.data.clip_end = 2800
 for loc, energy, diam in [
     ((-175, -125, 350), 1900000, 215),

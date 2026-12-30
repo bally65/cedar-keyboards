@@ -1531,3 +1531,36 @@ footer {
     padding: 7px 10px;
   }
 }
+
+.arc-switch {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  padding: 0 0 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid #cddecf;
+  font-size: 0.87rem;
+}
+.arc-switch span {
+  color: #496555;
+  flex: 1 1 218px;
+}
+.arc-switch a {
+  padding: 7px 12px;
+  font-size: 0.86rem;
+}
+#flat[hidden] {
+  display: none;
+}
+@media (max-width: 570px) {
+  .arc-switch span {
+    order: 3;
+    flex: 1 1 100%;
+  }
+  .arc-switch a {
+    margin-left: auto;
+    padding: 6px 9px;
+    font-size: 0.8rem;
+  }
+}

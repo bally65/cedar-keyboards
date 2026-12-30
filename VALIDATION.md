@@ -16,6 +16,18 @@ Release scope is **17 configurations, 19 PCB projects, no physical samples**. A 
 | Firmware | Replay every physical key across three layers. Check modifier handling, release order, repeated keys, six-key overflow, and rejected invalid model/configuration data. | Desktop Python and simulated I/O do not establish CircuitPython timing or real USB enumeration. |
 | Editor | Use browser input, export JSON, reimport it, check model rejection and feed a changed binding into the same firmware logic. | The browser sends no OS keyboard events. |
 
+## Rev E · Grove42 Arc
+
+Arc is an additional mechanical configuration of Grove42. The original 19 board designs and all firmware files are unchanged. Earlier Rev D results below apply to the shared electronics and flat build. Arc uses a separate mechanical stack and bill of materials.
+
+- [Default geometry report](hardware/mechanical/Arc/verified.json) covers 13 valid STEP solids, their single-body watertight STLs, 42 tilted switch axes and 168 retaining lip probes. A separate 96-solid assembly was reopened. The sphere centers on its 42 actual dished keycaps match the contact transforms within 0.0001 mm. The same four strips, two thumb fans and three socket clearances are in the test kit.
+- A conservative swept box per cap covers independent 0–4 mm travel. All 210 pairs on each side were checked in projection. The default projected minima are 1.2703 mm between caps, 0.9203 mm to a neighboring seat and 0.8144 mm to the assumed screw heads. The simplified switch housing check samples 17 heights in 0.25 mm steps. The 0.21 mm nominal minimum there needs real tolerance testing.
+- [Range report](hardware/mechanical/Arc/range.json) combines all supported settings of each key into one convex hull of projected footprints. Disjoint hulls bound any independent choices, including mixed left and right settings. The conservative cap separation is 1.25781 mm. This is a projection argument across 729 poses per hand. It does not claim millions of CAD rebuilds or physical tests. Switch wobble and manufacturing tolerances lie outside the bounds.
+- Independent rebuilds matched the default inspection data, 42 poses, 84 assignments, PCB fabrication geometry and drilled positions. Both limit pairs were built with left radii 52 mm and right radii 90 mm, swapping 4° and 12° thumb tilts. A browser download with left pinky 53 mm and thumb angles 9° and 7° was reimported in the browser and used to generate ten individual trial builds and two complete checked decks. These are test values only.
+- [Sample catalog](docs/trials/catalog.json) records 39 radii at three primary home heights and nine thumb angles for each hand. The 135 individual trial STLs are checked for one closed volume, three openings, clip shelves and nominal tail clearance. Their individual ZIPs include SHA-256 digests in the catalog. The ring and index trials share their primary home height. The inner index position in the actual deck is 0.1 mm higher.
+- Desktop and narrow-screen checks covered the WebGL preview, section, both hands, depth and radius sliders, per-finger download, fit-file export and reimport. The browser uses lightweight meshes, with a schematic sectional view. A Node check compares the 42 standard positions to the CAD export, exercises 486 hand and column settings and tests all 135 trial links against the catalog.
+- Model assumptions include 17.6 mm cap envelopes, 13.7 mm switch lower bodies, a nominal pin-tip depth of 8.6 mm and insulated lead exit cylinders. There is no detailed cable harness, solder or manufacturer switch STEP. Verify actual component sizes, strength, switch hold, headroom, electrical isolation, lead routing, physical fit and comfort before committing to a full build.
+
 ## Rev D release checks
 
 - Nineteen KiCad 10.0.9 projects, including both halves of Duo48 and Grove42, passed ERC, board DRC, netlist comparison and saved-board read-back. There are 948 connected net identities across the projects and 6,312 checked drill coordinates. Excellon coordinates are in mm. For fractional-pitch layouts each center matches uniquely within 0.000501 mm per axis to allow three-decimal rounding. Hole types and diameters are checked separately.
@@ -53,7 +65,12 @@ python3 -m pip install -r requirements-design.txt
 python3 hardware/mechanical/build.py
 python3 tools/profiles.py
 python3 tools/fit.py
+python3 tools/arc_profile.py
+python3 tools/arc_paper.py
+python3 tools/arc_web.py
+python3 tools/arc_trials.py
 python3 tools/pack.py
+node tools/verify_arc.mjs
 python3 -B -m unittest discover -s tests -v
 ```
 
@@ -64,3 +81,6 @@ python3 tools/compare.py ../fresh-copy/hardware --report comparison.json
 ```
 
 The optional render tool uses Blender 5.2 in background mode. It takes a profile name. For example, run `blender -b --factory-startup -t 5 -P tools/render.py -- Cedar48`. Renders are illustrative, and assembled component shapes are approximate. No manufacturer STEP files are included.
+
+
+The browser renderer is built separately with Node, npm and Bun. From tools/arc-browser run `npm install --ignore-scripts`, then `npm run build`. Keep the accompanying Three.js license and repeat packaging after any browser change. Set CEDAR_TTF to a Traditional Chinese TrueType font for embedded CJK glyphs in the paper guides. The clean design environment used Python 3.12. For a render, pass `Grove42 --arc` after the Blender separator. Use one of `--column`, `--well` or `--tilt` for the other views.

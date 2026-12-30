@@ -77,8 +77,21 @@ def build(env, tilt):
         bpy.context.scene.collection.objects.link(o)
         g["attach"](o, mat)
 
+    arc = None
+    if g.get("arcMode"):
+        from arc_render import ArcRender
+
+        arc = ArcRender(g)
+        if "--column" in sys.argv:
+            arc.trial(
+                json.loads((root / "hardware/electrical/projects/Grove42L/profile.json").read_text())
+            )
+            return 27, 76
+
     anchors = []
     for sign, side in [(1, "L"), (-1, "R")]:
+        if arc and "--well" in sys.argv and sign < 0:
+            continue
         code = "Grove42" + side
         name = code.lower()
         p = json.loads((root / "hardware/electrical/projects" / code / "profile.json").read_text())
@@ -96,36 +109,51 @@ def build(env, tilt):
         apply(old, shift)
         old = set(bpy.context.scene.objects)
         mesh(name + "_tray", 0, 0, 0, case)
-        mesh(name + "_plate", 0, 0, 14.1, deck)
+        if arc:
+            arc.deck(name)
+        else:
+            mesh(name + "_plate", 0, 0, 14.1, deck)
+        offset = 1 if arc else 0
         board(p)
         for x, y in p["mounts"]:
-            cylinder(x, h - y, 16.19, 2.65, 1.18, steel)
+            cylinder(x, h - y, 16.19 + offset, 2.65, 1.18, steel)
             for k in (-0.62, 0.95):
-                box((x, h - y, 16.78), (2.8, 0.48, 0.07), ink, 0.04).rotation_euler.z = k
-            cylinder(x, h - y, 12.35, 2.5, 3.5, case)
+                box((x, h - y, 16.78 + offset), (2.8, 0.48, 0.07), ink, 0.04).rotation_euler.z = k
+            cylinder(x, h - y, 12.35 - offset * 0.25, 2.5, 3.5 - offset * 0.5, case)
             cylinder(x, h - y, -1.6, 3.15, 3.2, steel)
-        for k in p["ergokeys"]:
-            x, y = k["x"], h - k["y"]
-            before = set(bpy.context.scene.objects)
-            box((x, y, 12.35), (13.9, 13.9, 3.5), black, 0.38)
-            cap(x, y, 20.4, g["legend"][k["index"]])
-            apply(
-                before,
-                Matrix.Translation((x, y, 0))
-                @ Matrix.Rotation(-radians(k["angle"]), 4, "Z")
-                @ Matrix.Translation((-x, -y, 0)),
-            )
+        if arc:
+            for k in arc.layout.locations(p):
+                arc.add(k, g["legend"][k["sw"] - 1])
+        else:
+            for k in p["ergokeys"]:
+                x, y = k["x"], h - k["y"]
+                before = set(bpy.context.scene.objects)
+                box((x, y, 12.35), (13.9, 13.9, 3.5), black, 0.38)
+                cap(x, y, 20.4, g["legend"][k["index"]])
+                apply(
+                    before,
+                    Matrix.Translation((x, y, 0))
+                    @ Matrix.Rotation(-radians(k["angle"]), 4, "Z")
+                    @ Matrix.Translation((-x, -y, 0)),
+                )
         if sign < 0:
             module(28, h, 13.45, False)
             for dx in (-7.62, 7.62):
                 box((28 + dx, h - 17.14, 11.7), (2.56, 33, 2.2), black, 0.24)
         textx = 91 if sign > 0 else 67
-        font("G R O V E   /   4 2", textx, h - 7.45, 15.65, 2.81, bright)
+        font(
+            "G R O V E   /   A R C" if arc else "G R O V E   /   4 2",
+            textx,
+            h - 7.45,
+            15.65 + offset,
+            2.81,
+            bright,
+        )
         font(
             "L   .   0 1" if sign > 0 else "0 2   .   R",
             135 if sign > 0 else 22,
             h - 63,
-            15.65,
+            15.65 + offset,
             2.8,
             bright,
         )
@@ -136,6 +164,8 @@ def build(env, tilt):
         box((cx, cy, 23.75), (4.7, 26.1, 3.2), cable, 0.35)
         anchors.append([posture @ Vector((cx, h - 6 - 2.54 * j, 25.35)) for j in range(10)])
         apply(old, posture)
+    if len(anchors) < 2:
+        return 210, 170
     for i, (left, right) in enumerate(zip(*anchors)):
         v = 4 * sin(pi * i / 9)
         wire(

@@ -1,0 +1,21 @@
+Group,Item,Quantity,Unit,Specification,Notes_zh_TW
+Electronics,PCB,2,board,Grove42L + Grove42R 1.6 mm 2 layers,左右各一張。開關焊盤作為引線端點
+Electronics,KB2040,1,board,Adafruit 5302 USB-C,只裝右板
+Electronics,Headers,2,strip,1x13 male 2.54 mm for U1,核對排距和方向
+Electronics,D1-D42,42,piece,1N4148 DO-35 axial 7.62 mm,裝背面。色環朝 K
+Electronics,J1,2,piece,1x10 straight male 2.54 mm,各一個
+Electronics,Ribbon,1,cable,10-way female-female 1:1,短排線。斷電拔插
+Electronics,USB,1,cable,USB-C data,主控接電腦
+Keys,SW1-SW42,42,piece,MX compatible with plate clips and two solder contacts,軸體扣入立體鍵架。驗證假設全行程 4 mm
+Keys,Wire,84,lead,Flexible insulated stranded pigtail,每鍵兩條。預留維修彎與焊接餘量
+Keys,Sleeving,84,contact,Thin insulation if required,按接點外形試套。確認互不短路
+Printed,Arc deck,2,part,grove42l_arc + grove42r_arc,取代兩片舊平面定位板
+Printed,Arc keycap,42,part,1u arc_cap117 or 120 or 125,先用 arc_fit 校準十字套筒。每軸選一款
+Printed,Tray,2,part,grove42l_tray + grove42r_tray Rev D,每側一件。絕緣材料
+Hardware,Spacers,12,piece,3.0 mm M3 insulating,在 PCB 正面與鍵架底面之間
+Hardware,Fasteners,12,set,M3 x 20-22 mm through-bolt + nut + insulating washer,螺絲頭和墊片外徑不超過 6.5 mm。依實際堆疊選長度
+Option,Feet,8,piece,Flat use only,高於底部突出量。使用斜座時移除
+Option,Supports,2,part,Pair of rise05 or rise10,使用同角度左右一對。可平放省略
+Option,Palm riser,2,part,arc_lift 8 mm + removable bonding layer approx 0.4 mm,先試一件。確認不頂手且可固定再用
+Trial,Stem fit,1,part,arc_fit,十字臂寬 1.17 或 1.20 或 1.25 mm
+Trial,Test strip,1,part,Choose one three-key strip at a time,重複使用三顆開關和鍵帽。不需供電

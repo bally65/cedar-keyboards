@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="旋轉 Grove42 Arc 的立體鍵區，逐指比較曲率、按壓行程與高度。可下載試印件和開源設計。">
+<title>Grove42 Arc · 指列曲率工坊</title>
+<link rel="stylesheet" href="arc.css">
+</head>
+<body>
+<header><div class="wrap nav">
+<a href="gallery.html" class="brand"><svg aria-hidden="true" viewBox="0 0 34 34"><rect width="34" height="34" rx="9" fill="#194639"/><path d="M17 4 8.5 15h4L6.5 23h9v6h3v-6h9l-6-8h4Z" fill="#f9f2e3"/><circle cx="25.5" cy="8.5" r="3" fill="#fd9354"/></svg>Cedar Keys</a>
+<nav><a href="./?model=Grove42" data-en="Keymap">改鍵工坊</a><a href="#files" data-en="Downloads">製作檔案</a><button id="lang">EN</button></nav></div></header>
+<main class="wrap">
+<div class="intro">
+ <div><div class="eyebrow">REV E　/　SPLIT KEYBOARD</div>
+ <h1>Grove42 Arc</h1>
+ <p data-en="Shape each finger column. Rotate the well and press a key to see its travel.">選一根手指，調整這列鍵的弧度。轉動模型，看按鍵如何朝指腹傾斜。</p></div>
+ <div class="actions"><a class="button" href="downloads/Grove42-Arc-print-test.zip" data-en="Print test strips">下載試按架</a><a class="button solid" href="downloads/Grove42-Arc-kit.zip" data-en="Full Arc kit ↓">完整套件 ↓</a></div>
+</div>
+<section class="workbench">
+ <div class="work">
+  <div class="topline"><div class="seg" id="hands"><button data-side="L" data-en="Left">左手</button><button data-side="R" data-en="Right">右手</button></div>
+  <div id="views"><button data-view="home" data-en="Reset view">斜視</button><button data-view="profile" data-en="Side">側視</button><button data-view="top" data-en="Top">俯視</button></div></div>
+  <div class="viewport" id="viz">
+   <canvas id="scene" aria-label="Grove42 Arc 3D"></canvas>
+   <img id="fallback" src="images/Grove42-Arc-well.png" width="1440" height="968" alt="Grove42 Arc" hidden>
+   <div id="zoom"><button data-view="in" aria-label="Zoom in">＋</button><button data-view="out" aria-label="Zoom out">−</button></div>
+  </div>
+  <div class="stage-foot"><span><i></i><b id="chosen"></b></span><span id="hint"></span></div>
+ </div>
+ <div class="panel">
+  <div class="eyebrow">01　/　<span data-en="FINGER">手指</span></div>
+  <div id="fingers"><button data-f="pinky" data-en="Pinky">小指</button><button data-f="ring" data-en="Ring">無名指</button><button data-f="middle" data-en="Middle">中指</button><button data-f="index" data-en="Index">食指</button><button data-f="thumb" data-en="Thumb">拇指</button></div>
+  <div id="colChoice" class="row alt"><label><input type="checkbox" id="alt"> <span id="altText"></span></label></div>
+  <div id="radii"><div class="row"><label for="radius" id="radiusLabel">指列半徑</label><strong id="radiusVal"></strong></div>
+   <input type="range" id="radius" min="52" max="90" value="66" step="1">
+   <div class="row ends"><span id="lowEnd">較彎</span><span id="highEnd">較平</span></div>
+  </div>
+  <p id="thumbNote" hidden data-en="The thumb fan also has a fixed 4° rake.">拇指三鍵呈扇形，另有共同的 4° 傾角。</p>
+  <div class="metrics">
+    <div><span data-en="End rise">兩端抬高</span><strong id="rise"></strong></div>
+    <div><span id="tiltLabel">軸座傾角</span><strong id="angle"></strong></div>
+  </div>
+  <div class="line"></div>
+  <div class="eyebrow">02　/　<span data-en="PRESS A KEY">模擬按壓</span></div>
+  <div class="row" id="keys"></div>
+  <div class="row"><label for="depth" data-en="Key travel">按壓行程</label><strong id="stroke"></strong></div>
+  <input type="range" id="depth" min="0" max="4" value="0" step=".1">
+  <div class="row ends"><span data-en="Rest">放開</span><span data-en="Bottom out">按到底</span></div>
+ </div>
+</section>
+<section class="section-row">
+ <div class="cutaway">
+  <div class="row"><h2 id="sectionTitle">看指列剖面</h2><button type="button" id="hold" data-en="Hold to press">按住試壓</button></div>
+  <svg id="section" viewBox="0 0 690 317" role="img" aria-label="Moving key cross section"></svg>
+  <p class="muted" id="axisNote"></p>
+  <a class="button" download id="trial"></a>
+  <p class="muted" id="trialNote" data-en="One printable STL in a ZIP. Seat three switches without power.">ZIP 內有一件可列印的 STL，裝三顆軸即可試按，無需通電。</p>
+ </div>
+ <div class="fit">
+  <div class="eyebrow">03　/　<span data-en="YOUR FIT">左右手設定</span></div>
+  <table><thead><tr><th data-en="Dimensions">半徑／傾角</th><th data-en="Left">左手</th><th data-en="Right">右手</th></tr></thead><tbody id="readout"></tbody></table>
+  <div class="row fit-actions"><button id="reset" data-en="Reset all">還原預設</button><input type="file" id="fitFile" accept=".json,application/json" hidden><button id="load" data-en="Open fit">匯入</button><button id="save" class="solid" data-en="Save dimensions ↓">下載曲率設定 ↓</button></div>
+  <p class="muted" id="saveNote" role="status" data-en="JSON drives the CAD generator. It is separate from keymap.json. ZIPs use the standard radii.">曲率 JSON 給製圖程式使用，改鍵另用 keymap.json。套件內為標準弧度。</p>
+ </div>
+</section>
+<figure><img src="images/Grove42-Arc.png" width="1440" height="860" loading="lazy" alt="Grove42 Arc"><figcaption data-en="Default assembly render. Lettering, electronics and harness are illustrations. The downloadable caps are blank.">標準弧度的組裝示意圖。字樣、電子元件和排線為簡化表示，列印鍵帽為無刻版。</figcaption></figure>
+<div class="choices" id="files">
+ <div><div class="eyebrow">04　/　PROTOTYPE</div><h2 data-en="Try three keys first">先印三顆鍵的位置</h2>
+ <p data-en="Use the same three switches and caps across four strips and two thumb fans. Try the lower center and both ends.">用同三顆開關和鍵帽，輪流試四種指列和左右拇指架。手指放在中間，往前伸、往回彎，再試拇指左右移動。</p>
+ <a class="button solid" href="downloads/Grove42-Arc-print-test.zip" data-en="Test pieces ↓">六種試按架與鍵帽 ↓</a></div>
+ <img src="images/Grove42-Arc-column.png" width="1440" height="782" loading="lazy" alt="V F R">
+</div>
+<div class="downloadgrid">
+ <article><h3 data-en="Building from scratch">第一次製作</h3><p data-en="Grove42 backplanes, Arc decks, caps, optional lifts, firmware and wiring guide.">含左右電路板、立體定位架、凹面鍵帽、增高片、韌體和接線圖。</p><a href="downloads/Grove42-Arc-kit.zip" data-en="Full Arc kit ↓">完整套件 ↓</a></article>
+ <article><h3 data-en="Have a Grove42?">已有 Grove42</h3><p data-en="Reuse the Rev D trays. Replace the flat plates. Remove board-mounted switches and wire the 84 leads.">沿用 Rev D 掌托底殼，換成立體定位架。舊軸需解焊，再用 84 條短線接回原板。</p><a href="downloads/Grove42-Arc-decks.zip" data-en="Arc conversion ↓">立體鍵區升級包 ↓</a></article>
+ <article><h3 data-en="Drawings and wiring">尺寸與接線</h3><p data-en="See the finger arcs, solder points and orientation. The shared controller uses the existing keymap editor.">查對指列角度和每一鍵的兩個焊點。鍵位沿用 Grove42 的改鍵工坊。</p><a target="_blank" rel="noopener" href="downloads/Grove42-Arc-guide.pdf" data-en="View guide PDF ↗">圖解 PDF ↗</a>　<a target="_blank" rel="noopener" href="downloads/Grove42-Arc-layout.pdf" data-en="1:1 paper fit ↗">原大試放圖 ↗</a></article>
+</div>
+<aside data-en="Engineering prototype without physical trials. The fit settings are starting points. Test switches, cabling, hand height and reach on a sample before making both halves.">這是尚未實體打樣的工程原型。預設半徑僅供試配。請先試裝軸體、檢查接線與按鍵高度，再判斷是否適合雙手。</aside>
+<footer><span>Cedar Keys / Grove42 Arc · Rev E</span><a id="guide" href="https://github.com/bally65/cedar-keyboards/blob/main/ARC.zh-TW.md" data-en="Assembly guide">中文手冊</a><a href="./?model=Grove42" data-en="Keymap">改鍵</a><a href="https://github.com/bally65/cedar-keyboards">GitHub ↗</a><a href="downloads/Grove42-Arc-Offline.html" download data-en="Offline version ↓">離線版 ↓</a><a href="three-LICENSE.txt">Three.js</a></footer>
+</main>
+<script src="arc-data.js"></script>
+<script src="arc-core.js"></script>
+<script src="arc-view.js"></script>
+<script src="arc-ui.js"></script>
+</body></html>

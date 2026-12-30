@@ -1,5 +1,7 @@
 # Grove42 · Fitting and building the split keyboard
 
+**For the curved option see [Grove42 Arc](https://github.com/bally65/cedar-keyboards/blob/main/ARC.md).** The Grove42 instructions below apply to the flat version. Arc uses separate decks, 3 mm spacers and 84 wire leads.
+
 [Desk preview and editor](https://bally65.github.io/cedar-keyboards/?model=Grove42) · [Full kit](https://bally65.github.io/cedar-keyboards/downloads/Grove42-kit.zip) · [A4 hand templates](https://bally65.github.io/cedar-keyboards/downloads/Grove42-layout.pdf) · [Front view at 10°](https://bally65.github.io/cedar-keyboards/images/Grove42-tilt.png)
 
 Grove42 is a wired split keyboard. Each side has eighteen staggered finger keys and a three-key thumb fan. The two halves can be positioned independently within the cable's reach. Two optional pairs of removable supports lift the center edges. The outer columns sit closer to the palm than the middle column.

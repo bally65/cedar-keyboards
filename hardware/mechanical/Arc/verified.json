@@ -1,0 +1,262 @@
+{
+  "type": "Digital design verification only",
+  "physical_sample": false,
+  "meshes": {
+    "grove42l_arc": {
+      "size_mm": [
+        158.0,
+        124.0,
+        19.8077
+      ],
+      "volume_mm3": 52061.49,
+      "mesh_volume_mm3": 52055.679,
+      "relative_volume_error": 0.0001116,
+      "watertight": true,
+      "solids": 1
+    },
+    "grove42r_arc": {
+      "size_mm": [
+        158.0,
+        124.0,
+        19.8077
+      ],
+      "volume_mm3": 49393.602,
+      "mesh_volume_mm3": 49387.609,
+      "relative_volume_error": 0.0001213,
+      "watertight": true,
+      "solids": 1
+    },
+    "arc_fit": {
+      "size_mm": [
+        69.0,
+        15.0,
+        7.35
+      ],
+      "volume_mm3": 2688.056,
+      "mesh_volume_mm3": 2687.558,
+      "relative_volume_error": 0.0001854,
+      "watertight": true,
+      "solids": 1
+    },
+    "arc_lift": {
+      "size_mm": [
+        35.4,
+        11.9915,
+        98.0
+      ],
+      "volume_mm3": 27240.67,
+      "mesh_volume_mm3": 27239.139,
+      "relative_volume_error": 5.62e-05,
+      "watertight": true,
+      "solids": 1
+    },
+    "arc_cap117": {
+      "size_mm": [
+        17.5332,
+        17.5332,
+        8.3774
+      ],
+      "volume_mm3": 1001.58,
+      "mesh_volume_mm3": 1001.945,
+      "relative_volume_error": 0.0003646,
+      "watertight": true,
+      "solids": 1
+    },
+    "arc_cap120": {
+      "size_mm": [
+        17.5332,
+        17.5332,
+        8.3774
+      ],
+      "volume_mm3": 1000.91,
+      "mesh_volume_mm3": 1001.275,
+      "relative_volume_error": 0.0003649,
+      "watertight": true,
+      "solids": 1
+    },
+    "arc_cap125": {
+      "size_mm": [
+        17.5332,
+        17.5332,
+        8.3774
+      ],
+      "volume_mm3": 999.81,
+      "mesh_volume_mm3": 1000.175,
+      "relative_volume_error": 0.0003653,
+      "watertight": true,
+      "solids": 1
+    },
+    "arc_pinky54": {
+      "size_mm": [
+        27.0,
+        76.0,
+        19.8077
+      ],
+      "volume_mm3": 6744.02,
+      "mesh_volume_mm3": 6742.907,
+      "relative_volume_error": 0.000165,
+      "watertight": true,
+      "solids": 1
+    },
+    "arc_ring64": {
+      "size_mm": [
+        27.0,
+        76.0,
+        17.1106
+      ],
+      "volume_mm3": 6334.995,
+      "mesh_volume_mm3": 6333.974,
+      "relative_volume_error": 0.0001611,
+      "watertight": true,
+      "solids": 1
+    },
+    "arc_middle74": {
+      "size_mm": [
+        27.0,
+        76.0,
+        15.3421
+      ],
+      "volume_mm3": 6071.059,
+      "mesh_volume_mm3": 6070.246,
+      "relative_volume_error": 0.000134,
+      "watertight": true,
+      "solids": 1
+    },
+    "arc_index66": {
+      "size_mm": [
+        27.0,
+        76.0,
+        16.8898
+      ],
+      "volume_mm3": 6315.298,
+      "mesh_volume_mm3": 6314.323,
+      "relative_volume_error": 0.0001544,
+      "watertight": true,
+      "solids": 1
+    },
+    "arc_thumb_l": {
+      "size_mm": [
+        78.0,
+        42.0,
+        13.9841
+      ],
+      "volume_mm3": 9629.136,
+      "mesh_volume_mm3": 9628.337,
+      "relative_volume_error": 8.29e-05,
+      "watertight": true,
+      "solids": 1
+    },
+    "arc_thumb_r": {
+      "size_mm": [
+        78.0,
+        42.0,
+        13.9841
+      ],
+      "volume_mm3": 9629.135,
+      "mesh_volume_mm3": 9628.333,
+      "relative_volume_error": 8.33e-05,
+      "watertight": true,
+      "solids": 1
+    }
+  },
+  "caps": {
+    "arc_cap117": {
+      "cross_arm_mm": 1.17,
+      "rise_at_7_mm": 0.68711,
+      "socket_depth_mm": 3.75
+    },
+    "arc_cap120": {
+      "cross_arm_mm": 1.2,
+      "rise_at_7_mm": 0.68711,
+      "socket_depth_mm": 3.75
+    },
+    "arc_cap125": {
+      "cross_arm_mm": 1.25,
+      "rise_at_7_mm": 0.68711,
+      "socket_depth_mm": 3.75
+    },
+    "housing_assumption": {
+      "sweep_samples": 17,
+      "step_mm": 0.25,
+      "min_clearance_mm": 0.21
+    }
+  },
+  "sides": {
+    "L": {
+      "seats": 21,
+      "lip_probes": 84,
+      "travel_mm": 4,
+      "closest_cap_pair": [
+        4,
+        16
+      ],
+      "swept_cap_gap_mm": 1.2703,
+      "cap_to_neighboring_seat_mm": 0.9203,
+      "tower_gap_mm": 0.75,
+      "bolt_head_gap_mm": 0.8144,
+      "tail_to_backplane_mm": 4.2978,
+      "electronics_keepout_mm": 28.25,
+      "palm_lift_gap_mm": 0.3745,
+      "projected_pairs": 210
+    },
+    "R": {
+      "seats": 21,
+      "lip_probes": 84,
+      "travel_mm": 4,
+      "closest_cap_pair": [
+        9,
+        21
+      ],
+      "swept_cap_gap_mm": 1.2703,
+      "cap_to_neighboring_seat_mm": 0.9203,
+      "tower_gap_mm": 0.75,
+      "bolt_head_gap_mm": 0.8144,
+      "tail_to_backplane_mm": 4.2978,
+      "electronics_keepout_mm": 1.91,
+      "palm_lift_gap_mm": 0.3745,
+      "projected_pairs": 210
+    }
+  },
+  "strips": {
+    "arc_pinky54": {
+      "tilt_deg": 20.6573,
+      "end_rise_mm": 3.4718,
+      "tail_to_desk_mm": 3.5
+    },
+    "arc_ring64": {
+      "tilt_deg": 17.3169,
+      "end_rise_mm": 2.9009,
+      "tail_to_desk_mm": 2.2
+    },
+    "arc_middle74": {
+      "tilt_deg": 14.9178,
+      "end_rise_mm": 2.4941,
+      "tail_to_desk_mm": 1.4
+    },
+    "arc_index66": {
+      "tilt_deg": 16.7763,
+      "end_rise_mm": 2.809,
+      "tail_to_desk_mm": 2.2
+    },
+    "arc_thumb_l": {
+      "tilt_deg": 8.0,
+      "end_rise_mm": 1.8,
+      "tail_to_desk_mm": 1.2978
+    },
+    "arc_thumb_r": {
+      "tilt_deg": 8.0,
+      "end_rise_mm": 1.8,
+      "tail_to_desk_mm": 1.2978
+    }
+  },
+  "review": {
+    "sphere_centers": 42,
+    "max_projection_error_mm": 0.0,
+    "solids": 96,
+    "size_mm": [
+      443.755,
+      197.455,
+      61.374
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "method": "Convex hull of 4 mm swept XY projections over each permitted discrete setting, per key. Nominal pin tip Z checked separately.",
+  "physical_sample": false,
+  "finger_radii_mm": [
+    52,
+    90
+  ],
+  "thumb_degrees": [
+    4,
+    12
+  ],
+  "step": 1,
+  "combinations_per_hand": 20820969,
+  "sides": {
+    "L": {
+      "key_poses": 729,
+      "keys": 21,
+      "caps": {
+        "gap_mm": 1.25781,
+        "keys": [
+          13,
+          25
+        ]
+      },
+      "cap_to_other_tower": {
+        "gap_mm": 0.90781,
+        "keys": [
+          5,
+          17
+        ]
+      },
+      "towers": {
+        "gap_mm": 0.75,
+        "keys": [
+          18,
+          29
+        ]
+      },
+      "bolt_gap_mm": 0.64785,
+      "header_gap_mm": 28.25,
+      "pin_gap_mm": 4.29777
+    },
+    "R": {
+      "key_poses": 729,
+      "keys": 21,
+      "caps": {
+        "gap_mm": 1.25781,
+        "keys": [
+          19,
+          31
+        ]
+      },
+      "cap_to_other_tower": {
+        "gap_mm": 0.90781,
+        "keys": [
+          9,
+          21
+        ]
+      },
+      "towers": {
+        "gap_mm": 0.75,
+        "keys": [
+          11,
+          12
+        ]
+      },
+      "bolt_gap_mm": 0.64785,
+      "header_gap_mm": 1.91,
+      "pin_gap_mm": 4.29777
+    }
+  }
+}

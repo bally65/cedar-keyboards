@@ -164,6 +164,9 @@ def main():
     f = target / "Cedar-Keys-Offline.html"
     f.write_text(h)
     expected.append(f)
+    from arc_pack import build_arc
+
+    expected.extend(build_arc(package, kit, payload))
     (target / "SHA256SUMS").write_text(
         "".join(
             hashlib.sha256(n.read_bytes()).hexdigest() + "  " + n.name + "\n" for n in sorted(expected)

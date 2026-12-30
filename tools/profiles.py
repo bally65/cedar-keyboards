@@ -179,7 +179,7 @@ def main():
             from grove import rounds
 
             sys.path.insert(0, str(ROOT / "hardware/mechanical/src"))
-            import palm, math
+            import palm, math, arc_layout
 
             measured = json.loads((ROOT / "hardware/mechanical/checks/results.json").read_text())
             models[tag]["desk"] = measured["desk_bounds"]
@@ -192,7 +192,11 @@ def main():
 
             models[tag]["contour"] = [sample(4 + i / 8) for i in range(257)]
 
-            models[tag]["positions"] = p["ergokeys"]
+            # Project Arc finger contacts. Matrix order and physical PCB pads are unchanged.
+            models[tag]["positions"] = [
+                dict(k, x=round(q["contact"][0], 4), y=round(p["height_mm"] - q["contact"][1], 4))
+                for k, q in zip(p["ergokeys"], arc_layout.locations(p))
+            ]
             models[tag]["halves"] = {
                 side: dict(
                     outline=rounds(profile(tag + side)),

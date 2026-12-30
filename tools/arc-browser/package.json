@@ -1,0 +1,11 @@
+{
+  "name": "cedar-arc-web-preview",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "three": "0.179.1"
+  },
+  "scripts": {
+    "build": "bun build.mjs"
+  }
+}

@@ -4,9 +4,25 @@
 
 **17 款有線鍵盤的開源設計。** 選一把鍵盤就能試排三層鍵位、下載韌體、列印原尺寸核對圖或取得整套硬體設計檔。Flux 系列可為每一顆磁軸單獨設定觸發、釋放和快速觸發。
 
-**Rev D · Engineering prototypes.** The collection includes three Hall-effect designs, three traditional ANSI MX sizes, ortholinear boards, hot-swap and low-profile versions, two split keyboards and a capacitive touch pad. Every kit includes editable KiCad files, a bill of materials, production plots, enclosure CAD, a 1:1 A4 fit sheet, CircuitPython firmware and an optional serial input test.
+**Rev E · Engineering prototypes.** The collection includes three Hall-effect designs, three traditional ANSI MX sizes, ortholinear boards, hot-swap and low-profile versions, two split keyboards and a capacitive touch pad. Every kit includes editable KiCad files, a bill of materials, production plots, enclosure CAD, a 1:1 A4 fit sheet, CircuitPython firmware and an optional serial input test.
 
-## Grove42 · 人體工學分體鍵盤與弧形掌托
+## Grove42 Arc · 十指凹面鍵區
+
+[開啟 3D 弧度工坊 · Keywell studio](https://bally65.github.io/cedar-keyboards/arc.html) · [試按架 ZIP](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Arc-print-test.zip) · [原尺寸紙樣](docs/downloads/Grove42-Arc-layout.pdf) · [接線圖](docs/downloads/Grove42-Arc-guide.pdf) · [完整套件](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Arc-kit.zip)
+
+![Grove42 Arc concave finger columns and thumb cluster](docs/images/Grove42-Arc-well.png)
+
+把食指放在 F，伸向 R，再彎回 V。三顆按鍵的高度與軸向沿著同一條弧線排列。每手四指可以各選半徑，拇指另外調整扇形兩端的傾角。每顆鍵帽中央還有淺凹面。先試三顆鍵，再決定整把的曲率。預設尺寸用於試配，尚未做實體手感測試。
+
+[中文組裝手冊](ARC.zh-TW.md) · [English build guide](ARC.md) · [已有 Grove42 的改裝包](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Arc-decks.zip) · [機構與檢查結果](hardware/mechanical/Arc) · [下載離線工坊](https://github.com/bally65/cedar-keyboards/releases/download/rev-e/Grove42-Arc-Offline.html)
+
+![The V, F and R switch seats on a three-key test piece](docs/images/Grove42-Arc-column.png)
+
+Arc is a second mechanical option for the same Grove42 electronics. Pick a finger and a hand in the browser, test the 4 mm movement and download the selected three-switch sample. Save the dimensions to rebuild a pair of personal decks. The full kit uses the default geometry. Both sides keep the Rev D trays and optional cradles. **Each tilted switch needs two insulated wires to the original pads, 84 leads in total.** Follow the Arc bill of materials. The two mounting methods are separate.
+
+![Grove42 Arc with both curved decks on matched 5 degree supports](docs/images/Grove42-Arc.png)
+
+## Grove42 · Rev D 平面鍵區與弧形掌托
 
 [試擺與改鍵](https://bally65.github.io/cedar-keyboards/?model=Grove42) · [兩頁原尺寸試放圖](docs/downloads/Grove42-layout.pdf) · [中文製作手冊](GROVE42.zh-TW.md) · [English instructions](GROVE42.md) · [Grove42 kit](https://bally65.github.io/cedar-keyboards/downloads/Grove42-kit.zip)
 
@@ -32,7 +48,7 @@ Rev D keeps the existing PCB, switch plate and firmware. The 32 mm concave secti
 
 | Model | Layout | Input | Kit & scale drawing |
 | --- | --- | --- | --- |
-| [Grove42](https://bally65.github.io/cedar-keyboards/?model=Grove42) | 人體工學分體 · 21 + 21 | MX, 0° / 5° / 10° | [ZIP](https://bally65.github.io/cedar-keyboards/downloads/Grove42-kit.zip) · [A4](docs/downloads/Grove42-layout.pdf) |
+| [Grove42](https://bally65.github.io/cedar-keyboards/?model=Grove42) | 人體工學分體 · 21 + 21 | MX, 0° / 5° / 10° | [Arc](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Arc-kit.zip) · [Flat](https://bally65.github.io/cedar-keyboards/downloads/Grove42-kit.zip) · [Arc A4](docs/downloads/Grove42-Arc-layout.pdf) |
 | [Flux12](https://bally65.github.io/cedar-keyboards/?model=Flux12) | 磁軸試驗小板 · 3 × 4 | Analog Hall | [ZIP](https://bally65.github.io/cedar-keyboards/downloads/Flux12-kit.zip) · [A4](docs/downloads/Flux12-fit.pdf) |
 | [Flux48](https://bally65.github.io/cedar-keyboards/?model=Flux48) | 磁軸直列 · 4 × 12 | Analog Hall | [ZIP](https://bally65.github.io/cedar-keyboards/downloads/Flux48-kit.zip) · [A4](docs/downloads/Flux48-fit.pdf) |
 | [Flux61](https://bally65.github.io/cedar-keyboards/?model=Flux61) | 磁軸錯列 · ANSI 60% | Analog Hall | [ZIP](https://bally65.github.io/cedar-keyboards/downloads/Flux61-kit.zip) · [A4](docs/downloads/Flux61-fit.pdf) |
@@ -66,7 +82,7 @@ Rev D keeps the existing PCB, switch plate and firmware. The 32 mm concave secti
 ## Source, checks and license
 
 - [Electronics](hardware/electrical) includes the parametric physical layouts, switch matrices, routing, local symbols and footprints, editable projects, schematic PDFs and Gerber/Excellon archives. Each board has a saved set of checks. The additional tscircuit model covers the Cedar48 baseline.
-- [Mechanical CAD](hardware/mechanical) includes generated STEP, STL, cut-layer DXF for models with a plate, and [geometry checks](hardware/mechanical/checks/results.json). Wide trays have printable sections. Only Duo48 and Grove42 have separate left and right PCBs.
+- [Mechanical CAD](hardware/mechanical) includes generated STEP, STL, cut-layer DXF for flat plates, and [geometry checks](hardware/mechanical/checks/results.json). Wide trays have printable sections. Only Duo48 and Grove42 have separate left and right PCBs.
 - [Firmware](firmware) includes input scanners, per-key calibration, a USB HID engine and a serial-only bench check. [Tools](tools) generate the profiles, printable templates, visual previews and archives.
 - [Reproduce the checks](VALIDATION.md) or run the unit tests in a fresh checkout with Python 3.10 or later.
 
@@ -75,3 +91,5 @@ python3 -B -m unittest discover -s tests -v
 ```
 
 [MIT](LICENSE) covers this project's original designs, code, drawings and documentation. Component drawings, third-party tools and CircuitPython keep their own licenses. The kits contain no third-party firmware binaries. Product names identify intended interfaces. No manufacturer endorsement is implied.
+
+The Arc viewer bundles [Three.js](docs/three-LICENSE.txt) under its MIT license. Offline files include the license and use no remote scripts. Network access is needed for downloads and external links.

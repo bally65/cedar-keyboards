@@ -1,0 +1,2162 @@
+{
+  "middle-52mm.zip": {
+    "end_rise_mm": 3.6151,
+    "mesh_volume_mm3": 6315.843,
+    "relative_volume_error": 0.0001545,
+    "sha256": "755d4070f42490537d332bacabbebec2c418cd68968c921f634620495a574d8f",
+    "size_mm": [
+      27.0,
+      76.0,
+      18.0649
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 1.4,
+    "tilt_deg": 21.4905,
+    "volume_mm3": 6316.818,
+    "watertight": true
+  },
+  "middle-53mm.zip": {
+    "end_rise_mm": 3.542,
+    "mesh_volume_mm3": 6299.396,
+    "relative_volume_error": 0.0001611,
+    "sha256": "0f2667643ac8d03b801bc9b7329b4047cb657076c479c8c8df4ba172c03151a9",
+    "size_mm": [
+      27.0,
+      76.0,
+      17.8823
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 1.4,
+    "tilt_deg": 21.0654,
+    "volume_mm3": 6300.411,
+    "watertight": true
+  },
+  "middle-54mm.zip": {
+    "end_rise_mm": 3.4718,
+    "mesh_volume_mm3": 6283.679,
+    "relative_volume_error": 0.0001603,
+    "sha256": "007e0ee77e612f2197890217a10a73c91a58fd819b5e31fa585ef92579a7e104",
+    "size_mm": [
+      27.0,
+      76.0,
+      17.7077
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 1.4,
+    "tilt_deg": 20.6573,
+    "volume_mm3": 6284.687,
+    "watertight": true
+  },
+  "middle-55mm.zip": {
+    "end_rise_mm": 3.4045,
+    "mesh_volume_mm3": 6268.548,
+    "relative_volume_error": 0.0001652,
+    "sha256": "1cf71617956892956ed19096b24e92f888dae3647e09c7617d3cef00e0400220",
+    "size_mm": [
+      27.0,
+      76.0,
+      17.5408
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 1.4,
+    "tilt_deg": 20.2651,
+    "volume_mm3": 6269.584,
+    "watertight": true
+  },
+  "middle-56mm.zip": {
+    "end_rise_mm": 3.3398,
+    "mesh_volume_mm3": 6254.138,
+    "relative_volume_error": 0.0001567,
+    "sha256": "a3bb0e638375e8a89371c026a471182a4ee980474962ac2dec07dd9d8a9dda76",
+    "size_mm": [
+      27.0,
+      76.0,
+      17.3809
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 1.4,
+    "tilt_deg": 19.8878,
+    "volume_mm3": 6255.118,
+    "watertight": true
+  },
+  "middle-57mm.zip": {
+    "end_rise_mm": 3.2776,
+    "mesh_volume_mm3": 6240.267,
+    "relative_volume_error": 0.0001576,
+    "sha256": "df2eb53fefa63cd2a1ed1b74db6648dfd3559dd653bf5c89c664ef989ce54d10",
+    "size_mm": [
+      27.0,
+      76.0,
+      17.2277
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 1.4,
+    "tilt_deg": 19.5245,
+    "volume_mm3": 6241.251,
+    "watertight": true
+  },
+  "middle-58mm.zip": {
+    "end_rise_mm": 3.2177,
+    "mesh_volume_mm3": 6226.947,
+    "relative_volume_error": 0.0001607,
+    "sha256": "2f3f9dd989ceb5b8720d7816d481777ab69df31dd2cc46068fda0a24859a46d7",
+    "size_mm": [
+      27.0,
+      76.0,
+      17.0807
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 1.4,
+    "tilt_deg": 19.1746,
+    "volume_mm3": 6227.948,
+    "watertight": true
+  },
+  "middle-59mm.zip": {
+    "end_rise_mm": 3.1601,
+    "mesh_volume_mm3": 6214.155,
+    "relative_volume_error": 0.0001642,
+    "sha256": "1fd4dd5b0651daec2744dccb5f146e48bc61e36727465e99e72594f853a94fde",
+    "size_mm": [
+      27.0,
+      76.0,
+      16.9396
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 1.4,
+    "tilt_deg": 18.8373,
+    "volume_mm3": 6215.176,
+    "watertight": true
+  },
+  "middle-60mm.zip": {
+    "end_rise_mm": 3.1045,
+    "mesh_volume_mm3": 6201.859,
+    "relative_volume_error": 0.0001687,
+    "sha256": "ab1c4ad714ec351147d0d8ebcade6bfc8158f835aeb39e2c6c481de3766412b2",
+    "size_mm": [
+      27.0,
+      76.0,
+      16.8039
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 1.4,
+    "tilt_deg": 18.5118,
+    "volume_mm3": 6202.906,
+    "watertight": true
+  },
+  "middle-61mm.zip": {
+    "end_rise_mm": 3.0509,
+    "mesh_volume_mm3": 6190.168,
+    "relative_volume_error": 0.0001519,
+    "sha256": "16d0a859aad6ba5b6f1af200d823c66ee1a2b404d6eab2d64bb26c673785a726",
+    "size_mm": [
+      27.0,
+      76.0,
+      16.6735
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 1.4,
+    "tilt_deg": 18.1976,
+    "volume_mm3": 6191.109,
+    "watertight": true
+  },
+  "middle-62mm.zip": {
+    "end_rise_mm": 2.9992,
+    "mesh_volume_mm3": 6178.822,
+    "relative_volume_error": 0.0001516,
+    "sha256": "9d9faa0cecf68d36f2e9208140ef23aea61cd5858ca3b5ff4bf48fefc64b8a6f",
+    "size_mm": [
+      27.0,
+      76.0,
+      16.548
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 1.4,
+    "tilt_deg": 17.8941,
+    "volume_mm3": 6179.759,
+    "watertight": true
+  },
+  "middle-63mm.zip": {
+    "end_rise_mm": 2.9492,
+    "mesh_volume_mm3": 6167.914,
+    "relative_volume_error": 0.000149,
+    "sha256": "006717b1ff543c9f96b6ee746562d4265d6bea591f8246fa324c0611d2d08db1",
+    "size_mm": [
+      27.0,
+      76.0,
+      16.4271
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 1.4,
+    "tilt_deg": 17.6007,
+    "volume_mm3": 6168.833,
+    "watertight": true
+  },
+  "middle-64mm.zip": {
+    "end_rise_mm": 2.9009,
+    "mesh_volume_mm3": 6157.368,
+    "relative_volume_error": 0.0001527,
+    "sha256": "e71b79b62469a1eb9365795f86a78763214c11c3fc85fc170f642f8d17d80342",
+    "size_mm": [
+      27.0,
+      76.0,
+      16.3106
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 1.4,
+    "tilt_deg": 17.3169,
+    "volume_mm3": 6158.308,
+    "watertight": true
+  },
+  "middle-65mm.zip": {
+    "end_rise_mm": 2.8542,
+    "mesh_volume_mm3": 6147.258,
+    "relative_volume_error": 0.0001471,
+    "sha256": "f13af5f82289e7b1c39a118f587bed04790a29e526e75d1cd102f235eeccd872",
+    "size_mm": [
+      27.0,
+      76.0,
+      16.1983
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 1.4,
+    "tilt_deg": 17.0423,
+    "volume_mm3": 6148.163,
+    "watertight": true
+  },
+  "middle-66mm.zip": {
+    "end_rise_mm": 2.809,
+    "mesh_volume_mm3": 6137.515,
+    "relative_volume_error": 0.0001405,
+    "sha256": "1aa033be70b939d2e50851b7d41585137d1a20aad30d30d55d619a0334be5de2",
+    "size_mm": [
+      27.0,
+      76.0,
+      16.0898
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 1.4,
+    "tilt_deg": 16.7763,
+    "volume_mm3": 6138.378,
+    "watertight": true
+  },
+  "middle-67mm.zip": {
+    "end_rise_mm": 2.7653,
+    "mesh_volume_mm3": 6128.023,
+    "relative_volume_error": 0.0001486,
+    "sha256": "90bf0e9533fe75b41873d95a7dc523d14dcf5934e954c0135178d12127fcb02f",
+    "size_mm": [
+      27.0,
+      76.0,
+      15.9851
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 1.4,
+    "tilt_deg": 16.5187,
+    "volume_mm3": 6128.934,
+    "watertight": true
+  },
+  "middle-68mm.zip": {
+    "end_rise_mm": 2.7229,
+    "mesh_volume_mm3": 6118.98,
+    "relative_volume_error": 0.0001364,
+    "sha256": "2570cceec015c954c981b50f6e275c57c5297f2c40b13d92b4da47cb74f3e8f4",
+    "size_mm": [
+      27.0,
+      76.0,
+      15.884
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 1.4,
+    "tilt_deg": 16.269,
+    "volume_mm3": 6119.815,
+    "watertight": true
+  },
+  "middle-69mm.zip": {
+    "end_rise_mm": 2.6818,
+    "mesh_volume_mm3": 6110.145,
+    "relative_volume_error": 0.0001405,
+    "sha256": "fe51bd9db6609c15cff5984e135beeaabdedc2b8c9dec9022bd99cfabbcf9790",
+    "size_mm": [
+      27.0,
+      76.0,
+      15.7862
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 1.4,
+    "tilt_deg": 16.0268,
+    "volume_mm3": 6111.004,
+    "watertight": true
+  },
+  "middle-70mm.zip": {
+    "end_rise_mm": 2.642,
+    "mesh_volume_mm3": 6101.585,
+    "relative_volume_error": 0.0001476,
+    "sha256": "baec09c83e04b344b0f43c4be132deaf59e00c0e570d083f2c6c4dc28ba68965",
+    "size_mm": [
+      27.0,
+      76.0,
+      15.6916
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 1.4,
+    "tilt_deg": 15.7918,
+    "volume_mm3": 6102.485,
+    "watertight": true
+  },
+  "middle-71mm.zip": {
+    "end_rise_mm": 2.6034,
+    "mesh_volume_mm3": 6093.417,
+    "relative_volume_error": 0.000136,
+    "sha256": "a4fe31901c78864cfbb4b3253527c10fdd22d2908b4d79b9657251fd1fe2ed68",
+    "size_mm": [
+      27.0,
+      76.0,
+      15.6
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 1.4,
+    "tilt_deg": 15.5637,
+    "volume_mm3": 6094.246,
+    "watertight": true
+  },
+  "middle-72mm.zip": {
+    "end_rise_mm": 2.5659,
+    "mesh_volume_mm3": 6085.394,
+    "relative_volume_error": 0.0001441,
+    "sha256": "86e5423aba5b1c3858681222592dcd00e3e8e8288641a808b56bd07ec0d90eb8",
+    "size_mm": [
+      27.0,
+      76.0,
+      15.5113
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 1.4,
+    "tilt_deg": 15.3422,
+    "volume_mm3": 6086.271,
+    "watertight": true
+  },
+  "middle-73mm.zip": {
+    "end_rise_mm": 2.5295,
+    "mesh_volume_mm3": 6077.72,
+    "relative_volume_error": 0.0001359,
+    "sha256": "8eafc05f0f694b9bbe92c76492f46ee1b7800e0a3abbaa778db4cd963f6f4275",
+    "size_mm": [
+      27.0,
+      76.0,
+      15.4254
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 1.4,
+    "tilt_deg": 15.127,
+    "volume_mm3": 6078.546,
+    "watertight": true
+  },
+  "middle-74mm.zip": {
+    "end_rise_mm": 2.4941,
+    "mesh_volume_mm3": 6070.246,
+    "relative_volume_error": 0.000134,
+    "sha256": "1f7cc90fec29669742df17d7d405a051b89fefbc571282673b1b12d40932acc6",
+    "size_mm": [
+      27.0,
+      76.0,
+      15.3421
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 1.4,
+    "tilt_deg": 14.9178,
+    "volume_mm3": 6071.059,
+    "watertight": true
+  },
+  "middle-75mm.zip": {
+    "end_rise_mm": 2.4597,
+    "mesh_volume_mm3": 6062.945,
+    "relative_volume_error": 0.0001418,
+    "sha256": "1e1e953a61984582273dd5fbc72ddc265bfdc2184c5572944ceb180b0a1b53f9",
+    "size_mm": [
+      27.0,
+      76.0,
+      15.2614
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 1.4,
+    "tilt_deg": 14.7143,
+    "volume_mm3": 6063.805,
+    "watertight": true
+  },
+  "middle-76mm.zip": {
+    "end_rise_mm": 2.4262,
+    "mesh_volume_mm3": 6055.926,
+    "relative_volume_error": 0.0001398,
+    "sha256": "28ed67a86a158b13184fd43dc3ff2c6b093049fd4f50bf6e5af8cfdcc07b01d0",
+    "size_mm": [
+      27.0,
+      76.0,
+      15.183
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 1.4,
+    "tilt_deg": 14.5164,
+    "volume_mm3": 6056.773,
+    "watertight": true
+  },
+  "middle-77mm.zip": {
+    "end_rise_mm": 2.3937,
+    "mesh_volume_mm3": 6049.122,
+    "relative_volume_error": 0.0001372,
+    "sha256": "8c863c826a5717501b649b880be455846000290bf70692396540a922af46c5f6",
+    "size_mm": [
+      27.0,
+      76.0,
+      15.1069
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 1.4,
+    "tilt_deg": 14.3239,
+    "volume_mm3": 6049.952,
+    "watertight": true
+  },
+  "middle-78mm.zip": {
+    "end_rise_mm": 2.3621,
+    "mesh_volume_mm3": 6042.549,
+    "relative_volume_error": 0.0001301,
+    "sha256": "9f2c7e2e3810fc3e0ce04a17db3f5cd0c00896801bfaf66602edd53304724abf",
+    "size_mm": [
+      27.0,
+      76.0,
+      15.033
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 1.4,
+    "tilt_deg": 14.1364,
+    "volume_mm3": 6043.335,
+    "watertight": true
+  },
+  "middle-79mm.zip": {
+    "end_rise_mm": 2.3312,
+    "mesh_volume_mm3": 6036.134,
+    "relative_volume_error": 0.0001288,
+    "sha256": "52eccbb18f1e8372a9b0b34afca06fe7cae50d00b45df2137d5540538fdc504e",
+    "size_mm": [
+      27.0,
+      76.0,
+      14.9613
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 1.4,
+    "tilt_deg": 13.9538,
+    "volume_mm3": 6036.912,
+    "watertight": true
+  },
+  "middle-80mm.zip": {
+    "end_rise_mm": 2.3012,
+    "mesh_volume_mm3": 6029.9,
+    "relative_volume_error": 0.0001284,
+    "sha256": "65b073b08f4520c6a57a50a637fbb9b923ce18b9a63047a5af9ceffd21064f28",
+    "size_mm": [
+      27.0,
+      76.0,
+      14.8915
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 1.4,
+    "tilt_deg": 13.7759,
+    "volume_mm3": 6030.675,
+    "watertight": true
+  },
+  "middle-81mm.zip": {
+    "end_rise_mm": 2.272,
+    "mesh_volume_mm3": 6023.834,
+    "relative_volume_error": 0.0001297,
+    "sha256": "e6db1f3117916f6a9331878ffe65a5ad012f066ef1731a69e9a98edbfc3c67bf",
+    "size_mm": [
+      27.0,
+      76.0,
+      14.8237
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 1.4,
+    "tilt_deg": 13.6025,
+    "volume_mm3": 6024.616,
+    "watertight": true
+  },
+  "middle-82mm.zip": {
+    "end_rise_mm": 2.2435,
+    "mesh_volume_mm3": 6017.899,
+    "relative_volume_error": 0.0001378,
+    "sha256": "220cc5505d6d9bb703d47067e101f078c5c18768b87e2d32fb658289dc460564",
+    "size_mm": [
+      27.0,
+      76.0,
+      14.7577
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 1.4,
+    "tilt_deg": 13.4335,
+    "volume_mm3": 6018.728,
+    "watertight": true
+  },
+  "middle-83mm.zip": {
+    "end_rise_mm": 2.2157,
+    "mesh_volume_mm3": 6012.191,
+    "relative_volume_error": 0.0001352,
+    "sha256": "707a7534a981bc15301f1d08b07e52c5ae05b12445424f1cba2f9780e923d47c",
+    "size_mm": [
+      27.0,
+      76.0,
+      14.6935
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 1.4,
+    "tilt_deg": 13.2687,
+    "volume_mm3": 6013.004,
+    "watertight": true
+  },
+  "middle-84mm.zip": {
+    "end_rise_mm": 2.1886,
+    "mesh_volume_mm3": 6006.645,
+    "relative_volume_error": 0.0001317,
+    "sha256": "3187d5ad68a045eaa868aa6d37e398ae8539cf916099b5e04d721a5424dea1eb",
+    "size_mm": [
+      27.0,
+      76.0,
+      14.6311
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 1.4,
+    "tilt_deg": 13.1079,
+    "volume_mm3": 6007.437,
+    "watertight": true
+  },
+  "middle-85mm.zip": {
+    "end_rise_mm": 2.1622,
+    "mesh_volume_mm3": 6001.247,
+    "relative_volume_error": 0.0001289,
+    "sha256": "3806df4955c46750c0756103fe1f57a7ab4f173c19e979c8ee7a4ffae7e6f74a",
+    "size_mm": [
+      27.0,
+      76.0,
+      14.5702
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 1.4,
+    "tilt_deg": 12.951,
+    "volume_mm3": 6002.021,
+    "watertight": true
+  },
+  "middle-86mm.zip": {
+    "end_rise_mm": 2.1364,
+    "mesh_volume_mm3": 5995.948,
+    "relative_volume_error": 0.0001337,
+    "sha256": "00c9d497cc4d0b058cb19b79930ef1a632fa1815af34dc7da9f539f14bf0c4ee",
+    "size_mm": [
+      27.0,
+      76.0,
+      14.5109
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 1.4,
+    "tilt_deg": 12.7978,
+    "volume_mm3": 5996.75,
+    "watertight": true
+  },
+  "middle-87mm.zip": {
+    "end_rise_mm": 2.1113,
+    "mesh_volume_mm3": 5990.819,
+    "relative_volume_error": 0.0001334,
+    "sha256": "25e08acb3b74d0d71e81edc5092ca7e13aa00a72a857536798e2dce9d4203b0c",
+    "size_mm": [
+      27.0,
+      76.0,
+      14.4532
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 1.4,
+    "tilt_deg": 12.6483,
+    "volume_mm3": 5991.618,
+    "watertight": true
+  },
+  "middle-88mm.zip": {
+    "end_rise_mm": 2.0867,
+    "mesh_volume_mm3": 5985.791,
+    "relative_volume_error": 0.0001384,
+    "sha256": "a4de877d281102fe9e2935e14533bac219747cb83152e00a9ed4459b07e35ccb",
+    "size_mm": [
+      27.0,
+      76.0,
+      14.3969
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 1.4,
+    "tilt_deg": 12.5022,
+    "volume_mm3": 5986.62,
+    "watertight": true
+  },
+  "middle-89mm.zip": {
+    "end_rise_mm": 2.0627,
+    "mesh_volume_mm3": 5980.911,
+    "relative_volume_error": 0.0001405,
+    "sha256": "7c1e1b1ce40aa214c1fcae8da324aeea61c0ff7c8888d6ac29afade01ec5f279",
+    "size_mm": [
+      27.0,
+      76.0,
+      14.342
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 1.4,
+    "tilt_deg": 12.3595,
+    "volume_mm3": 5981.751,
+    "watertight": true
+  },
+  "middle-90mm.zip": {
+    "end_rise_mm": 2.0392,
+    "mesh_volume_mm3": 5976.124,
+    "relative_volume_error": 0.0001475,
+    "sha256": "f1ed85a6851bb5caffcf60e75bd4d92911c3629a92139f1feb3cb847d65c1626",
+    "size_mm": [
+      27.0,
+      76.0,
+      14.2884
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 1.4,
+    "tilt_deg": 12.22,
+    "volume_mm3": 5977.006,
+    "watertight": true
+  },
+  "pinky-52mm.zip": {
+    "end_rise_mm": 3.6151,
+    "mesh_volume_mm3": 6773.778,
+    "relative_volume_error": 0.0001684,
+    "sha256": "137f10a5d159d431a08fc638290bf2d2ef3a1bb3a962689f7bb6cf185de792ab",
+    "size_mm": [
+      27.0,
+      76.0,
+      20.1649
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 3.5,
+    "tilt_deg": 21.4905,
+    "volume_mm3": 6774.919,
+    "watertight": true
+  },
+  "pinky-53mm.zip": {
+    "end_rise_mm": 3.542,
+    "mesh_volume_mm3": 6757.979,
+    "relative_volume_error": 0.0001724,
+    "sha256": "14783b7631caa426613e3f843c9b93317fe01865ccad2cd5d6cd7ad950a25f84",
+    "size_mm": [
+      27.0,
+      76.0,
+      19.9823
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 3.5,
+    "tilt_deg": 21.0654,
+    "volume_mm3": 6759.144,
+    "watertight": true
+  },
+  "pinky-54mm.zip": {
+    "end_rise_mm": 3.4718,
+    "mesh_volume_mm3": 6742.907,
+    "relative_volume_error": 0.000165,
+    "sha256": "c7fe9417a76ebe9066213847aed048e18f2a5bb91bbfec3002150e8aba06ab36",
+    "size_mm": [
+      27.0,
+      76.0,
+      19.8077
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 3.5,
+    "tilt_deg": 20.6573,
+    "volume_mm3": 6744.02,
+    "watertight": true
+  },
+  "pinky-55mm.zip": {
+    "end_rise_mm": 3.4045,
+    "mesh_volume_mm3": 6728.374,
+    "relative_volume_error": 0.0001671,
+    "sha256": "e2cd786c4e99d46dbec2385da9df5e863a64761f3925accc6977d00ea8ad1248",
+    "size_mm": [
+      27.0,
+      76.0,
+      19.6408
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 3.5,
+    "tilt_deg": 20.2651,
+    "volume_mm3": 6729.499,
+    "watertight": true
+  },
+  "pinky-56mm.zip": {
+    "end_rise_mm": 3.3398,
+    "mesh_volume_mm3": 6714.472,
+    "relative_volume_error": 0.0001647,
+    "sha256": "ba6e60be135d49294ae02851aabbbd28cf73c26eb79300562ef50dee4baef8e1",
+    "size_mm": [
+      27.0,
+      76.0,
+      19.4809
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 3.5,
+    "tilt_deg": 19.8878,
+    "volume_mm3": 6715.578,
+    "watertight": true
+  },
+  "pinky-57mm.zip": {
+    "end_rise_mm": 3.2776,
+    "mesh_volume_mm3": 6701.146,
+    "relative_volume_error": 0.0001608,
+    "sha256": "616ca3d912b660d4f8408693790ddc2132f255890ae7f9269befd116d97cde35",
+    "size_mm": [
+      27.0,
+      76.0,
+      19.3277
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 3.5,
+    "tilt_deg": 19.5245,
+    "volume_mm3": 6702.223,
+    "watertight": true
+  },
+  "pinky-58mm.zip": {
+    "end_rise_mm": 3.2177,
+    "mesh_volume_mm3": 6688.291,
+    "relative_volume_error": 0.0001659,
+    "sha256": "dd1a6f3210c347ea237163852ba895f32967626c6ef0077fdcc003f80291caf3",
+    "size_mm": [
+      27.0,
+      76.0,
+      19.1807
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 3.5,
+    "tilt_deg": 19.1746,
+    "volume_mm3": 6689.401,
+    "watertight": true
+  },
+  "pinky-59mm.zip": {
+    "end_rise_mm": 3.1601,
+    "mesh_volume_mm3": 6675.992,
+    "relative_volume_error": 0.0001633,
+    "sha256": "243776a97d20d80331e37f49cf018b39cc2ff7b1ce7e1c1c4dd88413f4442992",
+    "size_mm": [
+      27.0,
+      76.0,
+      19.0396
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 3.5,
+    "tilt_deg": 18.8373,
+    "volume_mm3": 6677.082,
+    "watertight": true
+  },
+  "pinky-60mm.zip": {
+    "end_rise_mm": 3.1045,
+    "mesh_volume_mm3": 6664.181,
+    "relative_volume_error": 0.0001586,
+    "sha256": "f5e765c7cdab947fa85f14aaf2dd09e2a701d24bc296ff17ab44867859ef8fa4",
+    "size_mm": [
+      27.0,
+      76.0,
+      18.9039
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 3.5,
+    "tilt_deg": 18.5118,
+    "volume_mm3": 6665.238,
+    "watertight": true
+  },
+  "pinky-61mm.zip": {
+    "end_rise_mm": 3.0509,
+    "mesh_volume_mm3": 6652.779,
+    "relative_volume_error": 0.0001597,
+    "sha256": "102d961dd82c142883e07cb4be17c02581f02f233a7dfd9e0b383dcedf902d71",
+    "size_mm": [
+      27.0,
+      76.0,
+      18.7735
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 3.5,
+    "tilt_deg": 18.1976,
+    "volume_mm3": 6653.842,
+    "watertight": true
+  },
+  "pinky-62mm.zip": {
+    "end_rise_mm": 2.9992,
+    "mesh_volume_mm3": 6641.808,
+    "relative_volume_error": 0.0001599,
+    "sha256": "9667974d5c88527336604b95ce1425b0d1abcff16e816473558a769076b63f67",
+    "size_mm": [
+      27.0,
+      76.0,
+      18.648
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 3.5,
+    "tilt_deg": 17.8941,
+    "volume_mm3": 6642.87,
+    "watertight": true
+  },
+  "pinky-63mm.zip": {
+    "end_rise_mm": 2.9492,
+    "mesh_volume_mm3": 6631.213,
+    "relative_volume_error": 0.0001639,
+    "sha256": "5ed6b8df348a5e537991bbd3b1aa629f2dd52c080748419cc49e94fac1b214fa",
+    "size_mm": [
+      27.0,
+      76.0,
+      18.5271
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 3.5,
+    "tilt_deg": 17.6007,
+    "volume_mm3": 6632.3,
+    "watertight": true
+  },
+  "pinky-64mm.zip": {
+    "end_rise_mm": 2.9009,
+    "mesh_volume_mm3": 6621.032,
+    "relative_volume_error": 0.0001629,
+    "sha256": "4194e198d889b648a2c6c716a4624c96935c8716288d80ebc2dfce1dac66fa4e",
+    "size_mm": [
+      27.0,
+      76.0,
+      18.4106
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 3.5,
+    "tilt_deg": 17.3169,
+    "volume_mm3": 6622.111,
+    "watertight": true
+  },
+  "pinky-65mm.zip": {
+    "end_rise_mm": 2.8542,
+    "mesh_volume_mm3": 6611.159,
+    "relative_volume_error": 0.0001698,
+    "sha256": "43217b5619f5c3e7c3ef37d4d2a7b8403911651ac1dbf7b1a0137eb8b30ffeea",
+    "size_mm": [
+      27.0,
+      76.0,
+      18.2983
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 3.5,
+    "tilt_deg": 17.0423,
+    "volume_mm3": 6612.281,
+    "watertight": true
+  },
+  "pinky-66mm.zip": {
+    "end_rise_mm": 2.809,
+    "mesh_volume_mm3": 6601.659,
+    "relative_volume_error": 0.0001719,
+    "sha256": "e0ce254c0c4ef94b23341bdcc66eaf905ea5db6830d8bd32c419ac6e5ac584ab",
+    "size_mm": [
+      27.0,
+      76.0,
+      18.1898
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 3.5,
+    "tilt_deg": 16.7763,
+    "volume_mm3": 6602.794,
+    "watertight": true
+  },
+  "pinky-67mm.zip": {
+    "end_rise_mm": 2.7653,
+    "mesh_volume_mm3": 6592.509,
+    "relative_volume_error": 0.0001702,
+    "sha256": "d5aaaf9c7e4cbde6ee8992e11878bc1428aa470de7ff0b9383b19e804f08af64",
+    "size_mm": [
+      27.0,
+      76.0,
+      18.0851
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 3.5,
+    "tilt_deg": 16.5187,
+    "volume_mm3": 6593.631,
+    "watertight": true
+  },
+  "pinky-68mm.zip": {
+    "end_rise_mm": 2.7229,
+    "mesh_volume_mm3": 6583.679,
+    "relative_volume_error": 0.0001666,
+    "sha256": "3bc439118455aceb2701814301cecab697ef6d5533c797639939b4101bab433f",
+    "size_mm": [
+      27.0,
+      76.0,
+      17.984
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 3.5,
+    "tilt_deg": 16.269,
+    "volume_mm3": 6584.776,
+    "watertight": true
+  },
+  "pinky-69mm.zip": {
+    "end_rise_mm": 2.6818,
+    "mesh_volume_mm3": 6575.113,
+    "relative_volume_error": 0.0001673,
+    "sha256": "269399bdf3a17a95c23ff30de5ae0dd65f0a22bbdcb3bd890797b086a00fd74f",
+    "size_mm": [
+      27.0,
+      76.0,
+      17.8862
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 3.5,
+    "tilt_deg": 16.0268,
+    "volume_mm3": 6576.213,
+    "watertight": true
+  },
+  "pinky-70mm.zip": {
+    "end_rise_mm": 2.642,
+    "mesh_volume_mm3": 6566.867,
+    "relative_volume_error": 0.0001616,
+    "sha256": "dbc593d63fa3ed8adb64ff8fc96e0a796183e6f1daa399134eeed017a85d72c7",
+    "size_mm": [
+      27.0,
+      76.0,
+      17.7916
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 3.5,
+    "tilt_deg": 15.7918,
+    "volume_mm3": 6567.928,
+    "watertight": true
+  },
+  "pinky-71mm.zip": {
+    "end_rise_mm": 2.6034,
+    "mesh_volume_mm3": 6558.828,
+    "relative_volume_error": 0.0001646,
+    "sha256": "25284555f29cbd346ad6cae7fb4be5f0d188adefd50aba8737cb7fd03a13be87",
+    "size_mm": [
+      27.0,
+      76.0,
+      17.7
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 3.5,
+    "tilt_deg": 15.5637,
+    "volume_mm3": 6559.908,
+    "watertight": true
+  },
+  "pinky-72mm.zip": {
+    "end_rise_mm": 2.5659,
+    "mesh_volume_mm3": 6551.115,
+    "relative_volume_error": 0.0001562,
+    "sha256": "f1c95a422df2d9933af9501a04be7f1601b799b85e8713171a27ba97225e64d1",
+    "size_mm": [
+      27.0,
+      76.0,
+      17.6113
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 3.5,
+    "tilt_deg": 15.3422,
+    "volume_mm3": 6552.139,
+    "watertight": true
+  },
+  "pinky-73mm.zip": {
+    "end_rise_mm": 2.5295,
+    "mesh_volume_mm3": 6543.568,
+    "relative_volume_error": 0.0001599,
+    "sha256": "99db36769dd913d8d83057528e1f54c8adbf79105a2a55f817da889c42c4cc3f",
+    "size_mm": [
+      27.0,
+      76.0,
+      17.5254
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 3.5,
+    "tilt_deg": 15.127,
+    "volume_mm3": 6544.614,
+    "watertight": true
+  },
+  "pinky-74mm.zip": {
+    "end_rise_mm": 2.4941,
+    "mesh_volume_mm3": 6536.235,
+    "relative_volume_error": 0.0001677,
+    "sha256": "47275d37530bddc77ee28aea92c91160779376f1ef31245a40807cf2c936019e",
+    "size_mm": [
+      27.0,
+      76.0,
+      17.4421
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 3.5,
+    "tilt_deg": 14.9178,
+    "volume_mm3": 6537.332,
+    "watertight": true
+  },
+  "pinky-75mm.zip": {
+    "end_rise_mm": 2.4597,
+    "mesh_volume_mm3": 6529.265,
+    "relative_volume_error": 0.0001542,
+    "sha256": "d677696cc7ca05f12d12b22fad52856352f26c4374b0ce444952ba84e15c461f",
+    "size_mm": [
+      27.0,
+      76.0,
+      17.3614
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 3.5,
+    "tilt_deg": 14.7143,
+    "volume_mm3": 6530.272,
+    "watertight": true
+  },
+  "pinky-76mm.zip": {
+    "end_rise_mm": 2.4262,
+    "mesh_volume_mm3": 6522.318,
+    "relative_volume_error": 0.0001696,
+    "sha256": "a58c20d5a4e6bfe5453958442320a8752247bf49dd5e915a75d8e4e3abff849b",
+    "size_mm": [
+      27.0,
+      76.0,
+      17.283
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 3.5,
+    "tilt_deg": 14.5164,
+    "volume_mm3": 6523.425,
+    "watertight": true
+  },
+  "pinky-77mm.zip": {
+    "end_rise_mm": 2.3937,
+    "mesh_volume_mm3": 6515.729,
+    "relative_volume_error": 0.0001614,
+    "sha256": "46b292235f14ec07efcc5871029fb8c5455af77d05e5fb37760648da849873cb",
+    "size_mm": [
+      27.0,
+      76.0,
+      17.2069
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 3.5,
+    "tilt_deg": 14.3239,
+    "volume_mm3": 6516.781,
+    "watertight": true
+  },
+  "pinky-78mm.zip": {
+    "end_rise_mm": 2.3621,
+    "mesh_volume_mm3": 6509.328,
+    "relative_volume_error": 0.0001543,
+    "sha256": "18fd1d5fb0b186375608d4307a20cf197ad8db67e0aa4b12cc237041bc6cb34e",
+    "size_mm": [
+      27.0,
+      76.0,
+      17.133
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 3.5,
+    "tilt_deg": 14.1364,
+    "volume_mm3": 6510.333,
+    "watertight": true
+  },
+  "pinky-79mm.zip": {
+    "end_rise_mm": 2.3312,
+    "mesh_volume_mm3": 6503.054,
+    "relative_volume_error": 0.0001564,
+    "sha256": "fd971db401315524648a443a59672a037c0a3373fc49c8338f2b72518ea3d2ed",
+    "size_mm": [
+      27.0,
+      76.0,
+      17.0613
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 3.5,
+    "tilt_deg": 13.9538,
+    "volume_mm3": 6504.071,
+    "watertight": true
+  },
+  "pinky-80mm.zip": {
+    "end_rise_mm": 2.3012,
+    "mesh_volume_mm3": 6496.983,
+    "relative_volume_error": 0.0001546,
+    "sha256": "95fbc08295719a63fdc64ac67ea64223a45caa0c6ddf27d1056c8ae720303b0c",
+    "size_mm": [
+      27.0,
+      76.0,
+      16.9915
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 3.5,
+    "tilt_deg": 13.7759,
+    "volume_mm3": 6497.987,
+    "watertight": true
+  },
+  "pinky-81mm.zip": {
+    "end_rise_mm": 2.272,
+    "mesh_volume_mm3": 6491.064,
+    "relative_volume_error": 0.0001558,
+    "sha256": "1d011a7b1d25b6c5f8e549710e0a4250e52d9158c5ff6db71be61e606e996e8b",
+    "size_mm": [
+      27.0,
+      76.0,
+      16.9237
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 3.5,
+    "tilt_deg": 13.6025,
+    "volume_mm3": 6492.075,
+    "watertight": true
+  },
+  "pinky-82mm.zip": {
+    "end_rise_mm": 2.2435,
+    "mesh_volume_mm3": 6485.336,
+    "relative_volume_error": 0.0001528,
+    "sha256": "430a95fcdd61091966c982880157d83573a904286b4387199a91a6f09c85bb68",
+    "size_mm": [
+      27.0,
+      76.0,
+      16.8577
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 3.5,
+    "tilt_deg": 13.4335,
+    "volume_mm3": 6486.327,
+    "watertight": true
+  },
+  "pinky-83mm.zip": {
+    "end_rise_mm": 2.2157,
+    "mesh_volume_mm3": 6479.803,
+    "relative_volume_error": 0.0001442,
+    "sha256": "7409185eeba55449e3c339a6f2fe83c93459b828c0d6792d53ea05fe73a47fcf",
+    "size_mm": [
+      27.0,
+      76.0,
+      16.7935
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 3.5,
+    "tilt_deg": 13.2687,
+    "volume_mm3": 6480.737,
+    "watertight": true
+  },
+  "pinky-84mm.zip": {
+    "end_rise_mm": 2.1886,
+    "mesh_volume_mm3": 6474.283,
+    "relative_volume_error": 0.0001568,
+    "sha256": "07d1abe7ad4a38a9b6ec21dec362d818820be799c59309f75703cb67185a7220",
+    "size_mm": [
+      27.0,
+      76.0,
+      16.7311
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 3.5,
+    "tilt_deg": 13.1079,
+    "volume_mm3": 6475.298,
+    "watertight": true
+  },
+  "pinky-85mm.zip": {
+    "end_rise_mm": 2.1622,
+    "mesh_volume_mm3": 6469.011,
+    "relative_volume_error": 0.0001536,
+    "sha256": "d821f736125e9f7539ef6b1d0f59f8a4932ea6578ff79d4ea3e7c5393810ffff",
+    "size_mm": [
+      27.0,
+      76.0,
+      16.6702
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 3.5,
+    "tilt_deg": 12.951,
+    "volume_mm3": 6470.004,
+    "watertight": true
+  },
+  "pinky-86mm.zip": {
+    "end_rise_mm": 2.1364,
+    "mesh_volume_mm3": 6463.903,
+    "relative_volume_error": 0.0001464,
+    "sha256": "ac1748048418ba4a733fa2dc6c005db78214b914a33cbe1602837ac58051eb48",
+    "size_mm": [
+      27.0,
+      76.0,
+      16.6109
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 3.5,
+    "tilt_deg": 12.7978,
+    "volume_mm3": 6464.85,
+    "watertight": true
+  },
+  "pinky-87mm.zip": {
+    "end_rise_mm": 2.1113,
+    "mesh_volume_mm3": 6458.89,
+    "relative_volume_error": 0.0001455,
+    "sha256": "905f9b18d08d689d500c8b6b0e98a9fdc74f1e79306941c87e37180200ae9979",
+    "size_mm": [
+      27.0,
+      76.0,
+      16.5532
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 3.5,
+    "tilt_deg": 12.6483,
+    "volume_mm3": 6459.83,
+    "watertight": true
+  },
+  "pinky-88mm.zip": {
+    "end_rise_mm": 2.0867,
+    "mesh_volume_mm3": 6453.96,
+    "relative_volume_error": 0.0001516,
+    "sha256": "0aed75ec3c8e09aa55e0c3b39998a81468b6388a09208b0c5e552d05844ee192",
+    "size_mm": [
+      27.0,
+      76.0,
+      16.4969
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 3.5,
+    "tilt_deg": 12.5022,
+    "volume_mm3": 6454.939,
+    "watertight": true
+  },
+  "pinky-89mm.zip": {
+    "end_rise_mm": 2.0627,
+    "mesh_volume_mm3": 6449.204,
+    "relative_volume_error": 0.0001499,
+    "sha256": "84e0b54e0b075436b07f111b43b70522cfc05d6f0c23c18c66fe9339ece0ed17",
+    "size_mm": [
+      27.0,
+      76.0,
+      16.442
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 3.5,
+    "tilt_deg": 12.3595,
+    "volume_mm3": 6450.171,
+    "watertight": true
+  },
+  "pinky-90mm.zip": {
+    "end_rise_mm": 2.0392,
+    "mesh_volume_mm3": 6444.501,
+    "relative_volume_error": 0.0001587,
+    "sha256": "dfb94d151ef4616285b8dc14cb93ab70f954f031102981bf4696d2c670c941fd",
+    "size_mm": [
+      27.0,
+      76.0,
+      16.3884
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 3.5,
+    "tilt_deg": 12.22,
+    "volume_mm3": 6445.523,
+    "watertight": true
+  },
+  "ring-index-52mm.zip": {
+    "end_rise_mm": 3.6151,
+    "mesh_volume_mm3": 6490.269,
+    "relative_volume_error": 0.0001639,
+    "sha256": "db1e8789eb95c980126857e1f3d44e530b155d978220b4b889401e81d1d2dbcc",
+    "size_mm": [
+      27.0,
+      76.0,
+      18.8649
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 2.2,
+    "tilt_deg": 21.4905,
+    "volume_mm3": 6491.333,
+    "watertight": true
+  },
+  "ring-index-53mm.zip": {
+    "end_rise_mm": 3.542,
+    "mesh_volume_mm3": 6474.048,
+    "relative_volume_error": 0.0001728,
+    "sha256": "aa2d9be6a4e6bf1e2c873ecf747995447bf5c446eb0ca553ed0eb3ea2194483d",
+    "size_mm": [
+      27.0,
+      76.0,
+      18.6823
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 2.2,
+    "tilt_deg": 21.0654,
+    "volume_mm3": 6475.167,
+    "watertight": true
+  },
+  "ring-index-54mm.zip": {
+    "end_rise_mm": 3.4718,
+    "mesh_volume_mm3": 6458.554,
+    "relative_volume_error": 0.0001729,
+    "sha256": "b5f90d6637ee6eb37fbbd8ff933fee97ac7b9d040dccd8cb95c0bee304eb89e3",
+    "size_mm": [
+      27.0,
+      76.0,
+      18.5077
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 2.2,
+    "tilt_deg": 20.6573,
+    "volume_mm3": 6459.671,
+    "watertight": true
+  },
+  "ring-index-55mm.zip": {
+    "end_rise_mm": 3.4045,
+    "mesh_volume_mm3": 6443.714,
+    "relative_volume_error": 0.0001669,
+    "sha256": "5e07c628df6b0833ad633d4ddfe1459914ebad4bc409b124017c752f6fcdbeba",
+    "size_mm": [
+      27.0,
+      76.0,
+      18.3408
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 2.2,
+    "tilt_deg": 20.2651,
+    "volume_mm3": 6444.79,
+    "watertight": true
+  },
+  "ring-index-56mm.zip": {
+    "end_rise_mm": 3.3398,
+    "mesh_volume_mm3": 6429.458,
+    "relative_volume_error": 0.000167,
+    "sha256": "a2ebffee4e129ba89ffbf2f872311fb2820dbfd9f1261efbd5a890a937ddd186",
+    "size_mm": [
+      27.0,
+      76.0,
+      18.1809
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 2.2,
+    "tilt_deg": 19.8878,
+    "volume_mm3": 6430.531,
+    "watertight": true
+  },
+  "ring-index-57mm.zip": {
+    "end_rise_mm": 3.2776,
+    "mesh_volume_mm3": 6415.808,
+    "relative_volume_error": 0.0001638,
+    "sha256": "7a02291e6ccd8ace7458e2e17efdfd0830bb41e74abbf356aa20bf6e2ddafa59",
+    "size_mm": [
+      27.0,
+      76.0,
+      18.0277
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 2.2,
+    "tilt_deg": 19.5245,
+    "volume_mm3": 6416.859,
+    "watertight": true
+  },
+  "ring-index-58mm.zip": {
+    "end_rise_mm": 3.2177,
+    "mesh_volume_mm3": 6402.751,
+    "relative_volume_error": 0.0001544,
+    "sha256": "be698bc4067ee55121c1eefb4fe47a9c2c082716c84cda5b5d9aabb959b29893",
+    "size_mm": [
+      27.0,
+      76.0,
+      17.8807
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 2.2,
+    "tilt_deg": 19.1746,
+    "volume_mm3": 6403.74,
+    "watertight": true
+  },
+  "ring-index-59mm.zip": {
+    "end_rise_mm": 3.1601,
+    "mesh_volume_mm3": 6390.137,
+    "relative_volume_error": 0.000157,
+    "sha256": "2ef5df95ffacff6c15ec1a18915eb63b108379b34f09ad1407cd74b5b4d9ff9e",
+    "size_mm": [
+      27.0,
+      76.0,
+      17.7396
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 2.2,
+    "tilt_deg": 18.8373,
+    "volume_mm3": 6391.14,
+    "watertight": true
+  },
+  "ring-index-60mm.zip": {
+    "end_rise_mm": 3.1045,
+    "mesh_volume_mm3": 6377.989,
+    "relative_volume_error": 0.0001636,
+    "sha256": "06abdfad7d0977370757ff5fdbd0259472279ac38e7201b7a6f6b1a6a84f3477",
+    "size_mm": [
+      27.0,
+      76.0,
+      17.6039
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 2.2,
+    "tilt_deg": 18.5118,
+    "volume_mm3": 6379.032,
+    "watertight": true
+  },
+  "ring-index-61mm.zip": {
+    "end_rise_mm": 3.0509,
+    "mesh_volume_mm3": 6366.392,
+    "relative_volume_error": 0.0001564,
+    "sha256": "b05a8903fccc4455e190ec1a142f8d126a247573faccf6443e2e28b697a50be3",
+    "size_mm": [
+      27.0,
+      76.0,
+      17.4735
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 2.2,
+    "tilt_deg": 18.1976,
+    "volume_mm3": 6367.388,
+    "watertight": true
+  },
+  "ring-index-62mm.zip": {
+    "end_rise_mm": 2.9992,
+    "mesh_volume_mm3": 6355.173,
+    "relative_volume_error": 0.0001589,
+    "sha256": "691793177dee6f4f3ba26dc20ca756150e86895db264ef67896b710acde016e2",
+    "size_mm": [
+      27.0,
+      76.0,
+      17.348
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 2.2,
+    "tilt_deg": 17.8941,
+    "volume_mm3": 6356.183,
+    "watertight": true
+  },
+  "ring-index-63mm.zip": {
+    "end_rise_mm": 2.9492,
+    "mesh_volume_mm3": 6344.405,
+    "relative_volume_error": 0.0001555,
+    "sha256": "9bc253473b281bc56b73effaa3dd2f4aa909e671b5c6d080c7a60907a51b0751",
+    "size_mm": [
+      27.0,
+      76.0,
+      17.2271
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 2.2,
+    "tilt_deg": 17.6007,
+    "volume_mm3": 6345.392,
+    "watertight": true
+  },
+  "ring-index-64mm.zip": {
+    "end_rise_mm": 2.9009,
+    "mesh_volume_mm3": 6333.974,
+    "relative_volume_error": 0.0001611,
+    "sha256": "d623ee56f9c72180dd2edeb65e1d2a5d09a7582078125987ddb4cfa5436e0d91",
+    "size_mm": [
+      27.0,
+      76.0,
+      17.1106
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 2.2,
+    "tilt_deg": 17.3169,
+    "volume_mm3": 6334.995,
+    "watertight": true
+  },
+  "ring-index-65mm.zip": {
+    "end_rise_mm": 2.8542,
+    "mesh_volume_mm3": 6324.012,
+    "relative_volume_error": 0.0001515,
+    "sha256": "0df340fafc6d3ece042bd4895b8807a7b2374af1095b6b000e1f950eca276d44",
+    "size_mm": [
+      27.0,
+      76.0,
+      16.9983
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 2.2,
+    "tilt_deg": 17.0423,
+    "volume_mm3": 6324.97,
+    "watertight": true
+  },
+  "ring-index-66mm.zip": {
+    "end_rise_mm": 2.809,
+    "mesh_volume_mm3": 6314.319,
+    "relative_volume_error": 0.000155,
+    "sha256": "517998ef14d69e19df9eb90840ffae094a787473f6b277e19157a88d47ffbed1",
+    "size_mm": [
+      27.0,
+      76.0,
+      16.8898
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 2.2,
+    "tilt_deg": 16.7763,
+    "volume_mm3": 6315.298,
+    "watertight": true
+  },
+  "ring-index-67mm.zip": {
+    "end_rise_mm": 2.7653,
+    "mesh_volume_mm3": 6304.957,
+    "relative_volume_error": 0.0001593,
+    "sha256": "1f398caabd4e86a3212bdfb987ad131cf176166b56fec5f79f3036903a65798c",
+    "size_mm": [
+      27.0,
+      76.0,
+      16.7851
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 2.2,
+    "tilt_deg": 16.5187,
+    "volume_mm3": 6305.961,
+    "watertight": true
+  },
+  "ring-index-68mm.zip": {
+    "end_rise_mm": 2.7229,
+    "mesh_volume_mm3": 6296.004,
+    "relative_volume_error": 0.0001491,
+    "sha256": "0ba16e9647ec2dd24d38047bc90f08551b06e0e122df145773cac22a6138394f",
+    "size_mm": [
+      27.0,
+      76.0,
+      16.684
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 2.2,
+    "tilt_deg": 16.269,
+    "volume_mm3": 6296.943,
+    "watertight": true
+  },
+  "ring-index-69mm.zip": {
+    "end_rise_mm": 2.6818,
+    "mesh_volume_mm3": 6287.244,
+    "relative_volume_error": 0.0001561,
+    "sha256": "1dcaa50678ae3feb64b36ec08429795f619fc227edc9cd4a1660b39034090096",
+    "size_mm": [
+      27.0,
+      76.0,
+      16.5862
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 2.2,
+    "tilt_deg": 16.0268,
+    "volume_mm3": 6288.226,
+    "watertight": true
+  },
+  "ring-index-70mm.zip": {
+    "end_rise_mm": 2.642,
+    "mesh_volume_mm3": 6278.858,
+    "relative_volume_error": 0.0001495,
+    "sha256": "c4e4ec9e7d7df6a902597bfa7fabd2f5d42dc063d417ef8ad1ff60dd02feb535",
+    "size_mm": [
+      27.0,
+      76.0,
+      16.4916
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 2.2,
+    "tilt_deg": 15.7918,
+    "volume_mm3": 6279.797,
+    "watertight": true
+  },
+  "ring-index-71mm.zip": {
+    "end_rise_mm": 2.6034,
+    "mesh_volume_mm3": 6270.731,
+    "relative_volume_error": 0.000145,
+    "sha256": "b2efe0481ec173d7defaa782c357ee520e50fd683eedc3b7c1a524d60c1d90aa",
+    "size_mm": [
+      27.0,
+      76.0,
+      16.4
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 2.2,
+    "tilt_deg": 15.5637,
+    "volume_mm3": 6271.641,
+    "watertight": true
+  },
+  "ring-index-72mm.zip": {
+    "end_rise_mm": 2.5659,
+    "mesh_volume_mm3": 6262.798,
+    "relative_volume_error": 0.0001511,
+    "sha256": "c95454bdb7c2f6cc70810a65f9985add96c6f09ee078bebfe55d7a7d3b20d4eb",
+    "size_mm": [
+      27.0,
+      76.0,
+      16.3113
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 2.2,
+    "tilt_deg": 15.3422,
+    "volume_mm3": 6263.744,
+    "watertight": true
+  },
+  "ring-index-73mm.zip": {
+    "end_rise_mm": 2.5295,
+    "mesh_volume_mm3": 6255.143,
+    "relative_volume_error": 0.0001523,
+    "sha256": "5f4140376ba21fcff73941075b166538cc80f8a773bab02295591f37ece59a86",
+    "size_mm": [
+      27.0,
+      76.0,
+      16.2254
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 2.2,
+    "tilt_deg": 15.127,
+    "volume_mm3": 6256.096,
+    "watertight": true
+  },
+  "ring-index-74mm.zip": {
+    "end_rise_mm": 2.4941,
+    "mesh_volume_mm3": 6247.816,
+    "relative_volume_error": 0.0001394,
+    "sha256": "959f988a767acf691d927915ac1ba5162863666873732e98e27b9b77dd8ef2c3",
+    "size_mm": [
+      27.0,
+      76.0,
+      16.1421
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 2.2,
+    "tilt_deg": 14.9178,
+    "volume_mm3": 6248.687,
+    "watertight": true
+  },
+  "ring-index-75mm.zip": {
+    "end_rise_mm": 2.4597,
+    "mesh_volume_mm3": 6240.667,
+    "relative_volume_error": 0.0001345,
+    "sha256": "131b7067f208048945baeecfc05e6d46828cbff9496a4cbde3b9a966daef2f35",
+    "size_mm": [
+      27.0,
+      76.0,
+      16.0614
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 2.2,
+    "tilt_deg": 14.7143,
+    "volume_mm3": 6241.507,
+    "watertight": true
+  },
+  "ring-index-76mm.zip": {
+    "end_rise_mm": 2.4262,
+    "mesh_volume_mm3": 6233.691,
+    "relative_volume_error": 0.000137,
+    "sha256": "b8adc93426292995940a4e85f94a3165bf1d58f4bcde6576e4a3cb4944767958",
+    "size_mm": [
+      27.0,
+      76.0,
+      15.983
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 2.2,
+    "tilt_deg": 14.5164,
+    "volume_mm3": 6234.545,
+    "watertight": true
+  },
+  "ring-index-77mm.zip": {
+    "end_rise_mm": 2.3937,
+    "mesh_volume_mm3": 6226.974,
+    "relative_volume_error": 0.0001314,
+    "sha256": "e4060b47dc1bc14752f6390bdf65464c19c556eea8dddfc494c5c759de897cc4",
+    "size_mm": [
+      27.0,
+      76.0,
+      15.9069
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 2.2,
+    "tilt_deg": 14.3239,
+    "volume_mm3": 6227.792,
+    "watertight": true
+  },
+  "ring-index-78mm.zip": {
+    "end_rise_mm": 2.3621,
+    "mesh_volume_mm3": 6220.333,
+    "relative_volume_error": 0.0001457,
+    "sha256": "c5fc064eb8429d49c2af7e77f3e9de3f8968d712ad593f530d4b580c2665a1b3",
+    "size_mm": [
+      27.0,
+      76.0,
+      15.833
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 2.2,
+    "tilt_deg": 14.1364,
+    "volume_mm3": 6221.239,
+    "watertight": true
+  },
+  "ring-index-79mm.zip": {
+    "end_rise_mm": 2.3312,
+    "mesh_volume_mm3": 6213.983,
+    "relative_volume_error": 0.0001438,
+    "sha256": "f38fceca1d35714896f6cb7ae59fd63fd4cfe91e8a017e8e02dfa99a36516d51",
+    "size_mm": [
+      27.0,
+      76.0,
+      15.7613
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 2.2,
+    "tilt_deg": 13.9538,
+    "volume_mm3": 6214.877,
+    "watertight": true
+  },
+  "ring-index-80mm.zip": {
+    "end_rise_mm": 2.3012,
+    "mesh_volume_mm3": 6207.83,
+    "relative_volume_error": 0.0001399,
+    "sha256": "721ad56715ef6d9c3c129d51d806e34379faed06beca474a13a04558d6abc653",
+    "size_mm": [
+      27.0,
+      76.0,
+      15.6915
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 2.2,
+    "tilt_deg": 13.7759,
+    "volume_mm3": 6208.699,
+    "watertight": true
+  },
+  "ring-index-81mm.zip": {
+    "end_rise_mm": 2.272,
+    "mesh_volume_mm3": 6201.818,
+    "relative_volume_error": 0.0001415,
+    "sha256": "08324467b593967757776859c57e841b3441afb2900e3295984ef38d4260fe69",
+    "size_mm": [
+      27.0,
+      76.0,
+      15.6237
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 2.2,
+    "tilt_deg": 13.6025,
+    "volume_mm3": 6202.696,
+    "watertight": true
+  },
+  "ring-index-82mm.zip": {
+    "end_rise_mm": 2.2435,
+    "mesh_volume_mm3": 6196.036,
+    "relative_volume_error": 0.0001331,
+    "sha256": "f919d70e86a2a30601bb3730084e594aa576c9557bea51f35adcb954a56167b1",
+    "size_mm": [
+      27.0,
+      76.0,
+      15.5577
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 2.2,
+    "tilt_deg": 13.4335,
+    "volume_mm3": 6196.861,
+    "watertight": true
+  },
+  "ring-index-83mm.zip": {
+    "end_rise_mm": 2.2157,
+    "mesh_volume_mm3": 6190.352,
+    "relative_volume_error": 0.000135,
+    "sha256": "bb16fa29d03328bde28c2b8a50c26b3fcad65ec83a2f6ca85b4b5814c6f4f5d6",
+    "size_mm": [
+      27.0,
+      76.0,
+      15.4935
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 2.2,
+    "tilt_deg": 13.2687,
+    "volume_mm3": 6191.188,
+    "watertight": true
+  },
+  "ring-index-84mm.zip": {
+    "end_rise_mm": 2.1886,
+    "mesh_volume_mm3": 6184.814,
+    "relative_volume_error": 0.0001383,
+    "sha256": "4fb7e027f40ac7681f0f53544809470c2ef52d0ccee892c6ccc93a2ca9e10575",
+    "size_mm": [
+      27.0,
+      76.0,
+      15.4311
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 2.2,
+    "tilt_deg": 13.1079,
+    "volume_mm3": 6185.67,
+    "watertight": true
+  },
+  "ring-index-85mm.zip": {
+    "end_rise_mm": 2.1622,
+    "mesh_volume_mm3": 6179.477,
+    "relative_volume_error": 0.0001333,
+    "sha256": "a95ff124d7a432cc4bd36ce306c4971524d2315c09852b5e815094364d10f9ed",
+    "size_mm": [
+      27.0,
+      76.0,
+      15.3702
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 2.2,
+    "tilt_deg": 12.951,
+    "volume_mm3": 6180.3,
+    "watertight": true
+  },
+  "ring-index-86mm.zip": {
+    "end_rise_mm": 2.1364,
+    "mesh_volume_mm3": 6174.221,
+    "relative_volume_error": 0.0001381,
+    "sha256": "66c735b06a617af1ea392c8715491c2fa6c000d2bf2a0800a56ef697fa477c70",
+    "size_mm": [
+      27.0,
+      76.0,
+      15.3109
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 2.2,
+    "tilt_deg": 12.7978,
+    "volume_mm3": 6175.074,
+    "watertight": true
+  },
+  "ring-index-87mm.zip": {
+    "end_rise_mm": 2.1113,
+    "mesh_volume_mm3": 6169.121,
+    "relative_volume_error": 0.00014,
+    "sha256": "e3f93b7493d080336dec5a0f508184a4837514d625fca3e5779a600a74323652",
+    "size_mm": [
+      27.0,
+      76.0,
+      15.2532
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 2.2,
+    "tilt_deg": 12.6483,
+    "volume_mm3": 6169.985,
+    "watertight": true
+  },
+  "ring-index-88mm.zip": {
+    "end_rise_mm": 2.0867,
+    "mesh_volume_mm3": 6164.145,
+    "relative_volume_error": 0.0001431,
+    "sha256": "80e9ee10d65b0188b574b432e2db448b717077eefc332582a0e530e971a292e0",
+    "size_mm": [
+      27.0,
+      76.0,
+      15.1969
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 2.2,
+    "tilt_deg": 12.5022,
+    "volume_mm3": 6165.027,
+    "watertight": true
+  },
+  "ring-index-89mm.zip": {
+    "end_rise_mm": 2.0627,
+    "mesh_volume_mm3": 6159.306,
+    "relative_volume_error": 0.0001446,
+    "sha256": "a2c7b005cdc6b2d986bc42c817ca3301a87bac35ced17a372bc8701c51f53b64",
+    "size_mm": [
+      27.0,
+      76.0,
+      15.142
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 2.2,
+    "tilt_deg": 12.3595,
+    "volume_mm3": 6160.197,
+    "watertight": true
+  },
+  "ring-index-90mm.zip": {
+    "end_rise_mm": 2.0392,
+    "mesh_volume_mm3": 6154.627,
+    "relative_volume_error": 0.0001399,
+    "sha256": "49a322588001c0bf3920fcce2ca8a723800382ed27258ac75c040d2f0a4c21d4",
+    "size_mm": [
+      27.0,
+      76.0,
+      15.0884
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 2.2,
+    "tilt_deg": 12.22,
+    "volume_mm3": 6155.489,
+    "watertight": true
+  },
+  "thumb-l-10deg.zip": {
+    "end_rise_mm": 2.2521,
+    "mesh_volume_mm3": 9709.013,
+    "relative_volume_error": 9.55e-05,
+    "sha256": "37f10278b357f1852a98ab9c34988a544676c4d81cb4540b777f3391c69cbf60",
+    "size_mm": [
+      78.0,
+      42.0,
+      14.8291
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 1.2978,
+    "tilt_deg": 10,
+    "volume_mm3": 9709.941,
+    "watertight": true
+  },
+  "thumb-l-11deg.zip": {
+    "end_rise_mm": 2.4786,
+    "mesh_volume_mm3": 9750.609,
+    "relative_volume_error": 8.5e-05,
+    "sha256": "2920691bc7608b49b9595eb9b70334e2f3288d18d6765fc227ec7790f0f6554e",
+    "size_mm": [
+      78.0,
+      42.0,
+      15.2596
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 1.2978,
+    "tilt_deg": 11,
+    "volume_mm3": 9751.437,
+    "watertight": true
+  },
+  "thumb-l-12deg.zip": {
+    "end_rise_mm": 2.7055,
+    "mesh_volume_mm3": 9792.771,
+    "relative_volume_error": 8.47e-05,
+    "sha256": "b9ed50ee75095cbc4f60c3695a1973bedc4202e8b9ccd2fe2c650b4f1af2a99b",
+    "size_mm": [
+      78.0,
+      42.0,
+      15.6956
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 1.2978,
+    "tilt_deg": 12,
+    "volume_mm3": 9793.601,
+    "watertight": true
+  },
+  "thumb-l-4deg.zip": {
+    "end_rise_mm": 0.8989,
+    "mesh_volume_mm3": 9476.08,
+    "relative_volume_error": 7.63e-05,
+    "sha256": "39c7e61d9f004da06cd7444c32d8f9faed0ecb43ae63dbe63d96dde15bf24b51",
+    "size_mm": [
+      78.0,
+      42.0,
+      12.3625
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 1.2978,
+    "tilt_deg": 4,
+    "volume_mm3": 9476.803,
+    "watertight": true
+  },
+  "thumb-l-5deg.zip": {
+    "end_rise_mm": 1.1239,
+    "mesh_volume_mm3": 9512.922,
+    "relative_volume_error": 7.56e-05,
+    "sha256": "e873a33dce9ba9dd719cbfa4c46a0ce933cab1944f775089bb489a980ff08e1b",
+    "size_mm": [
+      78.0,
+      42.0,
+      12.7589
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 1.2978,
+    "tilt_deg": 5,
+    "volume_mm3": 9513.641,
+    "watertight": true
+  },
+  "thumb-l-6deg.zip": {
+    "end_rise_mm": 1.349,
+    "mesh_volume_mm3": 9550.581,
+    "relative_volume_error": 7.81e-05,
+    "sha256": "f82a0b96b37816d23306a5714dc6bf217f16abdadbc3a37f9d4772768ca6ebad",
+    "size_mm": [
+      78.0,
+      42.0,
+      13.1615
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 1.2978,
+    "tilt_deg": 6,
+    "volume_mm3": 9551.327,
+    "watertight": true
+  },
+  "thumb-l-7deg.zip": {
+    "end_rise_mm": 1.5744,
+    "mesh_volume_mm3": 9589.02,
+    "relative_volume_error": 8.5e-05,
+    "sha256": "c4b6f42572fa71086fd195620769f3411c6d59766dfaf67a86fe5fe98ffb24cd",
+    "size_mm": [
+      78.0,
+      42.0,
+      13.5699
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 1.2978,
+    "tilt_deg": 7,
+    "volume_mm3": 9589.835,
+    "watertight": true
+  },
+  "thumb-l-8deg.zip": {
+    "end_rise_mm": 1.8,
+    "mesh_volume_mm3": 9628.32,
+    "relative_volume_error": 8.47e-05,
+    "sha256": "0e4530124bdc880bb8aeb9d12a98cf8fb817ca6c1496fbee0984183e24152456",
+    "size_mm": [
+      78.0,
+      42.0,
+      13.9841
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 1.2978,
+    "tilt_deg": 8,
+    "volume_mm3": 9629.136,
+    "watertight": true
+  },
+  "thumb-l-9deg.zip": {
+    "end_rise_mm": 2.0259,
+    "mesh_volume_mm3": 9668.356,
+    "relative_volume_error": 8.2e-05,
+    "sha256": "8e7c119f99803a0fafcf4e28b13126e393f45fa67e3298d6aa84f60ee35e396c",
+    "size_mm": [
+      78.0,
+      42.0,
+      14.4039
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 1.2978,
+    "tilt_deg": 9,
+    "volume_mm3": 9669.148,
+    "watertight": true
+  },
+  "thumb-r-10deg.zip": {
+    "end_rise_mm": 2.2521,
+    "mesh_volume_mm3": 9709.039,
+    "relative_volume_error": 9.28e-05,
+    "sha256": "0f34fe0646decb9f05988876575ce0c547a32bc2df0953750d0ae05235fb5731",
+    "size_mm": [
+      78.0,
+      42.0,
+      14.8291
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 1.2978,
+    "tilt_deg": 10,
+    "volume_mm3": 9709.94,
+    "watertight": true
+  },
+  "thumb-r-11deg.zip": {
+    "end_rise_mm": 2.4786,
+    "mesh_volume_mm3": 9750.614,
+    "relative_volume_error": 8.44e-05,
+    "sha256": "52bc1d012a6e48b67de14f7052ea0a5d31a8e441e5c0c45266a784d74ba0564b",
+    "size_mm": [
+      78.0,
+      42.0,
+      15.2596
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 1.2978,
+    "tilt_deg": 11,
+    "volume_mm3": 9751.437,
+    "watertight": true
+  },
+  "thumb-r-12deg.zip": {
+    "end_rise_mm": 2.7055,
+    "mesh_volume_mm3": 9792.733,
+    "relative_volume_error": 8.86e-05,
+    "sha256": "97d2a3c4b95fb17c792e8efee15f8b18db6902c85ccbf72ca584e481b4e09764",
+    "size_mm": [
+      78.0,
+      42.0,
+      15.6956
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 1.2978,
+    "tilt_deg": 12,
+    "volume_mm3": 9793.601,
+    "watertight": true
+  },
+  "thumb-r-4deg.zip": {
+    "end_rise_mm": 0.8989,
+    "mesh_volume_mm3": 9476.107,
+    "relative_volume_error": 7.35e-05,
+    "sha256": "3f98f63ff865dce8c45ce47dea69b891c00bcf577edfe8e22c55042baaefb2f0",
+    "size_mm": [
+      78.0,
+      42.0,
+      12.3625
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 1.2978,
+    "tilt_deg": 4,
+    "volume_mm3": 9476.803,
+    "watertight": true
+  },
+  "thumb-r-5deg.zip": {
+    "end_rise_mm": 1.1239,
+    "mesh_volume_mm3": 9512.92,
+    "relative_volume_error": 7.58e-05,
+    "sha256": "c403f3cfbe40214b0520ae6e1dd01ed641499d8e2e0343ca4af71ad308e64b6d",
+    "size_mm": [
+      78.0,
+      42.0,
+      12.7589
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 1.2978,
+    "tilt_deg": 5,
+    "volume_mm3": 9513.641,
+    "watertight": true
+  },
+  "thumb-r-6deg.zip": {
+    "end_rise_mm": 1.349,
+    "mesh_volume_mm3": 9550.59,
+    "relative_volume_error": 7.71e-05,
+    "sha256": "70b1fe216cabdbf5c7f9d4fc8e9e70af6bd98aa011896d56e15c90ff361fa080",
+    "size_mm": [
+      78.0,
+      42.0,
+      13.1615
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 1.2978,
+    "tilt_deg": 6,
+    "volume_mm3": 9551.327,
+    "watertight": true
+  },
+  "thumb-r-7deg.zip": {
+    "end_rise_mm": 1.5744,
+    "mesh_volume_mm3": 9589.038,
+    "relative_volume_error": 8.31e-05,
+    "sha256": "c5340d11b25b019823f224e652e9cec88a69a3dd26f724b059a229305fec765e",
+    "size_mm": [
+      78.0,
+      42.0,
+      13.5699
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 1.2978,
+    "tilt_deg": 7,
+    "volume_mm3": 9589.835,
+    "watertight": true
+  },
+  "thumb-r-8deg.zip": {
+    "end_rise_mm": 1.8,
+    "mesh_volume_mm3": 9628.32,
+    "relative_volume_error": 8.46e-05,
+    "sha256": "43707d61ab5ef43d8a9b65e42a8ba8d48c0f89583e416200cbe0e582fe3e6e32",
+    "size_mm": [
+      78.0,
+      42.0,
+      13.9841
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 1.2978,
+    "tilt_deg": 8,
+    "volume_mm3": 9629.135,
+    "watertight": true
+  },
+  "thumb-r-9deg.zip": {
+    "end_rise_mm": 2.0259,
+    "mesh_volume_mm3": 9668.297,
+    "relative_volume_error": 8.8e-05,
+    "sha256": "7e4a0580c81cebe66de6e4d2f1ab12565620d6234cf94d994d3d0b4a27d1c1a6",
+    "size_mm": [
+      78.0,
+      42.0,
+      14.4039
+    ],
+    "solids": 1,
+    "tail_to_desk_mm": 1.2978,
+    "tilt_deg": 9,
+    "volume_mm3": 9669.148,
+    "watertight": true
+  }
+}

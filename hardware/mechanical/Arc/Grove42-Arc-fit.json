@@ -1,0 +1,18 @@
+{
+  "model": "Grove42-Arc",
+  "version": 1,
+  "L": {
+    "pinky": 54,
+    "ring": 64,
+    "middle": 74,
+    "index": 66,
+    "thumb": 8
+  },
+  "R": {
+    "pinky": 54,
+    "ring": 64,
+    "middle": 74,
+    "index": 66,
+    "thumb": 8
+  }
+}

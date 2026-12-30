@@ -38,7 +38,7 @@ def trace(pdf, c, x0, top, extra=0):
     return path
 
 
-def make(dest):
+def make(dest, arc=False):
     font = Path(os.getenv("CEDAR_TTF", "/System/Library/Fonts/Supplemental/Arial Unicode.ttf"))
     if font.is_file():
         pdfmetrics.registerFont(TTFont("TW", str(font)))
@@ -48,9 +48,9 @@ def make(dest):
 
         tw = "MSung-Light"
         pdfmetrics.registerFont(UnicodeCIDFont(tw))
-    out = dest / "Grove42-layout.pdf"
+    out = dest / ("Grove42-Arc-layout.pdf" if arc else "Grove42-layout.pdf")
     pdf = Canvas(str(out), pagesize=A4, invariant=1, pageCompression=1)
-    pdf.setTitle("Grove42 | A4 hand placement | 1:1")
+    pdf.setTitle(("Grove42 Arc" if arc else "Grove42") + " | A4 hand placement | 1:1")
     pdf.setAuthor("Cedar Keys contributors")
     pdf.setCreator("Cedar Keys")
     PAPER = "#FFFFFF"
@@ -88,8 +88,15 @@ def make(dest):
         pdf.scale(mm, mm)
         bold(16, 279, "CEDAR  /  KEYS", 10)
         bold(58, 278.5, "Grove42", 19, ink)
-        write(96, 278.5, "掌托試放圖", 13, pine)
-        bold(194, 279, "REV D    /    " + ("LEFT" if left else "RIGHT"), 10, pine, "right")
+        write(96, 278.5, "Arc 指尖試放圖" if arc else "掌托試放圖", 13, pine)
+        bold(
+            194,
+            279,
+            ("REV E    /    " if arc else "REV D    /    ") + ("LEFT" if left else "RIGHT"),
+            10,
+            pine,
+            "right",
+        )
         line(16, 274, 194, 274, pine, 0.35)
         write(16, 266, "A4 直印 100%，關閉縮放。確認兩條標尺都長 100 mm。", 10)
         bold(194, 266.3, "PRINT A4 AT 100%", 8, amber, "right")
@@ -162,12 +169,26 @@ def make(dest):
                 "DOT": ".",
             }.get(key, key)
             pdf.saveState()
-            pdf.translate(x0 + k["x"], top - k["y"])
+            if arc:
+                import arc_layout
+
+                loc = arc_layout.pose(k, c)
+                xx, yy, _ = loc["contact"]
+                pdf.translate(x0 + xx, top - 124 + yy)
+            else:
+                pdf.translate(x0 + k["x"], top - k["y"])
             pdf.rotate(-k["angle"])
             pdf.setFillColor(HexColor("#FAD7BB" if target else pale if home or thumbkey else light))
             pdf.setStrokeColor(HexColor(amber if target else pine if home or thumbkey else "#79918B"))
             pdf.setLineWidth(0.32 if target or home else 0.16)
-            pdf.roundRect(-9.2, -9.2, 18.4, 18.4, 1.9, fill=1, stroke=1)
+            if arc:
+                pdf.roundRect(-8.8, -8.8, 17.6, 17.6, 1.9, fill=1, stroke=1)
+                if k["r"] in (0, 2):
+                    arrow = 1 if k["r"] == 2 else -1
+                    line(0, 5.6 + 1.35 * arrow, -1.05, 5.6 - 0.2 * arrow, amber, 0.34)
+                    line(0, 5.6 + 1.35 * arrow, 1.05, 5.6 - 0.2 * arrow, amber, 0.34)
+            else:
+                pdf.roundRect(-9.2, -9.2, 18.4, 18.4, 1.9, fill=1, stroke=1)
             bold(0, -1, label, 14 if len(label) == 1 else 10.4, ink, "center")
             write(0, -6.1, f"SW{index}", 5.7, dull, "Helvetica", "center")
             if key in ("F", "J"):
@@ -188,7 +209,22 @@ def make(dest):
             10,
         )
         write(16, 46, "02", 10, amber, "Helvetica-Bold")
-        write(26, 46, "淺綠色是外殼延伸區，深色線是槽底。紙樣無法呈現高度與觸感，請先印試片。", 10)
+        write(
+            26,
+            46,
+            "鍵心按指腹接觸點投影。橙色箭頭指向低側。外框為示意，立體觸感請用試按件確認。"
+            if arc
+            else "淺綠色是外殼延伸區，深色線是槽底。紙樣無法呈現高度與觸感，請先印試片。",
+            10,
+        )
+        if arc:
+            write(
+                16,
+                37.5,
+                "小指 ____ mm　　無名指 ____ mm　　中指 ____ mm　　食指 ____ mm　　拇指 ____ °",
+                9.8,
+                pine,
+            )
         for i in range(101):
             u = 2.7 if i % 10 == 0 else 1.8 if i % 5 == 0 else 0.8
             line(20 + i, 28, 20 + i, 28 - u, pine, 0.15)
@@ -213,7 +249,8 @@ def make(dest):
         text = p.extract_text()
         if text.count("SW") != 21 or "PRINT A4 AT 100%" not in text:
             raise ValueError("missing switch labels")
-    profile_sheet(dest / "Grove42-profile.pdf", tw)
+    if not arc:
+        profile_sheet(dest / "Grove42-profile.pdf", tw)
     return out
 
 

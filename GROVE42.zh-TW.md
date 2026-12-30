@@ -1,5 +1,7 @@
 # Grove42 分體鍵盤｜試放與製作手冊
 
+**凹面鍵區請讀 [Grove42 Arc 製作手冊](https://github.com/bally65/cedar-keyboards/blob/main/ARC.zh-TW.md)。** 以下 Grove42 說明僅適用於平面直焊版。Arc 另用立體定位架、3 mm 隔柱和 84 條短線。
+
 [線上擺位和改鍵](https://bally65.github.io/cedar-keyboards/?model=Grove42) · [兩頁原尺寸試放圖](https://bally65.github.io/cedar-keyboards/downloads/Grove42-layout.pdf) · [整套下載](https://bally65.github.io/cedar-keyboards/downloads/Grove42-kit.zip) · [10° 正面圖](https://bally65.github.io/cedar-keyboards/images/Grove42-tilt.png)
 
 Grove42 是一把有線、可自行組裝的 42 鍵鍵盤。左右各有三排六列手指鍵、三顆拇指鍵。側邊鍵列向手掌靠近，讓小指和中指可以落在不同高度。空白、退格、Enter 和換層交給拇指。適合想調整雙手位置，也願意用 Fn 層輸入數字和符號的人。

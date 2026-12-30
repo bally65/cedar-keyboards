@@ -3,6 +3,12 @@ const $ = (id) => document.getElementById(id)
 const models = CEDAR.models,
   clone = (x) => JSON.parse(JSON.stringify(x))
 const word = {
+  arcHint: [
+    '每根手指的曲率可分左右手調整，另有實體試按件。',
+    'Adjust both hands by finger. Print a three-key sample.',
+  ],
+  arcOpen: ['3D 凹面鍵區 ↗', '3D keywell ↗'],
+  flatKit: ['平面版套件', 'Flat kit'],
   palmTitle: ['掌托凹槽', 'Palm contour'],
   palmDesc: [
     '32 mm 的凹面先緩降 4 mm，再回升 1.5 mm。移動滑桿查看接觸面的高度與坡角。',
@@ -12,8 +18,8 @@ const word = {
   palmDrawing: ['看剖面 PDF', 'Profile PDF'],
   palmKit: ['外殼升級包', 'Case upgrade'],
   palmNote: [
-    '可沿用 Rev C 電路板、定位板與韌體。使用斜座時，請搭配 Rev D 底殼及同版左右斜座。',
-    'Reuse Rev C electronics, plates and firmware. Pair Rev D trays only with the matching Rev D cradles.',
+    '兩種鍵區共用 Rev D 底殼和斜座。弧面版需要立體定位架和獨立接線。',
+    'Both options use the Rev D trays and cradles. Arc needs the contoured decks and individual wires.',
   ],
   palmZLabel: ['離底面高度', 'Height above base'],
   palmAngleLabel: ['局部坡角', 'Local slope'],
@@ -33,7 +39,7 @@ const word = {
     'Pose is a preview only. Leave slack in the cable.',
   ],
   deskReset: ['重設擺位', 'Reset pose'],
-  deskPaper: ['A4 試放圖 ↗', 'A4 hand fit ↗'],
+  deskPaper: ['指尖試放圖 ↗', '1:1 hand fit ↗'],
   angleFigure: ['Grove42 裝上 10° 斜座時的正面示意圖。', 'Front view of Grove42 on the 10° cradles.'],
   large: ['放大檢視 ↗', 'Open render ↗'],
   mockup: [
@@ -812,6 +818,7 @@ function guide() {
     (window.CEDAR_OFFLINE ? 'https://bally65.github.io/cedar-keyboards/' : '') +
     'images/' +
     model +
+    (f.halves ? '-Arc' : '') +
     '.png'
   $('assembly').hidden = !!window.CEDAR_OFFLINE
   if (!window.CEDAR_OFFLINE) {
@@ -866,15 +873,24 @@ function guide() {
       'Back up the existing layout and copy your exported keymap.json to the root of CIRCUITPY. The board reloads.',
     ],
   )
+  $('flat').hidden = !f.halves
   $('groveSide').hidden = !f.halves || !!window.CEDAR_OFFLINE
   $('palmCard').hidden = !f.halves
   $('palmDetail').hidden = !f.halves || !!window.CEDAR_OFFLINE
   if (f.halves) {
     $('manualLink').href =
-      'https://github.com/bally65/cedar-keyboards/blob/main/' +
-      (english ? 'GROVE42.md' : 'GROVE42.zh-TW.md')
+      'https://github.com/bally65/cedar-keyboards/blob/main/' + (english ? 'ARC.md' : 'ARC.zh-TW.md')
     const root = window.CEDAR_OFFLINE ? 'https://bally65.github.io/cedar-keyboards/' : ''
-    $('paper').href = root + 'downloads/Grove42-layout.pdf'
+    $('arcOpen').href = root + 'arc.html'
+    $('flat').href = root + 'downloads/Grove42-kit.zip'
+    $('bundle').download = 'Grove42-Arc-kit.zip'
+    $('bundle').href = root + 'downloads/' + $('bundle').download
+    $('bundle').textContent = tr('↓ Arc 凹面版套件', '↓ Arc kit')
+    $('paper').href = root + 'downloads/Grove42-Arc-layout.pdf'
+    $('fit').href = root + 'downloads/Grove42-Arc-guide.pdf'
+    $('fit').download = 'Grove42-Arc-guide.pdf'
+    $('fit').textContent = tr('↓ 弧度與接線 PDF', '↓ Fit and wiring PDF')
+    $('buildTitle').textContent = tr('製作 Grove42 Arc', 'Build Grove42 Arc')
     $('palmDrawing').href = root + 'downloads/Grove42-profile.pdf'
     $('palmFile').href = root + 'downloads/Grove42-sample.stl'
     $('palmKit').href = root + 'downloads/Grove42-shells.zip'
@@ -883,10 +899,10 @@ function guide() {
     $('detailPhoto').alt = tr('拇指區下方的平滑掌托凹槽', 'Sculpted front of the left half')
     GROVE.inspect(f, english)
     if (!window.CEDAR_OFFLINE && !$('risePhoto').getAttribute('src'))
-      $('risePhoto').src = 'images/Grove42-tilt.png'
+      $('risePhoto').src = 'images/Grove42-Arc-tilt.png'
     list[0] = tr(
-      '用 A4 直向 100% 印出左右紙樣。試片平底朝下列印，沿著凹槽試滑後再印整對底殼。',
-      'Print both hand sheets at 100% on A4 portrait paper. Test the small STL flat side down before printing the full trays.',
+      '先試三鍵樣件。Arc 凹面版用立體定位架，42 顆開關各以兩條線接回電路板。平面版請依平面套件內的手冊製作。',
+      'Try a three-key strip. Arc uses tilted seats and two wires per switch. For flat plates follow the guide in the flat kit.',
     )
     list.splice(
       1,
