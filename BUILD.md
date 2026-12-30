@@ -1,6 +1,6 @@
 # Cedar Keys build guide
 
-Rev C adds Grove42 to the original twelve Rev A configurations and four Rev B boards. See the [dedicated Grove42 guide](https://github.com/bally65/cedar-keyboards/blob/main/GROVE42.md) for its split layout, tenting options, ribbon and firmware. The files passed the checks listed in the repository. First articles have not been manufactured. The component envelopes in renders serve as illustrations. Verify fit and electrical behavior on samples before ordering more.
+Rev D changes the Grove42 enclosure and keeps its Rev C electronics. Use Rev D cradle and tray files together. See the [dedicated Grove42 guide](https://github.com/bally65/cedar-keyboards/blob/main/GROVE42.md) for its split layout, tenting options, ribbon and firmware. The files passed the checks listed in the repository. First articles have not been manufactured. The component envelopes in renders serve as illustrations. Verify fit and electrical behavior on samples before ordering more.
 
 ## Hardware
 
@@ -14,7 +14,7 @@ Rev C adds Grove42 to the original twelve Rev A configurations and four Rev B bo
 
 ## Paper check and staggered models
 
-Print the included model-fit.pdf on A4 landscape in actual-size mode, with page fitting disabled. The bottom and left rulers must each measure 100 mm. The dotted outlines show approximate key envelopes. The holes are taken from the released drill archive. Use the Gerbers for fabrication and the DXF for plate cutting. For Classic and Flux61, trim the white overlap margin and align both registration crosses on the two sheets. The drawings overlap by 12 mm. Duo48 and Grove42 print one PCB per page. Grove42 also has a separate hand placement template.
+Print the included model-fit.pdf on A4 landscape in actual-size mode, with page fitting disabled. The bottom and left rulers must each measure 100 mm. The dotted outlines show approximate key envelopes. The holes are taken from the released drill archive. Use the Gerbers for fabrication and the DXF for plate cutting. For Classic and Flux61, trim the white overlap margin and align both registration crosses on the two sheets. The drawings overlap by 12 mm. Duo48 and Grove42 print one PCB per page. Grove42 also has a separate hand placement template on A4 portrait paper and an A4 landscape palm section.
 
 The four staggered layouts use the original [Raspberry Pi Pico RP2040](https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf#page=7) with Micro-USB, component side up. Fit two 1×20 headers at 2.54 mm pitch with 17.78 mm between rows. With USB up, GP0 is pin 1 on the upper left and VBUS is pin 40 on the upper right. Check the pocket and BOOTSEL access. Order the correct four-layer stack. The tray can be printed whole or in three sections. The continuous PCB fixes the flat butt joints in position.
 

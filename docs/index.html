@@ -102,6 +102,30 @@
  <label><span id="depthText"></span><input type="range" id="depth" min="0" max="100" value="0" step="1"><span class="muted" data-t="depthHint">來回拖曳，觀察觸發和釋放。</span></label>
  </div></div>
 </section>
+<section class="palm-card" id="palmCard" hidden>
+ <div class="palm-info">
+  <span class="eyebrow">GROVE 42　/　REV D</span>
+  <h2 data-t="palmTitle">掌托凹槽</h2>
+  <p data-t="palmDesc">32 mm 的凹面先緩降 4 mm，再回升 1.5 mm。移動滑桿查看接觸面的高度與坡角。</p>
+  <div class="palm-actions">
+   <a id="palmFile" class="button dark" data-t="palmFile" download>試印小樣 STL</a>
+   <a id="palmDrawing" class="button" data-t="palmDrawing" target="_blank" rel="noopener">看剖面 PDF</a>
+   <a id="palmKit" class="button" data-t="palmKit" download>外殼升級包</a>
+  </div>
+  <p class="palm-note" data-t="palmNote">保留原本的電路板與定位板。搭配斜座時，請使用同版的左右底殼和斜座。</p>
+ </div>
+ <div class="palm-meter">
+  <div class="palm-numbers"><div><span data-t="palmZLabel">離底面高度</span><strong id="palmZ"></strong></div><div><span data-t="palmAngleLabel">局部坡角</span><strong id="palmAngle"></strong></div></div>
+  <svg viewBox="0 0 460 133" id="palmLine" aria-hidden="true"></svg>
+  <label for="palmCursor" data-t="palmCursorLabel">沿著圓弧移動</label>
+  <input type="range" id="palmCursor" min="0" max="32" step=".125" value="20"/>
+  <div class="palm-endpoints"><span data-t="palmFrom">靠鍵盤側</span><span id="palmStation"></span><span data-t="palmTo">靠手掌側</span></div>
+ </div>
+</section>
+<figure class="visual" id="palmDetail" hidden>
+ <img width="1440" height="860" id="detailPhoto" loading="lazy" alt="Grove42"/>
+ <figcaption data-t="palmFigure">掌側近照。外緣 R3.4，內緣 R1.2，兩側前方轉角 R24。</figcaption>
+</figure>
 <figure class="visual" id="assembly" aria-label="Assembly render">
 <div class="meta"><strong id="figureName"></strong><a id="photoLink" target="_blank" rel="noopener" data-t="large">放大檢視 ↗</a></div>
 <img id="photo" width="1440" height="860" loading="lazy" alt="">
@@ -118,7 +142,7 @@
  </div>
  <ol id="instructions"></ol>
 </section>
-<footer><span>Cedar Keys · Rev C · <a href="https://github.com/bally65/cedar-keyboards/blob/main/LICENSE">MIT</a></span>
+<footer><span>Cedar Keys · Rev D · <a href="https://github.com/bally65/cedar-keyboards/blob/main/LICENSE">MIT</a></span>
 <a href="https://github.com/bally65/cedar-keyboards/blob/main/BUILD.zh-TW.md" id="manualLink" data-t="manual">硬體與校正手冊 ↗</a>
 <span data-t="privacy">不連接鍵盤，不上傳輸入內容。</span></footer>
 </main>

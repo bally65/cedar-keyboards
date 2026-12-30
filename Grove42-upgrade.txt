@@ -1,0 +1,15 @@
+Grove42 · Rev D / 掌托外殼升級包
+
+已有 Rev C 鍵盤的使用者可沿用 PCB、定位板、開關、鍵帽、排線及韌體。
+先印 mechanical/grove42_sample.stl。平底朝下，沿中央弧面試滑。
+試片與底殼中央有相同的高低變化，兩個短邊另外修圓。
+正式列印的底殼為 grove42l_tray.stl 及 grove42r_tray.stl，各一件。
+平放時裝腳墊。使用斜座時，移除腳墊後裝同版本的左右一對 rise05 或 rise10。
+Rev C 斜座不相容。先檢查底部螺絲、立板、USB 插頭和手指移動空間。
+這些是尚未打樣的設計檔。請參考 GROVE42.zh-TW.md。
+
+Rev D palm trays for an existing Grove42. Use the original switch plates and electronics.
+Start with mechanical/grove42_sample.stl, flat side down, then print both trays.
+Use rubber feet for flat use, or fit a matched Rev D pair of rise05 or rise10 stands.
+Rev C stands do not fit. Verify fasteners, cable fit and comfort on a prototype first.
+See GROVE42.md for the full build guide. The complete kit also contains the electronics.

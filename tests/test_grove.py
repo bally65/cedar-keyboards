@@ -110,7 +110,7 @@ class Grove(unittest.TestCase):
             self.assertGreater(t["nut_to_desk_min_mm"], 3)
             self.assertGreater(t["bearing_mm2"], 1500)
         self.assertEqual(report["review"]["grove42_assembly"]["solids"], 96)
-        for tilt, ref in [(0, 164), (5, 172.2347), (10, 175.1094)]:
+        for tilt, ref in [(0, 168.8), (5, 176.9472), (10, 179.7435)]:
             bounds = report["desk_bounds"][str(tilt)]
             self.assertEqual(len(bounds), 25)
             self.assertAlmostEqual(bounds[0][1] - bounds[0][0], ref, 1)
@@ -118,16 +118,89 @@ class Grove(unittest.TestCase):
                 self.assertLess(a, -70)
                 self.assertGreater(b, 70)
 
+    def test_palm_profile_and_tangents(self):
+        sys.path.insert(0, str(ROOT / "hardware/mechanical/src"))
+        import palm
+        import math
+
+        model = json.loads(
+            (ROOT / "docs/data.js").read_text().split("const CEDAR = ")[1].rstrip(";\n")
+        )["models"]["Grove42"]
+        samples = model["contour"]
+        self.assertEqual(len(samples), 257)
+        for key, z in [(0, 16.8), (160, 12.8), (256, 14.3)]:
+            self.assertEqual(samples[key], [z, 0])
+        for i, (z, slope) in enumerate(samples):
+            t = i / 8
+            start, length, delta, offset = (0, 20, -4, 16.8) if t <= 20 else (20, 12, 1.5, 12.8)
+            v = (t - start) / length
+            height = offset + delta * (6 * v**5 - 15 * v**4 + 10 * v**3)
+            angle = math.degrees(math.atan(delta * 30 * v * v * (v - 1) ** 2 / length))
+            self.assertAlmostEqual(palm.profile(t + 4), height, 6)
+            self.assertAlmostEqual(z, height, delta=0.000006)
+            self.assertAlmostEqual(slope, angle, delta=0.00051)
+        for args in [(4, 16.8, 24, 12.8), (24, 12.8, 36, 14.3)]:
+            spans = palm.spans(*args)
+            self.assertEqual(len(spans), 8)
+            for first, last in zip(spans, spans[1:]):
+                for axis in range(2):
+                    a = [p[axis] for p in first]
+                    b = [p[axis] for p in last]
+                    self.assertAlmostEqual(a[-1], b[0])
+                    self.assertAlmostEqual(a[-1] - a[-2], b[1] - b[0])
+                    self.assertAlmostEqual(a[-1] - 2 * a[-2] + a[-3], b[2] - 2 * b[1] + b[0])
+        for hand in ["L", "R"]:
+            c = profile("Grove42" + hand)
+            self.assertEqual(
+                model["halves"][hand]["palm"], [[x, round(124 - y, 4)] for x, y in palm.boundary(c)]
+            )
+
+    def test_palm_saved_sections(self):
+        report = json.loads((ROOT / "hardware/mechanical/checks/results.json").read_text())
+        self.assertEqual(report["parts"]["grove42_sample"]["size"], [62, 40.5, 16.8])
+        self.assertEqual(set(report["palm"]), {"sample", "grove42l", "grove42r"})
+        for s in report["palm"].values():
+            self.assertLess(s["max_STL_deviation_mm"], 0.01)
+            self.assertLess(s["max_STEP_deviation_mm"], 0.001)
+            self.assertLess(s["max_join_slope_over_0_025mm"], 0.0002)
+        self.assertEqual(sum(e["mesh_points"] for e in report["palm"].values()), 9615)
+        for tilt, span in [(0, 431), (5, 448), (10, 453)]:
+            a, b = report["desk_bounds"][str(tilt)][10]
+            self.assertEqual(round(2 * (b - a) + 60), span)
+
+    def test_shell_upgrade_matches_kit(self):
+        folder = ROOT / "docs/downloads"
+        with (
+            zipfile.ZipFile(folder / "Grove42-kit.zip") as kit,
+            zipfile.ZipFile(folder / "Grove42-shells.zip") as up,
+        ):
+            self.assertIsNone(up.testzip())
+            self.assertFalse(
+                any(
+                    k.startswith(("firmware/", "electronics/")) or "_plate." in k for k in up.namelist()
+                )
+            )
+            for ext in [".stl", ".step"]:
+                self.assertEqual(sum(name.endswith(ext) for name in up.namelist()), 7)
+            for name in up.namelist():
+                if name != "README.txt":
+                    self.assertEqual(up.read(name), kit.read(name))
+            self.assertEqual(
+                up.read("mechanical/grove42_sample.stl"), (folder / "Grove42-sample.stl").read_bytes()
+            )
+            for k in ("Grove42-profile.pdf", "Grove42-layout.pdf"):
+                self.assertEqual(up.read(k), (folder / k).read_bytes())
+
     def test_kit_contents(self):
         with zipfile.ZipFile(ROOT / "docs/downloads/Grove42-kit.zip") as kit:
             names = kit.namelist()
             for suffix, n in [
-                (".step", 9),
+                (".step", 10),
                 (".dxf", 2),
-                (".stl", 8),
+                (".stl", 9),
                 (".kicad_sch", 2),
                 (".kicad_pcb", 2),
-                (".pdf", 4),
+                (".pdf", 5),
             ]:
                 self.assertEqual(sum(f.endswith(suffix) for f in names), n)
             for name in (

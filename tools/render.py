@@ -35,7 +35,7 @@ scene.unit_settings.system = "METRIC"
 scene.unit_settings.scale_length = 0.001
 scene.render.film_transparent = False
 colors = {
-    "Grove": ("133C35", "4B7366", "FCF3DC", "AFCCB7", "FF985B"),
+    "Grove": ("215447", "4B7366", "FCF3DC", "AFCCB7", "FF985B"),
     "Classic": ("233146", "485B73", "F1ECE2", "A8BFD9", "F5A551"),
     "Breeze": ("354A7D", "8094B3", "F3F3E9", "B3D1E9", "F4AC70"),
     "Flux": ("25293A", "5E637A", "DEDFF4", "B8B6D8", "A1E0D7"),
@@ -119,6 +119,10 @@ def mesh(name, x, y, z, m):
     bpy.ops.wm.stl_import(filepath=str(stl / (name + ".stl")), use_scene_unit=False)
     o = bpy.context.selected_objects[0]
     o.location = (x, y, z)
+    if name.startswith("grove42") and not name.endswith("_plate"):
+        for poly in o.data.polygons:
+            poly.use_smooth = True
+        o.data.set_sharp_from_angle(angle=0.42)
     return attach(o, m)
 
 
@@ -359,7 +363,15 @@ if family == "Grove":
     from grove_scene import build
 
     tilt = 10 if "--tilt" in sys.argv else 5
-    w, h = build(globals(), tilt)
+    if "--sample" in sys.argv:
+        mesh("grove42_sample", 0, 0, 0, case)
+        w, h = 62, 40.5
+        scene.render.filepath = str(out / (tag + "-sample.png"))
+        scene.cycles.samples = 26
+    else:
+        w, h = build(globals(), tilt)
+    if "--detail" in sys.argv:
+        scene.render.filepath = str(out / (tag + "-detail.png"))
     if tilt == 10:
         scene.render.filepath = str(out / (tag + "-tilt.png"))
 elif family == "Duo":
@@ -394,8 +406,19 @@ size = max(w + 28, 0.966 * w + 0.26 * h + 26)
 cam.data.ortho_scale = max(size, (0.78 * h + 0.19 * w + 46) * 1440 / 860)
 if family == "Grove":
     cam.location = (58, -370, 635) if tilt == 5 else (33, -545, 201)
-    look(cam, (0, 0, 23 if tilt == 5 else 28))
-    cam.data.ortho_scale = 436 if tilt == 5 else 445
+    look(cam, (0, -23, 23 if tilt == 5 else 28))
+    cam.data.ortho_scale = 468 if tilt == 5 else 476
+    if "--detail" in sys.argv:
+        cam.location = (-395, -388, 235)
+        look(cam, (-122, -63, 29))
+        cam.data.ortho_scale = 202
+        scene.cycles.samples = 30
+    if "--sample" in sys.argv:
+        cam.location = (200, -132, 114)
+        look(cam, (0, 0, 7))
+        cam.data.ortho_scale = 96
+        scene.render.resolution_x = 1100
+        scene.render.resolution_y = 680
     if tilt == 10:
         scene.render.resolution_y = 626
 cam.data.clip_end = 2800

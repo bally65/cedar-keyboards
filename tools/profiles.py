@@ -178,13 +178,27 @@ def main():
         if p["family"] == "Ergo":
             from grove import rounds
 
+            sys.path.insert(0, str(ROOT / "hardware/mechanical/src"))
+            import palm, math
+
             measured = json.loads((ROOT / "hardware/mechanical/checks/results.json").read_text())
             models[tag]["desk"] = measured["desk_bounds"]
+
+            # Position and slope along the same design profile used by the solids.
+            def sample(t):
+                h = 0.0001
+                grade = (palm.profile(t + h) - palm.profile(t - h)) / (2 * h)
+                return [round(palm.profile(t), 5), round(math.degrees(math.atan(grade)), 3)]
+
+            models[tag]["contour"] = [sample(4 + i / 8) for i in range(257)]
 
             models[tag]["positions"] = p["ergokeys"]
             models[tag]["halves"] = {
                 side: dict(
                     outline=rounds(profile(tag + side)),
+                    palm=[
+                        [a, round(p["height_mm"] - b, 4)] for a, b in palm.boundary(profile(tag + side))
+                    ],
                     mounts=profile(tag + side)["mounts"],
                     link=profile(tag + side)["link_x"],
                 )

@@ -4,19 +4,25 @@
 
 **17 款有線鍵盤的開源設計。** 選一把鍵盤就能試排三層鍵位、下載韌體、列印原尺寸核對圖或取得整套硬體設計檔。Flux 系列可為每一顆磁軸單獨設定觸發、釋放和快速觸發。
 
-**Rev C · Engineering prototypes.** The collection includes three Hall-effect designs, three traditional ANSI MX sizes, ortholinear boards, hot-swap and low-profile versions, two split keyboards and a capacitive touch pad. Every kit includes editable KiCad files, a bill of materials, production plots, enclosure CAD, a 1:1 A4 fit sheet, CircuitPython firmware and an optional serial input test.
+**Rev D · Engineering prototypes.** The collection includes three Hall-effect designs, three traditional ANSI MX sizes, ortholinear boards, hot-swap and low-profile versions, two split keyboards and a capacitive touch pad. Every kit includes editable KiCad files, a bill of materials, production plots, enclosure CAD, a 1:1 A4 fit sheet, CircuitPython firmware and an optional serial input test.
 
-## Grove42 · 人體工學分體鍵盤
+## Grove42 · 人體工學分體鍵盤與弧形掌托
 
 [試擺與改鍵](https://bally65.github.io/cedar-keyboards/?model=Grove42) · [兩頁原尺寸試放圖](docs/downloads/Grove42-layout.pdf) · [中文製作手冊](GROVE42.zh-TW.md) · [English instructions](GROVE42.md) · [Grove42 kit](https://bally65.github.io/cedar-keyboards/downloads/Grove42-kit.zip)
 
-左右各 18 顆錯列手指鍵和 3 顆弧形拇指鍵。兩片獨立底殼可以平放，或搭配 5°、10° 內側抬高斜座。兩側各轉 10°、預留 60 mm 間距、配 5° 斜座時，機構約佔 428 mm 桌寬。請先列印兩頁紙樣確認按鍵是否適合自己。
+左右各 18 顆錯列手指鍵和 3 顆弧形拇指鍵。兩片獨立底殼可以平放，或搭配 5°、10° 內側抬高斜座。兩側各轉 10°、預留 60 mm 間距、配 5° 斜座時，機構約佔 448 mm 桌寬。請先列印兩頁紙樣確認按鍵是否適合自己。
+
+Rev D 把掌側前緣做成寬 32 mm 的淺凹槽，保留 Rev C 的電路、鍵位與定位板。左右底殼各加深約 48.2 mm，請使用新版斜座。先印試片就能確認轉折和層紋。
+
+[試片 STL](https://bally65.github.io/cedar-keyboards/downloads/Grove42-sample.stl) · [剖面圖](docs/downloads/Grove42-profile.pdf) · [外殼升級包](https://bally65.github.io/cedar-keyboards/downloads/Grove42-shells.zip)
 
 ![Grove42 split keyboard on 5 degree cradles](docs/images/Grove42.png)
 
 Grove42 uses staggered columns, six thumb keys and an optional pair of removable cradles. Try the footprint controls before printing. One USB-C controller scans both sides through a ten-wire ribbon. A Mac keymap is included.
 
-![Front elevation on the 10 degree cradles](docs/images/Grove42-tilt.png)
+![Detail of the rounded palm contour](docs/images/Grove42-detail.png)
+
+Rev D keeps the existing PCB, switch plate and firmware. The 32 mm concave section now blends into the leading edge. Print the 62 mm wide coupon before the two larger trays. Rev D needs matching cradles for tented use.
 
 **未製作實物。** 下方圖片與上圖皆為 CAD 組裝示意，鍵帽及電子零件使用簡化外形。已做檔案和程式測試。首次製作請先試裝軸體、平衡桿與外殼，並實測類比訊號與 USB 行為。No physical boards have been built or characterized. Review the [validation limits](VALIDATION.md) before fabrication.
 

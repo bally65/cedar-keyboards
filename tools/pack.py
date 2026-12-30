@@ -1,6 +1,6 @@
 """Assemble one hardware kit and one firmware-only ZIP per model. No repo metadata or personal paths."""
 
-import hashlib, zipfile, json
+import hashlib, zipfile, json, shutil
 from profiles import PROFILES, ROOT, hardware
 from engine import validate
 from variants import HALVES
@@ -49,6 +49,12 @@ def kit(tag):
         for name in ("GROVE42.md", "GROVE42.zh-TW.md"):
             assets[name] = ROOT / name
         assets["Grove42-layout.pdf"] = target / "Grove42-layout.pdf"
+        assets["Grove42-profile.pdf"] = target / "Grove42-profile.pdf"
+        for form in ["STEP", "STL"]:
+            sample = mech / form / ("grove42_sample." + form.lower())
+            assets["mechanical/" + sample.name] = sample
+        for picture in ["Grove42-detail.png", "Grove42-sample.png"]:
+            assets[picture] = web / "images" / picture
         assets["optional/keymap-mac.json"] = fw / "profiles" / tag / "keymap-mac.json"
         assets["Grove42-tilt.png"] = web / "images" / "Grove42-tilt.png"
         assets["preview/Grove42-assembly.step"] = mech / "Review/grove42_assembly.step"
@@ -98,11 +104,38 @@ def kit(tag):
 
 def main():
     target.mkdir(exist_ok=True)
-    expected = [target / "Grove42-layout.pdf"]
+    sample = target / "Grove42-sample.stl"
+    shutil.copyfile(mech / "STL/grove42_sample.stl", sample)
+    expected = [target / "Grove42-layout.pdf", target / "Grove42-profile.pdf", sample]
     for tag in PROFILES:
         expected.append(target / (tag + "-fit.pdf"))
         firmware = payload(tag)
         files = dict(kit(tag), **{"firmware/" + name: p for name, p in firmware.items()})
+        if tag == "Grove42":
+            # The parts that replace a Rev C shell. Keep soldered parts and plates intact.
+            replacement = {
+                k: v
+                for k, v in files.items()
+                if (
+                    k.startswith("mechanical/") and k.endswith((".step", ".stl")) and "_plate." not in k
+                )
+                or k
+                in (
+                    "GROVE42.md",
+                    "GROVE42.zh-TW.md",
+                    "Grove42-profile.pdf",
+                    "Grove42-layout.pdf",
+                    "Grove42-sample.png",
+                    "Grove42-detail.png",
+                    "Grove42-tilt.png",
+                    "preview.png",
+                    "LICENSE",
+                )
+            }
+            replacement["README.txt"] = ROOT / "Grove42-upgrade.txt"
+            archive = target / "Grove42-shells.zip"
+            package(archive, replacement)
+            expected.append(archive)
         firmware["LICENSE"] = ROOT / "LICENSE"
         for suffix, z in [("firmware", firmware), ("kit", files)]:
             fn = target / (tag + "-" + suffix + ".zip")

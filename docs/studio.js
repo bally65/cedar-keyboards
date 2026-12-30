@@ -3,6 +3,27 @@ const $ = (id) => document.getElementById(id)
 const models = CEDAR.models,
   clone = (x) => JSON.parse(JSON.stringify(x))
 const word = {
+  palmTitle: ['掌托凹槽', 'Palm contour'],
+  palmDesc: [
+    '32 mm 的凹面先緩降 4 mm，再回升 1.5 mm。移動滑桿查看接觸面的高度與坡角。',
+    'The 32 mm contour drops 4 mm and rises 1.5 mm. Slide along it to read the height and slope.',
+  ],
+  palmFile: ['試印小樣 STL', 'Test piece STL'],
+  palmDrawing: ['看剖面 PDF', 'Profile PDF'],
+  palmKit: ['外殼升級包', 'Case upgrade'],
+  palmNote: [
+    '可沿用 Rev C 電路板、定位板與韌體。使用斜座時，請搭配 Rev D 底殼及同版左右斜座。',
+    'Reuse Rev C electronics, plates and firmware. Pair Rev D trays only with the matching Rev D cradles.',
+  ],
+  palmZLabel: ['離底面高度', 'Height above base'],
+  palmAngleLabel: ['局部坡角', 'Local slope'],
+  palmFrom: ['靠鍵盤側', 'Keys'],
+  palmTo: ['靠手掌側', 'Palm'],
+  palmCursorLabel: ['沿著剖面移動', 'Explore the profile'],
+  palmFigure: [
+    '掌側曲面示意。外緣半徑 3.4 mm，內緣 1.2 mm，兩個前角各 24 mm。',
+    'Palm-side render. The outer roll has a 3.4 mm radius, the inner edge 1.2 mm and the front corners 24 mm.',
+  ],
   deskGap: ['左右預留間距', 'Clear gap'],
   deskYaw: ['每側外轉', 'Angle per half'],
   deskTilt: ['內側墊高', 'Tenting'],
@@ -846,17 +867,26 @@ function guide() {
     ],
   )
   $('groveSide').hidden = !f.halves || !!window.CEDAR_OFFLINE
+  $('palmCard').hidden = !f.halves
+  $('palmDetail').hidden = !f.halves || !!window.CEDAR_OFFLINE
   if (f.halves) {
     $('manualLink').href =
       'https://github.com/bally65/cedar-keyboards/blob/main/' +
       (english ? 'GROVE42.md' : 'GROVE42.zh-TW.md')
     const root = window.CEDAR_OFFLINE ? 'https://bally65.github.io/cedar-keyboards/' : ''
     $('paper').href = root + 'downloads/Grove42-layout.pdf'
+    $('palmDrawing').href = root + 'downloads/Grove42-profile.pdf'
+    $('palmFile').href = root + 'downloads/Grove42-sample.stl'
+    $('palmKit').href = root + 'downloads/Grove42-shells.zip'
+    if (!window.CEDAR_OFFLINE && !$('detailPhoto').getAttribute('src'))
+      $('detailPhoto').src = 'images/Grove42-detail.png'
+    $('detailPhoto').alt = tr('拇指區下方的平滑掌托凹槽', 'Sculpted front of the left half')
+    GROVE.inspect(f, english)
     if (!window.CEDAR_OFFLINE && !$('risePhoto').getAttribute('src'))
       $('risePhoto').src = 'images/Grove42-tilt.png'
     list[0] = tr(
-      '先用 A4 試放圖確認手指位置。左手拇指中央是空白鍵，右手是退格鍵。',
-      'Print the A4 hand sheets first. The middle thumb keys are Space on the left and Backspace on the right.',
+      '用 A4 直向 100% 印出左右紙樣。試片平底朝下列印，沿著凹槽試滑後再印整對底殼。',
+      'Print both hand sheets at 100% on A4 portrait paper. Test the small STL flat side down before printing the full trays.',
     )
     list.splice(
       1,

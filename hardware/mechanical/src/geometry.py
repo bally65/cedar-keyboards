@@ -152,52 +152,167 @@ def hand_plate(c):
     return plate.sketch
 
 
+def hand_outer(c, d=0):
+    from palm import polygon, FRONT_CORNER, EDGE
+
+    with bd.BuildSketch() as plan:
+        bd.Polygon(*polygon(c), align=None)
+        bd.fillet([v for v in plan.vertices() if v.Y < 50], FRONT_CORNER)
+        bd.fillet([v for v in plan.vertices() if v.Y > 80], c["corner_mm"] + EDGE)
+        if d:
+            bd.offset(amount=d)
+    return plan.sketch
+
+
+def palm_blank(c):
+    """Trim an outer blank with two curvature-continuous, degree-five Beziers."""
+    from palm import point, spans, DX, DY, START, BOTTOM, END, TOP, FLOOR, LIP
+
+    def pt(t, z):
+        return point(c, -70, t, z)
+
+    def seg(a, b):
+        return bd.Edge.make_line(pt(*a), pt(*b))
+
+    def curve(*args):
+        return [bd.Edge.make_bezier(*[pt(*q) for q in pts]) for pts in spans(*args)]
+
+    edges = [
+        seg((-235, TOP), (START, TOP)),
+        *curve(START, TOP, BOTTOM, FLOOR),
+        *curve(BOTTOM, FLOOR, END, LIP),
+        seg((END, LIP), (70, LIP)),
+        seg((70, LIP), (70, -10)),
+        seg((70, -10), (-235, -10)),
+        seg((-235, -10), (-235, TOP)),
+    ]
+    face = bd.Face(bd.Wire(edges))
+    limit = bd.extrude(face, amount=330, dir=(DX if c["half"] == "L" else -DX, DY, 0))
+    return (bd.extrude(hand_outer(c), amount=25) & limit).solids()[0]
+
+
 def hand_tray(c):
-    """PCB underside at Z 9. Six through-bolt bosses rise above a 3 mm floor."""
-    outside = hand_shape(c, c["clearance_mm"] + c["wall_mm"])
-    inside = hand_shape(c, c["clearance_mm"])
-    floor = c["floor_mm"]
+    """Rev D protects the switch plate without moving its screws or the PCB."""
+    from palm import TOP, OUTER_ROLL, INNER_ROLL
+
     h = c["height_mm"]
-    with bd.BuildPart() as body:
-        bd.extrude(outside, amount=12)
-        bd.extrude(inside.moved(bd.Location((0, 0, floor))), amount=11, mode=bd.Mode.SUBTRACT)
-        with bd.BuildSketch(bd.Plane.XY.offset(floor)):
-            with bd.Locations(*screws(c)):
-                bd.Circle(3.5)
-        bd.extrude(amount=c["below_mm"])
-        with bd.BuildSketch():
-            with bd.Locations(*screws(c)):
-                bd.Circle(c["hole_mm"] / 2)
-        bd.extrude(amount=10, mode=bd.Mode.SUBTRACT)
-        if c["half"] == "R":
-            with bd.Locations((c["controller_center_x"], h + 1.2, 11)):
-                bd.Box(20, 8, 8, mode=bd.Mode.SUBTRACT)
-    case = body.part
-    case.label = "Grove42 " + c["half"] + " tray"
+    floor = c["floor_mm"]
+    case = palm_blank(c)
+    outer = [
+        e
+        for e in case.edges()
+        if e.bounding_box().min.Z > TOP - 0.001 and e.center().Y > h + 1 and e.length > 60
+    ]
+    case = bd.fillet(outer, OUTER_ROLL)
+    case -= bd.extrude(hand_shape(c, c["clearance_mm"]), amount=22).moved(bd.Pos(0, 0, floor))
+    inner = [
+        e
+        for e in case.edges()
+        if e.bounding_box().min.Z > TOP - 0.001
+        and abs(e.center().Y - h - c["clearance_mm"]) < 0.01
+        and e.length > 36
+    ]
+    case = bd.fillet(inner, INNER_ROLL)
+    if c["half"] == "R":
+        # Round the base of the open USB-C pocket and both sides of its mouth.
+        tool = bd.Box(22, 16, 22).moved(bd.Pos(c["controller_center_x"], h + 2, 17.5))
+        tool = bd.fillet([e for e in tool.edges().filter_by(bd.Axis.Y) if e.center().Z < 7], 1.7)
+        case -= tool
+        usb = [
+            e
+            for e in case.edges()
+            if abs(e.center().Z - 6.5) < 0.001 and e.length > 16 and e.center().Y > h - 4
+        ]
+        case = bd.fillet(usb, 0.65)
+    for x, y in screws(c):
+        case += bd.Cylinder(3.5, c["below_mm"] + 0.25).moved(
+            bd.Pos(x, y, floor + c["below_mm"] / 2 - 0.125)
+        )
+        case -= bd.Cylinder(c["hole_mm"] / 2, 11).moved(bd.Pos(x, y, 4.5))
+    bottom = [
+        e
+        for e in case.edges()
+        if e.bounding_box().max.Z < 0.01 and e.length > 60 and e.center().Y > h - 1
+    ]
+    case = bd.fillet(bottom, 0.55)
+    case.label = "Grove42 " + c["half"] + " palm tray"
     case.color = bd.Color("#23443D")
     return case
 
 
+def sample():
+    """Free-standing test piece. A central section duplicates the production tray."""
+    import math
+    import palm as g
+
+    def pt(t, z):
+        return (-g.SAMPLE_WIDTH / 2, 21 - t, z)
+
+    def seg(a, b):
+        return bd.Edge.make_line(pt(*a), pt(*b))
+
+    def curve(*args):
+        return [bd.Edge.make_bezier(*[pt(*pair) for pair in control]) for control in g.spans(*args)]
+
+    def arc(cx, cz, r, a, b):
+        def on(deg):
+            return pt(cx + r * math.cos(math.radians(deg)), cz + r * math.sin(math.radians(deg)))
+
+        return bd.Edge.make_three_point_arc(on(a), on((a + b) / 2), on(b))
+
+    near = 0.5
+    a = near + g.INNER_ROLL
+    b = g.FRONT - g.OUTER_ROLL
+    z1 = g.TOP - g.INNER_ROLL
+    z2 = g.LIP - g.OUTER_ROLL
+    edges = [
+        seg((near, 0), (near, z1)),
+        arc(a, z1, g.INNER_ROLL, 180, 90),
+        seg((a, g.TOP), (g.START, g.TOP)),
+        *curve(g.START, g.TOP, g.BOTTOM, g.FLOOR),
+        *curve(g.BOTTOM, g.FLOOR, g.END, g.LIP),
+        seg((g.END, g.LIP), (b, g.LIP)),
+        arc(b, z2, g.OUTER_ROLL, 90, 0),
+        seg((g.FRONT, z2), (g.FRONT, 0)),
+        seg((g.FRONT, 0), (near, 0)),
+    ]
+    block = bd.extrude(bd.Face(bd.Wire(edges)), amount=g.SAMPLE_WIDTH, dir=(1, 0, 0))
+    sides = [
+        e
+        for e in block.edges()
+        if abs(abs(e.center().X) - g.SAMPLE_WIDTH / 2) < 0.001 and e.center().Y > 20.4 and e.length > 12
+    ]
+    block = bd.fillet(sides, 0.95)
+    rim = [
+        e for e in block.edges() if abs(e.center().Z) < 0.0001 and e.length > 44 and e.center().Y < 0
+    ]
+    block = bd.fillet(rim, 0.4)
+    block.label = "Grove42 palm profile test"
+    block.color = bd.Color("#346659")
+    return block
+
+
 def cradle(name, degrees):
-    """Slip-on open frame. Tilt in the printed solid, no screws through the wedge."""
+    """Slip-on open frame with a rounded locating rim. Its underside rests flat."""
     from math import radians, sin
 
     c = params(name)
     if degrees not in (5, 10) or c.get("family") != "Ergo":
         raise ValueError("Grove42 only")
-    # Offsets from the PCB perimeter. The case OD is at +3 mm. A +3.6 mm
-    # opening leaves 0.60 mm clearance per edge. A 3.8 mm rim catches the tray.
-    outer = hand_shape(c, 6.3)
-    inner = hand_shape(c, -0.3)
-    nesting = hand_shape(c, 3.6)
-    with bd.BuildPart() as stand:
-        bd.extrude(outer.moved(bd.Location((0, 0, -52))), amount=55.8)
-        bd.extrude(inner.moved(bd.Location((0, 0, -53))), amount=59, mode=bd.Mode.SUBTRACT)
-        bd.extrude(nesting, amount=5.0, mode=bd.Mode.SUBTRACT)
-    # Rotate the local contact plane and trim the underside to the flat desk.
+    # The tray is the datum. Bearing ledge overlaps its underside by 3.3 mm.
+    stand = bd.extrude(hand_outer(c, 3.3), amount=55.8).moved(bd.Pos(0, 0, -52))
+    stand -= bd.extrude(hand_outer(c, -3.3), amount=59).moved(bd.Pos(0, 0, -53))
+    stand -= bd.extrude(hand_outer(c, 0.6), amount=5)
+    # The opening has 0.6 mm of clearance and 3.8 mm of capture above the seat.
+    crest = [
+        e
+        for e in stand.edges()
+        if e.bounding_box().min.Z > 3.799 and e.center().Y > 120 and e.length > 60
+    ]
+    stand = bd.fillet(crest, 1.05)
     side = 1 if c["half"] == "L" else -1
     z = 8 + (c["width_mm"] * sin(radians(degrees)) if side == -1 else 0)
-    shape = stand.part.rotate(bd.Axis.Y, -side * degrees).moved(bd.Location((0, 0, z)))
+    shape = stand.rotate(bd.Axis.Y, -side * degrees).moved(bd.Pos(0, 0, z))
     slab = bd.Box(600, 600, 90, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN))
     support = shape & slab
     support.label = f"Grove42 {c['half']} {degrees} deg base"

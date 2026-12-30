@@ -54,16 +54,17 @@ const GROVE = (() => {
     const ct = Math.cos(tilt * rad),
       sn = Math.sin(yaw * rad),
       cs = Math.cos(yaw * rad)
-    const margin = tilt ? 7 : 3
+    const margin = tilt ? 11 : 7
     const [outer, inner] = m.desk[tilt][yaw]
     const span = inner - outer
-    const height = (m.w + 2 * margin) * ct * sn + (m.h + 2 * margin) * cs
-    const w = span * 2 + gap + 12,
-      h = height + 10
+    const projectedY = m.halves.L.palm.map(([x, y]) => sn * ct * (x - m.w / 2) + cs * (y - m.h / 2))
+    const centerY = margin - Math.min(...projectedY)
+    const w = span * 2 + gap + 14,
+      h = centerY + Math.max(...projectedY) + margin
     const project = (s, x, y) => {
       const a = ct * (x - m.w / 2),
         b = y - m.h / 2
-      return [w / 2 - s * (inner + gap / 2) + cs * a - s * sn * b, h / 2 + s * sn * a + cs * b]
+      return [w / 2 - s * (inner + gap / 2) + cs * a - s * sn * b, centerY + s * sn * a + cs * b]
     }
     const positions = m.positions.map((k) => {
       const sign = k.side === 'L' ? 1 : -1
@@ -102,8 +103,39 @@ const GROVE = (() => {
         -m.h / 2 +
         ')'
       back += '<g transform="' + group + '">'
-      if (tilt) back += shape('#ba6946', 12.6)
-      back += shape('var(--kbd)', 6) + shape('var(--plate)', 0.1)
+      const rim = 'M' + p.palm.map((q) => q.join(' ')).join(' L') + ' Z'
+      const xid = 'palm' + side
+      const axis = side === 'L' ? 0 : m.w
+      back +=
+        '<defs><linearGradient id="' +
+        xid +
+        '" gradientUnits="userSpaceOnUse" x1="' +
+        axis +
+        '" y1="92" x2="' +
+        (axis - sign * 11.08) +
+        '" y2="131.48">' +
+        [
+          [0, '#ffffff', 0.08],
+          [0.12, '#ffffff', 0.18],
+          [0.35, '#ffffff', 0.025],
+          [0.55, '#081812', 0.24],
+          [0.8, '#ffffff', 0.11],
+          [0.91, '#ffffff', 0.21],
+          [1, '#041813', 0.38],
+        ]
+          .map(
+            ([d, col, k]) =>
+              '<stop offset="' + d + '" stop-color="' + col + '" stop-opacity="' + k + '"/>',
+          )
+          .join('') +
+        '</linearGradient></defs>'
+      if (tilt)
+        back +=
+          '<path d="' +
+          rim +
+          '" fill="#ba6946" stroke="#ba6946" stroke-width="6.6" stroke-linejoin="round"/>'
+      back += '<path d="' + rim + '" fill="var(--kbd)"/><path d="' + rim + '" fill="url(#' + xid + ')"/>'
+      back += shape('var(--plate)', 0.1)
       for (const [x, y] of p.mounts)
         back +=
           '<circle cx="' +
@@ -191,5 +223,41 @@ const GROVE = (() => {
         .join('')
     return { positions, svg, w, h }
   }
-  return { init, plan }
+  function inspect(m, en) {
+    const control = byId('palmCursor')
+    const samples = m.contour
+    const coords = samples.map(([z], i) => [30 + (i * 12.5) / 8, 20 + (16.8 - z) * 12.5])
+    const path = 'M' + coords.map((row) => row.join(' ')).join(' L')
+    const svg = byId('palmLine')
+    svg.innerHTML =
+      '<path d="' +
+      path +
+      ' H436 A17 17 0 0 1 453 68.25 V122 H7 V35 A15 15 0 0 1 22 20 Z" fill="#cce0d6"/>' +
+      '<path d="' +
+      path +
+      '" fill="none" stroke="#215447" stroke-width="3" stroke-linecap="round"/>' +
+      '<path d="M30 20 V122 M280 70 V122 M430 51.25 V122" stroke="#789c8b" stroke-dasharray="4 5"/>' +
+      '<g id="palmProbe"><path d="M-24 0 H24" stroke="#a94619" stroke-width="2.8" stroke-linecap="round"/><circle r="7" fill="#ed8041" stroke="white" stroke-width="2"/></g>'
+    function measure() {
+      const i = Math.round(+control.value * 8)
+      const [height, angle] = samples[i]
+      const [x, y] = coords[i]
+      const z = height.toFixed(2) + ' mm'
+      const slope = (angle > 0 ? '+' : '') + angle.toFixed(1) + '°'
+      byId('palmProbe').setAttribute(
+        'transform',
+        'translate(' + x + ' ' + y + ') rotate(' + -angle + ')',
+      )
+      setText('palmZ', z)
+      setText('palmAngle', slope)
+      setText('palmStation', Number(control.value) + ' / 32 mm')
+      control.setAttribute(
+        'aria-valuetext',
+        (en ? 'Height ' : '高度 ') + z + (en ? ', slope ' : '，坡角 ') + slope,
+      )
+    }
+    control.oninput = measure
+    measure()
+  }
+  return { init, plan, inspect }
 })()

@@ -14,7 +14,7 @@ for name in ("STEP", "STL", "DXF", "Review", "src", "checks"):
     (base / name).mkdir(exist_ok=True)
 run("entries.py")
 for script in sorted((base / "src").glob("*.py")):
-    if script.name not in ("geometry.py", "grove42_assembly.py"):
+    if script.name not in ("geometry.py", "palm.py", "grove42_assembly.py"):
         run(str(script))
 run("src/grove42_assembly.py")
 run("checks/geometry.py", "--tessellate")

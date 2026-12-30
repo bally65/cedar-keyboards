@@ -81,9 +81,12 @@ class Boards(unittest.TestCase):
             )
             shape = report["parts"][tag.lower() + "_tray"]
             self.assertTrue(shape["watertight"])
-            self.assertEqual(
-                shape["size"][:2], [round(c["width_mm"] + 6, 4), round(c["height_mm"] + 6, 4)]
-            )
+            if c["family"] == "Ergo":
+                self.assertEqual(shape["size"], [168.8, 178.1869, 16.8])
+            else:
+                self.assertEqual(
+                    shape["size"][:2], [round(c["width_mm"] + 6, 4), round(c["height_mm"] + 6, 4)]
+                )
             if c["family"] not in ("Touch", "Classic"):
                 if c["family"] == "Choc":
                     tag = "Breeze48"

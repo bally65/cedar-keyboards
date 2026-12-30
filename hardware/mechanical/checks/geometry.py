@@ -27,7 +27,13 @@ def stats(fn, repair):
         # Triangulate the serialized B-rep with OpenCascade. Avoid open mesh seams
         # at repeated apertures and posts in the default 0.6.6 tessellation.
         stl.parent.mkdir(exist_ok=True)
-        bd.export_stl(shape, stl, tolerance=0.018, angular_tolerance=0.13)
+        contact = fn.stem.startswith("grove") and fn.stem.endswith(("_tray", "_sample"))
+        bd.export_stl(
+            shape,
+            stl,
+            tolerance=0.005 if contact else 0.018,
+            angular_tolerance=0.076 if contact else 0.13,
+        )
     m = trimesh.load_mesh(stl)
     require(m.is_volume and m.is_watertight and m.body_count == 1, fn.name + " mesh")
     require(abs(shape.volume - m.volume) / shape.volume < 0.0005, fn.name + " volume")
@@ -38,6 +44,114 @@ def stats(fn, repair):
         mesh_euler=m.euler_number,
         watertight=True,
     )
+
+
+def verify_palm(stem, c, stats):
+    """Inspect the exported files. Intersect STEP with vertical rays and STL with section planes."""
+    import math, sys
+    from OCP.IntCurvesFace import IntCurvesFace_ShapeIntersector
+    from OCP.gp import gp_Pnt, gp_Lin, gp_Dir
+    import numpy as np
+
+    sys.path.insert(0, str(ROOT / "src"))
+    import palm
+
+    sample = c is None
+    step = bd.import_step(ROOT / "STEP" / (stem + ".step"))
+    mesh = trimesh.load_mesh(ROOT / "STL" / (stem + ".stl"))
+    require(step.is_valid and mesh.is_volume, "palm solids")
+    if sample:
+        require(stats["size"] == [62.0, 40.5, 16.8] and stats["mesh_euler"] == 2, "sample size")
+    else:
+        require(stats["size"] == [168.8, 178.1869, 16.8], "palm body size")
+        # Both the original board and the switch plate are inside this vertical envelope.
+        from shapely import Polygon
+
+        silhouette = Polygon(palm.boundary(c))
+        require(silhouette.is_valid, "case perimeter")
+        require(
+            max(abs(a - b) for a, b in zip(silhouette.bounds, [-5.4, -48.7869, 163.4, 129.4])) < 0.002,
+            "case size",
+        )
+    intersector = IntCurvesFace_ShapeIntersector()
+    intersector.Load(step.wrapped, 1e-7)
+    vertical = gp_Dir(0, 0, -1)
+
+    def read(x, y):
+        intersector.Perform(gp_Lin(gp_Pnt(x, y, 30), vertical), 0, 40)
+        require(intersector.IsDone() and intersector.NbPnt() >= 1, "missing STEP section")
+        return max(intersector.Pnt(i + 1).Z() for i in range(intersector.NbPnt()))
+
+    def pos(u, t):
+        return (u, 21 - t, 0) if sample else palm.point(c, u, t, 0)
+
+    def at(u, t):
+        x, y, _ = pos(u, t)
+        return read(x, y)
+
+    stations = [-20.0, 0.0, 20.0] if sample else [35.0, 55.0, 75.0, 95.0, 115.0, 135.0]
+    normal = (
+        np.array([1.0, 0.0, 0.0])
+        if sample
+        else np.array([palm.DX if c["half"] == "L" else -palm.DX, palm.DY, 0])
+    )
+    along = (
+        np.array([0.0, -1.0, 0.0])
+        if sample
+        else np.array([palm.DY if c["half"] == "L" else -palm.DY, -palm.DX, 0])
+    )
+    # Include both inflections, all subdivisions and the horizontal valley. The
+    # forming surface ends at 36. The leading circular return is checked separately.
+    t = np.linspace(4.0, 36.0, 641)
+    expected = np.array([palm.profile(a) for a in t])
+    te = np.r_[np.linspace(2, 37.5, 72), np.linspace(37.6, 40.9, 34)]
+    analytic = np.array([palm.profile(a) for a in te])
+    step_res = []
+    mesh_res = []
+    joins = []
+    for u in stations:
+        values = np.array([at(u, v) for v in te])
+        step_res.append(float(np.max(np.abs(analytic - values))))
+        for v in [4, 24, 36]:
+            z = at(u, v)
+            slopes = [(at(u, v + d) - z) / d for d in (-0.025, 0.025)]
+            joins.append(max(map(abs, slopes)))
+        origin = np.asarray(pos(u, 0))
+        rays = trimesh.intersections.mesh_plane(mesh, normal, origin)
+        top = np.full(t.shape, -np.inf)
+        for seg in rays:
+            if np.max(seg[:, 2]) < 10:
+                continue
+            a, b = (seg - origin) @ along
+            if abs(a - b) < 1e-9:
+                continue
+            sel = (t >= min(a, b) - 1e-7) & (t <= max(a, b) + 1e-7)
+            start, stop = seg[:, 2]
+            top[sel] = np.maximum(top[sel], start + (t[sel] - a) * (stop - start) / (b - a))
+        require(np.all(np.isfinite(top)), stem + " incomplete STL cross-section")
+        mesh_res.append(float(np.max(np.abs(expected - top))))
+        require(float(np.min(top)) > 12.77 and float(np.min(top)) < 12.83, "valley depth")
+    require(max(step_res) < 0.001, (stem, "STEP", step_res))
+    require(max(mesh_res) < 0.03, (stem, "mesh", mesh_res))
+    require(max(joins) < 0.0002, (stem, "tangency", max(joins)))
+    radii = [
+        face.radius for face in step.faces() if face.geom_type == bd.GeomType.CYLINDER and face.radius
+    ]
+    for r in [3.4, 1.2, 0.95] if sample else [3.4, 1.2, 24]:
+        require(any(abs(v - r) < 0.001 for v in radii), stem + " edge radius " + str(r))
+    return {
+        "sections": len(stations),
+        "width_mm": 32,
+        "rim_z_mm": 16.8,
+        "trough_z_mm": 12.8,
+        "lip_z_mm": 14.3,
+        "step_points": len(step_res) * len(te),
+        "mesh_points": len(mesh_res) * len(t),
+        "max_STEP_deviation_mm": round(max(step_res), 8),
+        "max_STL_deviation_mm": round(max(mesh_res), 6),
+        "max_join_slope_over_0_025mm": round(max(joins), 7),
+        "valley_max_grade_deg": round(math.degrees(math.atan(0.375)), 3),
+    }
 
 
 def check_grove(report, tag, stem, typ, obj, p):
@@ -64,15 +178,36 @@ def check_grove(report, tag, stem, typ, obj, p):
 
     if typ == "tray":
         require(
-            obj["size"] == [w + 6, h + 6, 12] and obj["mesh_euler"] == 2 - 2 * len(p["mounts"]),
+            obj["size"] == [168.8, 178.1869, 16.8] and obj["mesh_euler"] == 2 - 2 * len(p["mounts"]),
             "tray geometry",
         )
         case = part(typ)
+        report.setdefault("palm", {})[stem] = verify_palm(stem + "_tray", p, obj)
+        # Check the actual saved plate and a conservative replacement for the
+        # entire 1.6 mm carrier including switch cutouts.
+        plate = part("plate")
+        require(intersection(case, plate.moved(bd.Pos(0, 0, 14.1))) < 1e-5, "plate edge conflict")
+        with bd.BuildSketch() as profile:
+            bd.Polygon(*[(x, h - y) for x, y in p["outline"]], align=None)
+            bd.fillet(profile.vertices(), p["corner_mm"])
+        board = bd.extrude(profile.sketch, amount=p["pcb_mm"])
+        require(intersection(case, board.moved(bd.Pos(0, 0, 9))) < 1e-5, "PCB conflict")
+        for dx, dy in ((0.4, 0), (-0.4, 0), (0, 0.4), (0, -0.4)):
+            require(
+                intersection(case, plate.moved(bd.Pos(dx, dy, 14.1))) < 1e-5, "plate edge tolerance"
+            )
+        # Sweep a full 18.4 mm square cap through the existing 4 mm travel assumption.
+        blank = bd.Box(18.4, 18.4, 10.4)
+        caps = []
+        for k in p["ergokeys"]:
+            pos = bd.Pos(k["x"], h - k["y"], 21.5) * bd.Rot(Z=-k["angle"])
+            caps.append(blank.moved(pos))
+        require(intersection(case, bd.Compound(children=caps)) < 1e-5, "key travel envelope")
         for x, y in p["mounts"]:
             bore = bd.Cylinder(1.69, 12).moved(bd.Location((x, h - y, 5)))
             require(intersection(case, bore) < 1e-6, "tray bolt bore")
         if p["half"] == "R":
-            window = bd.Box(19.9, 6, 6).moved(bd.Location((28, h + 1.5, 10.1)))
+            window = bd.Box(19.9, 9, 14).moved(bd.Location((28, h + 3, 14.1)))
             require(intersection(case, window) < 1e-6, "USB notch")
         return
     if typ.startswith("rise"):
@@ -82,13 +217,22 @@ def check_grove(report, tag, stem, typ, obj, p):
         z0 = 8 + (w * math.sin(alpha) if sgn == -1 else 0)
         tray = part("tray")
         base = part(typ)
+        require(
+            sum(
+                1
+                for f in base.faces()
+                if f.geom_type == bd.GeomType.CYLINDER and f.radius and abs(f.radius - 1.05) < 0.001
+            )
+            >= 8,
+            "cradle edge rounds",
+        )
 
         def place(s):
             return s.rotate(bd.Axis.Y, -sgn * angle).moved(bd.Location((0, 0, z0)))
 
         shell = place(tray)
         require(
-            obj["mesh_euler"] == 0 and max(obj["size"]) < 180 and abs(base.bounding_box().min.Z) < 1e-5,
+            obj["mesh_euler"] == 0 and max(obj["size"]) < 186 and abs(base.bounding_box().min.Z) < 1e-5,
             "base shape",
         )
         foot = sum(
@@ -214,6 +358,9 @@ def run(repair=False):
         obj = stats(file, repair)
         report["parts"][file.stem] = obj
         stem, typ = file.stem.split("_")
+        if file.stem == "grove42_sample":
+            report.setdefault("palm", {})["sample"] = verify_palm(file.stem, None, obj)
+            continue
         tag = stem[0].upper() + stem[1:]
         if tag.startswith(("Duo", "Grove")):
             tag = tag[:-1] + tag[-1].upper()
@@ -331,6 +478,7 @@ def run(repair=False):
     require(assembly.is_valid and len(assembly.solids()) == 96, "Grove42 assembly")
     require(sorted(len(a.solids()) for a in assembly.children) == [47, 49], "Grove42 halves")
     require(abs(assembly.bounding_box().min.Z) < 0.0001, "level ground")
+    require(len(report["palm"]) == 3, "missing palm parts")
     report["desk_bounds"] = desk_bounds()
     report["review"] = {
         "grove42_assembly": {

@@ -1,6 +1,6 @@
 # Cedar Keys 組裝、改鍵與校正
 
-這是 Rev C 釋出套件，共 17 款鍵盤。Grove42 是本版新增的人體工學分體鍵盤。原有 12 款沿用 Rev A 電路板，Classic61、Classic87、Classic104、Flux61 採 Rev B 板。已檢查設計檔、輸出幾何和韌體邏輯，**尚未製造實體鍵盤**。以下尺寸是設計值。建議先做單鍵試片，再打第一張樣板。公開套件內不含第三方韌體二進位檔或付費工具。
+這是 Rev D 套件，共 17 款鍵盤。本版為 Grove42 加入弧形掌托，電路沿用 Rev C。原有 12 款沿用 Rev A 電路板，Classic61、Classic87、Classic104、Flux61 採 Rev B 板。已檢查設計檔、輸出幾何和韌體邏輯，**尚未製造實體鍵盤**。以下尺寸是設計值。建議先做單鍵試片，再打第一張樣板。公開套件內不含第三方韌體二進位檔或付費工具。
 
 ## 先選對型號
 
@@ -58,7 +58,7 @@
 
 **Swap**　背面先焊 [Kailh CPG151101S11](https://www.kailhswitch.com/Content/upload/pdf/201815927/PG151101S11.pdf) 尺寸的 MX 軸座。兩個接腳孔設計直徑 3.05 mm。先比對手上的軸座凸柱和焊片位置。拔插時斷電並托住軸座。熱插拔只適用於對應 MX 軸體。
 
-**Grove42**　請先閱讀[專屬製作手冊](https://github.com/bally65/cedar-keyboards/blob/main/GROVE42.zh-TW.md)。紙樣用 Grove42-layout.pdf，孔位用 Grove42-fit.pdf。左右各 21 鍵，平放時加腳墊，搭配斜座時先移除腳墊。與 Duo48 的韌體不通用。
+**Grove42**　請先閱讀[專屬製作手冊](https://github.com/bally65/cedar-keyboards/blob/main/GROVE42.zh-TW.md)。試手型用 Grove42-layout.pdf 直印，孔位用 Grove42-fit.pdf 橫印。弧形掌托和斜座請使用相符的 Rev D 檔案。左右各 21 鍵，平放時加腳墊，搭配斜座時先移除腳墊。與 Duo48 的韌體不通用。
 
 **Duo48 與 Grove42**　左半部沒有控制器，USB 只接右半部。兩側 J1 是間距 2.54 mm 的單排 10 針直立排針，使用短的 1 對 1 母對母平排線。斷電接線，方形焊盤和「1」標記互接。1–6 腳為 C0–C5，7–10 腳為 R0–R3。兩端都是訊號，不能接 USB、TRRS 或電源。從短線開始做雜訊、接頭拉力和兩側組合鍵測試。
 

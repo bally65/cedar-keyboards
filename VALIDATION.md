@@ -16,13 +16,21 @@ Release scope is **17 configurations, 19 PCB projects, no physical samples**. A 
 | Firmware | Replay every physical key across three layers. Check modifier handling, release order, repeated keys, six-key overflow, and rejected invalid model/configuration data. | Desktop Python and simulated I/O do not establish CircuitPython timing or real USB enumeration. |
 | Editor | Use browser input, export JSON, reimport it, check model rejection and feed a changed binding into the same firmware logic. | The browser sends no OS keyboard events. |
 
-## Rev C release checks
+## Rev D release checks
 
 - Nineteen KiCad 10.0.9 projects, including both halves of Duo48 and Grove42, passed ERC, board DRC, netlist comparison and saved-board read-back. There are 948 connected net identities across the projects and 6,312 checked drill coordinates. Excellon coordinates are in mm. For fractional-pitch layouts each center matches uniquely within 0.000501 mm per axis to allow three-decimal rounding. Hole types and diameters are checked separately.
 - In a clean output tree, rebuilding produced the same schematic files, parts lists, placements where present, per-board geometry summaries and mechanical inspection report. A [Gerber comparison](hardware/electrical/verified/rebuild.json) checked 163,059 parsed primitives in 151 layers and 38 drill files. It compares geometry within each consecutive dark or clear run. Plot order within that run, internal aperture IDs, timestamps, UUIDs and archive byte order are outside the comparison.
-- 28 single-solid STEP parts, 46 STL meshes and 11 DXF drawings passed geometry checks. Classic has no switch plate. The A4 fit templates cover 17 kits on 23 pages, plus two Grove42 hand placement sheets. Scale bars allow users to check both axes after printing.
+- 29 single-solid STEP parts, 47 distinct STL meshes and 11 DXF drawings passed geometry checks. Classic has no switch plate. The A4 fit templates cover 17 kits on 23 pages, plus two Grove42 hand placement sheets and one contour sheet. Scale bars allow users to check both axes after printing.
 - 791 input positions were replayed on each of three layers. Tests cover per-key trigger settings, invalid overrides, switching controllers, calibration record isolation, queue overflow, held keys at startup and serial-only bench mode with synthetic sensor traces. CircuitPython 11.0.1 mpy-cross compiled the four common entry or support modules and the 17 generated controller profiles. Cross-compilation is a syntax and bytecode check.
 - The editor was exercised in English and Traditional Chinese, including 320 px and desktop layouts. A downloaded Flux61 keymap set SW17 to 40% with rapid trigger and SW18 to Escape. The Python engine confirmed the per-key difference and USB usage 41. A mismatched Classic104 import was refused.
+
+### Grove42 Rev D contour
+
+The Rev C electronics, plates, cut drawings and switch positions are retained. Only the new profile, enclosures, cradles, test coupon and their presentation changed. The clean mechanical rebuild was compared with the previously rebuilt fabrication archives.
+
+- Horizontal curvature-continuous quintic ramps span 20 and 12 mm. Their maximum nominal grades are approximately 20.56° and 13.19°. The circular edge rolls are tangent. The surface has a 4 mm drop from the rear shoulder and a 1.5 mm rise to the front lip.
+- CAD files were reimported. Six sections of each tray and three of the coupon were measured using STEP rays and triangle-plane cuts. Across all 9,615 STL samples on the 32 mm central ramps the maximum deviation from the analytical profile was below 0.01 mm. These are checks of the files. Actual surface finish and dimensions depend on the printer.
+- The geometry checks include the original PCB envelope and plate, four 0.4 mm lateral plate shifts, a 4 mm down-travel envelope for 18.4 mm keycaps, the USB pocket and the radii of the raised cradle rims. The desk preview was recalculated for all 75 configurations. Real cable boots, caps, burrs and fastener heights need physical checks.
 
 ### Grove42 checks
 

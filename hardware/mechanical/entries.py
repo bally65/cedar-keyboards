@@ -11,6 +11,8 @@ def entry(name, tag, expr, formats):
     lines = ["from cadgen import " + types, "from geometry import params, tray, plate, outline", "", ""]
     if tag.startswith("Grove"):
         lines[1] = "from geometry import params, tray, plate, outline, cradle"
+    if name == "grove42_sample":
+        lines[1] = "from geometry import sample"
     for k in formats:
         lines.append(f'@{k}(out="../{k.upper()}/{name}.{k}")')
     lines += [
@@ -49,3 +51,5 @@ for tag in ("Grove42L", "Grove42R"):
     entry(tag + "_cut", tag, "outline(params(TAG))", ["dxf"])
     for rise in (5, 10):
         entry(tag + f"_rise{rise:02d}", tag, f"cradle(TAG,{rise})", ["step"])
+
+entry("grove42_sample", "Grove42L", "sample()", ["step"])
