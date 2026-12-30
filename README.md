@@ -1,6 +1,6 @@
 # Cedar Keys
 
-[改鍵工坊 · Keymap Studio](https://bally65.github.io/cedar-keyboards/?model=Flux61)　·　[繁體中文組裝手冊](BUILD.zh-TW.md)　·　[English build guide](BUILD.md)　·　[Downloads](https://github.com/bally65/cedar-keyboards/releases/latest)
+[16 款鍵盤圖鑑 · Gallery](https://bally65.github.io/cedar-keyboards/gallery.html)　·　[改鍵工坊 · Keymap Studio](https://bally65.github.io/cedar-keyboards/?model=Flux61)　·　[繁體中文組裝手冊](BUILD.zh-TW.md)　·　[English build guide](BUILD.md)　·　[Downloads](https://github.com/bally65/cedar-keyboards/releases/latest)
 
 **16 款有線鍵盤的開源設計。** 選一把鍵盤就能試排三層鍵位、下載韌體、列印原尺寸核對圖或取得整套硬體設計檔。Flux 系列可為每一顆磁軸單獨設定觸發、釋放和快速觸發。
 

@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      name="description"
+      content="Cedar Keys 開源鍵盤圖鑑。Explore 16 open keyboard designs, compare layouts and download the matching files."
+    />
+    <title>Cedar Keys · 鍵盤圖鑑 / Keyboard gallery</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f5f4ee;
+        color: #183a32;
+        font:
+          16px/1.6 -apple-system,
+          'PingFang TC',
+          sans-serif;
+      }
+      main {
+        max-width: 1240px;
+        margin: auto;
+        padding: 34px 28px 64px;
+      }
+      h1 {
+        font-size: clamp(31px, 5vw, 62px);
+        letter-spacing: -0.04em;
+        margin: 0;
+        line-height: 1.18;
+      }
+      h2 {
+        font-size: 24px;
+        letter-spacing: -0.03em;
+        margin: 0;
+      }
+      a {
+        color: #1b5948;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 4px;
+      }
+      p {
+        margin: 7px 0 16px;
+      }
+      header {
+        padding-top: 14px;
+      }
+      header small {
+        font: 700 13px monospace;
+        letter-spacing: 0.15em;
+      }
+      nav {
+        display: flex;
+        gap: 9px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      nav a {
+        display: block;
+        padding: 8px 12px;
+        background: #e9f0e9;
+        border-radius: 8px;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      nav a:first-child {
+        background: #194d3e;
+        color: white;
+      }
+      a:hover,
+      a:focus-visible {
+        outline-offset: 2px;
+        outline: 2px solid #c35724;
+      }
+      aside {
+        margin: 21px 0 26px;
+        padding: 13px 18px;
+        background: #ffebd8;
+        border-left: 4px solid #ce612a;
+        border-radius: 5px;
+        font-size: 14px;
+        color: #6c3917;
+      }
+      section {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 342px), 1fr));
+        gap: 18px;
+        align-items: start;
+      }
+      article {
+        border-radius: 16px;
+        background: white;
+        border: 1px solid #cbdbd4;
+        overflow: hidden;
+      }
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      article > div {
+        padding: 16px 18px 20px;
+      }
+      article small {
+        float: right;
+        background: #e4eee4;
+        color: #2e5347;
+        border-radius: 30px;
+        padding: 3px 9px;
+        margin: 4px 0;
+        font-weight: 700;
+      }
+      article p {
+        font-size: 14px;
+        color: #475e54;
+        min-height: 45px;
+      }
+      details {
+        font-size: 14px;
+        margin-top: 14px;
+        color: #356154;
+        border-top: 1px solid #e5e9e2;
+        padding-top: 11px;
+      }
+      summary {
+        cursor: pointer;
+      }
+      ul {
+        padding-left: 22px;
+      }
+      li {
+        margin: 5px 0;
+      }
+      footer {
+        margin-top: 32px;
+        color: #596c64;
+        font-size: 14px;
+      }
+      @media (max-width: 460px) {
+        main {
+          padding: 18px 13px;
+        }
+        nav a {
+          padding: 9px 10px;
+          font-size: 13px;
+        }
+        article > div {
+          padding: 14px;
+        }
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+      html[lang='zh-Hant'] .en,
+      html[lang='en'] .zh {
+        display: none;
+      }
+      button {
+        font: inherit;
+        border: 1px solid #c9d4ca;
+        border-radius: 40px;
+        padding: 6px 14px;
+        color: #173b31;
+        font-size: 14px;
+        background: #fff;
+        cursor: pointer;
+      }
+      button[aria-pressed='true'] {
+        background: #174b3c;
+        color: #fff;
+        border-color: #174b3c;
+      }
+      button:hover,
+      button:focus-visible {
+        outline: 2px solid #c35b2c;
+        outline-offset: 2px;
+      }
+      #filters {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 17px;
+      }
+      #language {
+        float: right;
+      }
+      #total {
+        margin-left: auto;
+        font-size: 14px;
+        color: #475e54;
+        font-variant-numeric: tabular-nums;
+      }
+      article > div {
+        min-height: 173px;
+      }
+      article p {
+        min-height: 53px;
+        font-size: 14px;
+      }
+      article img {
+        background: #e2e0da;
+        transition: filter 0.15s ease;
+      }
+      article a:hover img {
+        filter: brightness(1.05);
+      }
+      article nav a {
+        padding: 8px 10px;
+      }
+      @media (max-width: 500px) {
+        header {
+          padding-top: 2px;
+        }
+        #filters {
+          gap: 6px;
+        }
+        button {
+          font-size: 13px;
+          padding: 6px 11px;
+        }
+        #language {
+          margin-left: 10px;
+        }
+        article > div {
+          min-height: 0;
+        }
+        article p {
+          min-height: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <button type="button" id="language" hidden>English</button>
+        <small>CEDAR KEYS　/　REV B　·　MIT</small>
+        <h1><span class="zh">16 款開源鍵盤</span><span class="en">16 open keyboards</span></h1>
+        <p class="zh">點圖片看大圖，選「改鍵」試排鍵位。每款套件都附電路、機構、韌體與組裝說明。</p>
+        <p class="en">
+          Open an image for the full view or try a layout in the editor. Each kit includes electronics,
+          CAD, firmware and build notes.
+        </p>
+        <nav>
+          <a href="./?model=Flux61"
+            ><span class="zh">試玩磁軸改鍵</span><span class="en">Try the Hall editor</span></a
+          >
+          <a href="https://github.com/bally65/cedar-keyboards/releases/tag/rev-b"
+            ><span class="zh">完整專案</span><span class="en">Release</span></a
+          >
+          <a class="zh" href="https://github.com/bally65/cedar-keyboards/blob/rev-b/BUILD.zh-TW.md"
+            >組裝手冊</a
+          ><a class="en" href="https://github.com/bally65/cedar-keyboards/blob/rev-b/BUILD.md"
+            >Build guide</a
+          >
+          <a href="downloads/Cedar-Keys-Offline.html" download
+            ><span class="zh">離線工坊</span><span class="en">Offline editor</span></a
+          >
+          <a href="https://github.com/bally65/cedar-keyboards">GitHub ↗</a>
+        </nav>
+      </header>
+      <aside>
+        <span class="zh"
+          >工程原型尚未打樣，圖片為組裝示意。A4 紙請選實際大小 100%，先檢查橫、直兩條 100 mm 標尺。</span
+        ><span class="en"
+          >Unbuilt engineering prototypes. Images are assembly renders. Print the A4 sheets at actual
+          size and verify both 100 mm scales.</span
+        >
+      </aside>
+      <div id="filters" hidden>
+        <button type="button" data-filter="all" aria-pressed="true">
+          <span class="zh">全部</span><span class="en">All</span></button
+        ><button type="button" data-filter="hall" aria-pressed="false">
+          <span class="zh">磁軸</span><span class="en">Hall</span></button
+        ><button type="button" data-filter="ansi" aria-pressed="false">
+          <span class="zh">美式錯列</span><span class="en">ANSI</span></button
+        ><button type="button" data-filter="mx" aria-pressed="false">
+          <span class="zh">焊接 MX</span><span class="en">Soldered MX</span></button
+        ><button type="button" data-filter="swap" aria-pressed="false">
+          <span class="zh">熱插拔</span><span class="en">Hot-swap</span></button
+        ><button type="button" data-filter="choc" aria-pressed="false">
+          <span class="zh">矮軸</span><span class="en">Low profile</span></button
+        ><button type="button" data-filter="split" aria-pressed="false">
+          <span class="zh">分體</span><span class="en">Split</span></button
+        ><button type="button" data-filter="touch" aria-pressed="false">
+          <span class="zh">電容</span><span class="en">Touch</span></button
+        ><output id="total" aria-live="polite">16 / 16</output>
+      </div>
+      <section>
+        <article data-type="hall ansi">
+          <a href="images/Flux61.png"
+            ><img width="1440" height="860" src="images/Flux61.png" loading="eager" alt="Flux61 / CAD"
+          /></a>
+          <div>
+            <small><span class="zh">磁軸</span><span class="en">Hall</span></small>
+            <h2>Flux61</h2>
+            <p>
+              <span class="zh">60% 錯列 · Pico · Micro-USB<br />單鍵觸發與快速觸發</span
+              ><span class="en"
+                >60% ANSI · Pico · Micro-USB<br />Individual magnetic thresholds and rapid trigger</span
+              >
+            </p>
+            <nav>
+              <a href="./?model=Flux61"><span class="zh">改鍵</span><span class="en">Edit</span></a>
+              <a href="downloads/Flux61-kit.zip" download
+                ><span class="zh">套件</span><span class="en">Kit</span></a
+              >
+              <a href="downloads/Flux61-fit.pdf"
+                ><span class="zh">A4 圖</span><span class="en">A4</span></a
+              >
+              <a href="downloads/Flux61-firmware.zip" download
+                ><span class="zh">韌體</span><span class="en">Firmware</span></a
+              >
+            </nav>
+          </div>
+        </article>
+        <article data-type="hall">
+          <a href="images/Flux48.png"
+            ><img width="1440" height="860" src="images/Flux48.png" loading="eager" alt="Flux48 / CAD"
+          /></a>
+          <div>
+            <small><span class="zh">磁軸</span><span class="en">Hall</span></small>
+            <h2>Flux48</h2>
+            <p>
+              <span class="zh">4 × 12 直列 · KB2040 · USB-C<br />兩顆拇指空白鍵</span
+              ><span class="en"
+                >4 × 12 grid · KB2040 · USB-C<br />Two thumb space keys and adjustable actuation</span
+              >
+            </p>
+            <nav>
+              <a href="./?model=Flux48"><span class="zh">改鍵</span><span class="en">Edit</span></a>
+              <a href="downloads/Flux48-kit.zip" download
+                ><span class="zh">套件</span><span class="en">Kit</span></a
+              >
+              <a href="downloads/Flux48-fit.pdf"
+                ><span class="zh">A4 圖</span><span class="en">A4</span></a
+              >
+              <a href="downloads/Flux48-firmware.zip" download
+                ><span class="zh">韌體</span><span class="en">Firmware</span></a
+              >
+            </nav>
+          </div>
+        </article>
+        <article data-type="hall">
+          <a href="images/Flux12.png"
+            ><img width="1440" height="860" src="images/Flux12.png" loading="eager" alt="Flux12 / CAD"
+          /></a>
+          <div>
+            <small><span class="zh">磁軸</span><span class="en">Hall</span></small>
+            <h2>Flux12</h2>
+            <p>
+              <span class="zh">3 × 4 小鍵盤 · KB2040 · USB-C<br />先試感測器和磁極</span
+              ><span class="en"
+                >3 × 4 pad · KB2040 · USB-C<br />Start here to check magnets and sensor response</span
+              >
+            </p>
+            <nav>
+              <a href="./?model=Flux12"><span class="zh">改鍵</span><span class="en">Edit</span></a>
+              <a href="downloads/Flux12-kit.zip" download
+                ><span class="zh">套件</span><span class="en">Kit</span></a
+              >
+              <a href="downloads/Flux12-fit.pdf"
+                ><span class="zh">A4 圖</span><span class="en">A4</span></a
+              >
+              <a href="downloads/Flux12-firmware.zip" download
+                ><span class="zh">韌體</span><span class="en">Firmware</span></a
+              >
+            </nav>
+          </div>
+        </article>
+        <article data-type="mx ansi">
+          <a href="images/Classic61.png"
+            ><img
+              width="1440"
+              height="860"
+              src="images/Classic61.png"
+              loading="lazy"
+              alt="Classic61 / CAD"
+          /></a>
+          <div>
+            <small><span class="zh">五腳 MX</span><span class="en">5-pin MX</span></small>
+            <h2>Classic61</h2>
+            <p>
+              <span class="zh">60% 錯列 · Pico · Micro-USB<br />Fn 1 加 H、J、K、L 可當方向鍵</span
+              ><span class="en"
+                >60% ANSI · Pico · Micro-USB<br />Fn 1 with H, J, K and L for arrows</span
+              >
+            </p>
+            <nav>
+              <a href="./?model=Classic61"><span class="zh">改鍵</span><span class="en">Edit</span></a>
+              <a href="downloads/Classic61-kit.zip" download
+                ><span class="zh">套件</span><span class="en">Kit</span></a
+              >
+              <a href="downloads/Classic61-fit.pdf"
+                ><span class="zh">A4 圖</span><span class="en">A4</span></a
+              >
+              <a href="downloads/Classic61-firmware.zip" download
+                ><span class="zh">韌體</span><span class="en">Firmware</span></a
+              >
+            </nav>
+          </div>
+        </article>
+        <article data-type="mx ansi">
+          <a href="images/Classic87.png"
+            ><img
+              width="1440"
+              height="860"
+              src="images/Classic87.png"
+              loading="lazy"
+              alt="Classic87 / CAD"
+          /></a>
+          <div>
+            <small><span class="zh">五腳 MX</span><span class="en">5-pin MX</span></small>
+            <h2>Classic87</h2>
+            <p>
+              <span class="zh">87 鍵 TKL · Pico · Micro-USB<br />保留功能列和獨立方向鍵</span
+              ><span class="en"
+                >Tenkeyless · Pico · Micro-USB<br />Dedicated arrows and function row</span
+              >
+            </p>
+            <nav>
+              <a href="./?model=Classic87"><span class="zh">改鍵</span><span class="en">Edit</span></a>
+              <a href="downloads/Classic87-kit.zip" download
+                ><span class="zh">套件</span><span class="en">Kit</span></a
+              >
+              <a href="downloads/Classic87-fit.pdf"
+                ><span class="zh">A4 圖</span><span class="en">A4</span></a
+              >
+              <a href="downloads/Classic87-firmware.zip" download
+                ><span class="zh">韌體</span><span class="en">Firmware</span></a
+              >
+            </nav>
+          </div>
+        </article>
+        <article data-type="mx ansi">
+          <a href="images/Classic104.png"
+            ><img
+              width="1440"
+              height="860"
+              src="images/Classic104.png"
+              loading="lazy"
+              alt="Classic104 / CAD"
+          /></a>
+          <div>
+            <small><span class="zh">五腳 MX</span><span class="en">5-pin MX</span></small>
+            <h2>Classic104</h2>
+            <p>
+              <span class="zh">104 鍵全尺寸 · Pico · Micro-USB<br />獨立數字區和直向 Enter</span
+              ><span class="en"
+                >Full size · Pico · Micro-USB<br />Separate number pad with a vertical Enter key</span
+              >
+            </p>
+            <nav>
+              <a href="./?model=Classic104"><span class="zh">改鍵</span><span class="en">Edit</span></a>
+              <a href="downloads/Classic104-kit.zip" download
+                ><span class="zh">套件</span><span class="en">Kit</span></a
+              >
+              <a href="downloads/Classic104-fit.pdf"
+                ><span class="zh">A4 圖</span><span class="en">A4</span></a
+              >
+              <a href="downloads/Classic104-firmware.zip" download
+                ><span class="zh">韌體</span><span class="en">Firmware</span></a
+              >
+            </nav>
+          </div>
+        </article>
+        <article data-type="mx">
+          <a href="images/Cedar12.png"
+            ><img width="1440" height="860" src="images/Cedar12.png" loading="lazy" alt="Cedar12 / CAD"
+          /></a>
+          <div>
+            <small><span class="zh">MX 直列</span><span class="en">Grid MX</span></small>
+            <h2>Cedar12</h2>
+            <p>
+              <span class="zh">3 × 4 小鍵盤 · KB2040 · USB-C<br />適合第一次焊接或設定快捷鍵</span
+              ><span class="en"
+                >3 × 4 pad · KB2040 · USB-C<br />Small soldering project for everyday shortcuts</span
+              >
+            </p>
+            <nav>
+              <a href="./?model=Cedar12"><span class="zh">改鍵</span><span class="en">Edit</span></a>
+              <a href="downloads/Cedar12-kit.zip" download
+                ><span class="zh">套件</span><span class="en">Kit</span></a
+              >
+              <a href="downloads/Cedar12-fit.pdf"
+                ><span class="zh">A4 圖</span><span class="en">A4</span></a
+              >
+              <a href="downloads/Cedar12-firmware.zip" download
+                ><span class="zh">韌體</span><span class="en">Firmware</span></a
+              >
+            </nav>
+          </div>
+        </article>
+        <article data-type="mx">
+          <a href="images/Cedar16.png"
+            ><img width="1440" height="860" src="images/Cedar16.png" loading="lazy" alt="Cedar16 / CAD"
+          /></a>
+          <div>
+            <small><span class="zh">MX 直列</span><span class="en">Grid MX</span></small>
+            <h2>Cedar16</h2>
+            <p>
+              <span class="zh">4 × 4 數字區 · KB2040 · USB-C<br />含數字、算式和數字鍵盤層</span
+              ><span class="en">4 × 4 pad · KB2040 · USB-C<br />Number, math and keypad layers</span>
+            </p>
+            <nav>
+              <a href="./?model=Cedar16"><span class="zh">改鍵</span><span class="en">Edit</span></a>
+              <a href="downloads/Cedar16-kit.zip" download
+                ><span class="zh">套件</span><span class="en">Kit</span></a
+              >
+              <a href="downloads/Cedar16-fit.pdf"
+                ><span class="zh">A4 圖</span><span class="en">A4</span></a
+              >
+              <a href="downloads/Cedar16-firmware.zip" download
+                ><span class="zh">韌體</span><span class="en">Firmware</span></a
+              >
+            </nav>
+          </div>
+        </article>
+        <article data-type="mx">
+          <a href="images/Cedar48.png"
+            ><img width="1440" height="860" src="images/Cedar48.png" loading="lazy" alt="Cedar48 / CAD"
+          /></a>
+          <div>
+            <small><span class="zh">MX 直列</span><span class="en">Grid MX</span></small>
+            <h2>Cedar48</h2>
+            <p>
+              <span class="zh">4 × 12 直列 · KB2040 · USB-C<br />精簡輸入，拇指切換層</span
+              ><span class="en"
+                >4 × 12 grid · KB2040 · USB-C<br />Compact layout with two thumb layers</span
+              >
+            </p>
+            <nav>
+              <a href="./?model=Cedar48"><span class="zh">改鍵</span><span class="en">Edit</span></a>
+              <a href="downloads/Cedar48-kit.zip" download
+                ><span class="zh">套件</span><span class="en">Kit</span></a
+              >
+              <a href="downloads/Cedar48-fit.pdf"
+                ><span class="zh">A4 圖</span><span class="en">A4</span></a
+              >
+              <a href="downloads/Cedar48-firmware.zip" download
+                ><span class="zh">韌體</span><span class="en">Firmware</span></a
+              >
+            </nav>
+          </div>
+        </article>
+        <article data-type="mx">
+          <a href="images/Cedar60.png"
+            ><img width="1440" height="860" src="images/Cedar60.png" loading="lazy" alt="Cedar60 / CAD"
+          /></a>
+          <div>
+            <small><span class="zh">MX 直列</span><span class="en">Grid MX</span></small>
+            <h2>Cedar60</h2>
+            <p>
+              <span class="zh">5 × 12 直列 · KB2040 · USB-C<br />獨立數字列</span
+              ><span class="en">5 × 12 grid · KB2040 · USB-C<br />Dedicated number row</span>
+            </p>
+            <nav>
+              <a href="./?model=Cedar60"><span class="zh">改鍵</span><span class="en">Edit</span></a>
+              <a href="downloads/Cedar60-kit.zip" download
+                ><span class="zh">套件</span><span class="en">Kit</span></a
+              >
+              <a href="downloads/Cedar60-fit.pdf"
+                ><span class="zh">A4 圖</span><span class="en">A4</span></a
+              >
+              <a href="downloads/Cedar60-firmware.zip" download
+                ><span class="zh">韌體</span><span class="en">Firmware</span></a
+              >
+            </nav>
+          </div>
+        </article>
+        <article data-type="mx">
+          <a href="images/Cedar72.png"
+            ><img width="1440" height="860" src="images/Cedar72.png" loading="lazy" alt="Cedar72 / CAD"
+          /></a>
+          <div>
+            <small><span class="zh">MX 直列</span><span class="en">Grid MX</span></small>
+            <h2>Cedar72</h2>
+            <p>
+              <span class="zh">6 × 12 直列 · KB2040 · USB-C<br />獨立功能列和數字列</span
+              ><span class="en">6 × 12 grid · KB2040 · USB-C<br />Function and number rows</span>
+            </p>
+            <nav>
+              <a href="./?model=Cedar72"><span class="zh">改鍵</span><span class="en">Edit</span></a>
+              <a href="downloads/Cedar72-kit.zip" download
+                ><span class="zh">套件</span><span class="en">Kit</span></a
+              >
+              <a href="downloads/Cedar72-fit.pdf"
+                ><span class="zh">A4 圖</span><span class="en">A4</span></a
+              >
+              <a href="downloads/Cedar72-firmware.zip" download
+                ><span class="zh">韌體</span><span class="en">Firmware</span></a
+              >
+            </nav>
+          </div>
+        </article>
+        <article data-type="swap">
+          <a href="images/Swap12.png"
+            ><img width="1440" height="860" src="images/Swap12.png" loading="lazy" alt="Swap12 / CAD"
+          /></a>
+          <div>
+            <small><span class="zh">熱插拔</span><span class="en">Hot-swap</span></small>
+            <h2>Swap12</h2>
+            <p>
+              <span class="zh">3 × 4 試軸板 · KB2040 · USB-C<br />背焊可抽換軸座</span
+              ><span class="en"
+                >3 × 4 pad · KB2040 · USB-C<br />Try switches with back-mounted sockets</span
+              >
+            </p>
+            <nav>
+              <a href="./?model=Swap12"><span class="zh">改鍵</span><span class="en">Edit</span></a>
+              <a href="downloads/Swap12-kit.zip" download
+                ><span class="zh">套件</span><span class="en">Kit</span></a
+              >
+              <a href="downloads/Swap12-fit.pdf"
+                ><span class="zh">A4 圖</span><span class="en">A4</span></a
+              >
+              <a href="downloads/Swap12-firmware.zip" download
+                ><span class="zh">韌體</span><span class="en">Firmware</span></a
+              >
+            </nav>
+          </div>
+        </article>
+        <article data-type="swap">
+          <a href="images/Swap48.png"
+            ><img width="1440" height="860" src="images/Swap48.png" loading="lazy" alt="Swap48 / CAD"
+          /></a>
+          <div>
+            <small><span class="zh">熱插拔</span><span class="en">Hot-swap</span></small>
+            <h2>Swap48</h2>
+            <p>
+              <span class="zh">4 × 12 直列 · KB2040 · USB-C<br />換軸時無須拆焊開關</span
+              ><span class="en"
+                >4 × 12 grid · KB2040 · USB-C<br />Replace switches without desoldering</span
+              >
+            </p>
+            <nav>
+              <a href="./?model=Swap48"><span class="zh">改鍵</span><span class="en">Edit</span></a>
+              <a href="downloads/Swap48-kit.zip" download
+                ><span class="zh">套件</span><span class="en">Kit</span></a
+              >
+              <a href="downloads/Swap48-fit.pdf"
+                ><span class="zh">A4 圖</span><span class="en">A4</span></a
+              >
+              <a href="downloads/Swap48-firmware.zip" download
+                ><span class="zh">韌體</span><span class="en">Firmware</span></a
+              >
+            </nav>
+          </div>
+        </article>
+        <article data-type="choc">
+          <a href="images/Breeze48.png"
+            ><img
+              width="1440"
+              height="860"
+              src="images/Breeze48.png"
+              loading="lazy"
+              alt="Breeze48 / CAD"
+          /></a>
+          <div>
+            <small><span class="zh">低高度</span><span class="en">Choc V1</span></small>
+            <h2>Breeze48</h2>
+            <p>
+              <span class="zh">4 × 12 矮軸 · KB2040 · USB-C<br />搭配 Choc V1 專用鍵帽</span
+              ><span class="en"
+                >4 × 12 grid · KB2040 · USB-C<br />Low-profile Choc V1 switches and keycaps</span
+              >
+            </p>
+            <nav>
+              <a href="./?model=Breeze48"><span class="zh">改鍵</span><span class="en">Edit</span></a>
+              <a href="downloads/Breeze48-kit.zip" download
+                ><span class="zh">套件</span><span class="en">Kit</span></a
+              >
+              <a href="downloads/Breeze48-fit.pdf"
+                ><span class="zh">A4 圖</span><span class="en">A4</span></a
+              >
+              <a href="downloads/Breeze48-firmware.zip" download
+                ><span class="zh">韌體</span><span class="en">Firmware</span></a
+              >
+            </nav>
+          </div>
+        </article>
+        <article data-type="split mx">
+          <a href="images/Duo48.png"
+            ><img width="1440" height="860" src="images/Duo48.png" loading="lazy" alt="Duo48 / CAD"
+          /></a>
+          <div>
+            <small><span class="zh">左右分體</span><span class="en">Split MX</span></small>
+            <h2>Duo48</h2>
+            <p>
+              <span class="zh">左右各 24 鍵 · KB2040 · USB-C<br />一片主控，左右以排線相連</span
+              ><span class="en"
+                >Two 24-key halves · KB2040 · USB-C<br />One controller with a passive ribbon
+                connection</span
+              >
+            </p>
+            <nav>
+              <a href="./?model=Duo48"><span class="zh">改鍵</span><span class="en">Edit</span></a>
+              <a href="downloads/Duo48-kit.zip" download
+                ><span class="zh">套件</span><span class="en">Kit</span></a
+              >
+              <a href="downloads/Duo48-fit.pdf"
+                ><span class="zh">A4 圖</span><span class="en">A4</span></a
+              >
+              <a href="downloads/Duo48-firmware.zip" download
+                ><span class="zh">韌體</span><span class="en">Firmware</span></a
+              >
+            </nav>
+          </div>
+        </article>
+        <article data-type="touch">
+          <a href="images/Touch12.png"
+            ><img width="1440" height="860" src="images/Touch12.png" loading="lazy" alt="Touch12 / CAD"
+          /></a>
+          <div>
+            <small><span class="zh">觸控</span><span class="en">Touch</span></small>
+            <h2>Touch12</h2>
+            <p>
+              <span class="zh">3 × 4 感應區 · KB2040 · USB-C<br />沒有軸體，使用電容電極</span
+              ><span class="en"
+                >3 × 4 pad · KB2040 · USB-C<br />Capacitive electrodes without mechanical switches</span
+              >
+            </p>
+            <nav>
+              <a href="./?model=Touch12"><span class="zh">改鍵</span><span class="en">Edit</span></a>
+              <a href="downloads/Touch12-kit.zip" download
+                ><span class="zh">套件</span><span class="en">Kit</span></a
+              >
+              <a href="downloads/Touch12-fit.pdf"
+                ><span class="zh">A4 圖</span><span class="en">A4</span></a
+              >
+              <a href="downloads/Touch12-firmware.zip" download
+                ><span class="zh">韌體</span><span class="en">Firmware</span></a
+              >
+            </nav>
+          </div>
+        </article>
+      </section>
+      <footer>
+        Cedar Keys · <a href="https://github.com/bally65/cedar-keyboards/blob/rev-b/LICENSE">MIT</a> ·
+        <a href="https://github.com/bally65/cedar-keyboards/blob/rev-b/VALIDATION.md"
+          ><span class="zh">檔案與測試紀錄</span><span class="en">Files and test results</span></a
+        >
+      </footer>
+    </main>
+    <script>
+      const lang = document.getElementById('language')
+      const filters = document.getElementById('filters')
+      const count = document.getElementById('total')
+      const keys = [...document.querySelectorAll('article')]
+      function showLanguage(en) {
+        document.documentElement.lang = en ? 'en' : 'zh-Hant'
+        lang.textContent = en ? '繁體中文' : 'English'
+      }
+      showLanguage(!navigator.language.toLowerCase().startsWith('zh'))
+      lang.onclick = () => showLanguage(document.documentElement.lang !== 'en')
+      for (const button of filters.querySelectorAll('button')) {
+        button.onclick = () => {
+          for (const other of filters.querySelectorAll('button'))
+            other.setAttribute('aria-pressed', other === button)
+          const family = button.dataset.filter
+          for (const card of keys)
+            card.hidden = family !== 'all' && !card.dataset.type.split(' ').includes(family)
+          count.textContent = keys.filter((k) => !k.hidden).length + ' / ' + keys.length
+        }
+      }
+      filters.hidden = lang.hidden = false
+    </script>
+  </body>
+</html>
