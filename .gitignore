@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+dist/
+.env*
+*.log
+*.kicad_prl
+*.kicad_pcb-bak
+*.kicad_sch-bak
+*-backups/
+.cadgen/
+tmp/
+hardware/electrical/.tscircuit/
+*.bak
+.ruff_cache/
+node_modules

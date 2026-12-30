@@ -1,0 +1,25 @@
+{
+  "id": "Duo48L",
+  "KiCad": "10.0.9",
+  "geometry": {
+    "matrix": "PASS",
+    "switches": 24,
+    "bridge_pins": 10
+  },
+  "board_mm": [
+    137,
+    100,
+    1.6
+  ],
+  "layers": 2,
+  "netlist_checked": 34,
+  "verified_drill_hits": {
+    "PTH": 112,
+    "NPTH": 77
+  },
+  "ERC": 0,
+  "DRC": 0,
+  "parity": 0,
+  "unconnected": 0,
+  "as_built": false
+}

@@ -1,0 +1,7459 @@
+{
+  "schema": "cedar48-board-v1",
+  "config": {
+    "id": "cedar48-revA",
+    "columns": 12,
+    "rows": 4,
+    "unit_mm": 19.05,
+    "width_mm": 264,
+    "height_mm": 100,
+    "corner_mm": 3,
+    "first_center": [
+      14.2,
+      25.0
+    ],
+    "controller_center_x": 251.0,
+    "header_start_y": 1.9,
+    "row_pins": [
+      "SCK",
+      "MISO",
+      "MOSI",
+      "D10"
+    ],
+    "column_pins": [
+      "D0",
+      "D1",
+      "A3",
+      "A2",
+      "D2",
+      "D3",
+      "D4",
+      "D5",
+      "D6",
+      "D7",
+      "D8",
+      "D9"
+    ],
+    "mounts": [
+      [
+        5,
+        4.5
+      ],
+      [
+        119,
+        4.5
+      ],
+      [
+        233.5,
+        4.5
+      ],
+      [
+        5,
+        95.5
+      ],
+      [
+        119,
+        95.5
+      ],
+      [
+        233.5,
+        95.5
+      ],
+      [
+        258,
+        95.5
+      ]
+    ],
+    "hole_mm": 3.4,
+    "pcb_mm": 1.6,
+    "plate_mm": 1.5,
+    "plate_gap_mm": 3.5,
+    "mx_cutout_mm": 14.0,
+    "plate_notch": [
+      239,
+      39
+    ],
+    "floor_mm": 3.0,
+    "below_mm": 6.0,
+    "wall_mm": 2.5,
+    "clearance_mm": 0.5,
+    "family": "MX",
+    "analog": false
+  },
+  "parts": [
+    {
+      "ref": "U1",
+      "value": "KB2040",
+      "kind": "Module",
+      "center": [
+        251.0,
+        17.14
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 243.38,
+          "y": 1.9,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.0,
+          "label": "D+",
+          "shape": "rect"
+        },
+        {
+          "pin": "2",
+          "x": 243.38,
+          "y": 4.44,
+          "net": "C0",
+          "od": 1.7,
+          "drill": 1.0,
+          "label": "D0",
+          "shape": "circle"
+        },
+        {
+          "pin": "3",
+          "x": 243.38,
+          "y": 6.98,
+          "net": "C1",
+          "od": 1.7,
+          "drill": 1.0,
+          "label": "D1",
+          "shape": "circle"
+        },
+        {
+          "pin": "4",
+          "x": 243.38,
+          "y": 9.52,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.0,
+          "label": "GND1",
+          "shape": "circle"
+        },
+        {
+          "pin": "5",
+          "x": 243.38,
+          "y": 12.06,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.0,
+          "label": "GND2",
+          "shape": "circle"
+        },
+        {
+          "pin": "6",
+          "x": 243.38,
+          "y": 14.6,
+          "net": "C4",
+          "od": 1.7,
+          "drill": 1.0,
+          "label": "D2",
+          "shape": "circle"
+        },
+        {
+          "pin": "7",
+          "x": 243.38,
+          "y": 17.14,
+          "net": "C5",
+          "od": 1.7,
+          "drill": 1.0,
+          "label": "D3",
+          "shape": "circle"
+        },
+        {
+          "pin": "8",
+          "x": 243.38,
+          "y": 19.68,
+          "net": "C6",
+          "od": 1.7,
+          "drill": 1.0,
+          "label": "D4",
+          "shape": "circle"
+        },
+        {
+          "pin": "9",
+          "x": 243.38,
+          "y": 22.22,
+          "net": "C7",
+          "od": 1.7,
+          "drill": 1.0,
+          "label": "D5",
+          "shape": "circle"
+        },
+        {
+          "pin": "10",
+          "x": 243.38,
+          "y": 24.76,
+          "net": "C8",
+          "od": 1.7,
+          "drill": 1.0,
+          "label": "D6",
+          "shape": "circle"
+        },
+        {
+          "pin": "11",
+          "x": 243.38,
+          "y": 27.3,
+          "net": "C9",
+          "od": 1.7,
+          "drill": 1.0,
+          "label": "D7",
+          "shape": "circle"
+        },
+        {
+          "pin": "12",
+          "x": 243.38,
+          "y": 29.84,
+          "net": "C10",
+          "od": 1.7,
+          "drill": 1.0,
+          "label": "D8",
+          "shape": "circle"
+        },
+        {
+          "pin": "13",
+          "x": 243.38,
+          "y": 32.38,
+          "net": "C11",
+          "od": 1.7,
+          "drill": 1.0,
+          "label": "D9",
+          "shape": "circle"
+        },
+        {
+          "pin": "14",
+          "x": 258.62,
+          "y": 1.9,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.0,
+          "label": "D-",
+          "shape": "circle"
+        },
+        {
+          "pin": "15",
+          "x": 258.62,
+          "y": 4.44,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.0,
+          "label": "RAW",
+          "shape": "circle"
+        },
+        {
+          "pin": "16",
+          "x": 258.62,
+          "y": 6.98,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.0,
+          "label": "GND3",
+          "shape": "circle"
+        },
+        {
+          "pin": "17",
+          "x": 258.62,
+          "y": 9.52,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.0,
+          "label": "RESET",
+          "shape": "circle"
+        },
+        {
+          "pin": "18",
+          "x": 258.62,
+          "y": 12.06,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.0,
+          "label": "3V3",
+          "shape": "circle"
+        },
+        {
+          "pin": "19",
+          "x": 258.62,
+          "y": 14.6,
+          "net": "C2",
+          "od": 1.7,
+          "drill": 1.0,
+          "label": "A3",
+          "shape": "circle"
+        },
+        {
+          "pin": "20",
+          "x": 258.62,
+          "y": 17.14,
+          "net": "C3",
+          "od": 1.7,
+          "drill": 1.0,
+          "label": "A2",
+          "shape": "circle"
+        },
+        {
+          "pin": "21",
+          "x": 258.62,
+          "y": 19.68,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.0,
+          "label": "A1",
+          "shape": "circle"
+        },
+        {
+          "pin": "22",
+          "x": 258.62,
+          "y": 22.22,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.0,
+          "label": "A0",
+          "shape": "circle"
+        },
+        {
+          "pin": "23",
+          "x": 258.62,
+          "y": 24.76,
+          "net": "R0",
+          "od": 1.7,
+          "drill": 1.0,
+          "label": "SCK",
+          "shape": "circle"
+        },
+        {
+          "pin": "24",
+          "x": 258.62,
+          "y": 27.3,
+          "net": "R1",
+          "od": 1.7,
+          "drill": 1.0,
+          "label": "MISO",
+          "shape": "circle"
+        },
+        {
+          "pin": "25",
+          "x": 258.62,
+          "y": 29.84,
+          "net": "R2",
+          "od": 1.7,
+          "drill": 1.0,
+          "label": "MOSI",
+          "shape": "circle"
+        },
+        {
+          "pin": "26",
+          "x": 258.62,
+          "y": 32.38,
+          "net": "R3",
+          "od": 1.7,
+          "drill": 1.0,
+          "label": "D10",
+          "shape": "circle"
+        }
+      ]
+    },
+    {
+      "ref": "SW1",
+      "kind": "MX",
+      "value": "MX",
+      "center": [
+        14.2,
+        25.0
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 16.74,
+          "y": 19.92,
+          "net": "C0",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "COL",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 10.39,
+          "y": 22.46,
+          "net": "K01",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "SW",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 14.2,
+          "y": 25.0,
+          "net": "",
+          "od": 4,
+          "drill": 4,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 9.12,
+          "y": 25.0,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 19.28,
+          "y": 25.0,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        }
+      ]
+    },
+    {
+      "ref": "D1",
+      "kind": "D35",
+      "value": "1N4148",
+      "center": [
+        14.2,
+        31.35
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 10.39,
+          "y": 31.35,
+          "net": "K01",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "A",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 18.01,
+          "y": 31.35,
+          "net": "R0",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "K",
+          "shape": "rect"
+        }
+      ]
+    },
+    {
+      "ref": "SW2",
+      "kind": "MX",
+      "value": "MX",
+      "center": [
+        33.25,
+        25.0
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 35.79,
+          "y": 19.92,
+          "net": "C1",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "COL",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 29.44,
+          "y": 22.46,
+          "net": "K02",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "SW",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 33.25,
+          "y": 25.0,
+          "net": "",
+          "od": 4,
+          "drill": 4,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 28.17,
+          "y": 25.0,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 38.33,
+          "y": 25.0,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        }
+      ]
+    },
+    {
+      "ref": "D2",
+      "kind": "D35",
+      "value": "1N4148",
+      "center": [
+        33.25,
+        31.35
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 29.44,
+          "y": 31.35,
+          "net": "K02",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "A",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 37.06,
+          "y": 31.35,
+          "net": "R0",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "K",
+          "shape": "rect"
+        }
+      ]
+    },
+    {
+      "ref": "SW3",
+      "kind": "MX",
+      "value": "MX",
+      "center": [
+        52.3,
+        25.0
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 54.84,
+          "y": 19.92,
+          "net": "C2",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "COL",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 48.49,
+          "y": 22.46,
+          "net": "K03",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "SW",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 52.3,
+          "y": 25.0,
+          "net": "",
+          "od": 4,
+          "drill": 4,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 47.22,
+          "y": 25.0,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 57.38,
+          "y": 25.0,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        }
+      ]
+    },
+    {
+      "ref": "D3",
+      "kind": "D35",
+      "value": "1N4148",
+      "center": [
+        52.3,
+        31.35
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 48.49,
+          "y": 31.35,
+          "net": "K03",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "A",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 56.11,
+          "y": 31.35,
+          "net": "R0",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "K",
+          "shape": "rect"
+        }
+      ]
+    },
+    {
+      "ref": "SW4",
+      "kind": "MX",
+      "value": "MX",
+      "center": [
+        71.35,
+        25.0
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 73.89,
+          "y": 19.92,
+          "net": "C3",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "COL",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 67.54,
+          "y": 22.46,
+          "net": "K04",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "SW",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 71.35,
+          "y": 25.0,
+          "net": "",
+          "od": 4,
+          "drill": 4,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 66.27,
+          "y": 25.0,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 76.43,
+          "y": 25.0,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        }
+      ]
+    },
+    {
+      "ref": "D4",
+      "kind": "D35",
+      "value": "1N4148",
+      "center": [
+        71.35,
+        31.35
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 67.54,
+          "y": 31.35,
+          "net": "K04",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "A",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 75.16,
+          "y": 31.35,
+          "net": "R0",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "K",
+          "shape": "rect"
+        }
+      ]
+    },
+    {
+      "ref": "SW5",
+      "kind": "MX",
+      "value": "MX",
+      "center": [
+        90.4,
+        25.0
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 92.94,
+          "y": 19.92,
+          "net": "C4",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "COL",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 86.59,
+          "y": 22.46,
+          "net": "K05",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "SW",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 90.4,
+          "y": 25.0,
+          "net": "",
+          "od": 4,
+          "drill": 4,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 85.32,
+          "y": 25.0,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 95.48,
+          "y": 25.0,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        }
+      ]
+    },
+    {
+      "ref": "D5",
+      "kind": "D35",
+      "value": "1N4148",
+      "center": [
+        90.4,
+        31.35
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 86.59,
+          "y": 31.35,
+          "net": "K05",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "A",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 94.21,
+          "y": 31.35,
+          "net": "R0",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "K",
+          "shape": "rect"
+        }
+      ]
+    },
+    {
+      "ref": "SW6",
+      "kind": "MX",
+      "value": "MX",
+      "center": [
+        109.45,
+        25.0
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 111.99,
+          "y": 19.92,
+          "net": "C5",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "COL",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 105.64,
+          "y": 22.46,
+          "net": "K06",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "SW",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 109.45,
+          "y": 25.0,
+          "net": "",
+          "od": 4,
+          "drill": 4,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 104.37,
+          "y": 25.0,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 114.53,
+          "y": 25.0,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        }
+      ]
+    },
+    {
+      "ref": "D6",
+      "kind": "D35",
+      "value": "1N4148",
+      "center": [
+        109.45,
+        31.35
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 105.64,
+          "y": 31.35,
+          "net": "K06",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "A",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 113.26,
+          "y": 31.35,
+          "net": "R0",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "K",
+          "shape": "rect"
+        }
+      ]
+    },
+    {
+      "ref": "SW7",
+      "kind": "MX",
+      "value": "MX",
+      "center": [
+        128.5,
+        25.0
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 131.04,
+          "y": 19.92,
+          "net": "C6",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "COL",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 124.69,
+          "y": 22.46,
+          "net": "K07",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "SW",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 128.5,
+          "y": 25.0,
+          "net": "",
+          "od": 4,
+          "drill": 4,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 123.42,
+          "y": 25.0,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 133.58,
+          "y": 25.0,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        }
+      ]
+    },
+    {
+      "ref": "D7",
+      "kind": "D35",
+      "value": "1N4148",
+      "center": [
+        128.5,
+        31.35
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 124.69,
+          "y": 31.35,
+          "net": "K07",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "A",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 132.31,
+          "y": 31.35,
+          "net": "R0",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "K",
+          "shape": "rect"
+        }
+      ]
+    },
+    {
+      "ref": "SW8",
+      "kind": "MX",
+      "value": "MX",
+      "center": [
+        147.55,
+        25.0
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 150.09,
+          "y": 19.92,
+          "net": "C7",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "COL",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 143.74,
+          "y": 22.46,
+          "net": "K08",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "SW",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 147.55,
+          "y": 25.0,
+          "net": "",
+          "od": 4,
+          "drill": 4,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 142.47,
+          "y": 25.0,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 152.63,
+          "y": 25.0,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        }
+      ]
+    },
+    {
+      "ref": "D8",
+      "kind": "D35",
+      "value": "1N4148",
+      "center": [
+        147.55,
+        31.35
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 143.74,
+          "y": 31.35,
+          "net": "K08",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "A",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 151.36,
+          "y": 31.35,
+          "net": "R0",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "K",
+          "shape": "rect"
+        }
+      ]
+    },
+    {
+      "ref": "SW9",
+      "kind": "MX",
+      "value": "MX",
+      "center": [
+        166.6,
+        25.0
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 169.14,
+          "y": 19.92,
+          "net": "C8",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "COL",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 162.79,
+          "y": 22.46,
+          "net": "K09",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "SW",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 166.6,
+          "y": 25.0,
+          "net": "",
+          "od": 4,
+          "drill": 4,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 161.52,
+          "y": 25.0,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 171.68,
+          "y": 25.0,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        }
+      ]
+    },
+    {
+      "ref": "D9",
+      "kind": "D35",
+      "value": "1N4148",
+      "center": [
+        166.6,
+        31.35
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 162.79,
+          "y": 31.35,
+          "net": "K09",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "A",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 170.41,
+          "y": 31.35,
+          "net": "R0",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "K",
+          "shape": "rect"
+        }
+      ]
+    },
+    {
+      "ref": "SW10",
+      "kind": "MX",
+      "value": "MX",
+      "center": [
+        185.65,
+        25.0
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 188.19,
+          "y": 19.92,
+          "net": "C9",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "COL",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 181.84,
+          "y": 22.46,
+          "net": "K10",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "SW",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 185.65,
+          "y": 25.0,
+          "net": "",
+          "od": 4,
+          "drill": 4,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 180.57,
+          "y": 25.0,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 190.73,
+          "y": 25.0,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        }
+      ]
+    },
+    {
+      "ref": "D10",
+      "kind": "D35",
+      "value": "1N4148",
+      "center": [
+        185.65,
+        31.35
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 181.84,
+          "y": 31.35,
+          "net": "K10",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "A",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 189.46,
+          "y": 31.35,
+          "net": "R0",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "K",
+          "shape": "rect"
+        }
+      ]
+    },
+    {
+      "ref": "SW11",
+      "kind": "MX",
+      "value": "MX",
+      "center": [
+        204.7,
+        25.0
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 207.24,
+          "y": 19.92,
+          "net": "C10",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "COL",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 200.89,
+          "y": 22.46,
+          "net": "K11",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "SW",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 204.7,
+          "y": 25.0,
+          "net": "",
+          "od": 4,
+          "drill": 4,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 199.62,
+          "y": 25.0,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 209.78,
+          "y": 25.0,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        }
+      ]
+    },
+    {
+      "ref": "D11",
+      "kind": "D35",
+      "value": "1N4148",
+      "center": [
+        204.7,
+        31.35
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 200.89,
+          "y": 31.35,
+          "net": "K11",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "A",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 208.51,
+          "y": 31.35,
+          "net": "R0",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "K",
+          "shape": "rect"
+        }
+      ]
+    },
+    {
+      "ref": "SW12",
+      "kind": "MX",
+      "value": "MX",
+      "center": [
+        223.75,
+        25.0
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 226.29,
+          "y": 19.92,
+          "net": "C11",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "COL",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 219.94,
+          "y": 22.46,
+          "net": "K12",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "SW",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 223.75,
+          "y": 25.0,
+          "net": "",
+          "od": 4,
+          "drill": 4,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 218.67,
+          "y": 25.0,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 228.83,
+          "y": 25.0,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        }
+      ]
+    },
+    {
+      "ref": "D12",
+      "kind": "D35",
+      "value": "1N4148",
+      "center": [
+        223.75,
+        31.35
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 219.94,
+          "y": 31.35,
+          "net": "K12",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "A",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 227.56,
+          "y": 31.35,
+          "net": "R0",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "K",
+          "shape": "rect"
+        }
+      ]
+    },
+    {
+      "ref": "SW13",
+      "kind": "MX",
+      "value": "MX",
+      "center": [
+        14.2,
+        44.05
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 16.74,
+          "y": 38.97,
+          "net": "C0",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "COL",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 10.39,
+          "y": 41.51,
+          "net": "K13",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "SW",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 14.2,
+          "y": 44.05,
+          "net": "",
+          "od": 4,
+          "drill": 4,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 9.12,
+          "y": 44.05,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 19.28,
+          "y": 44.05,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        }
+      ]
+    },
+    {
+      "ref": "D13",
+      "kind": "D35",
+      "value": "1N4148",
+      "center": [
+        14.2,
+        50.4
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 10.39,
+          "y": 50.4,
+          "net": "K13",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "A",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 18.01,
+          "y": 50.4,
+          "net": "R1",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "K",
+          "shape": "rect"
+        }
+      ]
+    },
+    {
+      "ref": "SW14",
+      "kind": "MX",
+      "value": "MX",
+      "center": [
+        33.25,
+        44.05
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 35.79,
+          "y": 38.97,
+          "net": "C1",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "COL",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 29.44,
+          "y": 41.51,
+          "net": "K14",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "SW",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 33.25,
+          "y": 44.05,
+          "net": "",
+          "od": 4,
+          "drill": 4,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 28.17,
+          "y": 44.05,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 38.33,
+          "y": 44.05,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        }
+      ]
+    },
+    {
+      "ref": "D14",
+      "kind": "D35",
+      "value": "1N4148",
+      "center": [
+        33.25,
+        50.4
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 29.44,
+          "y": 50.4,
+          "net": "K14",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "A",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 37.06,
+          "y": 50.4,
+          "net": "R1",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "K",
+          "shape": "rect"
+        }
+      ]
+    },
+    {
+      "ref": "SW15",
+      "kind": "MX",
+      "value": "MX",
+      "center": [
+        52.3,
+        44.05
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 54.84,
+          "y": 38.97,
+          "net": "C2",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "COL",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 48.49,
+          "y": 41.51,
+          "net": "K15",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "SW",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 52.3,
+          "y": 44.05,
+          "net": "",
+          "od": 4,
+          "drill": 4,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 47.22,
+          "y": 44.05,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 57.38,
+          "y": 44.05,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        }
+      ]
+    },
+    {
+      "ref": "D15",
+      "kind": "D35",
+      "value": "1N4148",
+      "center": [
+        52.3,
+        50.4
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 48.49,
+          "y": 50.4,
+          "net": "K15",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "A",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 56.11,
+          "y": 50.4,
+          "net": "R1",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "K",
+          "shape": "rect"
+        }
+      ]
+    },
+    {
+      "ref": "SW16",
+      "kind": "MX",
+      "value": "MX",
+      "center": [
+        71.35,
+        44.05
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 73.89,
+          "y": 38.97,
+          "net": "C3",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "COL",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 67.54,
+          "y": 41.51,
+          "net": "K16",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "SW",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 71.35,
+          "y": 44.05,
+          "net": "",
+          "od": 4,
+          "drill": 4,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 66.27,
+          "y": 44.05,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 76.43,
+          "y": 44.05,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        }
+      ]
+    },
+    {
+      "ref": "D16",
+      "kind": "D35",
+      "value": "1N4148",
+      "center": [
+        71.35,
+        50.4
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 67.54,
+          "y": 50.4,
+          "net": "K16",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "A",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 75.16,
+          "y": 50.4,
+          "net": "R1",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "K",
+          "shape": "rect"
+        }
+      ]
+    },
+    {
+      "ref": "SW17",
+      "kind": "MX",
+      "value": "MX",
+      "center": [
+        90.4,
+        44.05
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 92.94,
+          "y": 38.97,
+          "net": "C4",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "COL",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 86.59,
+          "y": 41.51,
+          "net": "K17",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "SW",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 90.4,
+          "y": 44.05,
+          "net": "",
+          "od": 4,
+          "drill": 4,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 85.32,
+          "y": 44.05,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 95.48,
+          "y": 44.05,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        }
+      ]
+    },
+    {
+      "ref": "D17",
+      "kind": "D35",
+      "value": "1N4148",
+      "center": [
+        90.4,
+        50.4
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 86.59,
+          "y": 50.4,
+          "net": "K17",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "A",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 94.21,
+          "y": 50.4,
+          "net": "R1",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "K",
+          "shape": "rect"
+        }
+      ]
+    },
+    {
+      "ref": "SW18",
+      "kind": "MX",
+      "value": "MX",
+      "center": [
+        109.45,
+        44.05
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 111.99,
+          "y": 38.97,
+          "net": "C5",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "COL",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 105.64,
+          "y": 41.51,
+          "net": "K18",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "SW",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 109.45,
+          "y": 44.05,
+          "net": "",
+          "od": 4,
+          "drill": 4,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 104.37,
+          "y": 44.05,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 114.53,
+          "y": 44.05,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        }
+      ]
+    },
+    {
+      "ref": "D18",
+      "kind": "D35",
+      "value": "1N4148",
+      "center": [
+        109.45,
+        50.4
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 105.64,
+          "y": 50.4,
+          "net": "K18",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "A",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 113.26,
+          "y": 50.4,
+          "net": "R1",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "K",
+          "shape": "rect"
+        }
+      ]
+    },
+    {
+      "ref": "SW19",
+      "kind": "MX",
+      "value": "MX",
+      "center": [
+        128.5,
+        44.05
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 131.04,
+          "y": 38.97,
+          "net": "C6",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "COL",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 124.69,
+          "y": 41.51,
+          "net": "K19",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "SW",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 128.5,
+          "y": 44.05,
+          "net": "",
+          "od": 4,
+          "drill": 4,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 123.42,
+          "y": 44.05,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 133.58,
+          "y": 44.05,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        }
+      ]
+    },
+    {
+      "ref": "D19",
+      "kind": "D35",
+      "value": "1N4148",
+      "center": [
+        128.5,
+        50.4
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 124.69,
+          "y": 50.4,
+          "net": "K19",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "A",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 132.31,
+          "y": 50.4,
+          "net": "R1",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "K",
+          "shape": "rect"
+        }
+      ]
+    },
+    {
+      "ref": "SW20",
+      "kind": "MX",
+      "value": "MX",
+      "center": [
+        147.55,
+        44.05
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 150.09,
+          "y": 38.97,
+          "net": "C7",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "COL",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 143.74,
+          "y": 41.51,
+          "net": "K20",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "SW",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 147.55,
+          "y": 44.05,
+          "net": "",
+          "od": 4,
+          "drill": 4,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 142.47,
+          "y": 44.05,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 152.63,
+          "y": 44.05,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        }
+      ]
+    },
+    {
+      "ref": "D20",
+      "kind": "D35",
+      "value": "1N4148",
+      "center": [
+        147.55,
+        50.4
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 143.74,
+          "y": 50.4,
+          "net": "K20",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "A",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 151.36,
+          "y": 50.4,
+          "net": "R1",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "K",
+          "shape": "rect"
+        }
+      ]
+    },
+    {
+      "ref": "SW21",
+      "kind": "MX",
+      "value": "MX",
+      "center": [
+        166.6,
+        44.05
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 169.14,
+          "y": 38.97,
+          "net": "C8",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "COL",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 162.79,
+          "y": 41.51,
+          "net": "K21",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "SW",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 166.6,
+          "y": 44.05,
+          "net": "",
+          "od": 4,
+          "drill": 4,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 161.52,
+          "y": 44.05,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 171.68,
+          "y": 44.05,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        }
+      ]
+    },
+    {
+      "ref": "D21",
+      "kind": "D35",
+      "value": "1N4148",
+      "center": [
+        166.6,
+        50.4
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 162.79,
+          "y": 50.4,
+          "net": "K21",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "A",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 170.41,
+          "y": 50.4,
+          "net": "R1",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "K",
+          "shape": "rect"
+        }
+      ]
+    },
+    {
+      "ref": "SW22",
+      "kind": "MX",
+      "value": "MX",
+      "center": [
+        185.65,
+        44.05
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 188.19,
+          "y": 38.97,
+          "net": "C9",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "COL",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 181.84,
+          "y": 41.51,
+          "net": "K22",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "SW",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 185.65,
+          "y": 44.05,
+          "net": "",
+          "od": 4,
+          "drill": 4,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 180.57,
+          "y": 44.05,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 190.73,
+          "y": 44.05,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        }
+      ]
+    },
+    {
+      "ref": "D22",
+      "kind": "D35",
+      "value": "1N4148",
+      "center": [
+        185.65,
+        50.4
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 181.84,
+          "y": 50.4,
+          "net": "K22",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "A",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 189.46,
+          "y": 50.4,
+          "net": "R1",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "K",
+          "shape": "rect"
+        }
+      ]
+    },
+    {
+      "ref": "SW23",
+      "kind": "MX",
+      "value": "MX",
+      "center": [
+        204.7,
+        44.05
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 207.24,
+          "y": 38.97,
+          "net": "C10",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "COL",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 200.89,
+          "y": 41.51,
+          "net": "K23",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "SW",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 204.7,
+          "y": 44.05,
+          "net": "",
+          "od": 4,
+          "drill": 4,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 199.62,
+          "y": 44.05,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 209.78,
+          "y": 44.05,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        }
+      ]
+    },
+    {
+      "ref": "D23",
+      "kind": "D35",
+      "value": "1N4148",
+      "center": [
+        204.7,
+        50.4
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 200.89,
+          "y": 50.4,
+          "net": "K23",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "A",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 208.51,
+          "y": 50.4,
+          "net": "R1",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "K",
+          "shape": "rect"
+        }
+      ]
+    },
+    {
+      "ref": "SW24",
+      "kind": "MX",
+      "value": "MX",
+      "center": [
+        223.75,
+        44.05
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 226.29,
+          "y": 38.97,
+          "net": "C11",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "COL",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 219.94,
+          "y": 41.51,
+          "net": "K24",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "SW",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 223.75,
+          "y": 44.05,
+          "net": "",
+          "od": 4,
+          "drill": 4,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 218.67,
+          "y": 44.05,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 228.83,
+          "y": 44.05,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        }
+      ]
+    },
+    {
+      "ref": "D24",
+      "kind": "D35",
+      "value": "1N4148",
+      "center": [
+        223.75,
+        50.4
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 219.94,
+          "y": 50.4,
+          "net": "K24",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "A",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 227.56,
+          "y": 50.4,
+          "net": "R1",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "K",
+          "shape": "rect"
+        }
+      ]
+    },
+    {
+      "ref": "SW25",
+      "kind": "MX",
+      "value": "MX",
+      "center": [
+        14.2,
+        63.1
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 16.74,
+          "y": 58.02,
+          "net": "C0",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "COL",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 10.39,
+          "y": 60.56,
+          "net": "K25",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "SW",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 14.2,
+          "y": 63.1,
+          "net": "",
+          "od": 4,
+          "drill": 4,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 9.12,
+          "y": 63.1,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 19.28,
+          "y": 63.1,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        }
+      ]
+    },
+    {
+      "ref": "D25",
+      "kind": "D35",
+      "value": "1N4148",
+      "center": [
+        14.2,
+        69.45
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 10.39,
+          "y": 69.45,
+          "net": "K25",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "A",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 18.01,
+          "y": 69.45,
+          "net": "R2",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "K",
+          "shape": "rect"
+        }
+      ]
+    },
+    {
+      "ref": "SW26",
+      "kind": "MX",
+      "value": "MX",
+      "center": [
+        33.25,
+        63.1
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 35.79,
+          "y": 58.02,
+          "net": "C1",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "COL",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 29.44,
+          "y": 60.56,
+          "net": "K26",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "SW",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 33.25,
+          "y": 63.1,
+          "net": "",
+          "od": 4,
+          "drill": 4,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 28.17,
+          "y": 63.1,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 38.33,
+          "y": 63.1,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        }
+      ]
+    },
+    {
+      "ref": "D26",
+      "kind": "D35",
+      "value": "1N4148",
+      "center": [
+        33.25,
+        69.45
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 29.44,
+          "y": 69.45,
+          "net": "K26",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "A",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 37.06,
+          "y": 69.45,
+          "net": "R2",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "K",
+          "shape": "rect"
+        }
+      ]
+    },
+    {
+      "ref": "SW27",
+      "kind": "MX",
+      "value": "MX",
+      "center": [
+        52.3,
+        63.1
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 54.84,
+          "y": 58.02,
+          "net": "C2",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "COL",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 48.49,
+          "y": 60.56,
+          "net": "K27",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "SW",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 52.3,
+          "y": 63.1,
+          "net": "",
+          "od": 4,
+          "drill": 4,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 47.22,
+          "y": 63.1,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 57.38,
+          "y": 63.1,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        }
+      ]
+    },
+    {
+      "ref": "D27",
+      "kind": "D35",
+      "value": "1N4148",
+      "center": [
+        52.3,
+        69.45
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 48.49,
+          "y": 69.45,
+          "net": "K27",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "A",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 56.11,
+          "y": 69.45,
+          "net": "R2",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "K",
+          "shape": "rect"
+        }
+      ]
+    },
+    {
+      "ref": "SW28",
+      "kind": "MX",
+      "value": "MX",
+      "center": [
+        71.35,
+        63.1
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 73.89,
+          "y": 58.02,
+          "net": "C3",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "COL",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 67.54,
+          "y": 60.56,
+          "net": "K28",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "SW",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 71.35,
+          "y": 63.1,
+          "net": "",
+          "od": 4,
+          "drill": 4,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 66.27,
+          "y": 63.1,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 76.43,
+          "y": 63.1,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        }
+      ]
+    },
+    {
+      "ref": "D28",
+      "kind": "D35",
+      "value": "1N4148",
+      "center": [
+        71.35,
+        69.45
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 67.54,
+          "y": 69.45,
+          "net": "K28",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "A",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 75.16,
+          "y": 69.45,
+          "net": "R2",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "K",
+          "shape": "rect"
+        }
+      ]
+    },
+    {
+      "ref": "SW29",
+      "kind": "MX",
+      "value": "MX",
+      "center": [
+        90.4,
+        63.1
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 92.94,
+          "y": 58.02,
+          "net": "C4",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "COL",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 86.59,
+          "y": 60.56,
+          "net": "K29",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "SW",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 90.4,
+          "y": 63.1,
+          "net": "",
+          "od": 4,
+          "drill": 4,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 85.32,
+          "y": 63.1,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 95.48,
+          "y": 63.1,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        }
+      ]
+    },
+    {
+      "ref": "D29",
+      "kind": "D35",
+      "value": "1N4148",
+      "center": [
+        90.4,
+        69.45
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 86.59,
+          "y": 69.45,
+          "net": "K29",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "A",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 94.21,
+          "y": 69.45,
+          "net": "R2",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "K",
+          "shape": "rect"
+        }
+      ]
+    },
+    {
+      "ref": "SW30",
+      "kind": "MX",
+      "value": "MX",
+      "center": [
+        109.45,
+        63.1
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 111.99,
+          "y": 58.02,
+          "net": "C5",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "COL",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 105.64,
+          "y": 60.56,
+          "net": "K30",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "SW",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 109.45,
+          "y": 63.1,
+          "net": "",
+          "od": 4,
+          "drill": 4,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 104.37,
+          "y": 63.1,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 114.53,
+          "y": 63.1,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        }
+      ]
+    },
+    {
+      "ref": "D30",
+      "kind": "D35",
+      "value": "1N4148",
+      "center": [
+        109.45,
+        69.45
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 105.64,
+          "y": 69.45,
+          "net": "K30",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "A",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 113.26,
+          "y": 69.45,
+          "net": "R2",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "K",
+          "shape": "rect"
+        }
+      ]
+    },
+    {
+      "ref": "SW31",
+      "kind": "MX",
+      "value": "MX",
+      "center": [
+        128.5,
+        63.1
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 131.04,
+          "y": 58.02,
+          "net": "C6",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "COL",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 124.69,
+          "y": 60.56,
+          "net": "K31",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "SW",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 128.5,
+          "y": 63.1,
+          "net": "",
+          "od": 4,
+          "drill": 4,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 123.42,
+          "y": 63.1,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 133.58,
+          "y": 63.1,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        }
+      ]
+    },
+    {
+      "ref": "D31",
+      "kind": "D35",
+      "value": "1N4148",
+      "center": [
+        128.5,
+        69.45
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 124.69,
+          "y": 69.45,
+          "net": "K31",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "A",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 132.31,
+          "y": 69.45,
+          "net": "R2",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "K",
+          "shape": "rect"
+        }
+      ]
+    },
+    {
+      "ref": "SW32",
+      "kind": "MX",
+      "value": "MX",
+      "center": [
+        147.55,
+        63.1
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 150.09,
+          "y": 58.02,
+          "net": "C7",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "COL",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 143.74,
+          "y": 60.56,
+          "net": "K32",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "SW",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 147.55,
+          "y": 63.1,
+          "net": "",
+          "od": 4,
+          "drill": 4,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 142.47,
+          "y": 63.1,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 152.63,
+          "y": 63.1,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        }
+      ]
+    },
+    {
+      "ref": "D32",
+      "kind": "D35",
+      "value": "1N4148",
+      "center": [
+        147.55,
+        69.45
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 143.74,
+          "y": 69.45,
+          "net": "K32",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "A",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 151.36,
+          "y": 69.45,
+          "net": "R2",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "K",
+          "shape": "rect"
+        }
+      ]
+    },
+    {
+      "ref": "SW33",
+      "kind": "MX",
+      "value": "MX",
+      "center": [
+        166.6,
+        63.1
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 169.14,
+          "y": 58.02,
+          "net": "C8",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "COL",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 162.79,
+          "y": 60.56,
+          "net": "K33",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "SW",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 166.6,
+          "y": 63.1,
+          "net": "",
+          "od": 4,
+          "drill": 4,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 161.52,
+          "y": 63.1,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 171.68,
+          "y": 63.1,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        }
+      ]
+    },
+    {
+      "ref": "D33",
+      "kind": "D35",
+      "value": "1N4148",
+      "center": [
+        166.6,
+        69.45
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 162.79,
+          "y": 69.45,
+          "net": "K33",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "A",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 170.41,
+          "y": 69.45,
+          "net": "R2",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "K",
+          "shape": "rect"
+        }
+      ]
+    },
+    {
+      "ref": "SW34",
+      "kind": "MX",
+      "value": "MX",
+      "center": [
+        185.65,
+        63.1
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 188.19,
+          "y": 58.02,
+          "net": "C9",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "COL",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 181.84,
+          "y": 60.56,
+          "net": "K34",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "SW",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 185.65,
+          "y": 63.1,
+          "net": "",
+          "od": 4,
+          "drill": 4,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 180.57,
+          "y": 63.1,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 190.73,
+          "y": 63.1,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        }
+      ]
+    },
+    {
+      "ref": "D34",
+      "kind": "D35",
+      "value": "1N4148",
+      "center": [
+        185.65,
+        69.45
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 181.84,
+          "y": 69.45,
+          "net": "K34",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "A",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 189.46,
+          "y": 69.45,
+          "net": "R2",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "K",
+          "shape": "rect"
+        }
+      ]
+    },
+    {
+      "ref": "SW35",
+      "kind": "MX",
+      "value": "MX",
+      "center": [
+        204.7,
+        63.1
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 207.24,
+          "y": 58.02,
+          "net": "C10",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "COL",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 200.89,
+          "y": 60.56,
+          "net": "K35",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "SW",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 204.7,
+          "y": 63.1,
+          "net": "",
+          "od": 4,
+          "drill": 4,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 199.62,
+          "y": 63.1,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 209.78,
+          "y": 63.1,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        }
+      ]
+    },
+    {
+      "ref": "D35",
+      "kind": "D35",
+      "value": "1N4148",
+      "center": [
+        204.7,
+        69.45
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 200.89,
+          "y": 69.45,
+          "net": "K35",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "A",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 208.51,
+          "y": 69.45,
+          "net": "R2",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "K",
+          "shape": "rect"
+        }
+      ]
+    },
+    {
+      "ref": "SW36",
+      "kind": "MX",
+      "value": "MX",
+      "center": [
+        223.75,
+        63.1
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 226.29,
+          "y": 58.02,
+          "net": "C11",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "COL",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 219.94,
+          "y": 60.56,
+          "net": "K36",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "SW",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 223.75,
+          "y": 63.1,
+          "net": "",
+          "od": 4,
+          "drill": 4,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 218.67,
+          "y": 63.1,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 228.83,
+          "y": 63.1,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        }
+      ]
+    },
+    {
+      "ref": "D36",
+      "kind": "D35",
+      "value": "1N4148",
+      "center": [
+        223.75,
+        69.45
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 219.94,
+          "y": 69.45,
+          "net": "K36",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "A",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 227.56,
+          "y": 69.45,
+          "net": "R2",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "K",
+          "shape": "rect"
+        }
+      ]
+    },
+    {
+      "ref": "SW37",
+      "kind": "MX",
+      "value": "MX",
+      "center": [
+        14.2,
+        82.15
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 16.74,
+          "y": 77.07,
+          "net": "C0",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "COL",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 10.39,
+          "y": 79.61,
+          "net": "K37",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "SW",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 14.2,
+          "y": 82.15,
+          "net": "",
+          "od": 4,
+          "drill": 4,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 9.12,
+          "y": 82.15,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 19.28,
+          "y": 82.15,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        }
+      ]
+    },
+    {
+      "ref": "D37",
+      "kind": "D35",
+      "value": "1N4148",
+      "center": [
+        14.2,
+        88.5
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 10.39,
+          "y": 88.5,
+          "net": "K37",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "A",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 18.01,
+          "y": 88.5,
+          "net": "R3",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "K",
+          "shape": "rect"
+        }
+      ]
+    },
+    {
+      "ref": "SW38",
+      "kind": "MX",
+      "value": "MX",
+      "center": [
+        33.25,
+        82.15
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 35.79,
+          "y": 77.07,
+          "net": "C1",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "COL",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 29.44,
+          "y": 79.61,
+          "net": "K38",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "SW",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 33.25,
+          "y": 82.15,
+          "net": "",
+          "od": 4,
+          "drill": 4,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 28.17,
+          "y": 82.15,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 38.33,
+          "y": 82.15,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        }
+      ]
+    },
+    {
+      "ref": "D38",
+      "kind": "D35",
+      "value": "1N4148",
+      "center": [
+        33.25,
+        88.5
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 29.44,
+          "y": 88.5,
+          "net": "K38",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "A",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 37.06,
+          "y": 88.5,
+          "net": "R3",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "K",
+          "shape": "rect"
+        }
+      ]
+    },
+    {
+      "ref": "SW39",
+      "kind": "MX",
+      "value": "MX",
+      "center": [
+        52.3,
+        82.15
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 54.84,
+          "y": 77.07,
+          "net": "C2",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "COL",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 48.49,
+          "y": 79.61,
+          "net": "K39",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "SW",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 52.3,
+          "y": 82.15,
+          "net": "",
+          "od": 4,
+          "drill": 4,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 47.22,
+          "y": 82.15,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 57.38,
+          "y": 82.15,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        }
+      ]
+    },
+    {
+      "ref": "D39",
+      "kind": "D35",
+      "value": "1N4148",
+      "center": [
+        52.3,
+        88.5
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 48.49,
+          "y": 88.5,
+          "net": "K39",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "A",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 56.11,
+          "y": 88.5,
+          "net": "R3",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "K",
+          "shape": "rect"
+        }
+      ]
+    },
+    {
+      "ref": "SW40",
+      "kind": "MX",
+      "value": "MX",
+      "center": [
+        71.35,
+        82.15
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 73.89,
+          "y": 77.07,
+          "net": "C3",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "COL",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 67.54,
+          "y": 79.61,
+          "net": "K40",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "SW",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 71.35,
+          "y": 82.15,
+          "net": "",
+          "od": 4,
+          "drill": 4,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 66.27,
+          "y": 82.15,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 76.43,
+          "y": 82.15,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        }
+      ]
+    },
+    {
+      "ref": "D40",
+      "kind": "D35",
+      "value": "1N4148",
+      "center": [
+        71.35,
+        88.5
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 67.54,
+          "y": 88.5,
+          "net": "K40",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "A",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 75.16,
+          "y": 88.5,
+          "net": "R3",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "K",
+          "shape": "rect"
+        }
+      ]
+    },
+    {
+      "ref": "SW41",
+      "kind": "MX",
+      "value": "MX",
+      "center": [
+        90.4,
+        82.15
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 92.94,
+          "y": 77.07,
+          "net": "C4",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "COL",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 86.59,
+          "y": 79.61,
+          "net": "K41",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "SW",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 90.4,
+          "y": 82.15,
+          "net": "",
+          "od": 4,
+          "drill": 4,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 85.32,
+          "y": 82.15,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 95.48,
+          "y": 82.15,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        }
+      ]
+    },
+    {
+      "ref": "D41",
+      "kind": "D35",
+      "value": "1N4148",
+      "center": [
+        90.4,
+        88.5
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 86.59,
+          "y": 88.5,
+          "net": "K41",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "A",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 94.21,
+          "y": 88.5,
+          "net": "R3",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "K",
+          "shape": "rect"
+        }
+      ]
+    },
+    {
+      "ref": "SW42",
+      "kind": "MX",
+      "value": "MX",
+      "center": [
+        109.45,
+        82.15
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 111.99,
+          "y": 77.07,
+          "net": "C5",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "COL",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 105.64,
+          "y": 79.61,
+          "net": "K42",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "SW",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 109.45,
+          "y": 82.15,
+          "net": "",
+          "od": 4,
+          "drill": 4,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 104.37,
+          "y": 82.15,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 114.53,
+          "y": 82.15,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        }
+      ]
+    },
+    {
+      "ref": "D42",
+      "kind": "D35",
+      "value": "1N4148",
+      "center": [
+        109.45,
+        88.5
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 105.64,
+          "y": 88.5,
+          "net": "K42",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "A",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 113.26,
+          "y": 88.5,
+          "net": "R3",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "K",
+          "shape": "rect"
+        }
+      ]
+    },
+    {
+      "ref": "SW43",
+      "kind": "MX",
+      "value": "MX",
+      "center": [
+        128.5,
+        82.15
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 131.04,
+          "y": 77.07,
+          "net": "C6",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "COL",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 124.69,
+          "y": 79.61,
+          "net": "K43",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "SW",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 128.5,
+          "y": 82.15,
+          "net": "",
+          "od": 4,
+          "drill": 4,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 123.42,
+          "y": 82.15,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 133.58,
+          "y": 82.15,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        }
+      ]
+    },
+    {
+      "ref": "D43",
+      "kind": "D35",
+      "value": "1N4148",
+      "center": [
+        128.5,
+        88.5
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 124.69,
+          "y": 88.5,
+          "net": "K43",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "A",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 132.31,
+          "y": 88.5,
+          "net": "R3",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "K",
+          "shape": "rect"
+        }
+      ]
+    },
+    {
+      "ref": "SW44",
+      "kind": "MX",
+      "value": "MX",
+      "center": [
+        147.55,
+        82.15
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 150.09,
+          "y": 77.07,
+          "net": "C7",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "COL",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 143.74,
+          "y": 79.61,
+          "net": "K44",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "SW",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 147.55,
+          "y": 82.15,
+          "net": "",
+          "od": 4,
+          "drill": 4,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 142.47,
+          "y": 82.15,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 152.63,
+          "y": 82.15,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        }
+      ]
+    },
+    {
+      "ref": "D44",
+      "kind": "D35",
+      "value": "1N4148",
+      "center": [
+        147.55,
+        88.5
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 143.74,
+          "y": 88.5,
+          "net": "K44",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "A",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 151.36,
+          "y": 88.5,
+          "net": "R3",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "K",
+          "shape": "rect"
+        }
+      ]
+    },
+    {
+      "ref": "SW45",
+      "kind": "MX",
+      "value": "MX",
+      "center": [
+        166.6,
+        82.15
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 169.14,
+          "y": 77.07,
+          "net": "C8",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "COL",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 162.79,
+          "y": 79.61,
+          "net": "K45",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "SW",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 166.6,
+          "y": 82.15,
+          "net": "",
+          "od": 4,
+          "drill": 4,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 161.52,
+          "y": 82.15,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 171.68,
+          "y": 82.15,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        }
+      ]
+    },
+    {
+      "ref": "D45",
+      "kind": "D35",
+      "value": "1N4148",
+      "center": [
+        166.6,
+        88.5
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 162.79,
+          "y": 88.5,
+          "net": "K45",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "A",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 170.41,
+          "y": 88.5,
+          "net": "R3",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "K",
+          "shape": "rect"
+        }
+      ]
+    },
+    {
+      "ref": "SW46",
+      "kind": "MX",
+      "value": "MX",
+      "center": [
+        185.65,
+        82.15
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 188.19,
+          "y": 77.07,
+          "net": "C9",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "COL",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 181.84,
+          "y": 79.61,
+          "net": "K46",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "SW",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 185.65,
+          "y": 82.15,
+          "net": "",
+          "od": 4,
+          "drill": 4,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 180.57,
+          "y": 82.15,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 190.73,
+          "y": 82.15,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        }
+      ]
+    },
+    {
+      "ref": "D46",
+      "kind": "D35",
+      "value": "1N4148",
+      "center": [
+        185.65,
+        88.5
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 181.84,
+          "y": 88.5,
+          "net": "K46",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "A",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 189.46,
+          "y": 88.5,
+          "net": "R3",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "K",
+          "shape": "rect"
+        }
+      ]
+    },
+    {
+      "ref": "SW47",
+      "kind": "MX",
+      "value": "MX",
+      "center": [
+        204.7,
+        82.15
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 207.24,
+          "y": 77.07,
+          "net": "C10",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "COL",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 200.89,
+          "y": 79.61,
+          "net": "K47",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "SW",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 204.7,
+          "y": 82.15,
+          "net": "",
+          "od": 4,
+          "drill": 4,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 199.62,
+          "y": 82.15,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 209.78,
+          "y": 82.15,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        }
+      ]
+    },
+    {
+      "ref": "D47",
+      "kind": "D35",
+      "value": "1N4148",
+      "center": [
+        204.7,
+        88.5
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 200.89,
+          "y": 88.5,
+          "net": "K47",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "A",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 208.51,
+          "y": 88.5,
+          "net": "R3",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "K",
+          "shape": "rect"
+        }
+      ]
+    },
+    {
+      "ref": "SW48",
+      "kind": "MX",
+      "value": "MX",
+      "center": [
+        223.75,
+        82.15
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 226.29,
+          "y": 77.07,
+          "net": "C11",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "COL",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 219.94,
+          "y": 79.61,
+          "net": "K48",
+          "od": 2.2,
+          "drill": 1.5,
+          "label": "SW",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 223.75,
+          "y": 82.15,
+          "net": "",
+          "od": 4,
+          "drill": 4,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 218.67,
+          "y": 82.15,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        },
+        {
+          "pin": "",
+          "x": 228.83,
+          "y": 82.15,
+          "net": "",
+          "od": 1.7,
+          "drill": 1.7,
+          "label": "",
+          "shape": "circle"
+        }
+      ]
+    },
+    {
+      "ref": "D48",
+      "kind": "D35",
+      "value": "1N4148",
+      "center": [
+        223.75,
+        88.5
+      ],
+      "pads": [
+        {
+          "pin": "1",
+          "x": 219.94,
+          "y": 88.5,
+          "net": "K48",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "A",
+          "shape": "circle"
+        },
+        {
+          "pin": "2",
+          "x": 227.56,
+          "y": 88.5,
+          "net": "R3",
+          "od": 1.65,
+          "drill": 0.9,
+          "label": "K",
+          "shape": "rect"
+        }
+      ]
+    },
+    {
+      "ref": "H1",
+      "kind": "Mount",
+      "value": "M3",
+      "center": [
+        5,
+        4.5
+      ],
+      "pads": [
+        {
+          "pin": "",
+          "x": 5,
+          "y": 4.5,
+          "net": "",
+          "od": 3.4,
+          "drill": 3.4,
+          "label": "",
+          "shape": "circle"
+        }
+      ]
+    },
+    {
+      "ref": "H2",
+      "kind": "Mount",
+      "value": "M3",
+      "center": [
+        119,
+        4.5
+      ],
+      "pads": [
+        {
+          "pin": "",
+          "x": 119,
+          "y": 4.5,
+          "net": "",
+          "od": 3.4,
+          "drill": 3.4,
+          "label": "",
+          "shape": "circle"
+        }
+      ]
+    },
+    {
+      "ref": "H3",
+      "kind": "Mount",
+      "value": "M3",
+      "center": [
+        233.5,
+        4.5
+      ],
+      "pads": [
+        {
+          "pin": "",
+          "x": 233.5,
+          "y": 4.5,
+          "net": "",
+          "od": 3.4,
+          "drill": 3.4,
+          "label": "",
+          "shape": "circle"
+        }
+      ]
+    },
+    {
+      "ref": "H4",
+      "kind": "Mount",
+      "value": "M3",
+      "center": [
+        5,
+        95.5
+      ],
+      "pads": [
+        {
+          "pin": "",
+          "x": 5,
+          "y": 95.5,
+          "net": "",
+          "od": 3.4,
+          "drill": 3.4,
+          "label": "",
+          "shape": "circle"
+        }
+      ]
+    },
+    {
+      "ref": "H5",
+      "kind": "Mount",
+      "value": "M3",
+      "center": [
+        119,
+        95.5
+      ],
+      "pads": [
+        {
+          "pin": "",
+          "x": 119,
+          "y": 95.5,
+          "net": "",
+          "od": 3.4,
+          "drill": 3.4,
+          "label": "",
+          "shape": "circle"
+        }
+      ]
+    },
+    {
+      "ref": "H6",
+      "kind": "Mount",
+      "value": "M3",
+      "center": [
+        233.5,
+        95.5
+      ],
+      "pads": [
+        {
+          "pin": "",
+          "x": 233.5,
+          "y": 95.5,
+          "net": "",
+          "od": 3.4,
+          "drill": 3.4,
+          "label": "",
+          "shape": "circle"
+        }
+      ]
+    },
+    {
+      "ref": "H7",
+      "kind": "Mount",
+      "value": "M3",
+      "center": [
+        258,
+        95.5
+      ],
+      "pads": [
+        {
+          "pin": "",
+          "x": 258,
+          "y": 95.5,
+          "net": "",
+          "od": 3.4,
+          "drill": 3.4,
+          "label": "",
+          "shape": "circle"
+        }
+      ]
+    }
+  ],
+  "traces": [
+    {
+      "net": "K01",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          10.39,
+          22.46
+        ],
+        [
+          10.39,
+          31.35
+        ]
+      ]
+    },
+    {
+      "net": "R0",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          18.01,
+          31.35
+        ],
+        [
+          18.01,
+          34.0
+        ]
+      ]
+    },
+    {
+      "net": "K02",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          29.44,
+          22.46
+        ],
+        [
+          29.44,
+          31.35
+        ]
+      ]
+    },
+    {
+      "net": "R0",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          37.06,
+          31.35
+        ],
+        [
+          37.06,
+          34.0
+        ]
+      ]
+    },
+    {
+      "net": "K03",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          48.49,
+          22.46
+        ],
+        [
+          48.49,
+          31.35
+        ]
+      ]
+    },
+    {
+      "net": "R0",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          56.11,
+          31.35
+        ],
+        [
+          56.11,
+          34.0
+        ]
+      ]
+    },
+    {
+      "net": "K04",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          67.54,
+          22.46
+        ],
+        [
+          67.54,
+          31.35
+        ]
+      ]
+    },
+    {
+      "net": "R0",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          75.16,
+          31.35
+        ],
+        [
+          75.16,
+          34.0
+        ]
+      ]
+    },
+    {
+      "net": "K05",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          86.59,
+          22.46
+        ],
+        [
+          86.59,
+          31.35
+        ]
+      ]
+    },
+    {
+      "net": "R0",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          94.21,
+          31.35
+        ],
+        [
+          94.21,
+          34.0
+        ]
+      ]
+    },
+    {
+      "net": "K06",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          105.64,
+          22.46
+        ],
+        [
+          105.64,
+          31.35
+        ]
+      ]
+    },
+    {
+      "net": "R0",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          113.26,
+          31.35
+        ],
+        [
+          113.26,
+          34.0
+        ]
+      ]
+    },
+    {
+      "net": "K07",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          124.69,
+          22.46
+        ],
+        [
+          124.69,
+          31.35
+        ]
+      ]
+    },
+    {
+      "net": "R0",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          132.31,
+          31.35
+        ],
+        [
+          132.31,
+          34.0
+        ]
+      ]
+    },
+    {
+      "net": "K08",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          143.74,
+          22.46
+        ],
+        [
+          143.74,
+          31.35
+        ]
+      ]
+    },
+    {
+      "net": "R0",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          151.36,
+          31.35
+        ],
+        [
+          151.36,
+          34.0
+        ]
+      ]
+    },
+    {
+      "net": "K09",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          162.79,
+          22.46
+        ],
+        [
+          162.79,
+          31.35
+        ]
+      ]
+    },
+    {
+      "net": "R0",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          170.41,
+          31.35
+        ],
+        [
+          170.41,
+          34.0
+        ]
+      ]
+    },
+    {
+      "net": "K10",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          181.84,
+          22.46
+        ],
+        [
+          181.84,
+          31.35
+        ]
+      ]
+    },
+    {
+      "net": "R0",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          189.46,
+          31.35
+        ],
+        [
+          189.46,
+          34.0
+        ]
+      ]
+    },
+    {
+      "net": "K11",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          200.89,
+          22.46
+        ],
+        [
+          200.89,
+          31.35
+        ]
+      ]
+    },
+    {
+      "net": "R0",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          208.51,
+          31.35
+        ],
+        [
+          208.51,
+          34.0
+        ]
+      ]
+    },
+    {
+      "net": "K12",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          219.94,
+          22.46
+        ],
+        [
+          219.94,
+          31.35
+        ]
+      ]
+    },
+    {
+      "net": "R0",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          227.56,
+          31.35
+        ],
+        [
+          227.56,
+          34.0
+        ]
+      ]
+    },
+    {
+      "net": "R0",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          18.01,
+          34.0
+        ],
+        [
+          37.06,
+          34.0
+        ],
+        [
+          56.11,
+          34.0
+        ],
+        [
+          75.16,
+          34.0
+        ],
+        [
+          94.21,
+          34.0
+        ],
+        [
+          113.26,
+          34.0
+        ],
+        [
+          132.31,
+          34.0
+        ],
+        [
+          151.36,
+          34.0
+        ],
+        [
+          170.41,
+          34.0
+        ],
+        [
+          189.46,
+          34.0
+        ],
+        [
+          208.51,
+          34.0
+        ],
+        [
+          227.56,
+          34.0
+        ],
+        [
+          245.75,
+          34.0
+        ],
+        [
+          246.5,
+          33.25
+        ],
+        [
+          246.5,
+          25.51
+        ],
+        [
+          247.25,
+          24.76
+        ],
+        [
+          258.62,
+          24.76
+        ]
+      ]
+    },
+    {
+      "net": "K13",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          10.39,
+          41.51
+        ],
+        [
+          10.39,
+          50.4
+        ]
+      ]
+    },
+    {
+      "net": "R1",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          18.01,
+          50.4
+        ],
+        [
+          18.01,
+          53.05
+        ]
+      ]
+    },
+    {
+      "net": "K14",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          29.44,
+          41.51
+        ],
+        [
+          29.44,
+          50.4
+        ]
+      ]
+    },
+    {
+      "net": "R1",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          37.06,
+          50.4
+        ],
+        [
+          37.06,
+          53.05
+        ]
+      ]
+    },
+    {
+      "net": "K15",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          48.49,
+          41.51
+        ],
+        [
+          48.49,
+          50.4
+        ]
+      ]
+    },
+    {
+      "net": "R1",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          56.11,
+          50.4
+        ],
+        [
+          56.11,
+          53.05
+        ]
+      ]
+    },
+    {
+      "net": "K16",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          67.54,
+          41.51
+        ],
+        [
+          67.54,
+          50.4
+        ]
+      ]
+    },
+    {
+      "net": "R1",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          75.16,
+          50.4
+        ],
+        [
+          75.16,
+          53.05
+        ]
+      ]
+    },
+    {
+      "net": "K17",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          86.59,
+          41.51
+        ],
+        [
+          86.59,
+          50.4
+        ]
+      ]
+    },
+    {
+      "net": "R1",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          94.21,
+          50.4
+        ],
+        [
+          94.21,
+          53.05
+        ]
+      ]
+    },
+    {
+      "net": "K18",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          105.64,
+          41.51
+        ],
+        [
+          105.64,
+          50.4
+        ]
+      ]
+    },
+    {
+      "net": "R1",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          113.26,
+          50.4
+        ],
+        [
+          113.26,
+          53.05
+        ]
+      ]
+    },
+    {
+      "net": "K19",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          124.69,
+          41.51
+        ],
+        [
+          124.69,
+          50.4
+        ]
+      ]
+    },
+    {
+      "net": "R1",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          132.31,
+          50.4
+        ],
+        [
+          132.31,
+          53.05
+        ]
+      ]
+    },
+    {
+      "net": "K20",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          143.74,
+          41.51
+        ],
+        [
+          143.74,
+          50.4
+        ]
+      ]
+    },
+    {
+      "net": "R1",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          151.36,
+          50.4
+        ],
+        [
+          151.36,
+          53.05
+        ]
+      ]
+    },
+    {
+      "net": "K21",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          162.79,
+          41.51
+        ],
+        [
+          162.79,
+          50.4
+        ]
+      ]
+    },
+    {
+      "net": "R1",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          170.41,
+          50.4
+        ],
+        [
+          170.41,
+          53.05
+        ]
+      ]
+    },
+    {
+      "net": "K22",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          181.84,
+          41.51
+        ],
+        [
+          181.84,
+          50.4
+        ]
+      ]
+    },
+    {
+      "net": "R1",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          189.46,
+          50.4
+        ],
+        [
+          189.46,
+          53.05
+        ]
+      ]
+    },
+    {
+      "net": "K23",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          200.89,
+          41.51
+        ],
+        [
+          200.89,
+          50.4
+        ]
+      ]
+    },
+    {
+      "net": "R1",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          208.51,
+          50.4
+        ],
+        [
+          208.51,
+          53.05
+        ]
+      ]
+    },
+    {
+      "net": "K24",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          219.94,
+          41.51
+        ],
+        [
+          219.94,
+          50.4
+        ]
+      ]
+    },
+    {
+      "net": "R1",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          227.56,
+          50.4
+        ],
+        [
+          227.56,
+          53.05
+        ]
+      ]
+    },
+    {
+      "net": "R1",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          18.01,
+          53.05
+        ],
+        [
+          37.06,
+          53.05
+        ],
+        [
+          56.11,
+          53.05
+        ],
+        [
+          75.16,
+          53.05
+        ],
+        [
+          94.21,
+          53.05
+        ],
+        [
+          113.26,
+          53.05
+        ],
+        [
+          132.31,
+          53.05
+        ],
+        [
+          151.36,
+          53.05
+        ],
+        [
+          170.41,
+          53.05
+        ],
+        [
+          189.46,
+          53.05
+        ],
+        [
+          208.51,
+          53.05
+        ],
+        [
+          227.56,
+          53.05
+        ],
+        [
+          248.55,
+          53.05
+        ],
+        [
+          249.3,
+          52.3
+        ],
+        [
+          249.3,
+          28.05
+        ],
+        [
+          250.05,
+          27.3
+        ],
+        [
+          258.62,
+          27.3
+        ]
+      ]
+    },
+    {
+      "net": "K25",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          10.39,
+          60.56
+        ],
+        [
+          10.39,
+          69.45
+        ]
+      ]
+    },
+    {
+      "net": "R2",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          18.01,
+          69.45
+        ],
+        [
+          18.01,
+          72.1
+        ]
+      ]
+    },
+    {
+      "net": "K26",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          29.44,
+          60.56
+        ],
+        [
+          29.44,
+          69.45
+        ]
+      ]
+    },
+    {
+      "net": "R2",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          37.06,
+          69.45
+        ],
+        [
+          37.06,
+          72.1
+        ]
+      ]
+    },
+    {
+      "net": "K27",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          48.49,
+          60.56
+        ],
+        [
+          48.49,
+          69.45
+        ]
+      ]
+    },
+    {
+      "net": "R2",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          56.11,
+          69.45
+        ],
+        [
+          56.11,
+          72.1
+        ]
+      ]
+    },
+    {
+      "net": "K28",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          67.54,
+          60.56
+        ],
+        [
+          67.54,
+          69.45
+        ]
+      ]
+    },
+    {
+      "net": "R2",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          75.16,
+          69.45
+        ],
+        [
+          75.16,
+          72.1
+        ]
+      ]
+    },
+    {
+      "net": "K29",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          86.59,
+          60.56
+        ],
+        [
+          86.59,
+          69.45
+        ]
+      ]
+    },
+    {
+      "net": "R2",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          94.21,
+          69.45
+        ],
+        [
+          94.21,
+          72.1
+        ]
+      ]
+    },
+    {
+      "net": "K30",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          105.64,
+          60.56
+        ],
+        [
+          105.64,
+          69.45
+        ]
+      ]
+    },
+    {
+      "net": "R2",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          113.26,
+          69.45
+        ],
+        [
+          113.26,
+          72.1
+        ]
+      ]
+    },
+    {
+      "net": "K31",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          124.69,
+          60.56
+        ],
+        [
+          124.69,
+          69.45
+        ]
+      ]
+    },
+    {
+      "net": "R2",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          132.31,
+          69.45
+        ],
+        [
+          132.31,
+          72.1
+        ]
+      ]
+    },
+    {
+      "net": "K32",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          143.74,
+          60.56
+        ],
+        [
+          143.74,
+          69.45
+        ]
+      ]
+    },
+    {
+      "net": "R2",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          151.36,
+          69.45
+        ],
+        [
+          151.36,
+          72.1
+        ]
+      ]
+    },
+    {
+      "net": "K33",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          162.79,
+          60.56
+        ],
+        [
+          162.79,
+          69.45
+        ]
+      ]
+    },
+    {
+      "net": "R2",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          170.41,
+          69.45
+        ],
+        [
+          170.41,
+          72.1
+        ]
+      ]
+    },
+    {
+      "net": "K34",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          181.84,
+          60.56
+        ],
+        [
+          181.84,
+          69.45
+        ]
+      ]
+    },
+    {
+      "net": "R2",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          189.46,
+          69.45
+        ],
+        [
+          189.46,
+          72.1
+        ]
+      ]
+    },
+    {
+      "net": "K35",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          200.89,
+          60.56
+        ],
+        [
+          200.89,
+          69.45
+        ]
+      ]
+    },
+    {
+      "net": "R2",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          208.51,
+          69.45
+        ],
+        [
+          208.51,
+          72.1
+        ]
+      ]
+    },
+    {
+      "net": "K36",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          219.94,
+          60.56
+        ],
+        [
+          219.94,
+          69.45
+        ]
+      ]
+    },
+    {
+      "net": "R2",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          227.56,
+          69.45
+        ],
+        [
+          227.56,
+          72.1
+        ]
+      ]
+    },
+    {
+      "net": "R2",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          18.01,
+          72.1
+        ],
+        [
+          37.06,
+          72.1
+        ],
+        [
+          56.11,
+          72.1
+        ],
+        [
+          75.16,
+          72.1
+        ],
+        [
+          94.21,
+          72.1
+        ],
+        [
+          113.26,
+          72.1
+        ],
+        [
+          132.31,
+          72.1
+        ],
+        [
+          151.36,
+          72.1
+        ],
+        [
+          170.41,
+          72.1
+        ],
+        [
+          189.46,
+          72.1
+        ],
+        [
+          208.51,
+          72.1
+        ],
+        [
+          227.56,
+          72.1
+        ],
+        [
+          251.35,
+          72.1
+        ],
+        [
+          252.1,
+          71.35
+        ],
+        [
+          252.1,
+          30.59
+        ],
+        [
+          252.85,
+          29.84
+        ],
+        [
+          258.62,
+          29.84
+        ]
+      ]
+    },
+    {
+      "net": "K37",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          10.39,
+          79.61
+        ],
+        [
+          10.39,
+          88.5
+        ]
+      ]
+    },
+    {
+      "net": "R3",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          18.01,
+          88.5
+        ],
+        [
+          18.01,
+          91.15
+        ]
+      ]
+    },
+    {
+      "net": "K38",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          29.44,
+          79.61
+        ],
+        [
+          29.44,
+          88.5
+        ]
+      ]
+    },
+    {
+      "net": "R3",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          37.06,
+          88.5
+        ],
+        [
+          37.06,
+          91.15
+        ]
+      ]
+    },
+    {
+      "net": "K39",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          48.49,
+          79.61
+        ],
+        [
+          48.49,
+          88.5
+        ]
+      ]
+    },
+    {
+      "net": "R3",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          56.11,
+          88.5
+        ],
+        [
+          56.11,
+          91.15
+        ]
+      ]
+    },
+    {
+      "net": "K40",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          67.54,
+          79.61
+        ],
+        [
+          67.54,
+          88.5
+        ]
+      ]
+    },
+    {
+      "net": "R3",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          75.16,
+          88.5
+        ],
+        [
+          75.16,
+          91.15
+        ]
+      ]
+    },
+    {
+      "net": "K41",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          86.59,
+          79.61
+        ],
+        [
+          86.59,
+          88.5
+        ]
+      ]
+    },
+    {
+      "net": "R3",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          94.21,
+          88.5
+        ],
+        [
+          94.21,
+          91.15
+        ]
+      ]
+    },
+    {
+      "net": "K42",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          105.64,
+          79.61
+        ],
+        [
+          105.64,
+          88.5
+        ]
+      ]
+    },
+    {
+      "net": "R3",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          113.26,
+          88.5
+        ],
+        [
+          113.26,
+          91.15
+        ]
+      ]
+    },
+    {
+      "net": "K43",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          124.69,
+          79.61
+        ],
+        [
+          124.69,
+          88.5
+        ]
+      ]
+    },
+    {
+      "net": "R3",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          132.31,
+          88.5
+        ],
+        [
+          132.31,
+          91.15
+        ]
+      ]
+    },
+    {
+      "net": "K44",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          143.74,
+          79.61
+        ],
+        [
+          143.74,
+          88.5
+        ]
+      ]
+    },
+    {
+      "net": "R3",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          151.36,
+          88.5
+        ],
+        [
+          151.36,
+          91.15
+        ]
+      ]
+    },
+    {
+      "net": "K45",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          162.79,
+          79.61
+        ],
+        [
+          162.79,
+          88.5
+        ]
+      ]
+    },
+    {
+      "net": "R3",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          170.41,
+          88.5
+        ],
+        [
+          170.41,
+          91.15
+        ]
+      ]
+    },
+    {
+      "net": "K46",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          181.84,
+          79.61
+        ],
+        [
+          181.84,
+          88.5
+        ]
+      ]
+    },
+    {
+      "net": "R3",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          189.46,
+          88.5
+        ],
+        [
+          189.46,
+          91.15
+        ]
+      ]
+    },
+    {
+      "net": "K47",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          200.89,
+          79.61
+        ],
+        [
+          200.89,
+          88.5
+        ]
+      ]
+    },
+    {
+      "net": "R3",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          208.51,
+          88.5
+        ],
+        [
+          208.51,
+          91.15
+        ]
+      ]
+    },
+    {
+      "net": "K48",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          219.94,
+          79.61
+        ],
+        [
+          219.94,
+          88.5
+        ]
+      ]
+    },
+    {
+      "net": "R3",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          227.56,
+          88.5
+        ],
+        [
+          227.56,
+          91.15
+        ]
+      ]
+    },
+    {
+      "net": "R3",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          18.01,
+          91.15
+        ],
+        [
+          37.06,
+          91.15
+        ],
+        [
+          56.11,
+          91.15
+        ],
+        [
+          75.16,
+          91.15
+        ],
+        [
+          94.21,
+          91.15
+        ],
+        [
+          113.26,
+          91.15
+        ],
+        [
+          132.31,
+          91.15
+        ],
+        [
+          151.36,
+          91.15
+        ],
+        [
+          170.41,
+          91.15
+        ],
+        [
+          189.46,
+          91.15
+        ],
+        [
+          208.51,
+          91.15
+        ],
+        [
+          227.56,
+          91.15
+        ],
+        [
+          254.15,
+          91.15
+        ],
+        [
+          254.9,
+          90.4
+        ],
+        [
+          254.9,
+          33.13
+        ],
+        [
+          255.65,
+          32.38
+        ],
+        [
+          258.62,
+          32.38
+        ]
+      ]
+    },
+    {
+      "net": "C0",
+      "layer": "B",
+      "width": 0.25,
+      "points": [
+        [
+          16.74,
+          8.4
+        ],
+        [
+          16.74,
+          19.92
+        ],
+        [
+          16.74,
+          38.97
+        ],
+        [
+          16.74,
+          58.02
+        ],
+        [
+          16.74,
+          77.07
+        ]
+      ]
+    },
+    {
+      "net": "C0",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          16.74,
+          8.4
+        ],
+        [
+          237.82,
+          8.4
+        ],
+        [
+          238.2,
+          8.02
+        ],
+        [
+          238.2,
+          4.82
+        ],
+        [
+          238.58,
+          4.44
+        ],
+        [
+          243.38,
+          4.44
+        ]
+      ]
+    },
+    {
+      "net": "C1",
+      "layer": "B",
+      "width": 0.25,
+      "points": [
+        [
+          35.79,
+          9.22
+        ],
+        [
+          35.79,
+          19.92
+        ],
+        [
+          35.79,
+          38.97
+        ],
+        [
+          35.79,
+          58.02
+        ],
+        [
+          35.79,
+          77.07
+        ]
+      ]
+    },
+    {
+      "net": "C1",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          35.79,
+          9.22
+        ],
+        [
+          239.72,
+          9.22
+        ],
+        [
+          240.1,
+          8.84
+        ],
+        [
+          240.1,
+          7.36
+        ],
+        [
+          240.48,
+          6.98
+        ],
+        [
+          243.38,
+          6.98
+        ]
+      ]
+    },
+    {
+      "net": "C2",
+      "layer": "B",
+      "width": 0.25,
+      "points": [
+        [
+          54.84,
+          10.04
+        ],
+        [
+          54.84,
+          19.92
+        ],
+        [
+          54.84,
+          38.97
+        ],
+        [
+          54.84,
+          58.02
+        ],
+        [
+          54.84,
+          77.07
+        ]
+      ]
+    },
+    {
+      "net": "C2",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          54.84,
+          10.04
+        ],
+        [
+          240.6429,
+          10.04
+        ],
+        [
+          241.0,
+          10.3971
+        ],
+        [
+          241.0,
+          10.4329
+        ],
+        [
+          241.3571,
+          10.79
+        ],
+        [
+          244.95,
+          10.79
+        ],
+        [
+          248.76,
+          14.6
+        ],
+        [
+          258.62,
+          14.6
+        ]
+      ]
+    },
+    {
+      "net": "C3",
+      "layer": "B",
+      "width": 0.25,
+      "points": [
+        [
+          73.89,
+          10.86
+        ],
+        [
+          73.89,
+          19.92
+        ],
+        [
+          73.89,
+          38.97
+        ],
+        [
+          73.89,
+          58.02
+        ],
+        [
+          73.89,
+          77.07
+        ]
+      ]
+    },
+    {
+      "net": "C3",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          73.89,
+          10.86
+        ],
+        [
+          239.42,
+          10.86
+        ],
+        [
+          239.8,
+          11.24
+        ],
+        [
+          239.8,
+          12.95
+        ],
+        [
+          240.18,
+          13.33
+        ],
+        [
+          244.95,
+          13.33
+        ],
+        [
+          248.76,
+          17.14
+        ],
+        [
+          258.62,
+          17.14
+        ]
+      ]
+    },
+    {
+      "net": "C4",
+      "layer": "B",
+      "width": 0.25,
+      "points": [
+        [
+          92.94,
+          11.68
+        ],
+        [
+          92.94,
+          19.92
+        ],
+        [
+          92.94,
+          38.97
+        ],
+        [
+          92.94,
+          58.02
+        ],
+        [
+          92.94,
+          77.07
+        ]
+      ]
+    },
+    {
+      "net": "C4",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          92.94,
+          11.68
+        ],
+        [
+          238.22,
+          11.68
+        ],
+        [
+          238.6,
+          12.06
+        ],
+        [
+          238.6,
+          14.22
+        ],
+        [
+          238.98,
+          14.6
+        ],
+        [
+          243.38,
+          14.6
+        ]
+      ]
+    },
+    {
+      "net": "C5",
+      "layer": "B",
+      "width": 0.25,
+      "points": [
+        [
+          111.99,
+          12.5
+        ],
+        [
+          111.99,
+          19.92
+        ],
+        [
+          111.99,
+          38.97
+        ],
+        [
+          111.99,
+          58.02
+        ],
+        [
+          111.99,
+          77.07
+        ]
+      ]
+    },
+    {
+      "net": "C5",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          111.99,
+          12.5
+        ],
+        [
+          237.02,
+          12.5
+        ],
+        [
+          237.4,
+          12.88
+        ],
+        [
+          237.4,
+          16.76
+        ],
+        [
+          237.78,
+          17.14
+        ],
+        [
+          243.38,
+          17.14
+        ]
+      ]
+    },
+    {
+      "net": "C6",
+      "layer": "B",
+      "width": 0.25,
+      "points": [
+        [
+          131.04,
+          13.32
+        ],
+        [
+          131.04,
+          19.92
+        ],
+        [
+          131.04,
+          38.97
+        ],
+        [
+          131.04,
+          58.02
+        ],
+        [
+          131.04,
+          77.07
+        ]
+      ]
+    },
+    {
+      "net": "C6",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          131.04,
+          13.32
+        ],
+        [
+          235.82,
+          13.32
+        ],
+        [
+          236.2,
+          13.7
+        ],
+        [
+          236.2,
+          19.3
+        ],
+        [
+          236.58,
+          19.68
+        ],
+        [
+          243.38,
+          19.68
+        ]
+      ]
+    },
+    {
+      "net": "C7",
+      "layer": "B",
+      "width": 0.25,
+      "points": [
+        [
+          150.09,
+          14.14
+        ],
+        [
+          150.09,
+          19.92
+        ],
+        [
+          150.09,
+          38.97
+        ],
+        [
+          150.09,
+          58.02
+        ],
+        [
+          150.09,
+          77.07
+        ]
+      ]
+    },
+    {
+      "net": "C7",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          150.09,
+          14.14
+        ],
+        [
+          234.62,
+          14.14
+        ],
+        [
+          235.0,
+          14.52
+        ],
+        [
+          235.0,
+          21.84
+        ],
+        [
+          235.38,
+          22.22
+        ],
+        [
+          243.38,
+          22.22
+        ]
+      ]
+    },
+    {
+      "net": "C8",
+      "layer": "B",
+      "width": 0.25,
+      "points": [
+        [
+          169.14,
+          14.96
+        ],
+        [
+          169.14,
+          19.92
+        ],
+        [
+          169.14,
+          38.97
+        ],
+        [
+          169.14,
+          58.02
+        ],
+        [
+          169.14,
+          77.07
+        ]
+      ]
+    },
+    {
+      "net": "C8",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          169.14,
+          14.96
+        ],
+        [
+          233.42,
+          14.96
+        ],
+        [
+          233.8,
+          15.34
+        ],
+        [
+          233.8,
+          24.38
+        ],
+        [
+          234.18,
+          24.76
+        ],
+        [
+          243.38,
+          24.76
+        ]
+      ]
+    },
+    {
+      "net": "C9",
+      "layer": "B",
+      "width": 0.25,
+      "points": [
+        [
+          188.19,
+          15.78
+        ],
+        [
+          188.19,
+          19.92
+        ],
+        [
+          188.19,
+          38.97
+        ],
+        [
+          188.19,
+          58.02
+        ],
+        [
+          188.19,
+          77.07
+        ]
+      ]
+    },
+    {
+      "net": "C9",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          188.19,
+          15.78
+        ],
+        [
+          232.22,
+          15.78
+        ],
+        [
+          232.6,
+          16.16
+        ],
+        [
+          232.6,
+          26.92
+        ],
+        [
+          232.98,
+          27.3
+        ],
+        [
+          243.38,
+          27.3
+        ]
+      ]
+    },
+    {
+      "net": "C10",
+      "layer": "B",
+      "width": 0.25,
+      "points": [
+        [
+          207.24,
+          16.6
+        ],
+        [
+          207.24,
+          19.92
+        ],
+        [
+          207.24,
+          38.97
+        ],
+        [
+          207.24,
+          58.02
+        ],
+        [
+          207.24,
+          77.07
+        ]
+      ]
+    },
+    {
+      "net": "C10",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          207.24,
+          16.6
+        ],
+        [
+          231.27,
+          16.6
+        ],
+        [
+          231.65,
+          16.98
+        ],
+        [
+          231.65,
+          29.46
+        ],
+        [
+          232.03,
+          29.84
+        ],
+        [
+          243.38,
+          29.84
+        ]
+      ]
+    },
+    {
+      "net": "C11",
+      "layer": "B",
+      "width": 0.25,
+      "points": [
+        [
+          226.29,
+          17.42
+        ],
+        [
+          226.29,
+          19.92
+        ],
+        [
+          226.29,
+          38.97
+        ],
+        [
+          226.29,
+          58.02
+        ],
+        [
+          226.29,
+          77.07
+        ]
+      ]
+    },
+    {
+      "net": "C11",
+      "layer": "F",
+      "width": 0.25,
+      "points": [
+        [
+          226.29,
+          17.42
+        ],
+        [
+          230.32,
+          17.42
+        ],
+        [
+          230.7,
+          17.8
+        ],
+        [
+          230.7,
+          32.0
+        ],
+        [
+          231.08,
+          32.38
+        ],
+        [
+          243.38,
+          32.38
+        ]
+      ]
+    }
+  ],
+  "vias": [
+    {
+      "x": 16.74,
+      "y": 8.4,
+      "od": 0.7,
+      "drill": 0.3,
+      "net": "C0"
+    },
+    {
+      "x": 35.79,
+      "y": 9.22,
+      "od": 0.7,
+      "drill": 0.3,
+      "net": "C1"
+    },
+    {
+      "x": 54.84,
+      "y": 10.04,
+      "od": 0.7,
+      "drill": 0.3,
+      "net": "C2"
+    },
+    {
+      "x": 73.89,
+      "y": 10.86,
+      "od": 0.7,
+      "drill": 0.3,
+      "net": "C3"
+    },
+    {
+      "x": 92.94,
+      "y": 11.68,
+      "od": 0.7,
+      "drill": 0.3,
+      "net": "C4"
+    },
+    {
+      "x": 111.99,
+      "y": 12.5,
+      "od": 0.7,
+      "drill": 0.3,
+      "net": "C5"
+    },
+    {
+      "x": 131.04,
+      "y": 13.32,
+      "od": 0.7,
+      "drill": 0.3,
+      "net": "C6"
+    },
+    {
+      "x": 150.09,
+      "y": 14.14,
+      "od": 0.7,
+      "drill": 0.3,
+      "net": "C7"
+    },
+    {
+      "x": 169.14,
+      "y": 14.96,
+      "od": 0.7,
+      "drill": 0.3,
+      "net": "C8"
+    },
+    {
+      "x": 188.19,
+      "y": 15.78,
+      "od": 0.7,
+      "drill": 0.3,
+      "net": "C9"
+    },
+    {
+      "x": 207.24,
+      "y": 16.6,
+      "od": 0.7,
+      "drill": 0.3,
+      "net": "C10"
+    },
+    {
+      "x": 226.29,
+      "y": 17.42,
+      "od": 0.7,
+      "drill": 0.3,
+      "net": "C11"
+    }
+  ]
+}

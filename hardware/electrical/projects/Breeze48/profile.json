@@ -1,0 +1,80 @@
+{
+  "id": "breeze48-revA",
+  "columns": 12,
+  "rows": 4,
+  "unit_mm": 19.05,
+  "width_mm": 264.0,
+  "height_mm": 100.0,
+  "corner_mm": 3,
+  "first_center": [
+    14.2,
+    25.0
+  ],
+  "controller_center_x": 251.0,
+  "header_start_y": 1.9,
+  "row_pins": [
+    "SCK",
+    "MISO",
+    "MOSI",
+    "D10"
+  ],
+  "column_pins": [
+    "D0",
+    "D1",
+    "A3",
+    "A2",
+    "D2",
+    "D3",
+    "D4",
+    "D5",
+    "D6",
+    "D7",
+    "D8",
+    "D9"
+  ],
+  "mounts": [
+    [
+      5,
+      4.5
+    ],
+    [
+      119,
+      4.5
+    ],
+    [
+      233.5,
+      4.5
+    ],
+    [
+      5,
+      95.5
+    ],
+    [
+      119,
+      95.5
+    ],
+    [
+      233.5,
+      95.5
+    ],
+    [
+      258.0,
+      95.5
+    ]
+  ],
+  "hole_mm": 3.4,
+  "pcb_mm": 1.6,
+  "plate_mm": 1.2,
+  "plate_gap_mm": 1.0,
+  "mx_cutout_mm": 13.95,
+  "plate_notch": [
+    239.0,
+    39
+  ],
+  "floor_mm": 3.0,
+  "below_mm": 6.0,
+  "wall_mm": 2.5,
+  "clearance_mm": 0.5,
+  "family": "Choc",
+  "analog": false
+}

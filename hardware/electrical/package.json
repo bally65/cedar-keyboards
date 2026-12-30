@@ -1,0 +1,7 @@
+{
+ "name": "cedar48-schematic",
+ "private": true,
+ "version": "0.1.0",
+ "scripts": {"build": "tsci build index.circuit.tsx", "verify":"tsci check netlist"},
+ "devDependencies": {"tscircuit":"0.0.1985"}
+}

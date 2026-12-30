@@ -1,0 +1,2195 @@
+<!doctype html>
+<!--
+MIT License
+
+Copyright (c) 2026 bally65
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="開源實體鍵盤與離線改鍵工具。Open keyboard hardware and a local keymap editor for MX, Choc and magnetic switches.">
+<title>Cedar Keys　/　鍵盤工坊</title>
+<style>:root {
+  color-scheme: light;
+  --bg: #f6f5ef;
+  --ink: #182f29;
+  --green: #194938;
+  --small: #50655d;
+  --border: #d7ddd5;
+  --white: #fffefa;
+  --em: #b44117;
+  --focus: #bc4313;
+  --key: #f4eddc;
+  --key2: #b3c7b1;
+  --fn: #245242;
+  --hot: #ef804c;
+  --kbd: #31554b;
+  --plate: #658978;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 16px;
+}
+body {
+  margin: 0;
+  font:
+    16px/1.6 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    'PingFang TC',
+    'Microsoft JhengHei',
+    sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h2 {
+  font-size: 1.48rem;
+  line-height: 1.3;
+}
+h3 {
+  font-size: 1.1rem;
+}
+button,
+a,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+a {
+  color: var(--green);
+  text-underline-offset: 4px;
+}
+button,
+.button,
+select,
+input[type='search'] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 0.91rem;
+  font-weight: 550;
+  padding: 8px 15px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  text-decoration: none;
+  min-height: 42px;
+}
+button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+button:hover:not(:disabled),
+.button:hover {
+  border-color: var(--fn);
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+button.dark,
+.button.dark {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+button.dark:hover,
+.button.dark:hover {
+  background: #27674e;
+}
+input[type='range'],
+input[type='checkbox'] {
+  accent-color: var(--green);
+}
+.wrap {
+  max-width: 1192px;
+  width: calc(100% - 68px);
+  margin: auto;
+}
+.mast {
+  border-bottom: 1px solid var(--border);
+}
+.mast .wrap {
+  padding: 16px 0;
+}
+.logo {
+  display: inline-flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 1.3rem;
+  font-weight: 740;
+  letter-spacing: -0.045em;
+  text-decoration: none;
+}
+.row,
+nav,
+.actions,
+.intro,
+.toolset,
+.swatches,
+.chord,
+.guide,
+footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.row,
+.intro,
+.guide,
+footer {
+  justify-content: space-between;
+}
+nav {
+  gap: 24px;
+}
+nav a {
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 520;
+  font-size: 0.91rem;
+}
+nav button {
+  border-radius: 999px;
+  background: transparent;
+  min-height: 34px;
+  padding: 4px 13px;
+}
+.intro {
+  padding: 32px 0 24px;
+  align-items: end;
+}
+.intro h1 {
+  font-size: clamp(2.1rem, 4.3vw, 3.3rem);
+  line-height: 1.21;
+  letter-spacing: -0.048em;
+  margin: 7px 0 6px;
+}
+.eyebrow {
+  font:
+    650 0.75rem/1.55 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  color: var(--small);
+  letter-spacing: 0.08em;
+}
+.lede {
+  font-size: 1rem;
+  color: var(--small);
+}
+.models {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 7px;
+  padding-bottom: 12px;
+}
+.models button {
+  padding: 11px 10px;
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 1px;
+  color: var(--small);
+  background: transparent;
+  line-height: 1.4;
+  min-width: 0;
+}
+.models button strong {
+  font-size: 0.98rem;
+  color: var(--ink);
+}
+.models button small {
+  font-size: 0.75rem;
+}
+.models button[aria-pressed='true'] {
+  background: var(--green);
+  border-color: var(--green);
+  color: #ecf6ec;
+}
+.models button[aria-pressed='true'] strong {
+  color: white;
+}
+.stage {
+  padding: 23px 28px 18px;
+  border: 1px solid #cfdbce;
+  border-radius: 22px;
+  background: radial-gradient(ellipse at top left, #fafbf4, transparent 69%), #e0e6dd;
+  overflow: hidden;
+}
+.board-head {
+  position: relative;
+  z-index: 1;
+}
+.muted,
+#modeHint,
+#notice {
+  font-size: 0.86rem;
+  color: var(--small);
+}
+.swatches {
+  gap: 12px;
+}
+.swatch {
+  min-height: 0;
+  width: 33px;
+  height: 33px;
+  padding: 0;
+  border-radius: 50%;
+  border: 3px solid white;
+  box-shadow: 0 0 0 1px #16302627;
+}
+.swatch[aria-pressed='true'] {
+  box-shadow: 0 0 0 2px var(--green);
+}
+.keyboard-view {
+  display: flex;
+  justify-content: center;
+  padding: 28px 0 40px;
+  align-items: center;
+}
+#board {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 900px);
+  aspect-ratio: var(--ratio);
+  container-type: inline-size;
+  box-shadow:
+    0 1px 0 1px #ffffff66 inset,
+    0 7px 0 -1px color-mix(in srgb, var(--kbd), black 26%),
+    0 12px 10px -4px #23352c47,
+    0 24px 22px -6px #1c36282d;
+  border-radius: 2.3% / 5%;
+  background: linear-gradient(177deg, color-mix(in srgb, var(--kbd), white 11%), var(--kbd) 92%);
+  user-select: none;
+  touch-action: manipulation;
+}
+#board .deck {
+  position: absolute;
+  background: var(--plate);
+  inset: 3% 1.1%;
+  z-index: -1;
+  border-radius: 1.1% / 2.5%;
+  box-shadow: inset 0 3px 4px #0004;
+}
+.key {
+  --cap: var(--key);
+  position: absolute;
+  padding: 0;
+  min-height: 0;
+  border: 0;
+  background: linear-gradient(
+    115deg,
+    color-mix(in srgb, var(--cap), #000 9%),
+    var(--cap) 32%,
+    color-mix(in srgb, var(--cap), black 26%)
+  );
+  border-radius: 15%;
+  box-shadow:
+    0 2px 2px #08171691,
+    0 0 0 0.5px #20252188;
+  transition:
+    box-shadow 0.1s,
+    transform 0.1s;
+  line-height: 1;
+  font-weight: 700;
+  touch-action: manipulation;
+}
+.key.mod {
+  --cap: var(--key2);
+}
+.key.fn {
+  --cap: var(--fn);
+  color: #fff;
+}
+.key.hot {
+  --cap: var(--hot);
+}
+.key > span {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  inset: 5% 9% 14%;
+  border-radius: 15%;
+  background: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--cap), white 11%),
+    var(--cap) 48%,
+    color-mix(in srgb, var(--cap), black 4%)
+  );
+  box-shadow:
+    inset 0 1.2px 0 #fffeee8a,
+    0 1px 1px #29190e36;
+  font-size: var(--fs);
+  white-space: pre-line;
+  text-align: center;
+  line-height: 1.13;
+  letter-spacing: -0.025em;
+  font-family: Arial, 'PingFang TC', sans-serif;
+}
+.key.inherit > span {
+  opacity: 0.8;
+}
+.key.picked {
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 4px #c54e18;
+  z-index: 2;
+}
+.key.picked:after {
+  content: '';
+  display: block;
+  position: absolute;
+  width: 10%;
+  height: 10%;
+  border-radius: 100%;
+  background: #bd491c;
+  bottom: 20%;
+  left: 45%;
+}
+.key:hover:not(:disabled) {
+  filter: brightness(1.06);
+  transform: translateY(-2px);
+}
+.key.held,
+.key:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 2px #ffc870;
+  filter: brightness(0.9);
+}
+.key.held > span {
+  transform: translateY(5%);
+}
+.screw {
+  position: absolute;
+  display: block;
+  background: linear-gradient(145deg, #fffcdf, #afab96 65%, #716c5c);
+  box-shadow: 0 1px 2px #142b22ab;
+  border-radius: 50%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+}
+.screw:after {
+  content: '';
+  position: absolute;
+  width: 50%;
+  height: 16%;
+  inset: 42% 25%;
+  transform: rotate(-34deg);
+  background: #504e40;
+  opacity: 0.85;
+}
+.boardlabel {
+  position: absolute;
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  font-family: ui-monospace, Menlo, monospace;
+  letter-spacing: 0.14em;
+  font-size: var(--small-label);
+  line-height: 1;
+  color: #fff;
+  opacity: 0.95;
+  font-weight: 700;
+  pointer-events: none;
+}
+.cpu {
+  position: absolute;
+  background: linear-gradient(126deg, #202c30, #112524);
+  border-radius: 8%;
+  box-shadow: 0 1px 2px 2px #0004;
+  z-index: 1;
+}
+.cpu:before,
+.cpu:after {
+  position: absolute;
+  content: '';
+  width: 9%;
+  top: 2%;
+  height: 96%;
+  border-radius: 4%;
+  background: radial-gradient(
+      circle at center,
+      #514329 16%,
+      #dfcb82 19% 41%,
+      #776d3b 46% 55%,
+      transparent 57%
+    )
+    top center/100% calc(100% / 13) repeat-y;
+}
+.cpu:after {
+  right: 0;
+}
+.chip {
+  width: 43%;
+  aspect-ratio: 1;
+  position: absolute;
+  background: #33413e;
+  transform: rotate(45deg);
+  box-shadow: 0 1px 2px #0004;
+  top: 42%;
+  left: 28%;
+}
+.usb {
+  position: absolute;
+  top: -4%;
+  left: 26%;
+  width: 48%;
+  height: 23%;
+  border-radius: 18% 18% 10% 10%;
+  background: linear-gradient(90deg, #8d9290, #d7dcd7 15%, #b3bdb8 45%, #f2f5ed 80%, #949792);
+}
+.cpu i {
+  position: absolute;
+  background: #e8ba65;
+  border-radius: 20%;
+  width: 12%;
+  height: 9%;
+  top: 80%;
+  left: 23%;
+}
+.cpu i:last-child {
+  left: 64%;
+  background: #5acb9b;
+}
+.stageFoot {
+  border-top: 1px solid #c2cfc4;
+  padding-top: 14px;
+}
+.tabs {
+  display: flex;
+  align-items: center;
+  border: 1px solid #b9c7bc;
+  background: #e7ede6;
+  border-radius: 11px;
+  padding: 3px;
+}
+.tabs button {
+  border: 0;
+  background: transparent;
+  min-height: 33px;
+  font-weight: 650;
+  padding: 4px 13px;
+  border-radius: 8px;
+  color: #3f584d;
+}
+.tabs button[aria-pressed='true'] {
+  color: #153e30;
+  background: white;
+  box-shadow: 0 1px 4px #20392722;
+}
+.toolbar {
+  padding: 10px 0 15px;
+}
+.toolset {
+  gap: 4px;
+}
+.toolset button {
+  background: transparent;
+  border: 0;
+  min-height: 34px;
+  padding: 3px 7px;
+  color: var(--green);
+}
+#notice[data-bad='true'] {
+  color: #aa361a;
+}
+.editor,
+.panel {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+}
+.editor {
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr);
+}
+.selection,
+.pick,
+.panel {
+  padding: 24px;
+}
+.selection {
+  background: #eef0e8;
+  border-radius: 18px 0 0 18px;
+  border-right: 1px solid var(--border);
+}
+.selectedKey {
+  display: grid;
+  place-items: center;
+  max-width: 150px;
+  min-height: 82px;
+  width: fit-content;
+  min-width: 90px;
+  padding: 15px;
+  margin: 16px 0 20px;
+  background: #fdf6e4;
+  box-shadow:
+    0 5px #ccc1a9,
+    0 6px 6px #34291a33;
+  border: 1px solid #d4c7ae;
+  border-radius: 15px;
+  font-size: 1.36rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+#action {
+  overflow-wrap: anywhere;
+}
+#matrix {
+  margin-top: 8px;
+}
+#search {
+  min-height: 38px;
+  font-weight: 400;
+  background: #f7f7f3;
+  width: 210px;
+  cursor: text;
+}
+.palette-tabs,
+.palette,
+#mods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.palette-tabs {
+  margin: 14px 0;
+}
+.palette-tabs button,
+.small,
+#mods button {
+  padding: 5px 10px;
+  min-height: 32px;
+  border-radius: 7px;
+  font-size: 0.84rem;
+}
+.palette-tabs button {
+  border-color: transparent;
+  background: #eff1eb;
+}
+.palette-tabs button[aria-pressed='true'],
+#mods button[aria-pressed='true'] {
+  color: white;
+  background: var(--green);
+}
+.palette button {
+  font-family: Arial, sans-serif;
+  background: #f7f6ef;
+  font-weight: 600;
+  min-width: 42px;
+  min-height: 36px;
+  padding: 5px 12px;
+  font-size: 0.9rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 0 #d4d5c9;
+}
+.palette button.active {
+  border-color: #b44920;
+  background: #fee4cb;
+}
+.chord {
+  margin: 22px 0 9px;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  font-size: 0.9rem;
+}
+.chord select {
+  min-height: 34px;
+  padding: 4px 9px;
+}
+.chord button {
+  min-height: 35px;
+}
+.chord strong {
+  font-weight: 600;
+}
+.panel {
+  margin-top: 16px;
+}
+.hall {
+  display: grid;
+  grid-template-columns: 1fr 0.85fr;
+  gap: 32px;
+}
+.sliders label {
+  display: grid;
+  grid-template-columns: 118px minmax(60px, 1fr) 46px;
+  align-items: center;
+  gap: 6px;
+  padding-top: 12px;
+  font-size: 0.85rem;
+}
+.sliders output {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.switch {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.switch input {
+  width: 18px;
+  height: 18px;
+}
+.tryHall {
+  border-radius: 13px;
+  padding: 14px 18px;
+  background: #edf2eb;
+}
+.he-demo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.he-demo svg {
+  width: 39%;
+  min-width: 84px;
+}
+.he-demo label {
+  flex: 1;
+  min-width: 0;
+}
+.he-demo input {
+  display: block;
+  width: 100%;
+  margin: 9px 0;
+}
+#led {
+  color: #365b4c;
+  border-radius: 15px;
+  padding: 2px 12px;
+  background: #d6e1d8;
+  font-size: 0.83rem;
+}
+#led[data-on='true'] {
+  color: white;
+  background: #187451;
+}
+#pad {
+  resize: vertical;
+  display: block;
+  width: 100%;
+  padding: 15px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font:
+    1.3rem/1.6 ui-monospace,
+    monospace;
+  color: var(--ink);
+  min-height: 130px;
+  margin: 12px 0;
+}
+#typed {
+  color: var(--green);
+  font-family: ui-monospace, monospace;
+}
+.guide {
+  align-items: flex-start;
+  gap: 30px;
+  border-top: 1px solid var(--border);
+  margin-top: 38px;
+  padding: 28px 0;
+}
+.guide > div,
+.guide ol {
+  flex: 1 0 290px;
+  min-width: 0;
+}
+.guide h2 {
+  margin: 6px 0;
+}
+.guide ol {
+  margin: 0;
+  padding-left: 24px;
+  font-size: 0.96rem;
+}
+.guide li + li {
+  margin-top: 12px;
+}
+.warn {
+  font-size: 0.88rem;
+  color: #9b4218;
+  margin: 13px 0;
+}
+.guide .button {
+  font-size: 0.88rem;
+}
+footer {
+  padding: 22px 0 35px;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+  color: var(--small);
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 1000px) {
+  .models {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .models button {
+    padding: 8px 11px;
+    gap: 0;
+  }
+  .editor {
+    grid-template-columns: 190px minmax(0, 1fr);
+  }
+  .selection,
+  .pick,
+  .panel {
+    padding: 17px;
+  }
+  .wrap {
+    width: calc(100% - 42px);
+  }
+  .intro {
+    gap: 15px;
+  }
+  .stage {
+    padding: 19px 20px;
+  }
+  .hall {
+    gap: 18px;
+  }
+  .tabs button {
+    padding: 4px 10px;
+  }
+}
+@media (max-width: 760px) {
+  .wrap {
+    width: calc(100% - 28px);
+  }
+  .stage {
+    padding: 15px;
+  }
+  .editor,
+  .hall {
+    grid-template-columns: 1fr;
+  }
+  .selection {
+    border-radius: 18px 18px 0 0;
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    align-items: center;
+    gap: 2px 10px;
+  }
+  .selectedKey {
+    grid-row: 1/5;
+    grid-column: 1;
+    margin: 0;
+    min-width: 72px;
+    width: 100%;
+    font-size: 1.1rem;
+    min-height: 66px;
+  }
+  #matrix {
+    margin-top: 0;
+  }
+  #modeHint {
+    display: none;
+  }
+  .keyboard-view {
+    padding: 19px 0 27px;
+  }
+  .stageFoot {
+    gap: 9px;
+  }
+  nav {
+    gap: 14px;
+  }
+  .toolset {
+    margin-left: auto;
+  }
+  .guide > div,
+  .guide ol {
+    flex-basis: 100%;
+  }
+  .intro {
+    padding: 21px 0 17px;
+  }
+  .intro h1 {
+    font-size: 2.1rem;
+  }
+  .models button {
+    padding: 8px 7px;
+  }
+  .models button strong {
+    font-size: 0.87rem;
+  }
+  .models button small {
+    font-size: 0.68rem;
+  }
+}
+@media (max-width: 535px) {
+  .logo {
+    font-size: 1.06rem;
+    gap: 7px;
+  }
+  .logo svg {
+    width: 29px;
+    height: 29px;
+  }
+  nav {
+    gap: 12px;
+  }
+  nav a {
+    font-size: 0.8rem;
+  }
+  nav button {
+    font-size: 0.8rem;
+    min-height: 29px;
+    padding: 3px 8px;
+  }
+  .mast .wrap {
+    padding: 13px 0;
+  }
+  .intro h1 {
+    font-size: 1.95rem;
+  }
+  .lede {
+    font-size: 0.91rem;
+  }
+  .models {
+    gap: 5px;
+  }
+  .models button {
+    border-radius: 8px;
+    padding: 6px 4px;
+  }
+  .models button small {
+    font-size: 0.64rem;
+  }
+  .models button strong {
+    font-size: 0.78rem;
+  }
+  .stage {
+    padding: 12px 9px;
+    border-radius: 14px;
+  }
+  .board-head {
+    padding: 0 3px;
+  }
+  .board-head h2 {
+    font-size: 1.2rem;
+  }
+  .board-head .muted {
+    font-size: 0.72rem;
+  }
+  .swatch {
+    width: 24px;
+    height: 24px;
+    border-width: 2px;
+  }
+  .swatches {
+    gap: 8px;
+  }
+  .tabs {
+    border-radius: 8px;
+    padding: 2px;
+  }
+  .tabs button {
+    font-size: 0.78rem;
+    min-height: 31px;
+    padding: 2px 8px;
+  }
+  .key.picked {
+    box-shadow:
+      0 0 0 1px white,
+      0 0 0 2px #be511e;
+  }
+  #board {
+    box-shadow:
+      0 4px 0 -1px var(--kbd),
+      0 9px 11px #1a322e4d;
+  }
+  .keyboard-view {
+    padding: 16px 0 22px;
+  }
+  .toolset button {
+    font-size: 0.8rem;
+  }
+  .actions button {
+    padding: 8px 11px;
+    font-size: 0.84rem;
+  }
+  .palette button {
+    min-width: 39px;
+  }
+  .panel,
+  .selection,
+  .pick {
+    padding: 14px;
+  }
+  .chord {
+    gap: 8px;
+  }
+  .pick .row {
+    flex-wrap: nowrap;
+  }
+  #search {
+    max-width: 48%;
+    padding: 6px 9px;
+  }
+  .sliders label {
+    grid-template-columns: 107px minmax(35px, 1fr) 40px;
+  }
+  .guide {
+    margin-top: 23px;
+  }
+  .guide > div {
+    flex-basis: 100%;
+  }
+  .guide ol {
+    font-size: 0.91rem;
+  }
+  .intro .actions {
+    gap: 6px;
+  }
+  .palette,
+  .palette-tabs {
+    gap: 8px;
+  }
+  .palette-tabs button {
+    padding: 5px 8px;
+  }
+  .guide .button {
+    padding: 7px 10px;
+  }
+  .selectedKey {
+    padding: 7px;
+  }
+}
+@media (max-width: 370px) {
+  .mast nav a:first-child {
+    display: none;
+  }
+  .wrap {
+    width: calc(100% - 18px);
+  }
+  .swatches {
+    gap: 5px;
+  }
+  .swatch {
+    width: 21px;
+    height: 21px;
+  }
+  .board-head .muted {
+    font-size: 0.65rem;
+  }
+  .models button strong {
+    font-size: 0.71rem;
+  }
+  .models button small {
+    font-size: 0.59rem;
+  }
+  .stageFoot {
+    gap: 5px;
+  }
+  .stageFoot button {
+    padding: 2px 6px;
+  }
+  .intro h1 {
+    font-size: 1.78rem;
+  }
+  .actions button {
+    font-size: 0.75rem;
+    padding: 7px 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+  }
+}
+#board.split-board {
+  background: none;
+  box-shadow: none;
+}
+#board.split-board .deck {
+  border-radius: 5%;
+  background: var(--plate);
+  border: 4px solid var(--kbd);
+  box-shadow:
+    0 5px 0 var(--kbd),
+    0 10px 12px #1533243b;
+}
+.bridge {
+  position: absolute;
+  z-index: -2;
+  left: 37%;
+  top: 12%;
+  width: 18%;
+  height: 9%;
+  background: repeating-linear-gradient(to bottom, #656c68 0 9%, #b7c2bc 9% 13%);
+  border-top: 2px solid #df6940;
+}
+.touch-board .key {
+  box-shadow: none;
+  border: 1px solid color-mix(in srgb, var(--cap), black 17%);
+  background: var(--cap);
+  border-radius: 20%;
+}
+.touch-board .key > span {
+  box-shadow: none;
+  inset: 7%;
+  background: transparent;
+}
+.touch-board .key.picked {
+  box-shadow: 0 0 0 3px #bd491c;
+}
+.models {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+#zoom {
+  display: none;
+  min-height: 30px;
+  padding: 3px 9px;
+  font-size: 0.76rem;
+}
+@media (max-width: 830px) {
+  .models {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  #zoom:not([hidden]) {
+    display: inline-flex;
+  }
+  .keyboard-view.zoomed {
+    justify-content: start;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+  .keyboard-view.zoomed #board {
+    min-width: 690px;
+    touch-action: pan-x pan-y;
+  }
+  .keyboard-view.zoomed #board.split-board {
+    min-width: 850px;
+  }
+  .keyboard-view.zoomed .key {
+    touch-action: pan-x pan-y;
+  }
+}
+@media (max-width: 470px) {
+  .board-head .row {
+    gap: 7px;
+  }
+  .swatches {
+    gap: 7px;
+  }
+  .board-head .swatch {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+.visual {
+  margin: 30px 0 8px;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: var(--white);
+}
+.visual .meta,
+.visual figcaption {
+  padding: 14px 21px;
+}
+.visual .meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.visual a,
+.visual figcaption {
+  font-size: 0.85rem;
+  color: var(--small);
+}
+.visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  background: #e0dfdc;
+  max-height: 590px;
+}
+@media (max-width: 420px) {
+  .visual .meta,
+  .visual figcaption {
+    padding: 12px;
+  }
+  .visual .meta {
+    font-size: 0.92rem;
+  }
+  .visual a {
+    font-size: 0.75rem;
+  }
+}
+</style>
+</head>
+<body>
+<header class="mast">
+  <div class="wrap row">
+    <a class="logo" href="#top" aria-label="Cedar Keys">
+      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#193f35"/><path d="M18 4 9 16h5L7 25h9v6h4v-6h9l-7-9h5Z" fill="#f1e7ce"/><circle cx="27" cy="9" r="3" fill="#f3874b"/></svg>
+      <span>Cedar Keys</span>
+    </a>
+    <nav><a href="#guide" data-t="guide">組裝指南</a><a href="https://github.com/bally65/cedar-keyboards" target="_blank" rel="noopener noreferrer">GitHub ↗</a><button id="lang">EN</button></nav>
+  </div>
+</header>
+<main class="wrap" id="top">
+<noscript>開啟 JavaScript 即可在本機排鍵，或到 GitHub 下載原始碼。Enable JavaScript to edit keymaps locally.</noscript>
+<section class="intro">
+ <div><p class="eyebrow">OPEN HARDWARE &nbsp; / &nbsp; KEYMAP STUDIO</p>
+ <h1 data-t="title">你的鍵盤，你來排。</h1>
+ <p class="lede" data-t="summary">挑一把鍵盤，點選按鍵就能改功能。設定留在這台裝置。</p></div>
+ <div class="actions">
+ <button id="load"><span aria-hidden="true">↑</span> <span data-t="load">匯入設定</span></button><input id="importFile" type="file" accept=".json,application/json" hidden>
+ <button id="save" class="dark">↓ <span data-t="save">下載 keymap.json</span></button>
+ </div>
+</section>
+<div class="models" id="models" aria-label="Keyboard models"></div>
+<section class="stage">
+  <div class="row board-head">
+    <div><h2 id="name"></h2><span id="desc" class="muted"></span></div>
+    <div class="row"><button type="button" id="zoom" aria-pressed="false">放大</button><div class="swatches" id="themes"></div></div>
+  </div>
+  <div class="keyboard-view" id="view">
+   <div id="board" aria-label="Keyboard"></div>
+  </div>
+  <div class="row stageFoot">
+    <div class="tabs" id="layers">
+      <button data-layer="0" data-t="mainLayer">主層</button><button data-layer="1">Fn 1</button><button data-layer="2">Fn 2</button>
+    </div>
+    <p id="modeHint"></p>
+    <div class="tabs"><button id="mapMode" data-t="mapMode">改鍵</button><button id="testMode" data-t="testMode">試打</button></div>
+  </div>
+</section>
+<div class="row toolbar">
+ <span id="notice" role="status" aria-live="polite"></span>
+ <div class="toolset"><button id="undo" data-t="undo">↶ 復原</button><button id="redo" data-t="redo">↷ 重做</button><button id="reset" data-t="reset">還原此款預設</button></div>
+</div>
+<section id="editPanel" class="editor">
+ <div class="selection">
+   <p class="eyebrow" id="which"></p>
+   <div class="selectedKey" id="selectedKey"></div>
+   <h3 id="action"></h3>
+   <p id="matrix" class="muted"></p>
+   <p class="muted" id="posInfo"></p>
+ </div>
+ <div class="pick">
+  <div class="row"><h3 data-t="assign">指定功能</h3><input type="search" id="search" placeholder="搜尋按鍵" aria-label="Search keys"></div>
+  <div class="palette-tabs" id="categories"></div>
+  <div class="palette" id="codes"></div>
+  <div class="chord"><strong data-t="shortcut">組合鍵</strong><div id="mods"></div><select id="chordKey" aria-label="Key"></select><button id="assignChord" class="small dark" data-t="apply">套用</button></div>
+  <div id="fnHint" class="muted"></div>
+ </div>
+</section>
+<section class="panel" id="testPanel" hidden>
+ <div class="row"><h3 data-t="sandbox">鍵位試打區</h3><button id="clear" data-t="clear">清除</button></div>
+ <p class="muted" data-t="sandboxHint">用上方鍵盤試打。點一下 Fn 或修飾鍵會鎖住，再點一下解除。僅模擬美式鍵位，不會向系統發送快捷鍵。</p>
+ <textarea id="pad" spellcheck="false" readonly aria-label="Local typing preview"></textarea>
+ <div class="row"><output id="typed"></output><span id="held" class="muted"></span></div>
+</section>
+<section class="panel hall" id="hall" hidden>
+ <div><div class="row"><h3 data-t="hallTitle">磁軸觸發</h3><label class="switch"><input type="checkbox" id="rapid"> <span data-t="rapid">快速觸發</span></label></div>
+ <p class="muted" data-t="hallDesc">百分比對應每顆感測器的校正訊號範圍，不代表毫米。快速觸發依轉向後的訊號差距判定。</p>
+ <div class="sliders" id="sliders"></div></div>
+ <div class="tryHall">
+ <div class="row"><h3 data-t="sim">試按一顆磁軸</h3><div id="led"></div></div>
+ <div class="he-demo">
+ <svg viewBox="0 0 150 121" aria-hidden="true"><rect x="10" y="90" width="130" height="10" rx="3" fill="#25775e"/><path d="M33 90V51H117V90" fill="#d6e6dd" stroke="#608575" stroke-width="3"/><path d="M42 57V81H108V57" fill="#fbfcfa"/><g id="stem"><path d="M34 6H116L125 26H25Z" fill="#f8ebcb" stroke="#927857" stroke-width="2"/><rect x="63" y="27" width="24" height="22" rx="4" fill="#528674"/><rect x="63" y="45" width="24" height="10" rx="2" fill="#ea693b"/></g><rect x="66" y="100" width="18" height="8" rx="1" fill="#142d29"/><path d="M60 98h30" stroke="#c8af67" stroke-width="3"/></svg>
+ <label><span id="depthText"></span><input type="range" id="depth" min="0" max="100" value="0" step="1"><span class="muted" data-t="depthHint">來回拖曳，觀察觸發和釋放。</span></label>
+ </div></div>
+</section>
+<figure class="visual" id="assembly">
+<div class="meta"><strong id="figureName"></strong><a id="photoLink" target="_blank" rel="noopener" data-t="large">放大檢視 ↗</a></div>
+<img id="photo" width="1440" height="860" loading="lazy" alt="">
+<figcaption data-t="mockup">組裝示意圖以底殼與定位板模型繪製，鍵帽與控制板為簡化外形，並非實物照片。</figcaption>
+</figure>
+<section id="guide" class="guide">
+ <div><div class="eyebrow" data-t="buildHead">從螢幕到桌面</div><h2 id="buildTitle"></h2>
+ <p id="spec"></p><p class="warn" data-t="limits">工程原型，尚未打樣。下單前請核對實體軸腳、校正、外殼與製造廠規則。</p>
+ <div class="actions"><a class="button dark" id="bundle" href="#" download data-t="bundle">↓ 硬體＋韌體套件</a><a class="button" id="flash" href="#" download data-t="flash">↓ 韌體</a></div>
+ </div>
+ <ol id="instructions"></ol>
+</section>
+<footer><span>Cedar Keys · Rev A · <a href="https://github.com/bally65/cedar-keyboards/blob/main/LICENSE">MIT</a></span>
+<a href="https://github.com/bally65/cedar-keyboards/blob/main/BUILD.zh-TW.md" data-t="manual">硬體與校正手冊 ↗</a>
+<span data-t="privacy">不連接鍵盤，不上傳輸入內容。</span></footer>
+</main>
+<script>window.CEDAR_OFFLINE=true;
+// Generated from the electronics profiles and USB engine.
+const CEDAR = {"models":{"Cedar12":{"hw":{"model":"Cedar12","row_pins":["MISO","MOSI","D10"],"column_pins":["D0","D1","A3","A2"],"analog":false,"key_count":12},"keymap":{"schema":1,"model":"Cedar12","layers":[["CTRL+Z","CTRL+X","CTRL+C","CTRL+V","CTRL+S","CTRL+F","CTRL+A","CTRL+P","FN1","TAB","ENTER","FN2"],["F1","F2","F3","F4","F5","F6","F7","F8","TRNS","F9","F10","TRNS"],["HOME","UP","END","PGUP","LEFT","DOWN","RIGHT","PGDN","TRNS","DEL","BSP","TRNS"]],"hall":{"press":48,"release":31,"rapid":false,"delta":12}},"rows":3,"columns":4,"family":"MX","w":111.6,"h":80.95,"xy":[14.2,25.0],"pitch":19.05,"mounts":[[5,4.5],[81.1,4.5],[5,76.45],[81.1,76.45],[105.6,76.45]],"ctrl":98.6,"thickness":1.6},"Cedar16":{"hw":{"model":"Cedar16","row_pins":["SCK","MISO","MOSI","D10"],"column_pins":["D0","D1","A3","A2"],"analog":false,"key_count":16},"keymap":{"schema":1,"model":"Cedar16","layers":[["7","8","9","FN1","4","5","6","FN2","1","2","3","BSP","0","DOT","EQUAL","ENTER"],["LP","RP","SLASH","TRNS","HOME","UP","STAR","TRNS","LEFT","DOWN","RIGHT","MINUS","TRNS","TRNS","PLUS","ENTER"],["N7","N8","N9","TRNS","N4","N5","N6","TRNS","N1","N2","N3","NUM","N0","NDOT","NADD","NENTER"]],"hall":{"press":48,"release":31,"rapid":false,"delta":12}},"rows":4,"columns":4,"family":"MX","w":111.6,"h":100.0,"xy":[14.2,25.0],"pitch":19.05,"mounts":[[5,4.5],[81.1,4.5],[5,95.5],[81.1,95.5],[105.6,95.5]],"ctrl":98.6,"thickness":1.6},"Cedar48":{"hw":{"model":"Cedar48","row_pins":["SCK","MISO","MOSI","D10"],"column_pins":["D0","D1","A3","A2","D2","D3","D4","D5","D6","D7","D8","D9"],"analog":false,"key_count":48},"keymap":{"schema":1,"model":"Cedar48","layers":[["TAB","Q","W","E","R","T","Y","U","I","O","P","BSP","ESC","A","S","D","F","G","H","J","K","L","SEMI","ENTER","SHIFT","Z","X","C","V","B","N","M","COMMA","DOT","UP","SLASH","CTRL","GUI","ALT","FN1","SPACE","SPACE","FN2","QUOTE","LEFT","DOWN","RIGHT","DEL"],["GRAVE","1","2","3","4","5","6","7","8","9","0","TRNS","CAPS","EXCL","AT","HASH","DOLLAR","PERCENT","CARET","AMP","STAR","LP","RP","TRNS","TRNS","TILDE","UNDER","MINUS","PLUS","EQUAL","LB","RB","LC","RC","PGUP","PIPE","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","BSL","HOME","PGDN","END","INS"],["F1","F2","F3","F4","F5","F6","F7","F8","F9","F10","F11","F12","TRNS","CTRL+A","CTRL+S","CTRL+D","CTRL+F","CTRL+G","LEFT","DOWN","UP","RIGHT","COLON","TRNS","TRNS","CTRL+Z","CTRL+X","CTRL+C","CTRL+V","CTRL+B","CTRL+N","CTRL+M","LT","GT","PGUP","QMARK","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","DQUOTE","HOME","PGDN","END","PRT"]],"hall":{"press":48,"release":31,"rapid":false,"delta":12}},"rows":4,"columns":12,"family":"MX","w":264,"h":100,"xy":[14.2,25.0],"pitch":19.05,"mounts":[[5,4.5],[119,4.5],[233.5,4.5],[5,95.5],[119,95.5],[233.5,95.5],[258,95.5]],"ctrl":251.0,"thickness":1.6},"Cedar60":{"hw":{"model":"Cedar60","row_pins":["A0","SCK","MISO","MOSI","D10"],"column_pins":["D0","D1","A3","A2","D2","D3","D4","D5","D6","D7","D8","D9"],"analog":false,"key_count":60},"keymap":{"schema":1,"model":"Cedar60","layers":[["GRAVE","1","2","3","4","5","6","7","8","9","0","MINUS","TAB","Q","W","E","R","T","Y","U","I","O","P","BSP","ESC","A","S","D","F","G","H","J","K","L","SEMI","ENTER","SHIFT","Z","X","C","V","B","N","M","COMMA","DOT","UP","SLASH","CTRL","GUI","ALT","FN1","SPACE","SPACE","FN2","QUOTE","LEFT","DOWN","RIGHT","DEL"],["TILDE","EXCL","AT","HASH","DOLLAR","PERCENT","CARET","AMP","STAR","LP","RP","UNDER","GRAVE","1","2","3","4","5","6","7","8","9","0","TRNS","CAPS","EXCL","AT","HASH","DOLLAR","PERCENT","CARET","AMP","STAR","LP","RP","TRNS","TRNS","TILDE","UNDER","MINUS","PLUS","EQUAL","LB","RB","LC","RC","PGUP","PIPE","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","BSL","HOME","PGDN","END","INS"],["ESC","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","EQUAL","F1","F2","F3","F4","F5","F6","F7","F8","F9","F10","F11","F12","TRNS","CTRL+A","CTRL+S","CTRL+D","CTRL+F","CTRL+G","LEFT","DOWN","UP","RIGHT","COLON","TRNS","TRNS","CTRL+Z","CTRL+X","CTRL+C","CTRL+V","CTRL+B","CTRL+N","CTRL+M","LT","GT","PGUP","QMARK","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","DQUOTE","HOME","PGDN","END","PRT"]],"hall":{"press":48,"release":31,"rapid":false,"delta":12}},"rows":5,"columns":12,"family":"MX","w":264.0,"h":119.05,"xy":[14.2,25.0],"pitch":19.05,"mounts":[[5,4.5],[119,4.5],[233.5,4.5],[5,114.55],[119,114.55],[233.5,114.55],[258.0,114.55]],"ctrl":251.0,"thickness":1.6},"Cedar72":{"hw":{"model":"Cedar72","row_pins":["A1","A0","SCK","MISO","MOSI","D10"],"column_pins":["D0","D1","A3","A2","D2","D3","D4","D5","D6","D7","D8","D9"],"analog":false,"key_count":72},"keymap":{"schema":1,"model":"Cedar72","layers":[["F1","F2","F3","F4","F5","F6","F7","F8","F9","F10","F11","F12","GRAVE","1","2","3","4","5","6","7","8","9","0","MINUS","TAB","Q","W","E","R","T","Y","U","I","O","P","BSP","ESC","A","S","D","F","G","H","J","K","L","SEMI","ENTER","SHIFT","Z","X","C","V","B","N","M","COMMA","DOT","UP","SLASH","CTRL","GUI","ALT","FN1","SPACE","SPACE","FN2","QUOTE","LEFT","DOWN","RIGHT","DEL"],["HOME","END","PGUP","PGDN","LEFT","RIGHT","UP","DOWN","INS","DEL","BSP","PRT","TILDE","EXCL","AT","HASH","DOLLAR","PERCENT","CARET","AMP","STAR","LP","RP","UNDER","GRAVE","1","2","3","4","5","6","7","8","9","0","TRNS","CAPS","EXCL","AT","HASH","DOLLAR","PERCENT","CARET","AMP","STAR","LP","RP","TRNS","TRNS","TILDE","UNDER","MINUS","PLUS","EQUAL","LB","RB","LC","RC","PGUP","PIPE","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","BSL","HOME","PGDN","END","INS"],["CAPS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","PAUSE","ESC","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","EQUAL","F1","F2","F3","F4","F5","F6","F7","F8","F9","F10","F11","F12","TRNS","CTRL+A","CTRL+S","CTRL+D","CTRL+F","CTRL+G","LEFT","DOWN","UP","RIGHT","COLON","TRNS","TRNS","CTRL+Z","CTRL+X","CTRL+C","CTRL+V","CTRL+B","CTRL+N","CTRL+M","LT","GT","PGUP","QMARK","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","DQUOTE","HOME","PGDN","END","PRT"]],"hall":{"press":48,"release":31,"rapid":false,"delta":12}},"rows":6,"columns":12,"family":"MX","w":264.0,"h":138.1,"xy":[14.2,25.0],"pitch":19.05,"mounts":[[5,4.5],[119,4.5],[233.5,4.5],[5,133.6],[119,133.6],[233.5,133.6],[258.0,133.6]],"ctrl":251.0,"thickness":1.6},"Breeze48":{"hw":{"model":"Breeze48","row_pins":["SCK","MISO","MOSI","D10"],"column_pins":["D0","D1","A3","A2","D2","D3","D4","D5","D6","D7","D8","D9"],"analog":false,"key_count":48},"keymap":{"schema":1,"model":"Breeze48","layers":[["TAB","Q","W","E","R","T","Y","U","I","O","P","BSP","ESC","A","S","D","F","G","H","J","K","L","SEMI","ENTER","SHIFT","Z","X","C","V","B","N","M","COMMA","DOT","UP","SLASH","CTRL","GUI","ALT","FN1","SPACE","SPACE","FN2","QUOTE","LEFT","DOWN","RIGHT","DEL"],["GRAVE","1","2","3","4","5","6","7","8","9","0","TRNS","CAPS","EXCL","AT","HASH","DOLLAR","PERCENT","CARET","AMP","STAR","LP","RP","TRNS","TRNS","TILDE","UNDER","MINUS","PLUS","EQUAL","LB","RB","LC","RC","PGUP","PIPE","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","BSL","HOME","PGDN","END","INS"],["F1","F2","F3","F4","F5","F6","F7","F8","F9","F10","F11","F12","TRNS","CTRL+A","CTRL+S","CTRL+D","CTRL+F","CTRL+G","LEFT","DOWN","UP","RIGHT","COLON","TRNS","TRNS","CTRL+Z","CTRL+X","CTRL+C","CTRL+V","CTRL+B","CTRL+N","CTRL+M","LT","GT","PGUP","QMARK","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","DQUOTE","HOME","PGDN","END","PRT"]],"hall":{"press":48,"release":31,"rapid":false,"delta":12}},"rows":4,"columns":12,"family":"Choc","w":264.0,"h":100.0,"xy":[14.2,25.0],"pitch":19.05,"mounts":[[5,4.5],[119,4.5],[233.5,4.5],[5,95.5],[119,95.5],[233.5,95.5],[258.0,95.5]],"ctrl":251.0,"thickness":1.6},"Flux12":{"hw":{"model":"Flux12","row_pins":["A3","A2","A1"],"column_pins":["D0","D1","D2","D3"],"analog":true,"key_count":12},"keymap":{"schema":1,"model":"Flux12","layers":[["CTRL+Z","CTRL+X","CTRL+C","CTRL+V","CTRL+S","CTRL+F","CTRL+A","CTRL+P","FN1","TAB","ENTER","FN2"],["F1","F2","F3","F4","F5","F6","F7","F8","TRNS","F9","F10","TRNS"],["HOME","UP","END","PGUP","LEFT","DOWN","RIGHT","PGDN","TRNS","DEL","BSP","TRNS"]],"hall":{"press":48,"release":31,"rapid":false,"delta":12}},"rows":3,"columns":4,"family":"Hall","w":111.6,"h":80.95,"xy":[14.2,25.0],"pitch":19.05,"mounts":[[5,4.5],[81.1,4.5],[5,76.45],[81.1,76.45],[105.6,76.45]],"ctrl":98.6,"thickness":1.2},"Flux48":{"hw":{"model":"Flux48","row_pins":["A3","A2","A1","A0"],"column_pins":["D0","D1","D2","D3","D4","D5","D6","D7","D8","D9","MOSI","D10"],"analog":true,"key_count":48},"keymap":{"schema":1,"model":"Flux48","layers":[["TAB","Q","W","E","R","T","Y","U","I","O","P","BSP","ESC","A","S","D","F","G","H","J","K","L","SEMI","ENTER","SHIFT","Z","X","C","V","B","N","M","COMMA","DOT","UP","SLASH","CTRL","GUI","ALT","FN1","SPACE","SPACE","FN2","QUOTE","LEFT","DOWN","RIGHT","DEL"],["GRAVE","1","2","3","4","5","6","7","8","9","0","TRNS","CAPS","EXCL","AT","HASH","DOLLAR","PERCENT","CARET","AMP","STAR","LP","RP","TRNS","TRNS","TILDE","UNDER","MINUS","PLUS","EQUAL","LB","RB","LC","RC","PGUP","PIPE","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","BSL","HOME","PGDN","END","INS"],["F1","F2","F3","F4","F5","F6","F7","F8","F9","F10","F11","F12","TRNS","CTRL+A","CTRL+S","CTRL+D","CTRL+F","CTRL+G","LEFT","DOWN","UP","RIGHT","COLON","TRNS","TRNS","CTRL+Z","CTRL+X","CTRL+C","CTRL+V","CTRL+B","CTRL+N","CTRL+M","LT","GT","PGUP","QMARK","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","DQUOTE","HOME","PGDN","END","PRT"]],"hall":{"press":48,"release":31,"rapid":false,"delta":12}},"rows":4,"columns":12,"family":"Hall","w":264.0,"h":100.0,"xy":[14.2,25.0],"pitch":19.05,"mounts":[[5,4.5],[119,4.5],[233.5,4.5],[5,95.5],[119,95.5],[233.5,95.5],[258.0,95.5]],"ctrl":251.0,"thickness":1.2},"Swap12":{"hw":{"model":"Swap12","row_pins":["MISO","MOSI","D10"],"column_pins":["D0","D1","A3","A2"],"analog":false,"key_count":12},"keymap":{"schema":1,"model":"Swap12","layers":[["CTRL+Z","CTRL+X","CTRL+C","CTRL+V","CTRL+S","CTRL+F","CTRL+A","CTRL+P","FN1","TAB","ENTER","FN2"],["F1","F2","F3","F4","F5","F6","F7","F8","TRNS","F9","F10","TRNS"],["HOME","UP","END","PGUP","LEFT","DOWN","RIGHT","PGDN","TRNS","DEL","BSP","TRNS"]],"hall":{"press":48,"release":31,"rapid":false,"delta":12}},"rows":3,"columns":4,"family":"Socket","w":111.6,"h":80.95,"xy":[14.2,25.0],"pitch":19.05,"mounts":[[5,4.5],[81.1,4.5],[5,76.45],[81.1,76.45],[105.6,76.45]],"ctrl":98.6,"thickness":1.6},"Swap48":{"hw":{"model":"Swap48","row_pins":["SCK","MISO","MOSI","D10"],"column_pins":["D0","D1","A3","A2","D2","D3","D4","D5","D6","D7","D8","D9"],"analog":false,"key_count":48},"keymap":{"schema":1,"model":"Swap48","layers":[["TAB","Q","W","E","R","T","Y","U","I","O","P","BSP","ESC","A","S","D","F","G","H","J","K","L","SEMI","ENTER","SHIFT","Z","X","C","V","B","N","M","COMMA","DOT","UP","SLASH","CTRL","GUI","ALT","FN1","SPACE","SPACE","FN2","QUOTE","LEFT","DOWN","RIGHT","DEL"],["GRAVE","1","2","3","4","5","6","7","8","9","0","TRNS","CAPS","EXCL","AT","HASH","DOLLAR","PERCENT","CARET","AMP","STAR","LP","RP","TRNS","TRNS","TILDE","UNDER","MINUS","PLUS","EQUAL","LB","RB","LC","RC","PGUP","PIPE","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","BSL","HOME","PGDN","END","INS"],["F1","F2","F3","F4","F5","F6","F7","F8","F9","F10","F11","F12","TRNS","CTRL+A","CTRL+S","CTRL+D","CTRL+F","CTRL+G","LEFT","DOWN","UP","RIGHT","COLON","TRNS","TRNS","CTRL+Z","CTRL+X","CTRL+C","CTRL+V","CTRL+B","CTRL+N","CTRL+M","LT","GT","PGUP","QMARK","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","DQUOTE","HOME","PGDN","END","PRT"]],"hall":{"press":48,"release":31,"rapid":false,"delta":12}},"rows":4,"columns":12,"family":"Socket","w":264.0,"h":100.0,"xy":[14.2,25.0],"pitch":19.05,"mounts":[[5,4.5],[119,4.5],[233.5,4.5],[5,95.5],[119,95.5],[233.5,95.5],[258.0,95.5]],"ctrl":251.0,"thickness":1.6},"Touch12":{"hw":{"model":"Touch12","analog":false,"touch_pins":["D0","A2","D4","D7","D1","D2","D5","D8","A3","D3","D6","D9"],"key_count":12},"keymap":{"schema":1,"model":"Touch12","layers":[["CTRL+Z","CTRL+X","CTRL+C","CTRL+V","CTRL+S","CTRL+F","CTRL+A","CTRL+P","FN1","TAB","ENTER","FN2"],["F1","F2","F3","F4","F5","F6","F7","F8","TRNS","F9","F10","TRNS"],["HOME","UP","END","PGUP","LEFT","DOWN","RIGHT","PGDN","TRNS","DEL","BSP","TRNS"]],"hall":{"press":48,"release":31,"rapid":false,"delta":12}},"rows":3,"columns":4,"family":"Touch","w":111.6,"h":80.95,"xy":[14.2,25.0],"pitch":19.05,"mounts":[[5,4.5],[81.1,4.5],[5,76.45],[81.1,76.45],[105.6,76.45]],"ctrl":98.6,"thickness":1.6},"Duo48":{"hw":{"model":"Duo48","row_pins":["SCK","MISO","MOSI","D10"],"column_pins":["D0","D1","A3","A2","D2","D3","D4","D5","D6","D7","D8","D9"],"analog":false,"key_count":48},"keymap":{"schema":1,"model":"Duo48","layers":[["TAB","Q","W","E","R","T","Y","U","I","O","P","BSP","ESC","A","S","D","F","G","H","J","K","L","SEMI","ENTER","SHIFT","Z","X","C","V","B","N","M","COMMA","DOT","UP","SLASH","CTRL","GUI","ALT","FN1","SPACE","SPACE","FN2","QUOTE","LEFT","DOWN","RIGHT","DEL"],["GRAVE","1","2","3","4","5","6","7","8","9","0","TRNS","CAPS","EXCL","AT","HASH","DOLLAR","PERCENT","CARET","AMP","STAR","LP","RP","TRNS","TRNS","TILDE","UNDER","MINUS","PLUS","EQUAL","LB","RB","LC","RC","PGUP","PIPE","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","BSL","HOME","PGDN","END","INS"],["F1","F2","F3","F4","F5","F6","F7","F8","F9","F10","F11","F12","TRNS","CTRL+A","CTRL+S","CTRL+D","CTRL+F","CTRL+G","LEFT","DOWN","UP","RIGHT","COLON","TRNS","TRNS","CTRL+Z","CTRL+X","CTRL+C","CTRL+V","CTRL+B","CTRL+N","CTRL+M","LT","GT","PGUP","QMARK","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","DQUOTE","HOME","PGDN","END","PRT"]],"hall":{"press":48,"release":31,"rapid":false,"delta":12}},"rows":4,"columns":12,"family":"Split","w":264.0,"h":100.0,"xy":[14.2,25.0],"pitch":19.05,"mounts":[[5,4.5],[119,4.5],[233.5,4.5],[5,95.5],[119,95.5],[233.5,95.5],[258.0,95.5]],"ctrl":251.0,"thickness":1.6}},"simple":{"A":4,"B":5,"C":6,"D":7,"E":8,"F":9,"G":10,"H":11,"I":12,"J":13,"K":14,"L":15,"M":16,"N":17,"O":18,"P":19,"Q":20,"R":21,"S":22,"T":23,"U":24,"V":25,"W":26,"X":27,"Y":28,"Z":29,"1":30,"2":31,"3":32,"4":33,"5":34,"6":35,"7":36,"8":37,"9":38,"0":39,"ENTER":40,"ESC":41,"BSP":42,"TAB":43,"SPACE":44,"MINUS":45,"EQUAL":46,"LB":47,"RB":48,"BSL":49,"SEMI":51,"QUOTE":52,"GRAVE":53,"COMMA":54,"DOT":55,"SLASH":56,"CAPS":57,"PRT":70,"SCROLL":71,"PAUSE":72,"INS":73,"HOME":74,"PGUP":75,"DEL":76,"END":77,"PGDN":78,"RIGHT":79,"LEFT":80,"DOWN":81,"UP":82,"NUM":83,"NDIV":84,"NMUL":85,"NSUB":86,"NADD":87,"NENTER":88,"N0":98,"NDOT":99,"APP":101,"F1":58,"F2":59,"F3":60,"F4":61,"F5":62,"F6":63,"F7":64,"F8":65,"F9":66,"F10":67,"F11":68,"F12":69,"N1":89,"N2":90,"N3":91,"N4":92,"N5":93,"N6":94,"N7":95,"N8":96,"N9":97},"mods":{"CTRL":1,"SHIFT":2,"ALT":4,"GUI":8,"RCTRL":16,"RSHIFT":32,"RALT":64,"RGUI":128},"shifted":{"EXCL":"1","AT":"2","HASH":"3","DOLLAR":"4","PERCENT":"5","CARET":"6","AMP":"7","STAR":"8","LP":"9","RP":"0","UNDER":"MINUS","PLUS":"EQUAL","LC":"LB","RC":"RB","PIPE":"BSL","COLON":"SEMI","DQUOTE":"QUOTE","TILDE":"GRAVE","LT":"COMMA","GT":"DOT","QMARK":"SLASH"}};
+</script>
+<script>
+'use strict'
+const $ = (id) => document.getElementById(id)
+const models = CEDAR.models,
+  clone = (x) => JSON.parse(JSON.stringify(x))
+const word = {
+  large: ['放大檢視 ↗', 'Open render ↗'],
+  mockup: [
+    '組裝圖依底殼與定位板模型繪製，鍵帽及電子零件為簡化外形。圖中為預設配置，尚未打樣。',
+    'Render of the default assembly. Keycaps and electronics are simplified envelopes. No physical prototype has been built.',
+  ],
+  title: ['你的鍵盤，你來排。', 'Make the keys yours.'],
+  summary: [
+    '挑一把鍵盤，點選按鍵就能改功能。設定留在這台裝置。',
+    'Pick a board, then select a key. Your edits stay on this device.',
+  ],
+  guide: ['組裝指南', 'Build guide'],
+  load: ['匯入設定', 'Import'],
+  save: ['下載 keymap.json', 'Get keymap.json'],
+  mainLayer: ['主層', 'Base'],
+  mapMode: ['改鍵', 'Edit'],
+  testMode: ['試打', 'Try'],
+  undo: ['↶ 復原', '↶ Undo'],
+  redo: ['↷ 重做', '↷ Redo'],
+  reset: ['還原此款預設', 'Reset layout'],
+  assign: ['指定功能', 'Assign a key'],
+  apply: ['套用', 'Apply'],
+  shortcut: ['組合鍵', 'Shortcut'],
+  sandbox: ['鍵位試打區', 'Typing sandbox'],
+  clear: ['清除', 'Clear'],
+  sandboxHint: [
+    '用上方鍵盤試打。點一下 Fn 或修飾鍵會鎖住，再點一次解除。僅模擬美式鍵位，不會向系統送出快捷鍵。',
+    'Tap the keyboard above. Fn and modifiers stay on until tapped again. This US-layout preview never sends shortcuts to your system.',
+  ],
+  hallTitle: ['磁軸觸發', 'Hall effect'],
+  rapid: ['快速觸發', 'Rapid trigger'],
+  hallDesc: [
+    '百分比對應每顆感測器的校正訊號範圍，不代表毫米。快速觸發依轉向後的訊號差距判定。',
+    'Percentages refer to the calibrated sensor signal, not travel in mm. Rapid trigger follows relative movement.',
+  ],
+  sim: ['試按一顆磁軸', 'Try a Hall switch'],
+  depthHint: ['來回拖曳，觀察觸發和釋放。', 'Drag both ways to test the thresholds.'],
+  buildHead: ['從螢幕到桌面', 'BUILD YOUR BOARD'],
+  limits: [
+    '工程原型，尚未打樣。下單前請核對實體軸腳、校正、外殼與製造廠規則。',
+    'Unbuilt engineering prototype. Check fit, pinout, calibration and fabrication rules on samples before ordering.',
+  ],
+  bundle: ['↓ 硬體＋韌體套件', '↓ Board kit'],
+  flash: ['↓ 韌體', '↓ Firmware'],
+  manual: ['硬體與校正手冊 ↗', 'Build and calibration ↗'],
+  privacy: ['不連接鍵盤，不上傳輸入內容。', 'Offline editor. No keyboard connection or data upload.'],
+}
+const layouts = {
+  Swap12: ['熱插拔小鍵盤', 'Hot-swap pad'],
+  Swap48: ['熱插拔', 'Hot-swap'],
+  Touch12: ['電容觸控', 'Touch pad'],
+  Duo48: ['分體鍵盤', 'Split MX'],
+  Cedar12: ['快捷鍵盤', 'Shortcut pad'],
+  Cedar16: ['數字鍵盤', 'Number pad'],
+  Cedar48: ['精簡直列', 'Compact MX'],
+  Cedar60: ['獨立數字列', 'Number row'],
+  Cedar72: ['功能鍵列', 'Function row'],
+  Breeze48: ['矮軸', 'Low profile'],
+  Flux12: ['磁軸小鍵盤', 'Hall pad'],
+  Flux48: ['磁軸鍵盤', 'Hall effect'],
+}
+const swatches = [
+  ['杉林', 'Cedar', ['#f4eddc', '#b6cbb6', '#245242', '#f58b51', '#2b5148', '#6c8f7c']],
+  ['暮藍', 'Twilight', ['#e4ecf0', '#b1c5dd', '#303e67', '#f2b356', '#273858', '#607793']],
+  ['玫瑰', 'Rose', ['#fff4ea', '#ecc4c3', '#65374a', '#fc9679', '#8d5767', '#b97a83']],
+  ['石墨', 'Graphite', ['#e5e4df', '#c5c7c8', '#2a3039', '#cadf78', '#353941', '#75797b']],
+]
+const legend = {
+  ESC: 'Esc',
+  BSP: '⌫',
+  TAB: 'Tab',
+  ENTER: 'Enter',
+  SPACE: 'Space',
+  SHIFT: 'Shift',
+  RSHIFT: 'RShift',
+  CTRL: 'Ctrl',
+  RCTRL: 'RCtrl',
+  ALT: 'Alt',
+  RALT: 'RAlt',
+  GUI: 'GUI',
+  RGUI: 'RGUI',
+  FN1: 'Fn 1',
+  FN2: 'Fn 2',
+  CAPS: 'Caps',
+  DEL: 'Del',
+  INS: 'Ins',
+  HOME: 'Home',
+  END: 'End',
+  LEFT: '←',
+  UP: '↑',
+  RIGHT: '→',
+  DOWN: '↓',
+  MINUS: '-',
+  EQUAL: '=',
+  LB: '[',
+  RB: ']',
+  BSL: '\\',
+  SEMI: ';',
+  QUOTE: "'",
+  GRAVE: String.fromCharCode(96),
+  COMMA: ',',
+  DOT: '.',
+  SLASH: '/',
+  EXCL: '!',
+  AT: '@',
+  HASH: '#',
+  DOLLAR: '$',
+  PERCENT: '%',
+  CARET: '^',
+  AMP: '&',
+  STAR: '*',
+  LP: '(',
+  RP: ')',
+  UNDER: '_',
+  PLUS: '+',
+  LC: '{',
+  RC: '}',
+  PIPE: '|',
+  COLON: ':',
+  DQUOTE: '"',
+  TILDE: '~',
+  LT: '<',
+  GT: '>',
+  QMARK: '?',
+  PRT: 'Prt',
+  SCROLL: 'Scr',
+  PAUSE: 'Pause',
+  PGUP: 'PgUp',
+  PGDN: 'PgDn',
+  TRNS: '▽',
+  NONE: '—',
+  NDIV: 'N/',
+  NMUL: 'N*',
+  NSUB: 'N-',
+  NADD: 'N+',
+  NENTER: 'N↵',
+  NDOT: 'N.',
+  NUM: 'Num',
+}
+let english = false,
+  model = 'Cedar48',
+  layer = 0,
+  selection = 13,
+  testing = false,
+  theme = 0,
+  category = 0,
+  held = new Set(),
+  combo = new Set(),
+  cfg,
+  history = [],
+  redo = [],
+  saved = true
+const tr = (a, b) => (english ? b : a)
+function label(key) {
+  return key
+    .split('+')
+    .map((k) => legend[k] || k)
+    .join('+')
+}
+function short(key) {
+  if (!key.includes('+')) return label(key)
+  return key
+    .split('+')
+    .map(
+      (k) =>
+        ({ CTRL: '⌃', SHIFT: '⇧', ALT: '⌥', GUI: '⌘', RCTRL: '⌃', RSHIFT: '⇧', RALT: '⌥', RGUI: '⌘' })[
+          k
+        ] || label(k),
+    )
+    .join('')
+}
+const commons = 'ESC TAB BSP ENTER SPACE DEL SHIFT CTRL ALT GUI CAPS FN1 FN2 NONE TRNS'.split(' ')
+const groupCodes = [
+  commons,
+  'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'.split(''),
+  'MINUS EQUAL LB RB BSL SEMI QUOTE GRAVE COMMA DOT SLASH'.split(' ').concat(Object.keys(CEDAR.shifted)),
+  'UP LEFT DOWN RIGHT HOME END PGUP PGDN INS PRT SCROLL PAUSE APP RSHIFT RCTRL RALT RGUI'.split(' '),
+  Array.from({ length: 12 }, (_, i) => 'F' + (i + 1)),
+  'NUM NDIV NMUL NSUB NADD NENTER N7 N8 N9 N4 N5 N6 N1 N2 N3 N0 NDOT'.split(' '),
+]
+const flat = Array.from(new Set(groupCodes.flat()))
+const allowed = new Set(flat)
+function wellFormed(key) {
+  if (typeof key !== 'string' || key.length > 50) return false
+  if (allowed.has(key)) return true
+  const names = key.split('+'),
+    last = names.pop()
+  if (Object.hasOwn(CEDAR.mods, last)) names.push(last)
+  else if (!Object.hasOwn(CEDAR.simple, last)) return false
+  return (
+    names.length > 0 &&
+    new Set(names).size === names.length &&
+    names.every((k) => Object.hasOwn(CEDAR.mods, k))
+  )
+}
+function checkConfig(raw, tag) {
+  const bad = () => {
+    throw Error(tr('檔案格式、鍵數或型號不符。', 'Invalid file, mapping or board.'))
+  }
+  if (
+    !raw ||
+    !models[tag] ||
+    !Object.hasOwn(models, tag) ||
+    raw.schema !== 1 ||
+    raw.model !== tag ||
+    !Array.isArray(raw.layers) ||
+    raw.layers.length !== 3
+  )
+    bad()
+  let m = models[tag]
+  for (const [i, l] of raw.layers.entries()) {
+    if (
+      !Array.isArray(l) ||
+      l.length !== m.rows * m.columns ||
+      l.some((k) => !wellFormed(k) || (!i ? k === 'TRNS' : k === 'FN1' || k === 'FN2'))
+    )
+      bad()
+  }
+  for (let f of ['FN1', 'FN2'])
+    if (!raw.layers[0].includes(f))
+      throw Error(
+        tr(
+          '主層需保留 Fn 1 和 Fn 2。先在新位置加入，再改舊位置。',
+          'Keep both Fn keys. Assign the new position before changing the original.',
+        ),
+      )
+  let h = raw.hall
+  if (
+    !h ||
+    typeof h.rapid !== 'boolean' ||
+    !Number.isInteger(h.press) ||
+    !Number.isInteger(h.release) ||
+    !Number.isInteger(h.delta) ||
+    h.press < 15 ||
+    h.press > 95 ||
+    h.release < 2 ||
+    h.release > 90 ||
+    h.release >= h.press ||
+    h.delta < 4 ||
+    h.delta > 45
+  )
+    bad()
+  return {
+    schema: 1,
+    model: tag,
+    layers: clone(raw.layers),
+    hall: { press: h.press, release: h.release, rapid: h.rapid, delta: h.delta },
+  }
+}
+function press(el, on) {
+  el.setAttribute('aria-pressed', String(on))
+}
+function button(text, fn, title = text) {
+  let b = document.createElement('button')
+  b.type = 'button'
+  b.textContent = text
+  b.title = title
+  b.addEventListener('click', fn)
+  return b
+}
+function notify(msg, bad = false) {
+  $('notice').textContent = msg
+  $('notice').dataset.bad = bad
+}
+function store() {
+  try {
+    localStorage.setItem('cedar.v1.' + model, JSON.stringify(cfg))
+    localStorage.setItem('cedar.settings', JSON.stringify({ model, theme, english }))
+    saved = true
+  } catch {
+    saved = false
+  }
+}
+function status() {
+  notify(
+    saved
+      ? tr(
+          '✓ 已存於此裝置。複製設定檔到鍵盤後生效。',
+          '✓ Saved locally. Copy the downloaded file to apply changes.',
+        )
+      : tr('無法儲存在此裝置，請先下載設定。', 'Storage unavailable. Download your changes.'),
+    !saved,
+  )
+}
+function clearHeld() {
+  held.clear()
+  $('held').textContent = ''
+  $('typed').textContent = ''
+}
+function change(data) {
+  try {
+    const valid = checkConfig(data, model)
+    if (JSON.stringify(valid) === JSON.stringify(cfg)) return
+    history.push(clone(cfg))
+    if (history.length > 100) history.shift()
+    redo = []
+    cfg = valid
+    clearHeld()
+    store()
+    render()
+    status()
+  } catch (e) {
+    notify(e.message, true)
+  }
+}
+function switchModel(tag) {
+  if (!Object.hasOwn(models, tag)) return
+  $('view').classList.remove('zoomed')
+  press($('zoom'), false)
+  model = tag
+  cfg = clone(models[model].keymap)
+  let problem = false
+  try {
+    let s = localStorage.getItem('cedar.v1.' + model)
+    if (s) cfg = checkConfig(JSON.parse(s), model)
+  } catch {
+    problem = true
+  }
+  history = []
+  redo = []
+  layer = 0
+  selection = models[tag].columns === 12 ? (models[tag].rows - 3) * 12 + 1 : 0
+  testing = false
+  clearHeld()
+  combo.clear()
+  $('search').value = ''
+  $('pad').value = ''
+  category = 0
+  if (!problem) store()
+  else saved = false
+  render()
+  status()
+}
+function styleBoard() {
+  const one = swatches[theme][2]
+  ;['key', 'key2', 'fn', 'hot', 'kbd', 'plate'].forEach((v, i) =>
+    document.documentElement.style.setProperty('--' + v, one[i]),
+  )
+  $('themes').replaceChildren()
+  swatches.forEach((c, i) => {
+    let b = button(
+      '',
+      () => {
+        theme = i
+        styleBoard()
+        store()
+      },
+      tr(c[0], c[1]),
+    )
+    b.className = 'swatch'
+    b.style.background =
+      'linear-gradient(130deg,' + c[2][2] + ' 0% 52%,' + c[2][0] + ' 52% 76%,' + c[2][3] + ' 76%)'
+    b.setAttribute('aria-label', b.title)
+    press(b, i === theme)
+    $('themes').append(b)
+  })
+}
+function boardUI() {
+  const m = models[model],
+    split = m.family === 'Split',
+    touch = m.family === 'Touch',
+    w = split ? 335 : m.w + 6,
+    h = m.h + 6,
+    b = $('board')
+  b.classList.toggle('split-board', split)
+  b.classList.toggle('touch-board', touch)
+  const width = split ? 1020 : m.columns > 6 ? 940 : Math.round(w * 4.05)
+  b.style.width = 'min(100%,' + width + 'px)'
+  b.style.setProperty('--ratio', w + '/' + h)
+  b.style.setProperty('--small-label', Math.min(1.3, (45 / w) * 5.7) + 'cqw')
+  b.replaceChildren()
+  const deck = document.createElement('div')
+  deck.className = 'deck'
+  b.append(deck)
+  const toX = (x) => ((x + 3) / w) * 100 + '%',
+    toY = (y) => ((y + 3) / h) * 100 + '%'
+  if (split) {
+    deck.style.left = '0'
+    deck.style.width = (143 / w) * 100 + '%'
+    deck.style.top = '0'
+    deck.style.bottom = '0'
+    const second = deck.cloneNode()
+    second.style.left = ((w - 173.7) / w) * 100 + '%'
+    second.style.width = (173.7 / w) * 100 + '%'
+    const bridge = document.createElement('span')
+    bridge.className = 'bridge'
+    b.append(second, bridge)
+  }
+  const marker = document.createElement('div')
+  marker.className = 'boardlabel'
+  marker.textContent = model.replace(/(\D)(\d)/, '$1  /  $2').toUpperCase()
+  Object.assign(marker.style, { left: toX(12), top: toY(7.6), fontSize: (100 * 2.95) / w + 'cqw' })
+  b.append(marker)
+  for (const [x, y] of split
+    ? [
+        [5, 4.5],
+        [114, 4.5],
+        [5, 95.5],
+        [114, 95.5],
+        [132, 95.5],
+        [182.3, 4.5],
+        [298.5, 4.5],
+        [166.3, 95.5],
+        [298.5, 95.5],
+        [323, 95.5],
+      ]
+    : m.mounts) {
+    let p = document.createElement('i')
+    p.className = 'screw'
+    Object.assign(p.style, { width: (100 * 4.9) / w + '%', left: toX(x), top: toY(y) })
+    b.append(p)
+  }
+  let ctrl = document.createElement('div')
+  ctrl.className = 'cpu'
+  ctrl.setAttribute('aria-hidden', 'true')
+  Object.assign(ctrl.style, {
+    width: (100 * 17.78) / w + '%',
+    height: (100 * 33.02) / h + '%',
+    top: toY(0.63),
+    left: toX((split ? 316 : m.ctrl) - 8.89),
+  })
+  ctrl.innerHTML = '<span class="usb"></span><span class="chip"></span><i></i><i></i>'
+  b.append(ctrl)
+  const side = 17.93
+  for (let r = 0; r < m.rows; r++)
+    for (let c = 0; c < m.columns; c++) {
+      const i = r * m.columns + c,
+        top = cfg.layers[0][i],
+        fn = top === 'FN1' || top === 'FN2'
+      const val = cfg.layers[layer][i],
+        src = fn || val === 'TRNS' ? top : val,
+        t = short(src)
+      const cap = button('', () => clickKey(i, src), [r + 1, c + 1].join('·') + '　' + label(src))
+      let color = fn
+        ? 'fn'
+        : src === 'ENTER' || src === 'NENTER' || src === 'ESC'
+          ? 'hot'
+          : /^[A-Z0-9]$/.test(src) || src === 'SPACE' || src === 'NONE' || /^N\d$/.test(src)
+            ? ''
+            : 'mod'
+      let span = document.createElement('span')
+      span.textContent = t
+      let selected = !testing && selection === i
+      cap.className =
+        'key ' +
+        color +
+        (selected ? ' picked' : '') +
+        (held.has(src) || (fn && layer === Number(src[2])) ? ' held' : '') +
+        (val === 'TRNS' && !fn ? ' inherit' : '')
+      cap.dataset.index = i
+      cap.setAttribute('aria-label', cap.title)
+      press(cap, testing ? held.has(src) : selected)
+      let typeSize = Math.min(5.6, Math.max(1.8, 17.6 / Math.max(1, t.length)))
+      cap.style.setProperty('--fs', (typeSize * 100) / w + 'cqw')
+      Object.assign(cap.style, {
+        left: toX((split && c >= 6 ? 193.5 + (c - 6) * m.pitch : m.xy[0] + c * m.pitch) - side / 2),
+        top: toY(m.xy[1] + r * m.pitch - side / 2),
+        width: (side * 100) / w + '%',
+        height: (side * 100) / h + '%',
+      })
+      cap.append(span)
+      b.append(cap)
+    }
+  $('name').textContent = model.replace(/(\D)(\d)/, '$1 $2')
+  $('desc').textContent =
+    m.rows +
+    ' × ' +
+    m.columns +
+    '  /  ' +
+    {
+      MX: tr('MX 焊接式', 'Soldered MX'),
+      Hall: tr('磁軸 · 類比感測', 'Magnetic · Hall'),
+      Choc: 'Choc V1',
+      Socket: tr('MX 熱插拔', 'MX hot-swap'),
+      Touch: tr('電容感應', 'Capacitive'),
+      Split: tr('分體 MX', 'Split MX'),
+    }[m.family] +
+    '  /  USB-C'
+  for (const btn of $('layers').children) press(btn, layer === Number(btn.dataset.layer))
+  $('zoom').hidden = m.columns <= 6
+  $('modeHint').textContent = testing
+    ? tr('點選鍵帽試打', 'Tap keycaps to preview')
+    : tr('選取鍵帽，再指定新功能', 'Select a keycap, then assign a function')
+}
+function clickKey(i, src) {
+  if (testing) {
+    preview(src)
+    boardUI()
+  } else {
+    selection = i
+    boardUI()
+    editor()
+    notify(
+      tr(
+        '已選擇第 ' + (i + 1) + ' 鍵，從下方指定功能。',
+        'Key ' + (i + 1) + ' selected. Pick a function below.',
+      ),
+    )
+  }
+  const current = $('board').querySelector('[data-index="' + i + '"]')
+  if (current) current.focus({ preventScroll: true })
+}
+function assign(code) {
+  const v = clone(cfg)
+  if (layer && ['FN1', 'FN2'].includes(v.layers[0][selection])) {
+    notify(tr('Fn 為跨層共用，請在主層調整。', 'Change the Fn key on the base layer.'), true)
+    return
+  }
+  v.layers[layer][selection] = code
+  change(v)
+}
+function palette() {
+  const names = tr(
+    ['常用', '英數', '符號', '方向及控制', '功能鍵', '數字區'],
+    ['Basic', 'Letters', 'Symbols', 'Navigation', 'Function', 'Numpad'],
+  )
+  $('categories').replaceChildren()
+  names.forEach((name, i) => {
+    let b = button(name, () => {
+      category = i
+      $('search').value = ''
+      palette()
+    })
+    press(b, category === i && !$('search').value)
+    $('categories').append(b)
+  })
+  let query = $('search').value.toLowerCase().trim()
+  let keys = query
+    ? flat.filter((k) => [k, label(k)].some((v) => v.toLowerCase().includes(query)))
+    : groupCodes[category]
+  $('codes').replaceChildren()
+  for (let k of keys) {
+    if ((!layer && k === 'TRNS') || (layer && ['FN1', 'FN2'].includes(k))) continue
+    let b = button(
+      k === 'TRNS' ? tr('沿用主層', 'Inherit') : k === 'NONE' ? tr('停用', 'Disabled') : label(k),
+      () => assign(k),
+      k,
+    )
+    b.dataset.code = k
+    b.classList.toggle('active', k === cfg.layers[layer][selection])
+    $('codes').append(b)
+  }
+  if (!$('codes').children.length) $('codes').textContent = tr('沒有符合的按鍵', 'No matches')
+  $('mods').replaceChildren()
+  for (let k of ['CTRL', 'SHIFT', 'ALT', 'GUI']) {
+    let b = button(label(k), () => {
+      if (combo.has(k)) combo.delete(k)
+      else combo.add(k)
+      press(b, combo.has(k))
+    })
+    press(b, combo.has(k))
+    $('mods').append(b)
+  }
+}
+function editor() {
+  const m = models[model],
+    s = selection,
+    x = cfg.layers[layer][s],
+    base = cfg.layers[0][s],
+    r = Math.floor(s / m.columns),
+    c = s % m.columns
+  $('which').textContent =
+    tr('第 ' + (s + 1) + ' 鍵', 'KEY ' + (s + 1)) + ' / ' + (layer ? 'Fn ' + layer : tr('主層', 'BASE'))
+  $('selectedKey').textContent = label(x === 'TRNS' || base.startsWith('FN') ? base : x)
+  $('action').textContent =
+    x === 'TRNS'
+      ? tr('沿用主層', 'Inherit')
+      : x === 'NONE'
+        ? tr('停用', 'Disabled')
+        : base.startsWith('FN')
+          ? label(base)
+          : x
+  $('matrix').textContent = tr(
+    '第 ' + (r + 1) + ' 列，第 ' + (c + 1) + ' 欄',
+    'Row ' + (r + 1) + ', col ' + (c + 1),
+  )
+  $('posInfo').textContent = m.hw.touch_pins
+    ? 'TP' + (s + 1) + '  ·  ' + m.hw.touch_pins[s]
+    : 'SW' + (s + 1) + '  ·  ' + m.hw.row_pins[r] + ' / ' + m.hw.column_pins[c]
+  $('fnHint').textContent = tr(
+    'GUI 是 ⌘ 或 Windows 鍵。移動 Fn 時請先設定新位置，再改掉原位置。',
+    'GUI means ⌘ or Windows. Assign Fn at its new location before removing the original.',
+  )
+  palette()
+}
+function preview(code) {
+  let stream = $('pad')
+  if (code === 'FN1' || code === 'FN2') {
+    layer = layer === +code[2] ? 0 : +code[2]
+    return
+  }
+  const pieces = code.split('+')
+  if (pieces.length === 1 && Object.hasOwn(CEDAR.mods, code)) {
+    if (held.has(code)) held.delete(code)
+    else held.add(code)
+    $('held').textContent = [...held].join(' + ')
+    return
+  }
+  const last = pieces.pop()
+  const mods = new Set([...held, ...pieces])
+  $('typed').textContent = [...mods, last].join(' + ')
+  let text = stream.value
+  if ([...mods].some((s) => !['SHIFT', 'RSHIFT'].includes(s))) return
+  const shifted = mods.size > 0
+  const digits = '1234567890',
+    symbols = '!@#$%^&*()'
+  if (/^[A-Z]$/.test(last)) text += shifted ? last : last.toLowerCase()
+  else if (/^[0-9]$/.test(last)) text += shifted ? symbols[digits.indexOf(last)] : last
+  else if (/^N[0-9]$/.test(last)) text += last[1]
+  else if (Object.hasOwn(CEDAR.shifted, last)) text += legend[last]
+  else if (['ENTER', 'NENTER'].includes(last)) text += '\n'
+  else if (last === 'BSP') text = text.slice(0, -1)
+  else if (last === 'SPACE') text += ' '
+  else if (last === 'TAB') text += '    '
+  else if (last === 'ESC') clearHeld()
+  else if (['NDIV', 'NADD', 'NSUB', 'NMUL', 'NDOT'].includes(last)) text += legend[last].slice(1)
+  else if (groupCodes[2].includes(last)) {
+    const extra = Object.entries(CEDAR.shifted).find((x) => x[1] === last)
+    text += shifted && extra ? legend[extra[0]] : legend[last]
+  }
+  stream.value = text.slice(-8000)
+  stream.scrollTop = stream.scrollHeight
+}
+let he = { on: false, armed: false, hi: 0, lo: 0 }
+function hallMove() {
+  const v = Number($('depth').value),
+    o = cfg.hall
+  if (he.on) {
+    he.hi = Math.max(v, he.hi)
+    if (v <= 2 || (o.rapid ? he.hi - v >= o.delta : v <= o.release)) {
+      he = { on: false, hi: v, lo: v, armed: v > 2 }
+    }
+  } else {
+    he.lo = Math.min(v, he.lo)
+    if (v <= 2) he.armed = false
+    if (o.rapid && he.armed ? v - he.lo >= o.delta : v >= o.press)
+      he = { on: true, hi: v, lo: v, armed: true }
+  }
+  $('led').dataset.on = he.on
+  $('led').textContent = he.on ? tr('已觸發', 'Down') : tr('已釋放', 'Up')
+  $('depthText').textContent = tr('訊號 ', 'Signal ') + v + '%'
+  $('stem').setAttribute('transform', 'translate(0 ' + v * 0.275 + ')')
+}
+function hallPanel() {
+  $('hall').hidden = !models[model].hw.analog
+  if ($('hall').hidden) return
+  const opt = cfg.hall
+  $('rapid').checked = opt.rapid
+  $('sliders').replaceChildren()
+  for (let [k, name, min, max] of [
+    ['press', tr('初次觸發', 'Actuation'), 15, 95],
+    ['release', tr('固定釋放', 'Release'), 2, 90],
+    ['delta', tr('回彈與重按', 'Retrigger'), 4, 45],
+  ]) {
+    if ((k === 'release' && opt.rapid) || (k === 'delta' && !opt.rapid)) continue
+    let label = document.createElement('label'),
+      slider = document.createElement('input'),
+      v = document.createElement('output')
+    slider.type = 'range'
+    slider.min = min
+    slider.max = k === 'release' ? Math.min(max, opt.press - 1) : max
+    slider.value = opt[k]
+    slider.id = 'hall-' + k
+    v.textContent = opt[k] + '%'
+    slider.oninput = () => {
+      v.textContent = slider.value + '%'
+    }
+    slider.onchange = () => {
+      let d = clone(cfg)
+      d.hall[k] = +slider.value
+      if (d.hall.release >= d.hall.press) d.hall.release = d.hall.press - 1
+      change(d)
+    }
+    label.append(name, slider, v)
+    $('sliders').append(label)
+  }
+  he = { on: false, armed: false, hi: 0, lo: 0 }
+  $('depth').value = 0
+  hallMove()
+}
+function guide() {
+  const f = models[model],
+    n = f.rows * f.columns
+  const renderURL =
+    (window.CEDAR_OFFLINE ? 'https://bally65.github.io/cedar-keyboards/' : '') +
+    'images/' +
+    model +
+    '.png'
+  $('assembly').hidden = !!window.CEDAR_OFFLINE
+  if (!window.CEDAR_OFFLINE) {
+    if ($('photo').getAttribute('src') !== renderURL) $('photo').src = renderURL
+    $('photo').alt = tr(model + ' 預設組裝示意圖', model + ' default keyboard assembly')
+    $('photoLink').href = renderURL
+    $('figureName').textContent = tr(model + ' 組裝預覽', model + ' assembly')
+  }
+  $('buildTitle').textContent = tr('製作 ', 'Build ') + model
+  const switches = {
+    MX: 'Cherry MX',
+    Hall: 'Gateron Magnetic Jade Pro',
+    Choc: 'Kailh Choc V1',
+    Socket: 'MX + CPG151101S11',
+    Split: 'MX',
+    Touch: tr('電容電極', 'touch electrodes'),
+  }
+  $('spec').textContent =
+    n +
+    ' × ' +
+    switches[f.family] +
+    ' · KB2040 · ' +
+    (f.family === 'Split' ? '137 + 167.7' : f.w) +
+    ' × ' +
+    f.h +
+    ' mm PCB · ' +
+    f.thickness +
+    ' mm'
+  for (const [key, part] of [
+    ['bundle', 'kit'],
+    ['flash', 'firmware'],
+  ]) {
+    const link = $(key),
+      file = model + '-' + part + '.zip'
+    link.href =
+      (window.CEDAR_OFFLINE ? 'https://bally65.github.io/cedar-keyboards/downloads/' : 'downloads/') +
+      file
+    link.download = file
+  }
+  const list = tr(
+    [
+      '下載此款套件，先用 1:1 定位板試配軸體，再核對控制板方向和 USB 開口。',
+      '在 KB2040 裝好 CircuitPython，將韌體 ZIP 裡 CIRCUITPY 資料夾內的檔案複製到同名磁碟根目錄。',
+      '備份原有設定後，將上方下載的 keymap.json 放到 CIRCUITPY 根目錄。鍵盤會重新載入。',
+    ],
+    [
+      'Download this board kit. Check a full-scale switch cutout, the KB2040 orientation and its USB opening.',
+      'Install CircuitPython on the KB2040. Copy the files inside the firmware ZIP’s CIRCUITPY folder to the root of that drive.',
+      'Back up the existing layout and copy your exported keymap.json to the root of CIRCUITPY. The board reloads.',
+    ],
+  )
+  if (f.family === 'Touch')
+    list[0] = tr(
+      '檢查 12 個感應電極和 1 MΩ 下拉電阻。通電時手指先離開感應面。',
+      'Check the 12 electrodes and 1 MΩ resistors. Keep fingers off the surface at startup.',
+    )
+  if (f.family === 'Split')
+    list.push(
+      tr(
+        '拔掉 USB 後，將左右 J1 依 1 對 1 順序接妥，USB 只接右半部。',
+        'Unplug USB before wiring J1 pin to pin. Use the right side for USB.',
+      ),
+    )
+  if (f.family === 'Socket')
+    list.push(
+      tr(
+        '先將熱插拔軸座焊在背面，再托住軸座插入 MX 軸。',
+        'Solder the sockets to the back. Support each socket when inserting its MX switch.',
+      ),
+    )
+  if (f.hw.analog)
+    list.push(
+      tr(
+        '接上序列終端機，按 Y 開始校正。放開所有鍵，依序按到底、放開，再按 S 儲存。',
+        'Open the serial console. Send Y, release all keys, then fully press and release each switch. Send S to save.',
+      ),
+    )
+  $('instructions').replaceChildren()
+  for (let msg of list) {
+    let item = document.createElement('li')
+    item.textContent = msg
+    $('instructions').append(item)
+  }
+}
+function render() {
+  document.documentElement.lang = english ? 'en' : 'zh-Hant'
+  document.title = 'Cedar Keys / ' + tr('鍵盤工坊', 'Keymap Studio')
+  for (const node of document.querySelectorAll('[data-t]'))
+    node.textContent = word[node.dataset.t][+english]
+  $('lang').textContent = tr('EN', '中文')
+  $('search').placeholder = tr('搜尋按鍵或代碼', 'Search keys')
+  $('models').replaceChildren()
+  for (let tag of Object.keys(models)) {
+    let b = button('', () => switchModel(tag), tag),
+      strong = document.createElement('strong'),
+      desc = document.createElement('small')
+    strong.textContent = tag.replace(/(\D)(\d)/, '$1 $2')
+    desc.textContent = layouts[tag][+english]
+    b.dataset.tag = tag
+    b.append(strong, desc)
+    press(b, tag === model)
+    $('models').append(b)
+  }
+  $('zoom').textContent = $('view').classList.contains('zoomed') ? tr('縮回', 'Fit') : tr('放大', 'Zoom')
+  $('undo').disabled = history.length === 0
+  $('redo').disabled = redo.length === 0
+  $('testPanel').hidden = !testing
+  $('editPanel').hidden = testing
+  press($('mapMode'), !testing)
+  press($('testMode'), testing)
+  styleBoard()
+  boardUI()
+  editor()
+  hallPanel()
+  guide()
+}
+function download() {
+  try {
+    const text = JSON.stringify(checkConfig(cfg, model), null, 2) + '\n'
+    const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }))
+    let a = document.createElement('a')
+    a.href = url
+    a.download = 'keymap.json'
+    document.body.append(a)
+    a.click()
+    a.remove()
+    setTimeout(() => URL.revokeObjectURL(url), 30000)
+    notify(tr('已匯出 ' + model + ' 的 keymap.json。', 'Exported keymap.json for ' + model + '.'))
+  } catch (e) {
+    notify(e.message, true)
+  }
+}
+$('zoom').onclick = () => {
+  let zoom = $('view').classList.toggle('zoomed')
+  press($('zoom'), zoom)
+  $('zoom').textContent = zoom ? tr('縮回', 'Fit') : tr('放大', 'Zoom')
+  $('view').scrollLeft = 0
+}
+$('lang').onclick = () => {
+  english = !english
+  render()
+  store()
+  status()
+}
+$('save').onclick = download
+$('load').onclick = () => $('importFile').click()
+$('importFile').onchange = async (e) => {
+  const f = e.target.files[0]
+  e.target.value = ''
+  if (!f) return
+  try {
+    if (f.size > 50000) throw Error(tr('設定檔超過 50 KB。', 'File exceeds 50 KB.'))
+    const raw = JSON.parse(await f.text())
+    if (raw.model !== model)
+      throw Error(
+        tr('型號不符，請先切換到設定檔對應的鍵盤。', 'Choose the matching model before importing.'),
+      )
+    change(checkConfig(raw, model))
+    notify(tr('已匯入設定，可用復原返回。', 'Layout imported. Undo to revert.'))
+  } catch (err) {
+    notify(err instanceof SyntaxError ? tr('無法解析 JSON 檔案。', 'Invalid JSON.') : err.message, true)
+  }
+}
+$('undo').onclick = () => {
+  if (!history.length) return
+  redo.push(cfg)
+  cfg = history.pop()
+  store()
+  clearHeld()
+  render()
+  status()
+}
+$('redo').onclick = () => {
+  if (!redo.length) return
+  history.push(cfg)
+  cfg = redo.pop()
+  store()
+  clearHeld()
+  render()
+  status()
+}
+$('reset').onclick = () => {
+  layer = 0
+  change(clone(models[model].keymap))
+  clearHeld()
+  render()
+  notify(tr('已套用預設。若有變更，可按復原。', 'Defaults selected. You can undo changes.'))
+}
+$('search').oninput = palette
+for (let b of $('layers').children)
+  b.onclick = () => {
+    layer = Number(b.dataset.layer)
+    boardUI()
+    editor()
+  }
+$('mapMode').onclick = () => {
+  testing = false
+  clearHeld()
+  render()
+  status()
+}
+$('testMode').onclick = () => {
+  testing = true
+  clearHeld()
+  render()
+  notify(tr('試打只顯示在這個頁面，不會寫入裝置。', 'Preview stays in this tab.'))
+}
+$('clear').onclick = () => {
+  $('pad').value = ''
+  clearHeld()
+  layer = 0
+  boardUI()
+}
+$('assignChord').onclick = () => assign([...combo, $('chordKey').value].join('+'))
+for (let key of Object.keys(CEDAR.simple)) $('chordKey').add(new Option(label(key), key))
+$('chordKey').value = 'C'
+$('rapid').onchange = () => {
+  const d = clone(cfg)
+  d.hall.rapid = $('rapid').checked
+  change(d)
+}
+$('depth').oninput = hallMove
+english = !!navigator.language && !navigator.language.toLowerCase().startsWith('zh')
+try {
+  const s = JSON.parse(localStorage.getItem('cedar.settings') || '{}')
+  if (typeof s.english === 'boolean') english = s.english
+  if (Number.isInteger(s.theme) && s.theme >= 0 && s.theme < swatches.length) theme = s.theme
+  if (Object.hasOwn(models, s.model)) model = s.model
+} catch {}
+switchModel(model)
+</script>
+</body></html>

@@ -1,0 +1,25 @@
+{
+  "id": "Swap48",
+  "KiCad": "10.0.9",
+  "geometry": {
+    "matrix": "PASS",
+    "switches": 48,
+    "bridge_pins": 0
+  },
+  "board_mm": [
+    264.0,
+    100.0,
+    1.6
+  ],
+  "layers": 2,
+  "netlist_checked": 64,
+  "verified_drill_hits": {
+    "PTH": 134,
+    "NPTH": 247
+  },
+  "ERC": 0,
+  "DRC": 0,
+  "parity": 0,
+  "unconnected": 0,
+  "as_built": false
+}

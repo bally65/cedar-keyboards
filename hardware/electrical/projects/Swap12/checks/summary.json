@@ -1,0 +1,25 @@
+{
+  "id": "Swap12",
+  "KiCad": "10.0.9",
+  "geometry": {
+    "matrix": "PASS",
+    "switches": 12,
+    "bridge_pins": 0
+  },
+  "board_mm": [
+    111.6,
+    80.95,
+    1.6
+  ],
+  "layers": 2,
+  "netlist_checked": 19,
+  "verified_drill_hits": {
+    "PTH": 54,
+    "NPTH": 65
+  },
+  "ERC": 0,
+  "DRC": 0,
+  "parity": 0,
+  "unconnected": 0,
+  "as_built": false
+}

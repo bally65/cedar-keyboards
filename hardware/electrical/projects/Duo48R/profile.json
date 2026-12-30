@@ -1,0 +1,73 @@
+{
+  "id": "duo48r-revA",
+  "columns": 6,
+  "rows": 4,
+  "unit_mm": 19.05,
+  "width_mm": 167.7,
+  "height_mm": 100,
+  "corner_mm": 3,
+  "first_center": [
+    32.2,
+    25
+  ],
+  "controller_center_x": 154.7,
+  "header_start_y": 1.9,
+  "row_pins": [
+    "SCK",
+    "MISO",
+    "MOSI",
+    "D10"
+  ],
+  "column_pins": [
+    "D0",
+    "D1",
+    "A3",
+    "A2",
+    "D2",
+    "D3",
+    "D4",
+    "D5",
+    "D6",
+    "D7",
+    "D8",
+    "D9"
+  ],
+  "mounts": [
+    [
+      21,
+      4.5
+    ],
+    [
+      137.2,
+      4.5
+    ],
+    [
+      5,
+      95.5
+    ],
+    [
+      137.2,
+      95.5
+    ],
+    [
+      161.7,
+      95.5
+    ]
+  ],
+  "hole_mm": 3.4,
+  "pcb_mm": 1.6,
+  "plate_mm": 1.5,
+  "plate_gap_mm": 3.5,
+  "mx_cutout_mm": 14.0,
+  "plate_notch": [
+    142.7,
+    39
+  ],
+  "floor_mm": 3.0,
+  "below_mm": 6.0,
+  "wall_mm": 2.5,
+  "clearance_mm": 0.5,
+  "family": "Split",
+  "analog": false,
+  "half": "R"
+}

@@ -1,0 +1,63 @@
+{
+  "id": "cedar12-revA",
+  "columns": 4,
+  "rows": 3,
+  "unit_mm": 19.05,
+  "width_mm": 111.6,
+  "height_mm": 80.95,
+  "corner_mm": 3,
+  "first_center": [
+    14.2,
+    25.0
+  ],
+  "controller_center_x": 98.6,
+  "header_start_y": 1.9,
+  "row_pins": [
+    "MISO",
+    "MOSI",
+    "D10"
+  ],
+  "column_pins": [
+    "D0",
+    "D1",
+    "A3",
+    "A2"
+  ],
+  "mounts": [
+    [
+      5,
+      4.5
+    ],
+    [
+      81.1,
+      4.5
+    ],
+    [
+      5,
+      76.45
+    ],
+    [
+      81.1,
+      76.45
+    ],
+    [
+      105.6,
+      76.45
+    ]
+  ],
+  "hole_mm": 3.4,
+  "pcb_mm": 1.6,
+  "plate_mm": 1.5,
+  "plate_gap_mm": 3.5,
+  "mx_cutout_mm": 14.0,
+  "plate_notch": [
+    86.6,
+    39
+  ],
+  "floor_mm": 3.0,
+  "below_mm": 6.0,
+  "wall_mm": 2.5,
+  "clearance_mm": 0.5,
+  "family": "MX",
+  "analog": false
+}

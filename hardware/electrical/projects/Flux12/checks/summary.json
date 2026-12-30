@@ -1,0 +1,25 @@
+{
+  "id": "Flux12",
+  "KiCad": "10.0.9",
+  "geometry": {
+    "matrix": "PASS",
+    "sensor_count": 12,
+    "physical_measurements": false
+  },
+  "board_mm": [
+    111.6,
+    80.95,
+    1.2
+  ],
+  "layers": 4,
+  "netlist_checked": 9,
+  "verified_drill_hits": {
+    "PTH": 74,
+    "NPTH": 29
+  },
+  "ERC": 0,
+  "DRC": 0,
+  "parity": 0,
+  "unconnected": 0,
+  "as_built": false
+}

@@ -1,0 +1,249 @@
+{
+  "parts": {
+    "breeze48_plate": {
+      "size": [
+        264.0,
+        100.0,
+        1.2
+      ],
+      "step_mm3": 19217.678,
+      "stl_mm3": 19217.715,
+      "mesh_euler": -108,
+      "watertight": true
+    },
+    "cedar12_plate": {
+      "size": [
+        111.6,
+        80.95,
+        1.5
+      ],
+      "step_mm3": 8483.745,
+      "stl_mm3": 8483.771,
+      "mesh_euler": -32,
+      "watertight": true
+    },
+    "cedar12_tray": {
+      "size": [
+        117.6,
+        86.95,
+        12.0
+      ],
+      "step_mm3": 39875.489,
+      "stl_mm3": 39865.466,
+      "mesh_euler": -8,
+      "watertight": true
+    },
+    "cedar16_plate": {
+      "size": [
+        111.6,
+        100.0,
+        1.5
+      ],
+      "step_mm3": 10496.715,
+      "stl_mm3": 10496.741,
+      "mesh_euler": -40,
+      "watertight": true
+    },
+    "cedar16_tray": {
+      "size": [
+        117.6,
+        106.0,
+        12.0
+      ],
+      "step_mm3": 47453.579,
+      "stl_mm3": 47443.098,
+      "mesh_euler": -8,
+      "watertight": true
+    },
+    "cedar48_plate": {
+      "size": [
+        264.0,
+        100.0,
+        1.5
+      ],
+      "step_mm3": 23921.477,
+      "stl_mm3": 23921.522,
+      "mesh_euler": -108,
+      "watertight": true
+    },
+    "cedar48_tray": {
+      "size": [
+        270.0,
+        106.0,
+        12.0
+      ],
+      "step_mm3": 103073.167,
+      "stl_mm3": 103062.737,
+      "mesh_euler": -12,
+      "watertight": true
+    },
+    "cedar60_plate": {
+      "size": [
+        264.0,
+        119.05,
+        1.5
+      ],
+      "step_mm3": 27937.277,
+      "stl_mm3": 27937.323,
+      "mesh_euler": -132,
+      "watertight": true
+    },
+    "cedar60_tray": {
+      "size": [
+        270.0,
+        125.05,
+        12.0
+      ],
+      "step_mm3": 119360.917,
+      "stl_mm3": 119350.367,
+      "mesh_euler": -12,
+      "watertight": true
+    },
+    "cedar72_plate": {
+      "size": [
+        264.0,
+        138.1,
+        1.5
+      ],
+      "step_mm3": 31953.077,
+      "stl_mm3": 31953.124,
+      "mesh_euler": -156,
+      "watertight": true
+    },
+    "cedar72_tray": {
+      "size": [
+        270.0,
+        144.1,
+        12.0
+      ],
+      "step_mm3": 135648.667,
+      "stl_mm3": 135638.351,
+      "mesh_euler": -12,
+      "watertight": true
+    },
+    "duo48l_plate": {
+      "size": [
+        137.0,
+        100.0,
+        1.5
+      ],
+      "step_mm3": 12422.715,
+      "stl_mm3": 12422.741,
+      "mesh_euler": -56,
+      "watertight": true
+    },
+    "duo48l_tray": {
+      "size": [
+        143.0,
+        106.0,
+        12.0
+      ],
+      "step_mm3": 56923.779,
+      "stl_mm3": 56913.734,
+      "mesh_euler": -8,
+      "watertight": true
+    },
+    "duo48r_plate": {
+      "size": [
+        167.7,
+        100.0,
+        1.5
+      ],
+      "step_mm3": 15730.112,
+      "stl_mm3": 15730.144,
+      "mesh_euler": -56,
+      "watertight": true
+    },
+    "duo48r_tray": {
+      "size": [
+        173.7,
+        106.0,
+        12.0
+      ],
+      "step_mm3": 67817.879,
+      "stl_mm3": 67808.743,
+      "mesh_euler": -8,
+      "watertight": true
+    }
+  },
+  "split": {
+    "Cedar48": [
+      [
+        135.0,
+        106.0,
+        12.0
+      ],
+      [
+        135.0,
+        106.0,
+        12.0
+      ]
+    ],
+    "Cedar60": [
+      [
+        135.0,
+        125.05,
+        12.0
+      ],
+      [
+        135.0,
+        125.05,
+        12.0
+      ]
+    ],
+    "Cedar72": [
+      [
+        135.0,
+        144.1,
+        12.0
+      ],
+      [
+        135.0,
+        144.1,
+        12.0
+      ]
+    ]
+  },
+  "dxfs": {
+    "Breeze48": {
+      "apertures": 48,
+      "screw_holes": 7,
+      "width_mm": 13.95
+    },
+    "Cedar12": {
+      "apertures": 12,
+      "screw_holes": 5,
+      "width_mm": 14.0
+    },
+    "Cedar16": {
+      "apertures": 16,
+      "screw_holes": 5,
+      "width_mm": 14.0
+    },
+    "Cedar48": {
+      "apertures": 48,
+      "screw_holes": 7,
+      "width_mm": 14.0
+    },
+    "Cedar60": {
+      "apertures": 60,
+      "screw_holes": 7,
+      "width_mm": 14.0
+    },
+    "Cedar72": {
+      "apertures": 72,
+      "screw_holes": 7,
+      "width_mm": 14.0
+    },
+    "Duo48L": {
+      "apertures": 24,
+      "screw_holes": 5,
+      "width_mm": 14.0
+    },
+    "Duo48R": {
+      "apertures": 24,
+      "screw_holes": 5,
+      "width_mm": 14.0
+    }
+  }
+}

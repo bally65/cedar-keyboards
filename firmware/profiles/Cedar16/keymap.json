@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "model": "Cedar16",
+  "layers": [
+    [
+      "7",
+      "8",
+      "9",
+      "FN1",
+      "4",
+      "5",
+      "6",
+      "FN2",
+      "1",
+      "2",
+      "3",
+      "BSP",
+      "0",
+      "DOT",
+      "EQUAL",
+      "ENTER"
+    ],
+    [
+      "LP",
+      "RP",
+      "SLASH",
+      "TRNS",
+      "HOME",
+      "UP",
+      "STAR",
+      "TRNS",
+      "LEFT",
+      "DOWN",
+      "RIGHT",
+      "MINUS",
+      "TRNS",
+      "TRNS",
+      "PLUS",
+      "ENTER"
+    ],
+    [
+      "N7",
+      "N8",
+      "N9",
+      "TRNS",
+      "N4",
+      "N5",
+      "N6",
+      "TRNS",
+      "N1",
+      "N2",
+      "N3",
+      "NUM",
+      "N0",
+      "NDOT",
+      "NADD",
+      "NENTER"
+    ]
+  ],
+  "hall": {
+    "press": 48,
+    "release": 31,
+    "rapid": false,
+    "delta": 12
+  }
+}

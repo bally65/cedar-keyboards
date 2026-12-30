@@ -1,0 +1,33 @@
+"""Regenerate the thin standalone CAD entrypoints in src/."""
+
+from pathlib import Path
+
+src = Path(__file__).parent / "src"
+
+
+def entry(name, tag, expr, formats):
+    name = name.lower()
+    types = ", ".join(formats)
+    lines = ["from cadgen import " + types, "from geometry import params, tray, plate, outline", "", ""]
+    for k in formats:
+        lines.append(f'@{k}(out="../{k.upper()}/{name}.{k}")')
+    lines += [
+        f"def {name}():",
+        "    return " + expr.replace("TAG", repr(tag)),
+        "",
+        "",
+        'if __name__ == "__main__":',
+        f"    {name}()",
+        "",
+    ]
+    (src / (name + ".py")).write_text("\n".join(lines))
+
+
+for tag in ["Cedar12", "Cedar16", "Cedar48", "Cedar60", "Cedar72", "Breeze48", "Duo48L", "Duo48R"]:
+    entry(tag + "_plate", tag, "plate(TAG)", ["step"])
+    entry(tag + "_cut", tag, "outline(params(TAG))", ["dxf"])
+    if tag.startswith(("Cedar", "Duo")):
+        entry(tag + "_tray", tag, "tray(TAG)", ["step", "stl"])
+        if tag in ("Cedar48", "Cedar60", "Cedar72"):
+            for side in ("left", "right"):
+                entry(tag + "_" + side, tag, f'tray(TAG, "{side}")', ["stl"])

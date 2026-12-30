@@ -1,0 +1,37 @@
+{
+  "id": "Cedar60",
+  "KiCad": "10.0.9",
+  "geometry": {
+    "matrix": "PASS",
+    "connected_nets": 77,
+    "matrix_contacts": 257,
+    "switches": 60,
+    "diodes": 60,
+    "plated_component_pads": 266,
+    "vias": 12,
+    "unplated_holes": 187,
+    "min_gap_mm": 0.295,
+    "closest_pair": [
+      "SW9.161.52,25.0",
+      "T16"
+    ],
+    "min_edge_mm": 1.05,
+    "min_drill_gap_mm": 1.2411
+  },
+  "board_mm": [
+    264.0,
+    119.05,
+    1.6
+  ],
+  "layers": 2,
+  "netlist_checked": 77,
+  "verified_drill_hits": {
+    "PTH": 278,
+    "NPTH": 187
+  },
+  "ERC": 0,
+  "DRC": 0,
+  "parity": 0,
+  "unconnected": 0,
+  "as_built": false
+}

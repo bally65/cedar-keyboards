@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "model": "Touch12",
+  "layers": [
+    [
+      "CTRL+Z",
+      "CTRL+X",
+      "CTRL+C",
+      "CTRL+V",
+      "CTRL+S",
+      "CTRL+F",
+      "CTRL+A",
+      "CTRL+P",
+      "FN1",
+      "TAB",
+      "ENTER",
+      "FN2"
+    ],
+    [
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F5",
+      "F6",
+      "F7",
+      "F8",
+      "TRNS",
+      "F9",
+      "F10",
+      "TRNS"
+    ],
+    [
+      "HOME",
+      "UP",
+      "END",
+      "PGUP",
+      "LEFT",
+      "DOWN",
+      "RIGHT",
+      "PGDN",
+      "TRNS",
+      "DEL",
+      "BSP",
+      "TRNS"
+    ]
+  ],
+  "hall": {
+    "press": 48,
+    "release": 31,
+    "rapid": false,
+    "delta": 12
+  }
+}

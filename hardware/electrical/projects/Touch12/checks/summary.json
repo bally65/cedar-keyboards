@@ -1,0 +1,24 @@
+{
+  "id": "Touch12",
+  "KiCad": "10.0.9",
+  "geometry": {
+    "touch_count": 12,
+    "touch_pinout_checked": true
+  },
+  "board_mm": [
+    111.6,
+    80.95,
+    1.6
+  ],
+  "layers": 2,
+  "netlist_checked": 13,
+  "verified_drill_hits": {
+    "PTH": 62,
+    "NPTH": 5
+  },
+  "ERC": 0,
+  "DRC": 0,
+  "parity": 0,
+  "unconnected": 0,
+  "as_built": false
+}

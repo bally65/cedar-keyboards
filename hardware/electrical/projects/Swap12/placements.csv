@@ -1,0 +1,13 @@
+Ref,Val,Package,PosX,PosY,Rot,Side
+"SW1","MX socket","Socket",14.200000,-25.000000,0.000000,bottom
+"SW2","MX socket","Socket",33.250000,-25.000000,0.000000,bottom
+"SW3","MX socket","Socket",52.300000,-25.000000,0.000000,bottom
+"SW4","MX socket","Socket",71.350000,-25.000000,0.000000,bottom
+"SW5","MX socket","Socket",14.200000,-44.050000,0.000000,bottom
+"SW6","MX socket","Socket",33.250000,-44.050000,0.000000,bottom
+"SW7","MX socket","Socket",52.300000,-44.050000,0.000000,bottom
+"SW8","MX socket","Socket",71.350000,-44.050000,0.000000,bottom
+"SW9","MX socket","Socket",14.200000,-63.100000,0.000000,bottom
+"SW10","MX socket","Socket",33.250000,-63.100000,0.000000,bottom
+"SW11","MX socket","Socket",52.300000,-63.100000,0.000000,bottom
+"SW12","MX socket","Socket",71.350000,-63.100000,0.000000,bottom

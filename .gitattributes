@@ -1,0 +1,10 @@
+*.step -text -diff
+*.stl -text -diff
+*.dxf -text -diff
+*.zip binary
+*.png binary
+*.pdf binary
+*.csv text eol=lf
+*.kicad_sym -text whitespace=-trailing-space
+*.kicad_sch -text whitespace=-trailing-space
+*.kicad_pcb -text
