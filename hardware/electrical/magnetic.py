@@ -6,6 +6,96 @@ The EP is soldered but isolated. A separate 0603 bypass is provided at each IC.
 from board import point, dog, left, right
 
 
+from options import hole, sm
+
+
+def sensor(parts, via, route, i, x, y, en, adc, pulldown):
+    """One switch, TI sensor, local decoupling and optional shared enable pulldown."""
+    parts.append(
+        dict(
+            ref=f"SW{i}",
+            kind="Magnetic",
+            value="KS-20T",
+            center=[x, y],
+            pads=[hole(x - 5.08, y, 1.7), hole(x + 5.08, y, 1.7)],
+        )
+    )
+    # Device top view (looking at back of board): pin 1 top left.
+    # Coordinates are from FRONT, so pin 1 is to the right in the PCB file.
+    parts.append(
+        dict(
+            ref="U" + str(i + 1),
+            kind="Hall",
+            value="TMAG5253BA4",
+            smd=True,
+            back=True,
+            center=[x, y],
+            pads=[
+                sm(1, x + 0.25, y - 0.70, 0.22, 0.4, "VCC", "VCC"),
+                sm(2, x + 0.25, y + 0.70, 0.22, 0.4, "GND", "GND"),
+                sm(3, x - 0.25, y + 0.70, 0.22, 0.4, "EN", en),
+                sm(4, x - 0.25, y - 0.70, 0.22, 0.4, "OUT", adc),
+                sm(5, x, y, 0.8, 0.6, "EP", ""),
+            ],
+        )
+    )
+    parts.append(
+        dict(
+            ref="C" + str(i),
+            kind="Cap",
+            value="100n",
+            smd=True,
+            back=True,
+            center=point(x + 2.18, y),
+            pads=[
+                sm(1, x + 2.18, y - 0.8, 0.9, 0.9, "1", "VCC"),
+                sm(2, x + 2.18, y + 0.8, 0.9, 0.9, "2", "GND"),
+            ],
+        )
+    )
+    for net, sign in [("GND", 1), ("VCC", -1)]:
+        via(net, x + 3.32, y + sign * 0.80)
+        route(
+            net,
+            "B",
+            (x + 0.25, y + sign * 0.7),
+            (x + 0.35, y + sign * 0.8),
+            (x + 2.18, y + sign * 0.8),
+            (x + 3.32, y + sign * 0.8),
+            width=0.20,
+        )
+    route(en, "B", (x - 0.25, y + 0.70), (x - 0.25, y + 1.65), (x - 1.7, y + 3.1), width=0.20)
+    via(en, x - 1.7, y + 3.1)
+    route(
+        adc,
+        "B",
+        (x - 0.25, y - 0.7),
+        (x - 0.25, y - 1.8),
+        (x - 1.6, y - 3.15),
+        (x - 1.6, y - 4.4),
+        width=0.2,
+    )
+
+    if pulldown:
+        parts.append(
+            dict(
+                ref="R" + str(pulldown),
+                kind="Pull",
+                value="10k",
+                smd=True,
+                back=True,
+                center=point(x - 3.65, y + 3.1),
+                pads=[
+                    sm(1, x - 2.85, y + 3.1, 0.9, 0.9, "1", en),
+                    sm(2, x - 4.45, y + 3.1, 0.9, 0.9, "2", "GND"),
+                ],
+            )
+        )
+        route(en, "B", (x - 1.7, y + 3.1), (x - 2.85, y + 3.1))
+        route("GND", "B", (x - 4.45, y + 3.1), (x - 5.65, y + 3.1))
+        via("GND", x - 5.65, y + 3.1)
+
+
 def magnetic(cfg):
     parts = []
     vias = []
@@ -32,14 +122,6 @@ def magnetic(cfg):
             od=1.7,
             shape="rect" if i == 1 else "circle",
         )
-
-    def hole(x, y, d):
-        return dict(
-            pin="", label="", net="", x=round(x, 4), y=round(y, 4), drill=d, od=d, shape="circle"
-        )
-
-    def sm(i, x, y, w, h, lab, n):
-        return dict(pin=str(i), label=lab, net=n, x=round(x, 4), y=round(y, 4), w=w, h=h)
 
     def nets(pin):
         if pin.startswith("GND"):
@@ -73,89 +155,8 @@ def magnetic(cfg):
             x, y = point(cfg["first_center"][0] + pitch * c, cfg["first_center"][1] + pitch * r)
             en = "E" + str(c)
             adc = "Y" + str(r)
-            parts.append(
-                dict(
-                    ref=f"SW{i}",
-                    kind="Magnetic",
-                    value="KS-20T",
-                    center=[x, y],
-                    pads=[hole(x - 5.08, y, 1.7), hole(x + 5.08, y, 1.7)],
-                )
-            )
-            # Device top view (looking at back of board): pin 1 top left.
-            # Coordinates are from FRONT, so pin 1 is to the right in the PCB file.
-            parts.append(
-                dict(
-                    ref="U" + str(i + 1),
-                    kind="Hall",
-                    value="TMAG5253BA4",
-                    smd=True,
-                    back=True,
-                    center=[x, y],
-                    pads=[
-                        sm(1, x + 0.25, y - 0.70, 0.22, 0.4, "VCC", "VCC"),
-                        sm(2, x + 0.25, y + 0.70, 0.22, 0.4, "GND", "GND"),
-                        sm(3, x - 0.25, y + 0.70, 0.22, 0.4, "EN", en),
-                        sm(4, x - 0.25, y - 0.70, 0.22, 0.4, "OUT", adc),
-                        sm(5, x, y, 0.8, 0.6, "EP", ""),
-                    ],
-                )
-            )
-            parts.append(
-                dict(
-                    ref="C" + str(i),
-                    kind="Cap",
-                    value="100n",
-                    smd=True,
-                    back=True,
-                    center=point(x + 2.18, y),
-                    pads=[
-                        sm(1, x + 2.18, y - 0.8, 0.9, 0.9, "1", "VCC"),
-                        sm(2, x + 2.18, y + 0.8, 0.9, 0.9, "2", "GND"),
-                    ],
-                )
-            )
-            for net, sign in [("GND", 1), ("VCC", -1)]:
-                via(net, x + 3.32, y + sign * 0.80)
-                route(
-                    net,
-                    "B",
-                    (x + 0.25, y + sign * 0.7),
-                    (x + 0.35, y + sign * 0.8),
-                    (x + 2.18, y + sign * 0.8),
-                    (x + 3.32, y + sign * 0.8),
-                    width=0.20,
-                )
-            route(en, "B", (x - 0.25, y + 0.70), (x - 0.25, y + 1.65), (x - 1.7, y + 3.1), width=0.20)
-            via(en, x - 1.7, y + 3.1)
-            route(
-                adc,
-                "B",
-                (x - 0.25, y - 0.7),
-                (x - 0.25, y - 1.8),
-                (x - 1.6, y - 3.15),
-                (x - 1.6, y - 4.4),
-                width=0.2,
-            )
-            line.append(point(x - 1.60, y - 4.4))
-            if r == 0:
-                parts.append(
-                    dict(
-                        ref="R" + str(c + 1),
-                        kind="Pull",
-                        value="10k",
-                        smd=True,
-                        back=True,
-                        center=point(x - 3.65, y + 3.1),
-                        pads=[
-                            sm(1, x - 2.85, y + 3.1, 0.9, 0.9, "1", en),
-                            sm(2, x - 4.45, y + 3.1, 0.9, 0.9, "2", "GND"),
-                        ],
-                    )
-                )
-                route(en, "B", (x - 1.7, y + 3.1), (x - 2.85, y + 3.1))
-                route("GND", "B", (x - 4.45, y + 3.1), (x - 5.65, y + 3.1))
-                via("GND", x - 5.65, y + 3.1)
+            sensor(parts, via, route, i, x, y, en, adc, c + 1 if r == 0 else 0)
+            line.append(point(x - 1.6, y - 4.4))
         ax = [226.5, 230.6, 232.45, 234.3][r] - delta
         ay = y - 4.4
         route(adc, "B", *line, (ax, ay))

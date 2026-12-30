@@ -16,6 +16,8 @@ def params(name):
 
 
 def key_centers(c):
+    if c.get("keys"):
+        return [(k["x"], c["height_mm"] - k["y"]) for k in c["keys"]]
     return [
         (
             c["first_center"][0] + col * c["unit_mm"],
@@ -43,6 +45,16 @@ def outline(c):
                 bd.Rectangle(17, 39, mode=bd.Mode.SUBTRACT)
         with bd.Locations(*key_centers(c)):
             bd.Rectangle(c["mx_cutout_mm"], c["mx_cutout_mm"], mode=bd.Mode.SUBTRACT)
+        if c.get("stabilizer_window"):
+            width, height, offset = c["stabilizer_window"]
+            stabs = []
+            for k in c["keys"]:
+                if k["u"] < 2:
+                    continue
+                d = 50 if k["u"] == 6.25 else 11.9
+                stabs.extend([(k["x"] + dx, h - k["y"] - offset) for dx in [-d, d]])
+            with bd.Locations(*stabs):
+                bd.Rectangle(width, height, mode=bd.Mode.SUBTRACT)
         with bd.Locations(*screws(c)):
             bd.Circle(c["hole_mm"] / 2, mode=bd.Mode.SUBTRACT)
     return plan.sketch
@@ -77,6 +89,9 @@ def tray(name, side="full"):
         with bd.BuildSketch(bd.Plane.XY.offset(floor)):
             with bd.Locations(*screws(c)):
                 bd.Circle(3.5)
+            if c.get("supports"):
+                with bd.Locations(*[(x, h - y) for x, y in c["supports"]]):
+                    bd.Circle(2.5)
         bd.extrude(amount=below)
         with bd.BuildSketch():
             with bd.Locations(*screws(c)):
@@ -86,8 +101,16 @@ def tray(name, side="full"):
         if c.get("half") != "L":
             with bd.Locations((c["controller_center_x"], h + 1.2, 11)):
                 bd.Box(20, 8, 8, mode=bd.Mode.SUBTRACT)
-        # Optional flat butt joint, held in alignment by the PCB and switch plate.
-        if side != "full":
+        # Optional flat butt joints, captured by the continuous PCB.
+        if side != "full" and c.get("keys"):
+            fraction = 0.31 if c["key_count"] == 104 else 0.29
+            a, b = w * fraction, w * (1 - fraction)
+            if min(abs(x - cut) for x, y in c["mounts"] + c["supports"] for cut in [a, b]) < 5.5:
+                raise ValueError("tray seam hits a support")
+            l, r = {"left": (-10, a), "middle": (a, b), "right": (b, w + 10)}[side]
+            with bd.Locations(((l + r) / 2, h / 2, 6)):
+                bd.Box(r - l, h + 20, 16, mode=bd.Mode.INTERSECT)
+        elif side != "full":
             seam = w / 2
             with bd.Locations((seam + (-w / 2 if side == "left" else w / 2), h / 2, 6)):
                 bd.Box(w, h + 20, 16, mode=bd.Mode.INTERSECT)

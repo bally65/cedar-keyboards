@@ -1,10 +1,19 @@
-"""KB2040 scanning and calibration. CircuitPython modules are imported only at the hardware boundary."""
+"""RP2040 scanning and calibration. CircuitPython modules are imported only at the hardware boundary."""
 
 import time
 import struct
 
 
-def sample_matrix(enable, adc, out):
+def check_controller(hw):
+    import board
+
+    if board.board_id != hw.get("board_id"):
+        raise RuntimeError(
+            "Wrong controller. Check model, hardware.py and the CircuitPython board build."
+        )
+
+
+def sample_matrix(enable, adc, out, remap=None):
     # Every disabled TMAG5253 output goes high impedance. Never leave an enable
     # asserted, including when ADC reading, an exception or a reload interrupts a frame.
     n = len(enable)
@@ -14,8 +23,13 @@ def sample_matrix(enable, adc, out):
             pin.value = True
             time.sleep(0.000080)
             for row, channel in enumerate(adc):
+                index = row * n + col
+                if remap is not None:
+                    index = remap[index]
+                    if index < 0:
+                        continue
                 _ = channel.value  # discard the first conversion after mux switching
-                out[row * n + col] = channel.value
+                out[index] = channel.value
         finally:
             pin.value = False
 
@@ -56,6 +70,7 @@ def calibrate(read, tag, n):
     if microcontroller.nvm is None or len(microcontroller.nvm) < size:
         raise RuntimeError("Need NVM for Hall calibration")
     prev = microcontroller.nvm[:size]
+    prefix = b"CDRH1" + bytes((n,)) + tag.encode("ascii") + b"\0"
     pair = decode_cal(tag, n, prev)
     if pair:
         print("Cedar: send C within 2 s to recalibrate. Release all keys.")
@@ -66,8 +81,8 @@ def calibrate(read, tag, n):
             time.sleep(0.02)
         else:
             return pair
-    elif not (all(x in (0, 255) for x in prev) or prev[:5] == b"CDRH1"):
-        raise RuntimeError("NVM in use by another program. Back it up before clearing.")
+    elif not (all(x in (0, 255) for x in prev) or prev[: len(prefix)] == prefix):
+        raise RuntimeError("NVM in use by another model or program. Back up before clearing.")
     print("CALIBRATION: serial terminal required. Release all keys, then send Y to start.")
     while True:
         if supervisor.runtime.serial_bytes_available and sys.stdin.read(1).upper() == "Y":
@@ -120,9 +135,8 @@ def calibrate(read, tag, n):
                 return saved
 
 
-def magnetic(hw, opts):
-    import board, analogio, digitalio, gc
-    from engine import Travel
+def hall_reader(hw):
+    import board, analogio, digitalio
 
     en = []
     for name in hw["column_pins"]:
@@ -130,11 +144,20 @@ def magnetic(hw, opts):
         p.switch_to_output(value=False)
         en.append(p)
     adc = [analogio.AnalogIn(getattr(board, p)) for p in hw["row_pins"]]
-    n = len(adc) * len(en)
+    remap = hw.get("scan_map")
 
     def read(buf):
-        sample_matrix(en, adc, buf)
+        sample_matrix(en, adc, buf, remap)
 
+    return read
+
+
+def magnetic(hw, opts):
+    from engine import Travel
+    import gc
+
+    n = hw["key_count"]
+    read = hall_reader(hw)
     rest, full = calibrate(read, hw["model"], n)
     sensor = Travel(rest, full, opts)
     raw = [0] * n
@@ -161,6 +184,7 @@ def mechanical(hw):
         max_events=128,
         debounce_threshold=2,
     )
+    remap = hw.get("scan_map")
     change = keypad.Event()
     while True:
         if keys.events.overflowed:
@@ -170,7 +194,12 @@ def mechanical(hw):
             continue
         events = []
         while keys.events.get_into(change):
-            events.append((change.key_number, change.pressed))
+            key = change.key_number
+            if remap is not None:
+                key = remap[key]
+                if key == -1:
+                    continue
+            events.append((key, change.pressed))
         yield events
         if not events:
             time.sleep(0.0007)

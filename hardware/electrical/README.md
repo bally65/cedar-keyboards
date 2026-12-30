@@ -9,11 +9,15 @@ Each build regenerates its target project directory. Commit manual changes or wo
 python3 board.py
 python3 verify.py
 python3 export.py Cedar48
-# All 13 PCBs
+# All 17 PCBs
 python3 export.py
 ```
 
-**Cedar48 reference**. To compare the separate tscircuit implementation, install Node, Bun and the dependencies in package.json. Use the pinned tscircuit version. Its CAD attributes, generic parts and circular fallback pads do not encode all KiCad mask, board edge or legend details.
+**Staggered variants.** The original Pico uses its own USB and regulator. The Classic boards fold each physical row over eleven shared columns. Their four copper layers are signals. Flux61 uses an enable bus, ground and 3V3 planes, and analog returns. Its 21 × 3 table has two unused cells. The firmware builder emits a physical switch lookup, skipping those cells. Each profile records switch positions in mm from the upper-left board corner. Its array index plus one equals the SW reference.
+
+Classic routing uses scikit-image for short runs around physical obstacles. Install the pinned design packages in the repository root before rebuilding. The analog sensor cell is common to all three Flux sizes. The calibration data and the code for a given PCB remain model-specific.
+
+**Cedar48 reference.** To compare the separate tscircuit implementation, install Node, Bun and the dependencies in package.json. Use the pinned tscircuit version. Its CAD attributes, generic parts and circular fallback pads do not encode all KiCad mask, board edge or legend details.
 
 ```sh
 npm install

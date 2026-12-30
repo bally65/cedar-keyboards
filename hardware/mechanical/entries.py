@@ -31,3 +31,11 @@ for tag in ["Cedar12", "Cedar16", "Cedar48", "Cedar60", "Cedar72", "Breeze48", "
         if tag in ("Cedar48", "Cedar60", "Cedar72"):
             for side in ("left", "right"):
                 entry(tag + "_" + side, tag, f'tray(TAG, "{side}")', ["stl"])
+
+entry("flux61_plate", "Flux61", "plate(TAG)", ["step"])
+entry("flux61_cut", "Flux61", "outline(params(TAG))", ["dxf"])
+
+for tag in ["Classic61", "Classic87", "Classic104", "Flux61"]:
+    entry(tag + "_tray", tag, "tray(TAG)", ["step"])
+    for side in ("left", "middle", "right"):
+        entry(tag + "_" + side, tag, f'tray(TAG, "{side}")', ["stl"])

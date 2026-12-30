@@ -13,15 +13,28 @@ PROFILES = {
     "Breeze48": (4, 12, "Choc"),
     "Flux12": (3, 4, "Hall"),
     "Flux48": (4, 12, "Hall"),
+    "Flux61": (5, 15, "Hall"),
     "Swap12": (3, 4, "Socket"),
     "Swap48": (4, 12, "Socket"),
     "Touch12": (3, 4, "Touch"),
     "Duo48": (4, 12, "Split"),
+    # For the staggered family these are physical rows and occupied width in key units.
+    "Classic61": (5, 15, "Classic"),
+    "Classic87": (6, 18.25, "Classic"),
+    "Classic104": (6, 22.5, "Classic"),
 }
 BOARDS = [tag for tag in PROFILES if tag != "Duo48"] + ["Duo48L", "Duo48R"]
 
 
 def profile(tag):
+    if tag == "Flux61":
+        from staggered_hall import flux_profile
+
+        return flux_profile()
+    if tag.startswith("Classic") and tag in PROFILES:
+        from classic import classic_profile
+
+        return classic_profile(tag)
     a = json.loads((HERE.parent / "layout.json").read_text())
     if tag in ("Duo48L", "Duo48R"):
         left = tag.endswith("L")

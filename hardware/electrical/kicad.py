@@ -90,17 +90,23 @@ def make_board(b, folder, title):
      (48 "B.Fab" user) (49 "F.Fab" user))
      (setup (pad_to_mask_clearance 0.04) (solder_mask_min_width 0.10))""",
     ]
+    rev = "B" if conf.get("keys") else "A"
+    if b.get("signal_inner"):
+        buf[1] = buf[1].replace('"A3"', '"A2"')
+        buf[2] = buf[2].replace(
+            '(31 "B.Cu" signal)', '(1 "In1.Cu" signal) (2 "In2.Cu" signal) (31 "B.Cu" signal)'
+        )
     if b.get("planes"):
         buf[2] = buf[2].replace(
             '(31 "B.Cu" signal)', '(1 "In1.Cu" power) (2 "In2.Cu" power) (31 "B.Cu" signal)'
         )
     buf.extend(f"(net {n} {name_of(k)})" for k, n in nets.items())
     buf += outline(w, h, conf["corner_mm"])
-    buf.append(text(title + "   /   REV A", w * 0.26, 4, "F.SilkS", 1.35, 0.24))
+    buf.append(text(title + "   /   REV " + rev, w * 0.26, 4, "F.SilkS", 1.35, 0.24))
     choc = conf.get("family") == "Choc"
     if conf.get("half") != "L":
         buf.append(text("USB", conf["controller_center_x"], 1.55, "F.SilkS", 0.8))
-    buf.append(text(title + "    REV A", w * 0.28, 4, "B.SilkS", 1.3, 0.23))
+    buf.append(text(title + "    REV " + rev, w * 0.28, 4, "B.SilkS", 1.3, 0.23))
     if conf["family"] == "Touch":
         buf.append(text("TOUCH", w * 0.55, 4, "B.SilkS", 0.85))
     elif not conf.get("analog"):
@@ -160,6 +166,27 @@ def make_board(b, folder, title):
                             pin["y"],
                             "B.SilkS",
                             0.82,
+                            0.13,
+                        )
+                    )
+        elif kind == "Pico":
+            bits.append(rect((-10.50, -25.50), (10.50, 25.50)))
+            buf.extend(
+                [
+                    text("Pico RP2040", x, y, "F.SilkS", 1),
+                    text("U1", x, y - 5),
+                    text("1", x - 6.7, 1.9, "F.SilkS", 0.8, 0.13),
+                ]
+            )
+            for pin in p["pads"]:
+                if pin["net"]:
+                    buf.append(
+                        text(
+                            pin["net"],
+                            pin["x"] + (3 if pin["x"] < x else (3 if pin["net"] == "VCC" else -3)),
+                            pin["y"],
+                            "B.SilkS",
+                            0.8,
                             0.13,
                         )
                     )

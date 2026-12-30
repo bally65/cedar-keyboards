@@ -25,13 +25,19 @@ class Keys(unittest.TestCase):
             folder = ROOT / "firmware" / "profiles" / tag
             hw = runpy.run_path(str(folder / "hardware.py"))["HW"]
             self.assertEqual(hw, hardware(tag))
-            self.assertEqual(hw["key_count"], rows * cols)
+            self.assertEqual(
+                hw["key_count"],
+                61 if tag == "Flux61" else int(tag[7:]) if typ == "Classic" else rows * cols,
+            )
             if typ != "Touch":
-                self.assertEqual(len(set(hw["row_pins"] + hw["column_pins"])), rows + cols)
+                self.assertEqual(
+                    len(set(hw["row_pins"] + hw["column_pins"])),
+                    24 if tag == "Flux61" else 2 * rows + 11 if typ == "Classic" else rows + cols,
+                )
             self.assertEqual(json.loads((folder / "keymap.json").read_text()), defaults(tag))
             self.assertEqual(web["models"][tag]["hw"], hw)
             self.assertEqual(web["models"][tag]["keymap"], defaults(tag))
-            u = generate("Duo48R" if tag == "Duo48" else tag)["parts"][0]["pads"]
+            u = generate("Duo48R" if tag == "Duo48" else tag, route=False)["parts"][0]["pads"]
             mapping = {p["label"]: p["net"] for p in u}
             if typ == "Touch":
                 self.assertEqual(len(set(hw["touch_pins"])), 12)
@@ -51,7 +57,7 @@ class Keys(unittest.TestCase):
             e = Engine(layers)
             for layer in range(3):
                 fn = layers[0].index("FN" + str(layer)) if layer else None
-                for key in range(r * c):
+                for key in range(hardware(tag)["key_count"]):
                     if fn is not None:
                         e.event(fn, True)
                     e.event(key, True)
@@ -122,6 +128,68 @@ class Keys(unittest.TestCase):
 
 
 class Hall(unittest.TestCase):
+    def test_sparse_hall_ignores_float_and_tracks_switch_id(self):
+        from variants import profile
+        from types import SimpleNamespace
+
+        hw = hardware("Flux61")
+        pins = [SimpleNamespace(value=False) for _ in hw["column_pins"]]
+        seen = []
+        case = self
+
+        class ADC:
+            def __init__(self, row):
+                self.row = row
+
+            @property
+            def value(self):
+                active = [i for i, pin in enumerate(pins) if pin.value]
+                case.assertEqual(len(active), 1)
+                scan = self.row * 21 + active[0]
+                case.assertNotIn(scan, [41, 55])
+                seen.append(scan)
+                return 1000 + scan
+
+        buf = [0] * 61
+        with patch.object(scanner.time, "sleep", lambda dt: None):
+            scanner.sample_matrix(pins, [ADC(i) for i in range(3)], buf, hw["scan_map"])
+        self.assertEqual(len(seen), 122)
+        self.assertEqual(buf, [1000 + k["scan"] for k in profile("Flux61")["keys"]])
+        self.assertFalse(any(p.value for p in pins))
+        data = scanner.encode_cal("Flux61", buf, [i + 3000 for i in buf])
+        self.assertEqual(len(data), 259)
+        self.assertEqual(scanner.decode_cal("Flux61", 61, data)[0], buf)
+
+    def test_per_switch_settings(self):
+        for tag in ["Flux12", "Flux48", "Flux61"]:
+            d = defaults(tag)
+            n = hardware(tag)["key_count"]
+            o = d["hall"]
+            o["keys"] = {str(n): dict(press=25, release=15, rapid=True, delta=6)}
+            validate(d, tag, n)
+            t = Travel([5000] * n, [15000] * n, o)
+            for _ in range(2):
+                t.update(n - 1, 8000)
+                t.update(0, 8000)
+            self.assertEqual(t.active, [False] * (n - 1) + [True])
+            for _ in range(2):
+                t.update(n - 1, 7300)
+            self.assertFalse(t.active[-1])
+            for _ in range(2):
+                t.update(n - 1, 7900)
+            self.assertTrue(t.active[-1])
+            for key in ("0", "01", "-1", "1.5", str(n + 1), "__proto__"):
+                o["keys"] = {key: dict(press=30, release=10, rapid=False, delta=7)}
+                with self.assertRaises(ValueError):
+                    validate(d, tag, n)
+            o["keys"] = {"1": dict(press=40, release=44, rapid=False, delta=6)}
+            with self.assertRaises(ValueError):
+                validate(d, tag, n)
+        d = defaults("Classic61")
+        d["hall"]["keys"] = {"2": calm()}
+        with self.assertRaises(ValueError):
+            validate(d, "Classic61", 61)
+
     def test_polarity_and_jitter(self):
         for rest, full in [(10000, 50000), (50000, 10000)]:
             t = Travel([rest], [full], calm())

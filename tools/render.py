@@ -35,6 +35,7 @@ scene.unit_settings.system = "METRIC"
 scene.unit_settings.scale_length = 0.001
 scene.render.film_transparent = False
 colors = {
+    "Classic": ("233146", "485B73", "F1ECE2", "A8BFD9", "F5A551"),
     "Breeze": ("354A7D", "8094B3", "F3F3E9", "B3D1E9", "F4AC70"),
     "Flux": ("25293A", "5E637A", "DEDFF4", "B8B6D8", "A1E0D7"),
     "Swap": ("78405A", "CA7C7D", "FFF0DE", "F1BDB6", "FA925A"),
@@ -133,7 +134,7 @@ def font(t, x, y, z, size, m):
     return ob
 
 
-def keygeom(low):
+def keygeom(low, u=1, v=1):
     levels = [
         (0, 8.7, 0.85),
         (0.35, 8.92, 1.1),
@@ -154,7 +155,9 @@ def keygeom(low):
         ]:
             for j in range(7):
                 k = (ang + j * 15) * pi / 180
-                pts.append((cx + r * cos(k), cy + r * sin(k), z * (0.62 if low else 1)))
+                dx = (u - 1) * 9.525 * (1 if cx > 0 else -1)
+                dy = (v - 1) * 9.525 * (1 if cy > 0 else -1)
+                pts.append((dx + cx + r * cos(k), dy + cy + r * sin(k), z * (0.62 if low else 1)))
     N = 28
     for i in range(len(levels) - 1):
         for j in range(N):
@@ -172,9 +175,11 @@ def keygeom(low):
 low = tag.startswith("Breeze")
 touch = tag.startswith("Touch")
 shape = keygeom(low)
+classic = family == "Classic" or tag == "Flux61"
+caps = {(1, 1): shape}
 
 
-def cap(x, y, z, k):
+def cap(x, y, z, k, u=1, v=1):
     m = (
         accent
         if k in ("ESC", "ENTER", "CTRL+V")
@@ -209,13 +214,48 @@ def cap(x, y, z, k):
         "LEFT": "<",
         "RIGHT": ">",
     }
+    if classic:
+        labels.update(
+            {
+                "BSL": chr(92),
+                "LB": "[",
+                "RB": "]",
+                "EQUAL": "=",
+                "RALT": "Alt",
+                "RCTRL": "Ctrl",
+                "RSHIFT": "Shift",
+                "NENTER": "Enter",
+                "NDOT": ".",
+                "NADD": "+",
+                "NSUB": "-",
+                "NMUL": "*",
+                "NDIV": "/",
+                "PRT": "Prt",
+                "SCROLL": "Scr",
+                "PAUSE": "Pause",
+                "CAPS": "Caps",
+                "NUM": "Num",
+            }
+        )
+        labels.update({"N" + str(i): str(i) for i in range(10)})
     val = labels.get(k, k.replace("CTRL+", "Ctrl+"))
     if not touch:
-        key = bpy.data.objects.new(k, shape.copy())
+        if (u, v) not in caps:
+            caps[(u, v)] = keygeom(low, u, v)
+        key = bpy.data.objects.new(k, caps[(u, v)].copy())
         scene.collection.objects.link(key)
         key.location = (x, y, z)
         attach(key, m)
-        box((x, y, z - 2.25), (13.8, 13.8, 4.5), black, 0.4)
+        if classic:
+            box((x, y, z - 4.5), (14, 14, 9), black, 0.6)
+            if u >= 2 or v >= 2:
+                span = 50 if u == 6.25 else 11.9
+                for a in (-span, span):
+                    box(
+                        (x + a if v == 1 else x, y if v == 1 else y + a, z - 4.5), (6, 6, 9), case, 0.45
+                    )
+        else:
+            box((x, y, z - 2.25), (13.8, 13.8, 4.5), black, 0.4)
         z += 6.34 * (0.62 if low else 1)
     else:
         box((x, y, z + 0.04), (13.5, 13.5, 0.07), m, 0.03)
@@ -225,6 +265,19 @@ def cap(x, y, z, k):
 
 
 def module(cx, top, z, analog):
+    if classic:
+        box((cx, top - 26.03, z), (21, 51, 1), case, 0.28)
+        box((cx, top - 2.6, z + 1.8), (7.65, 5.6, 2.6), steel, 0.48)
+        box((cx, top - 25, z + 1), (7, 7, 1), black, 0.25).rotation_euler.z = pi / 4
+        box((cx, top - 12, z + 1), (4.3, 3.5, 1.0), steel, 0.08)
+        cylinder(cx, top - 12, z + 1.9, 1.3, 0.95, black)
+        box((cx - 4.4, top - 35, z + 0.95), (4.7, 5.4, 0.9), chip, 0.16)
+        for dx in (-8.89, 8.89):
+            for j in range(20):
+                cylinder(cx + dx, top - 1.9 - 2.54 * j, z + 0.55, 0.86, 0.22, gold)
+                box((cx + dx, top - 1.9 - 2.54 * j, z + 0.86), (0.64, 0.64, 0.85), steel, 0.08)
+        font("RP2040", cx, top - 44, z + 0.57, 1.6, bright)
+        return
     box((cx, top - 17.14, z), (17.78, 33.02, 1.45), black, 0.42)
     box((cx, top - 3.28, z + 2.1), (8.96, 7.6, 3.2), steel, 0.6)
     box((cx, top - 16.25, z + 1.21), (6.7, 6.7, 1), chip, 0.14).rotation_euler.z = pi / 4
@@ -248,10 +301,10 @@ def add_board(code, offset):
     split = code.startswith("Duo")
     x0 = offset
     y0 = -h / 2
-    stem = code.lower() if split else "cedar" + str(p["rows"] * p["columns"])
+    stem = code.lower() if split or classic else "cedar" + str(p["rows"] * p["columns"])
     mesh(stem + "_tray", x0, y0, 0, case)
     box((x0 + w / 2, 0, 9 + p["pcb_mm"] / 2), (w - 0.1, h - 0.1, p["pcb_mm"]), deck, 0.6)
-    if not touch:
+    if not touch and family != "Classic":
         mesh(
             ("breeze48" if low else stem) + "_plate", x0, y0, 9 + p["pcb_mm"] + p["plate_gap_mm"], deck
         )
@@ -261,7 +314,12 @@ def add_board(code, offset):
         b = h / 2 - y
         cylinder(a, b, top + 0.64, 2.7, 1.29, steel)
         box((a, b, top + 1.3), (2.6, 0.52, 0.08), black, 0.02).rotation_euler.z = 0.5
-    for i in range(p["rows"]):
+    if classic:
+        for ix, k in enumerate(p["keys"]):
+            cap(
+                x0 + k["x"], h / 2 - k["y"], top + (4 if p["analog"] else 9), legend[ix], k["u"], k["v"]
+            )
+    for i in range(0 if classic else p["rows"]):
         for j in range(p["columns"]):
             ix = i * (12 if split else p["columns"]) + j + (6 if split and not isleft else 0)
             cap(
@@ -271,8 +329,9 @@ def add_board(code, offset):
                 legend[ix],
             )
     font(
-        tag.upper() + ("   L" if isleft else "   R" if split else "   /   REV A"),
-        x0 + (w * 0.27 if w > 190 else w * 0.41),
+        tag.upper()
+        + ("   L" if isleft else "   R" if split else "   /   REV B" if classic else "   /   REV A"),
+        x0 + (w * 0.20 if classic else w * 0.27 if w > 190 else w * 0.41),
         h / 2 - 6.3,
         top + 0.04,
         2.85,

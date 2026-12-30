@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="開源實體鍵盤與離線改鍵工具。Open keyboard hardware and a local keymap editor for MX, Choc and magnetic switches.">
+<meta name="description" content="開源實體鍵盤與離線改鍵工具。Open keyboard hardware and a local keymap editor for MX, hot-swap, Choc, magnetic, touch, split and ANSI layouts.">
 <title>Cedar Keys　/　鍵盤工坊</title>
 <link rel="stylesheet" href="studio.css">
 </head>
@@ -75,6 +75,8 @@
 <section class="panel hall" id="hall" hidden>
  <div><div class="row"><h3 data-t="hallTitle">磁軸觸發</h3><label class="switch"><input type="checkbox" id="rapid"> <span data-t="rapid">快速觸發</span></label></div>
  <p class="muted" data-t="hallDesc">百分比對應每顆感測器的校正訊號範圍，不代表毫米。快速觸發依轉向後的訊號差距判定。</p>
+ <div class="hall-scope"><label class="switch"><input type="checkbox" id="specific"><span id="focusHall"></span></label><span id="tuneCount"></span></div>
+ <p class="muted scope-copy" id="scopeHall"></p>
  <div class="sliders" id="sliders"></div></div>
  <div class="tryHall">
  <div class="row"><h3 data-t="sim">試按一顆磁軸</h3><div id="led"></div></div>
@@ -86,17 +88,17 @@
 <figure class="visual" id="assembly">
 <div class="meta"><strong id="figureName"></strong><a id="photoLink" target="_blank" rel="noopener" data-t="large">放大檢視 ↗</a></div>
 <img id="photo" width="1440" height="860" loading="lazy" alt="">
-<figcaption data-t="mockup">組裝示意圖以底殼與定位板模型繪製，鍵帽與控制板為簡化外形，並非實物照片。</figcaption>
+<figcaption data-t="mockup">組裝示意圖以各款機構模型繪製，鍵帽與控制板為簡化外形，尚未打樣。</figcaption>
 </figure>
 <section id="guide" class="guide">
  <div><div class="eyebrow" data-t="buildHead">從螢幕到桌面</div><h2 id="buildTitle"></h2>
  <p id="spec"></p><p class="warn" data-t="limits">工程原型，尚未打樣。下單前請核對實體軸腳、校正、外殼與製造廠規則。</p>
- <div class="actions"><a class="button dark" id="bundle" href="#" download data-t="bundle">↓ 硬體＋韌體套件</a><a class="button" id="flash" href="#" download data-t="flash">↓ 韌體</a></div>
+ <div class="actions"><a class="button dark" id="bundle" href="#" download data-t="bundle">↓ 硬體＋韌體套件</a><a class="button" id="flash" href="#" download data-t="flash">↓ 韌體</a><a class="button" id="fit" href="#" download data-t="fit">↓ 原尺寸 A4 圖</a></div>
  </div>
  <ol id="instructions"></ol>
 </section>
-<footer><span>Cedar Keys · Rev A · <a href="https://github.com/bally65/cedar-keyboards/blob/main/LICENSE">MIT</a></span>
-<a href="https://github.com/bally65/cedar-keyboards/blob/main/BUILD.zh-TW.md" data-t="manual">硬體與校正手冊 ↗</a>
+<footer><span>Cedar Keys · Rev B · <a href="https://github.com/bally65/cedar-keyboards/blob/main/LICENSE">MIT</a></span>
+<a href="https://github.com/bally65/cedar-keyboards/blob/main/BUILD.zh-TW.md" id="manualLink" data-t="manual">硬體與校正手冊 ↗</a>
 <span data-t="privacy">不連接鍵盤，不上傳輸入內容。</span></footer>
 </main>
 <script src="data.js"></script>

@@ -5,7 +5,7 @@ const models = CEDAR.models,
 const word = {
   large: ['放大檢視 ↗', 'Open render ↗'],
   mockup: [
-    '組裝圖依底殼與定位板模型繪製，鍵帽及電子零件為簡化外形。圖中為預設配置，尚未打樣。',
+    '組裝圖依各款機構模型繪製，鍵帽及電子零件為簡化外形。圖中為預設配置，尚未打樣。',
     'Render of the default assembly. Keycaps and electronics are simplified envelopes. No physical prototype has been built.',
   ],
   title: ['你的鍵盤，你來排。', 'Make the keys yours.'],
@@ -46,10 +46,14 @@ const word = {
   ],
   bundle: ['↓ 硬體＋韌體套件', '↓ Board kit'],
   flash: ['↓ 韌體', '↓ Firmware'],
+  fit: ['↓ 原尺寸 A4 圖', '↓ A4 fit check'],
   manual: ['硬體與校正手冊 ↗', 'Build and calibration ↗'],
   privacy: ['不連接鍵盤，不上傳輸入內容。', 'Offline editor. No keyboard connection or data upload.'],
 }
 const layouts = {
+  Classic61: ['60% 錯列', '60% ANSI'],
+  Classic87: ['無數字區', 'Tenkeyless'],
+  Classic104: ['全尺寸', 'Full size'],
   Swap12: ['熱插拔小鍵盤', 'Hot-swap pad'],
   Swap48: ['熱插拔', 'Hot-swap'],
   Touch12: ['電容觸控', 'Touch pad'],
@@ -61,7 +65,8 @@ const layouts = {
   Cedar72: ['功能鍵列', 'Function row'],
   Breeze48: ['矮軸', 'Low profile'],
   Flux12: ['磁軸小鍵盤', 'Hall pad'],
-  Flux48: ['磁軸鍵盤', 'Hall effect'],
+  Flux48: ['磁軸直列', 'Hall effect'],
+  Flux61: ['60% 磁軸', '60% Hall'],
 }
 const swatches = [
   ['杉林', 'Cedar', ['#f4eddc', '#b6cbb6', '#245242', '#f58b51', '#2b5148', '#6c8f7c']],
@@ -215,7 +220,7 @@ function checkConfig(raw, tag) {
   for (const [i, l] of raw.layers.entries()) {
     if (
       !Array.isArray(l) ||
-      l.length !== m.rows * m.columns ||
+      l.length !== m.hw.key_count ||
       l.some((k) => !wellFormed(k) || (!i ? k === 'TRNS' : k === 'FN1' || k === 'FN2'))
     )
       bad()
@@ -228,28 +233,42 @@ function checkConfig(raw, tag) {
           'Keep both Fn keys. Assign the new position before changing the original.',
         ),
       )
-  let h = raw.hall
-  if (
-    !h ||
-    typeof h.rapid !== 'boolean' ||
-    !Number.isInteger(h.press) ||
-    !Number.isInteger(h.release) ||
-    !Number.isInteger(h.delta) ||
-    h.press < 15 ||
-    h.press > 95 ||
-    h.release < 2 ||
-    h.release > 90 ||
-    h.release >= h.press ||
-    h.delta < 4 ||
-    h.delta > 45
-  )
-    bad()
-  return {
-    schema: 1,
-    model: tag,
-    layers: clone(raw.layers),
-    hall: { press: h.press, release: h.release, rapid: h.rapid, delta: h.delta },
+  const thresholds = (h) => {
+    if (
+      !h ||
+      typeof h.rapid !== 'boolean' ||
+      !Number.isInteger(h.press) ||
+      !Number.isInteger(h.release) ||
+      !Number.isInteger(h.delta) ||
+      h.press < 15 ||
+      h.press > 95 ||
+      h.release < 2 ||
+      h.release > 90 ||
+      h.release >= h.press ||
+      h.delta < 4 ||
+      h.delta > 45
+    )
+      bad()
+    return { press: h.press, release: h.release, rapid: h.rapid, delta: h.delta }
   }
+  const hall = thresholds(raw.hall)
+  const overrides = raw.hall.keys
+  if (overrides !== undefined) {
+    if (!overrides || Array.isArray(overrides) || typeof overrides !== 'object') bad()
+    for (const [name, opt] of Object.entries(overrides)) {
+      if (
+        !m.hw.analog ||
+        !/^[1-9][0-9]{0,2}$/.test(name) ||
+        +name > m.hw.key_count ||
+        !opt ||
+        Object.keys(opt).length !== 4
+      )
+        bad()
+      hall.keys ??= {}
+      hall.keys[name] = thresholds(opt)
+    }
+  }
+  return { schema: 1, model: tag, layers: clone(raw.layers), hall }
 }
 function press(el, on) {
   el.setAttribute('aria-pressed', String(on))
@@ -312,6 +331,13 @@ function switchModel(tag) {
   $('view').classList.remove('zoomed')
   press($('zoom'), false)
   model = tag
+  if (!window.CEDAR_OFFLINE && ['http:', 'https:'].includes(location.protocol)) {
+    try {
+      const url = new URL(location.href)
+      url.searchParams.set('model', tag)
+      window.history.replaceState(null, '', url)
+    } catch {}
+  }
   cfg = clone(models[model].keymap)
   let problem = false
   try {
@@ -323,7 +349,11 @@ function switchModel(tag) {
   history = []
   redo = []
   layer = 0
-  selection = models[tag].columns === 12 ? (models[tag].rows - 3) * 12 + 1 : 0
+  selection = models[tag].positions
+    ? models[tag].positions.findIndex((k) => k.code === 'A')
+    : models[tag].columns === 12
+      ? (models[tag].rows - 3) * 12 + 1
+      : 0
   testing = false
   clearHeld()
   combo.clear()
@@ -363,12 +393,15 @@ function boardUI() {
   const m = models[model],
     split = m.family === 'Split',
     touch = m.family === 'Touch',
+    classic = !!m.positions,
     w = split ? 335 : m.w + 6,
     h = m.h + 6,
     b = $('board')
   b.classList.toggle('split-board', split)
   b.classList.toggle('touch-board', touch)
-  const width = split ? 1020 : m.columns > 6 ? 940 : Math.round(w * 4.05)
+  b.classList.toggle('classic-board', classic)
+  b.style.setProperty('--enlarged', Math.ceil(w * 2.6) + 'px')
+  const width = classic ? 1090 : split ? 1020 : m.columns > 6 ? 940 : Math.round(w * 4.05)
   b.style.width = 'min(100%,' + width + 'px)'
   b.style.setProperty('--ratio', w + '/' + h)
   b.style.setProperty('--small-label', Math.min(1.3, (45 / w) * 5.7) + 'cqw')
@@ -418,60 +451,72 @@ function boardUI() {
   ctrl.className = 'cpu'
   ctrl.setAttribute('aria-hidden', 'true')
   Object.assign(ctrl.style, {
-    width: (100 * 17.78) / w + '%',
-    height: (100 * 33.02) / h + '%',
-    top: toY(0.63),
-    left: toX((split ? 316 : m.ctrl) - 8.89),
+    width: (100 * (classic ? 21 : 17.78)) / w + '%',
+    height: (100 * (classic ? 51 : 33.02)) / h + '%',
+    top: toY(classic ? 0.53 : 0.63),
+    left: toX((split ? 316 : m.ctrl) - (classic ? 10.5 : 8.89)),
   })
   ctrl.innerHTML = '<span class="usb"></span><span class="chip"></span><i></i><i></i>'
   b.append(ctrl)
   const side = 17.93
-  for (let r = 0; r < m.rows; r++)
-    for (let c = 0; c < m.columns; c++) {
-      const i = r * m.columns + c,
-        top = cfg.layers[0][i],
-        fn = top === 'FN1' || top === 'FN2'
-      const val = cfg.layers[layer][i],
-        src = fn || val === 'TRNS' ? top : val,
-        t = short(src)
-      const cap = button('', () => clickKey(i, src), [r + 1, c + 1].join('·') + '　' + label(src))
-      let color = fn
-        ? 'fn'
-        : src === 'ENTER' || src === 'NENTER' || src === 'ESC'
-          ? 'hot'
-          : /^[A-Z0-9]$/.test(src) || src === 'SPACE' || src === 'NONE' || /^N\d$/.test(src)
-            ? ''
-            : 'mod'
-      let span = document.createElement('span')
-      span.textContent = t
-      let selected = !testing && selection === i
-      cap.className =
-        'key ' +
-        color +
-        (selected ? ' picked' : '') +
-        (held.has(src) || (fn && layer === Number(src[2])) ? ' held' : '') +
-        (val === 'TRNS' && !fn ? ' inherit' : '')
-      cap.dataset.index = i
-      cap.setAttribute('aria-label', cap.title)
-      press(cap, testing ? held.has(src) : selected)
-      let typeSize = Math.min(5.6, Math.max(1.8, 17.6 / Math.max(1, t.length)))
-      cap.style.setProperty('--fs', (typeSize * 100) / w + 'cqw')
-      Object.assign(cap.style, {
-        left: toX((split && c >= 6 ? 193.5 + (c - 6) * m.pitch : m.xy[0] + c * m.pitch) - side / 2),
-        top: toY(m.xy[1] + r * m.pitch - side / 2),
-        width: (side * 100) / w + '%',
-        height: (side * 100) / h + '%',
-      })
-      cap.append(span)
-      b.append(cap)
+  for (let i = 0; i < m.hw.key_count; i++) {
+    const pos = m.positions?.[i],
+      r = pos?.r ?? Math.floor(i / m.columns),
+      c = pos?.c ?? i % m.columns,
+      keyW = side + m.pitch * ((pos?.u ?? 1) - 1),
+      keyH = side + m.pitch * ((pos?.v ?? 1) - 1),
+      cx = pos?.x ?? (split && c >= 6 ? 193.5 + (c - 6) * m.pitch : m.xy[0] + c * m.pitch),
+      cy = pos?.y ?? m.xy[1] + r * m.pitch,
+      top = cfg.layers[0][i],
+      fn = top === 'FN1' || top === 'FN2'
+    const val = cfg.layers[layer][i],
+      src = fn || val === 'TRNS' ? top : val,
+      t = short(src)
+    const cap = button(
+      '',
+      () => clickKey(i, src),
+      (classic ? 'SW' + (i + 1) : [r + 1, c + 1].join('·')) + '　' + label(src),
+    )
+    let color = fn
+      ? 'fn'
+      : src === 'ENTER' || src === 'NENTER' || src === 'ESC'
+        ? 'hot'
+        : /^[A-Z0-9]$/.test(src) || src === 'SPACE' || src === 'NONE' || /^N\d$/.test(src)
+          ? ''
+          : 'mod'
+    let span = document.createElement('span')
+    span.textContent = t
+    let selected = !testing && selection === i
+    cap.className =
+      'key ' +
+      color +
+      (selected ? ' picked' : '') +
+      (held.has(src) || (fn && layer === Number(src[2])) ? ' held' : '') +
+      (val === 'TRNS' && !fn ? ' inherit' : '')
+    if (cfg.hall.keys?.[i + 1]) {
+      cap.classList.add('tuned')
+      cap.title += tr(' · 獨立磁軸設定', ' · Per-key Hall settings')
     }
+    cap.dataset.index = i
+    cap.setAttribute('aria-label', cap.title)
+    press(cap, testing ? held.has(src) : selected)
+    let typeSize = Math.min(5.6, Math.max(1.8, (keyW - 0.33) / Math.max(1, t.length)))
+    cap.style.setProperty('--fs', (typeSize * 100) / w + 'cqw')
+    Object.assign(cap.style, {
+      left: toX(cx - keyW / 2),
+      top: toY(cy - keyH / 2),
+      width: (keyW * 100) / w + '%',
+      height: (keyH * 100) / h + '%',
+    })
+    cap.append(span)
+    b.append(cap)
+  }
   $('name').textContent = model.replace(/(\D)(\d)/, '$1 $2')
   $('desc').textContent =
-    m.rows +
-    ' × ' +
-    m.columns +
+    (classic ? m.hw.key_count + tr(' 鍵', ' keys') : m.rows + ' × ' + m.columns) +
     '  /  ' +
     {
+      Classic: 'ANSI MX',
       MX: tr('MX 焊接式', 'Soldered MX'),
       Hall: tr('磁軸 · 類比感測', 'Magnetic · Hall'),
       Choc: 'Choc V1',
@@ -479,7 +524,7 @@ function boardUI() {
       Touch: tr('電容感應', 'Capacitive'),
       Split: tr('分體 MX', 'Split MX'),
     }[m.family] +
-    '  /  USB-C'
+    (classic ? '  /  Micro-USB' : '  /  USB-C')
   for (const btn of $('layers').children) press(btn, layer === Number(btn.dataset.layer))
   $('zoom').hidden = m.columns <= 6
   $('modeHint').textContent = testing
@@ -492,6 +537,7 @@ function clickKey(i, src) {
     boardUI()
   } else {
     selection = i
+    hallPanel()
     boardUI()
     editor()
     notify(
@@ -561,8 +607,10 @@ function editor() {
     s = selection,
     x = cfg.layers[layer][s],
     base = cfg.layers[0][s],
-    r = Math.floor(s / m.columns),
-    c = s % m.columns
+    scan = m.positions?.[s]?.scan ?? s,
+    columns = m.hw.column_pins?.length ?? m.columns,
+    r = Math.floor(scan / columns),
+    c = scan % columns
   $('which').textContent =
     tr('第 ' + (s + 1) + ' 鍵', 'KEY ' + (s + 1)) + ' / ' + (layer ? 'Fn ' + layer : tr('主層', 'BASE'))
   $('selectedKey').textContent = label(x === 'TRNS' || base.startsWith('FN') ? base : x)
@@ -574,10 +622,18 @@ function editor() {
         : base.startsWith('FN')
           ? label(base)
           : x
-  $('matrix').textContent = tr(
-    '第 ' + (r + 1) + ' 列，第 ' + (c + 1) + ' 欄',
-    'Row ' + (r + 1) + ', col ' + (c + 1),
-  )
+  $('matrix').textContent = m.positions
+    ? tr('掃描位置 ', 'Scan ') +
+      'R' +
+      r +
+      ' / C' +
+      c +
+      '  ·  ' +
+      m.positions[s].u +
+      ' × ' +
+      m.positions[s].v +
+      'u'
+    : tr('第 ' + (r + 1) + ' 列，第 ' + (c + 1) + ' 欄', 'Row ' + (r + 1) + ', col ' + (c + 1))
   $('posInfo').textContent = m.hw.touch_pins
     ? 'TP' + (s + 1) + '  ·  ' + m.hw.touch_pins[s]
     : 'SW' + (s + 1) + '  ·  ' + m.hw.row_pins[r] + ' / ' + m.hw.column_pins[c]
@@ -628,7 +684,7 @@ function preview(code) {
 let he = { on: false, armed: false, hi: 0, lo: 0 }
 function hallMove() {
   const v = Number($('depth').value),
-    o = cfg.hall
+    o = activeHall(cfg)
   if (he.on) {
     he.hi = Math.max(v, he.hi)
     if (v <= 2 || (o.rapid ? he.hi - v >= o.delta : v <= o.release)) {
@@ -645,10 +701,27 @@ function hallMove() {
   $('depthText').textContent = tr('訊號 ', 'Signal ') + v + '%'
   $('stem').setAttribute('transform', 'translate(0 ' + v * 0.275 + ')')
 }
+function activeHall(d) {
+  return d.hall.keys?.[selection + 1] ?? d.hall
+}
 function hallPanel() {
   $('hall').hidden = !models[model].hw.analog
   if ($('hall').hidden) return
-  const opt = cfg.hall
+  const opt = activeHall(cfg)
+  const specific = opt !== cfg.hall
+  const binding = 'SW' + (selection + 1) + ' · ' + label(cfg.layers[0][selection])
+  $('specific').checked = specific
+  $('focusHall').textContent = tr('單獨調整 ' + binding, 'Tune only ' + binding)
+  $('scopeHall').textContent = specific
+    ? tr(
+        '這顆鍵的設定會跨層套用。取消勾選就能跟回共用值。',
+        'This switch uses its own values on all layers. Uncheck to inherit the defaults.',
+      )
+    : tr(
+        '正在調整共用值。已有獨立設定的鍵不受影響。',
+        'Editing shared values. Individual settings stay unchanged.',
+      )
+  $('tuneCount').textContent = tr('已自訂 ', 'Custom keys ') + Object.keys(cfg.hall.keys ?? {}).length
   $('rapid').checked = opt.rapid
   $('sliders').replaceChildren()
   for (let [k, name, min, max] of [
@@ -671,8 +744,9 @@ function hallPanel() {
     }
     slider.onchange = () => {
       let d = clone(cfg)
-      d.hall[k] = +slider.value
-      if (d.hall.release >= d.hall.press) d.hall.release = d.hall.press - 1
+      const opt = activeHall(d)
+      opt[k] = +slider.value
+      if (opt.release >= opt.press) opt.release = opt.press - 1
       change(d)
     }
     label.append(name, slider, v)
@@ -684,7 +758,7 @@ function hallPanel() {
 }
 function guide() {
   const f = models[model],
-    n = f.rows * f.columns
+    n = f.hw.key_count
   const renderURL =
     (window.CEDAR_OFFLINE ? 'https://bally65.github.io/cedar-keyboards/' : '') +
     'images/' +
@@ -700,6 +774,7 @@ function guide() {
   $('buildTitle').textContent = tr('製作 ', 'Build ') + model
   const switches = {
     MX: 'Cherry MX',
+    Classic: tr('五腳 MX', '5-pin MX'),
     Hall: 'Gateron Magnetic Jade Pro',
     Choc: 'Kailh Choc V1',
     Socket: 'MX + CPG151101S11',
@@ -710,7 +785,7 @@ function guide() {
     n +
     ' × ' +
     switches[f.family] +
-    ' · KB2040 · ' +
+    (f.positions ? ' · Raspberry Pi Pico · ' : ' · KB2040 · ') +
     (f.family === 'Split' ? '137 + 167.7' : f.w) +
     ' × ' +
     f.h +
@@ -720,9 +795,10 @@ function guide() {
   for (const [key, part] of [
     ['bundle', 'kit'],
     ['flash', 'firmware'],
+    ['fit', 'fit'],
   ]) {
     const link = $(key),
-      file = model + '-' + part + '.zip'
+      file = model + '-' + part + (part === 'fit' ? '.pdf' : '.zip')
     link.href =
       (window.CEDAR_OFFLINE ? 'https://bally65.github.io/cedar-keyboards/downloads/' : 'downloads/') +
       file
@@ -740,6 +816,27 @@ function guide() {
       'Back up the existing layout and copy your exported keymap.json to the root of CIRCUITPY. The board reloads.',
     ],
   )
+  if (f.positions) {
+    list[0] = tr(
+      '先試裝 PCB 平衡桿及 6.25u 空白鍵。採五腳 MX 直接焊接，免定位板。',
+      'Check PCB stabilizers and the 6.25u spacebar. Solder five-pin MX switches to the PCB without a plate.',
+    )
+    if (f.hw.analog)
+      list[0] = tr(
+        '試配支援 1.2 mm 的 PCB 平衡桿、6.25u 空白鍵和非磁性定位板。',
+        'Dry-fit PCB stabilizers for 1.2 mm boards, a 6.25u spacebar and a nonmagnetic plate.',
+      )
+    list[1] = tr(
+      '使用第一代 Raspberry Pi Pico（RP2040）。燒錄對應的 CircuitPython，再把韌體包裡的五個檔案放進 CIRCUITPY。',
+      'Use the original Raspberry Pi Pico (RP2040). Install its CircuitPython build and copy the five firmware files into CIRCUITPY.',
+    )
+    list.push(
+      tr(
+        'Fn 1 加 H、J、K、L 是方向鍵。Fn 1 加數字列可送出 F1 到 F12。',
+        'Hold Fn 1 with H, J, K or L for arrows, or use the number row for F1 through F12.',
+      ),
+    )
+  }
   if (f.family === 'Touch')
     list[0] = tr(
       '檢查 12 個感應電極和 1 MΩ 下拉電阻。通電時手指先離開感應面。',
@@ -779,9 +876,31 @@ function render() {
   for (const node of document.querySelectorAll('[data-t]'))
     node.textContent = word[node.dataset.t][+english]
   $('lang').textContent = tr('EN', '中文')
+  $('manualLink').href =
+    'https://github.com/bally65/cedar-keyboards/blob/main/' + (english ? 'BUILD.md' : 'BUILD.zh-TW.md')
   $('search').placeholder = tr('搜尋按鍵或代碼', 'Search keys')
   $('models').replaceChildren()
-  for (let tag of Object.keys(models)) {
+  const order = [
+    'Cedar12',
+    'Cedar16',
+    'Cedar48',
+    'Cedar60',
+    'Cedar72',
+    'Breeze48',
+    'Swap12',
+    'Swap48',
+    'Touch12',
+    'Duo48',
+    'Flux12',
+    'Flux48',
+    'Flux61',
+    'Classic61',
+    'Classic87',
+    'Classic104',
+  ]
+  for (let tag of [
+    ...new Set([...order.filter((tag) => Object.hasOwn(models, tag)), ...Object.keys(models)]),
+  ]) {
     let b = button('', () => switchModel(tag), tag),
       strong = document.createElement('strong'),
       desc = document.createElement('small')
@@ -907,7 +1026,19 @@ for (let key of Object.keys(CEDAR.simple)) $('chordKey').add(new Option(label(ke
 $('chordKey').value = 'C'
 $('rapid').onchange = () => {
   const d = clone(cfg)
-  d.hall.rapid = $('rapid').checked
+  activeHall(d).rapid = $('rapid').checked
+  change(d)
+}
+$('specific').onchange = () => {
+  const d = clone(cfg)
+  if ($('specific').checked) {
+    const { press, release, rapid, delta } = d.hall
+    d.hall.keys ??= {}
+    d.hall.keys[selection + 1] = { press, release, rapid, delta }
+  } else if (d.hall.keys) {
+    delete d.hall.keys[selection + 1]
+    if (!Object.keys(d.hall.keys).length) delete d.hall.keys
+  }
   change(d)
 }
 $('depth').oninput = hallMove
@@ -918,4 +1049,6 @@ try {
   if (Number.isInteger(s.theme) && s.theme >= 0 && s.theme < swatches.length) theme = s.theme
   if (Object.hasOwn(models, s.model)) model = s.model
 } catch {}
+const requested = new URLSearchParams(location.search).get('model')
+if (requested && Object.hasOwn(models, requested)) model = requested
 switchModel(model)

@@ -11,7 +11,47 @@ from engine import MODS, SIMPLE, SHIFTED, validate
 
 def defaults(tag):
     nr, nc, fam = PROFILES[tag]
-    if nc == 4:
+    count = nr * nc
+    if fam == "Classic" or tag == "Flux61":
+        keys = [k["code"] for k in profile(tag)["keys"]]
+        count = len(keys)
+        nav = {
+            "ESC": "GRAVE",
+            "BSP": "DEL",
+            "H": "LEFT",
+            "J": "DOWN",
+            "K": "UP",
+            "L": "RIGHT",
+            "U": "HOME",
+            "I": "PGUP",
+            "O": "PGDN",
+            "P": "END",
+            "T": "INS",
+            "Y": "PRT",
+            "RALT": "RGUI",
+            "RCTRL": "APP",
+        }
+        nav.update({s: "F" + str(i + 1) for i, s in enumerate("1234567890")})
+        nav.update({"MINUS": "F11", "EQUAL": "F12"})
+        shortcuts = {s: "CTRL+" + s for s in "AZXCVSFPRT"}
+        shortcuts.update(
+            {
+                "ESC": "TILDE",
+                "Q": "ALT+F4",
+                "TAB": "CTRL+TAB",
+                "BSP": "CTRL+BSP",
+                "W": "CTRL+W",
+                "D": "CTRL+D",
+                "H": "HOME",
+                "L": "END",
+                "J": "PGDN",
+                "K": "PGUP",
+            }
+        )
+        base = " ".join(keys)
+        lower = " ".join(nav.get(s, "TRNS") for s in keys)
+        upper = " ".join(shortcuts.get(s, "TRNS") for s in keys)
+    elif nc == 4:
         if nr == 3:
             base = "CTRL+Z CTRL+X CTRL+C CTRL+V CTRL+S CTRL+F CTRL+A CTRL+P FN1 TAB ENTER FN2"
             lower = "F1 F2 F3 F4 F5 F6 F7 F8 TRNS F9 F10 TRNS"
@@ -47,19 +87,36 @@ def defaults(tag):
         "layers": [s.split() for s in (base, lower, upper)],
         "hall": {"press": 48, "release": 31, "rapid": False, "delta": 12},
     }
-    return validate(data, tag, nr * nc)
+    return validate(data, tag, count)
 
 
 def hardware(tag):
     p = profile(tag)
+    controller = "raspberry_pi_pico" if p.get("keys") else "adafruit_kb2040"
     if p.get("touch_pins"):
-        return dict(model=tag, analog=False, touch_pins=p["touch_pins"], key_count=len(p["touch_pins"]))
+        return dict(
+            model=tag,
+            board_id=controller,
+            analog=False,
+            touch_pins=p["touch_pins"],
+            key_count=len(p["touch_pins"]),
+        )
+    extra = {}
+    if p.get("keys"):
+        lookup = [-1] * (len(p["row_pins"]) * len(p["column_pins"]))
+        for i, k in enumerate(p["keys"]):
+            if lookup[k["scan"]] != -1:
+                raise ValueError("ambiguous key position")
+            lookup[k["scan"]] = i
+        extra["scan_map"] = lookup
     return dict(
         model=tag,
+        board_id=controller,
         row_pins=p["row_pins"],
         column_pins=p["column_pins"],
         analog=p["analog"],
-        key_count=p["rows"] * p["columns"],
+        key_count=p.get("key_count", p["rows"] * p["columns"]),
+        **extra,
     )
 
 
@@ -90,6 +147,8 @@ def main():
             "ctrl": p["controller_center_x"],
             "thickness": p["pcb_mm"],
         }
+        if "keys" in p:
+            models[tag]["positions"] = p["keys"]
     blob = {"models": models, "simple": SIMPLE, "mods": MODS, "shifted": SHIFTED}
     (ROOT / "docs/data.js").write_text(
         "// Generated from the electronics profiles and USB engine.\nconst CEDAR = "

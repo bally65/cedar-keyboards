@@ -1,0 +1,98 @@
+{
+  "gerbonara": "1.6.3",
+  "gerber_primitives_match": true,
+  "cad_inspection_report_match": true,
+  "totals": {
+    "layers": 137,
+    "drill_files": 34,
+    "primitives": 154508,
+    "boards": 17
+  },
+  "projects": {
+    "Breeze48": {
+      "layers": 7,
+      "drill_files": 2,
+      "primitives": 9148
+    },
+    "Cedar12": {
+      "layers": 7,
+      "drill_files": 2,
+      "primitives": 2486
+    },
+    "Cedar16": {
+      "layers": 7,
+      "drill_files": 2,
+      "primitives": 3156
+    },
+    "Cedar48": {
+      "layers": 7,
+      "drill_files": 2,
+      "primitives": 8900
+    },
+    "Cedar60": {
+      "layers": 7,
+      "drill_files": 2,
+      "primitives": 11212
+    },
+    "Cedar72": {
+      "layers": 7,
+      "drill_files": 2,
+      "primitives": 13449
+    },
+    "Classic104": {
+      "layers": 9,
+      "drill_files": 2,
+      "primitives": 22181
+    },
+    "Classic61": {
+      "layers": 9,
+      "drill_files": 2,
+      "primitives": 12599
+    },
+    "Classic87": {
+      "layers": 9,
+      "drill_files": 2,
+      "primitives": 18101
+    },
+    "Duo48L": {
+      "layers": 7,
+      "drill_files": 2,
+      "primitives": 4268
+    },
+    "Duo48R": {
+      "layers": 7,
+      "drill_files": 2,
+      "primitives": 5064
+    },
+    "Flux12": {
+      "layers": 10,
+      "drill_files": 2,
+      "primitives": 3179
+    },
+    "Flux48": {
+      "layers": 10,
+      "drill_files": 2,
+      "primitives": 11562
+    },
+    "Flux61": {
+      "layers": 10,
+      "drill_files": 2,
+      "primitives": 15948
+    },
+    "Swap12": {
+      "layers": 8,
+      "drill_files": 2,
+      "primitives": 2528
+    },
+    "Swap48": {
+      "layers": 8,
+      "drill_files": 2,
+      "primitives": 9122
+    },
+    "Touch12": {
+      "layers": 8,
+      "drill_files": 2,
+      "primitives": 1605
+    }
+  }
+}

@@ -135,5 +135,6 @@ def check(b):
 
 if __name__ == "__main__":
     result = check(json.loads((HERE / "design.json").read_text()))
+    (HERE / "verified").mkdir(exist_ok=True)
     (HERE / "verified/geometry.json").write_text(json.dumps(result, indent=2) + "\n")
     print(result)

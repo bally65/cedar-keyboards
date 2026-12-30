@@ -32,7 +32,15 @@ def dog(pts, r=0.38):
     return out + [pts[-1]]
 
 
-def generate(tag="Cedar48"):
+def generate(tag="Cedar48", route=True):
+    if tag == "Flux61":
+        from staggered_hall import flux61
+
+        return flux61()
+    if tag.startswith("Classic"):
+        from classic import classic, physical
+
+        return classic(tag) if route else physical(profile(tag))
     L = profile(tag)
     if L.get("half"):
         from options import split

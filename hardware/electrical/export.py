@@ -59,6 +59,23 @@ def drills(b, folder, name):
             m = re.fullmatch(r"X([-0-9.]+)Y([-0-9.]+)", s)
             if m:
                 got.append((float(m[1]), -float(m[2]), dia))
+        # Metric Excellon stores three decimal places. Quarter-unit switch
+        # centres can land between them. Match every hit exactly once.
+        if b["config"].get("keys"):
+            hits = list(got)
+            for x, y, d in pts:
+                idx = next(
+                    (
+                        i
+                        for i, (a, v, dia) in enumerate(hits)
+                        if dia == d and abs(a - x) <= 0.000501 and abs(v - y) <= 0.000501
+                    ),
+                    None,
+                )
+                require(idx is not None, (what, name, x, y, d, "missing drill"))
+                hits.pop(idx)
+            require(not hits, (what, name, "extra drills"))
+            continue
         require(
             collections.Counter(got) == collections.Counter(pts),
             (
@@ -110,6 +127,7 @@ def bom(b, folder):
         "SenseR": "1 MOhm 0603 1%, pulldown",
         "Electrode": "Insulated electrode, etched top copper only",
         "Link": "2.54 mm 1x10 vertical header for 1:1 ribbon harness",
+        "Pico": "Raspberry Pi Pico (original RP2040), Micro-USB toward back",
         "Module": "Adafruit KB2040 5302, populated board, USB toward back",
         "MX": "5-pin PCB-mount MX, soldered, 1u",
         "Choc": "Kailh Choc V1 PG1350, soldered, 1u",
@@ -121,6 +139,8 @@ def bom(b, folder):
         "Bulk": "4.7 uF 0805 X7R 10 V, reverse",
         "Mount": "M3 through-bolt and nut, see mechanical guide",
     }
+    if conf["family"] == "Classic":
+        items["MX"] = "5-pin PCB-mount MX, soldered, plate-free"
     with (folder / "BOM.csv").open("w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f, lineterminator="\n")
         writer.writerow(["Designators", "Qty", "Part"])
@@ -146,6 +166,31 @@ def bom(b, folder):
             rows = [r for r in rows if r[0] != "Headers"]
         if conf["family"] == "Touch":
             rows = [r for r in rows if r[0] not in ("Caps", "Spacers", "Plate")]
+        if conf.get("keys"):
+            n = conf["key_count"]
+            rows = [
+                r
+                for r in rows
+                if r[0]
+                in (("Tray", "Feet", "Plate", "Spacers") if conf["analog"] else ("Tray", "Feet"))
+            ]
+            if conf["analog"]:
+                rows.append(
+                    [
+                        "Stab fit",
+                        5,
+                        "Use 1.2 mm compatible PCB stabilizer hardware or matching manufacturer shims",
+                    ]
+                )
+            rows.extend(
+                [
+                    ["Headers", 2, "1x20 male 2.54 mm for original RP2040 Pico"],
+                    ["Caps", 1, f"ANSI US {n}-key set, 6.25u spacebar and seven 1.25u modifiers"],
+                    ["Stab625", 1, "6.25u Cherry-style PCB-mount stabilizer (100 mm)"],
+                    ["Stab2", 7 if n == 104 else 4, "2u Cherry-style PCB-mount stabilizer (23.8 mm)"],
+                    ["Washers", len(conf["mounts"]), "Insulating M3 washers under screw heads"],
+                ]
+            )
         writer.writerows(rows)
 
 
@@ -153,6 +198,7 @@ def build(tag):
     b = generate(tag)
     conf = b["config"]
     he = conf["analog"]
+    four = he or b.get("signal_inner", False)
     folder = HERE / "projects" / tag
     folder.mkdir(exist_ok=True, parents=True)
     make_board(b, folder, tag)
@@ -162,7 +208,15 @@ def build(tag):
     sch = folder / (tag + ".kicad_sch")
     checks = folder / "checks"
     checks.mkdir(exist_ok=True)
-    if conf["family"] in ("Socket", "Split", "Touch"):
+    if tag == "Flux61":
+        from staggered_hall import verify_flux61
+
+        a = verify_flux61(b)
+    elif conf["family"] == "Classic":
+        from classic import verify_classic
+
+        a = verify_classic(b)
+    elif conf["family"] in ("Socket", "Split", "Touch"):
         from extra_checks import verify_variant
 
         a = verify_variant(b)
@@ -173,7 +227,7 @@ def build(tag):
         "KiCad": k("version"),
         "geometry": a,
         "board_mm": [conf["width_mm"], conf["height_mm"], conf["pcb_mm"]],
-        "layers": 4 if he else 2,
+        "layers": 4 if four else 2,
     }
     k("sch", "erc", "--format", "json", "-o", checks / "erc.json", sch)
     k(
@@ -215,7 +269,7 @@ def build(tag):
         summary["netlist_checked"] = netlist(b, output / "netlist.xml")
         layers = (
             "F.Cu,"
-            + ("In1.Cu,In2.Cu," if he else "")
+            + ("In1.Cu,In2.Cu," if four else "")
             + "B.Cu,F.Mask,B.Mask,F.Silkscreen,B.Silkscreen,"
             + ("B.Paste," if he or conf["family"] in ("Touch", "Socket") else "")
             + "Edge.Cuts"

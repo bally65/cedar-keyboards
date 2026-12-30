@@ -17,7 +17,7 @@ class Boards(unittest.TestCase):
         for tag in BOARDS:
             p = EC / "projects" / tag
             with self.subTest(name=tag):
-                b = generate(tag)
+                b = generate(tag, route=False)
                 cfg = b["config"]
                 self.assertEqual(cfg, json.loads((p / "profile.json").read_text()))
                 self.assertGreater((p / (tag + ".kicad_pcb")).stat().st_size, 5000)
@@ -33,7 +33,8 @@ class Boards(unittest.TestCase):
                 with zipfile.ZipFile(p / (tag + "-fab.zip")) as z:
                     self.assertIsNone(z.testzip())
                     self.assertEqual(
-                        sum(n.endswith("_Cu.gbr") for n in z.namelist()), 4 if cfg["analog"] else 2
+                        sum(n.endswith("_Cu.gbr") for n in z.namelist()),
+                        4 if cfg["analog"] or b.get("signal_inner") else 2,
                     )
                     self.assertEqual(sum(n.endswith(".drl") for n in z.namelist()), 2)
                     self.assertTrue(any(n.endswith("Edge_Cuts.gbr") for n in z.namelist()))
@@ -73,26 +74,64 @@ class Boards(unittest.TestCase):
         report = json.loads((ROOT / "hardware/mechanical/checks/results.json").read_text())
         for name in BOARDS:
             c = profile(name)
-            tag = name if name.startswith("Duo") else "Cedar" + str(c["rows"] * c["columns"])
+            tag = (
+                name
+                if name.startswith(("Duo", "Classic", "Flux61"))
+                else "Cedar" + str(c["rows"] * c["columns"])
+            )
             shape = report["parts"][tag.lower() + "_tray"]
             self.assertTrue(shape["watertight"])
             self.assertEqual(
                 shape["size"][:2], [round(c["width_mm"] + 6, 4), round(c["height_mm"] + 6, 4)]
             )
-            if c["family"] != "Touch":
+            if c["family"] not in ("Touch", "Classic"):
                 if c["family"] == "Choc":
                     tag = "Breeze48"
-                self.assertEqual(report["dxfs"][tag]["apertures"], c["rows"] * c["columns"])
+                self.assertEqual(
+                    report["dxfs"][tag]["apertures"],
+                    hardware(name)["key_count"] if name == "Flux61" else c["rows"] * c["columns"],
+                )
                 self.assertEqual(report["dxfs"][tag]["screw_holes"], len(c["mounts"]))
                 self.assertEqual(report["parts"][tag.lower() + "_plate"]["size"][2], c["plate_mm"])
+
+    def test_staggered_keys(self):
+        from classic import verify_classic
+
+        for tag in ("Classic61", "Classic87", "Classic104"):
+            b = generate(tag, route=False)
+            summary = verify_classic(b, routed=False)
+            checks = EC / "projects" / tag / "checks" / "summary.json"
+            self.assertEqual(summary, json.loads(checks.read_text())["geometry"])
+            for p in b["parts"]:
+                if p["ref"] == "D1":
+                    p["pads"][0]["net"] = "R1"
+            with self.assertRaises(ValueError):
+                verify_classic(b, routed=False)
+            b = generate(tag, route=False)
+            sw = next(x for x in b["parts"] if x.get("fp") == "MX625")
+            sw["pads"][-1]["x"] += 0.4
+            with self.assertRaises(ValueError):
+                verify_classic(b, routed=False)
 
     def test_reference_is_current(self):
         self.assertEqual(
             json.loads((EC / "design.json").read_text()), json.loads(json.dumps(generate("Cedar48")))
         )
 
+    def test_flux61_crosswire(self):
+        from staggered_hall import verify_flux61
+
+        b = generate("Flux61")
+        a = verify_flux61(b)
+        self.assertEqual(
+            a, json.loads((EC / "projects/Flux61/checks/summary.json").read_text())["geometry"]
+        )
+        next(p for p in b["parts"] if p["ref"] == "U3")["pads"][2]["net"] = "E0"
+        with self.assertRaises(ValueError):
+            verify_flux61(b)
+
     def test_hall_power_and_topology(self):
-        for tag in ["Flux12", "Flux48"]:
+        for tag in ["Flux12", "Flux48", "Flux61"]:
             b = generate(tag)
             n = len(hardware(tag)["column_pins"])
             self.assertEqual(b["planes"], {"In1.Cu": "GND", "In2.Cu": "VCC"})

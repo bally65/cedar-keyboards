@@ -1,49 +1,58 @@
 # Cedar Keys
 
-**[改鍵工坊 / Keymap Studio](https://bally65.github.io/cedar-keyboards/)**　·　[繁體中文組裝手冊](BUILD.zh-TW.md)　·　[English guide](BUILD.md)　·　[Downloads](https://github.com/bally65/cedar-keyboards/releases/latest)
+[改鍵工坊 · Keymap Studio](https://bally65.github.io/cedar-keyboards/?model=Flux61)　·　[繁體中文組裝手冊](BUILD.zh-TW.md)　·　[English build guide](BUILD.md)　·　[Downloads](https://github.com/bally65/cedar-keyboards/releases/latest)
 
-Open keyboard designs with editable KiCad projects, mechanical CAD, CircuitPython firmware and an offline-capable editor. Designed around a USB-C Adafruit KB2040. Pick a layout to get the right files, or explore the keymaps without owning a board.
+**16 款有線鍵盤的開源設計。** 選一把鍵盤就能試排三層鍵位、下載韌體、列印原尺寸核對圖或取得整套硬體設計檔。Flux 系列可為每一顆磁軸單獨設定觸發、釋放和快速觸發。
 
-![Cedar48 enclosure and layout render](docs/images/Cedar48.png)
+**Rev B · Engineering prototypes.** The collection includes three Hall-effect designs, three traditional ANSI MX sizes, ortholinear boards, hot-swap and low-profile versions, a split keyboard and a capacitive touch pad. Every kit includes editable KiCad files, a bill of materials, production plots, enclosure CAD, a 1:1 A4 fit sheet, CircuitPython firmware and an optional serial input test.
 
-**Rev A, engineering prototypes.** The illustrations use the saved case and plate meshes with simplified keycaps and electronics. No physical boards, assembled switches, USB compatibility, magnetic travel or latency have been tested. Prototype before ordering a batch.
+![Flux61 staggered magnetic keyboard assembly render](docs/images/Flux61.png)
 
-## Choose a model
+**未製作實物。** 下方圖片與上圖皆為 CAD 組裝示意，鍵帽及電子零件使用簡化外形。已做檔案和程式測試。首次製作請先試裝軸體、平衡桿與外殼，並實測類比訊號與 USB 行為。No physical boards have been built or characterized. Review the [validation limits](VALIDATION.md) before fabrication.
 
-The number after each name is a key count. These are ortholinear layouts with a 19.05 mm pitch. MX variants use single-unit keycaps and need no stabilizers.
+## 選擇型號 · Choose a board
 
-| Model | Best for | Input | Kit |
+點型號開啟改鍵工坊。右欄可下載完整單款套件，或單獨取得可列印的尺寸圖。型號後的數字是按鍵數，Cedar60 是 60 個等寬按鍵，Classic61 和 Flux61 採用常見的 60% 錯列配置。
+
+| Model | Layout | Input | Kit & scale drawing |
 | --- | --- | --- | --- |
-| Cedar12 | 3 × 4 shortcut pad | Soldered MX | [12 keys](docs/downloads/Cedar12-kit.zip) |
-| Cedar16 | Top-row numbers and optional keypad layer | Soldered MX | [16 keys](docs/downloads/Cedar16-kit.zip) |
-| Cedar48 | Compact two-thumb layout | Soldered MX | [48 keys](docs/downloads/Cedar48-kit.zip) |
-| Cedar60 | Extra number row | Soldered MX | [60 keys](docs/downloads/Cedar60-kit.zip) |
-| Cedar72 | Function row and number row | Soldered MX | [72 keys](docs/downloads/Cedar72-kit.zip) |
-| Breeze48 | Low-profile keycaps | Kailh Choc V1 | [48 keys](docs/downloads/Breeze48-kit.zip) |
-| Swap12 | Switch sampler | MX hot-swap | [12 keys](docs/downloads/Swap12-kit.zip) |
-| Swap48 | Switch changes without resoldering | MX hot-swap | [48 keys](docs/downloads/Swap48-kit.zip) |
-| Flux12 | Calibrate Hall sensors on a small board first | Analog magnetic | [12 keys](docs/downloads/Flux12-kit.zip) |
-| Flux48 | Per-key calibration and relative retriggering | Analog magnetic | [48 keys](docs/downloads/Flux48-kit.zip) |
-| Touch12 | Flush, switchless surface | Self-capacitive | [12 zones](docs/downloads/Touch12-kit.zip) |
-| Duo48 | Two halves with one USB cable | Soldered MX, passive ribbon | [24 + 24](docs/downloads/Duo48-kit.zip) |
+| [Flux12](https://bally65.github.io/cedar-keyboards/?model=Flux12) | 磁軸試驗小板 · 3 × 4 | Analog Hall | [ZIP](https://bally65.github.io/cedar-keyboards/downloads/Flux12-kit.zip) · [A4](docs/downloads/Flux12-fit.pdf) |
+| [Flux48](https://bally65.github.io/cedar-keyboards/?model=Flux48) | 磁軸直列 · 4 × 12 | Analog Hall | [ZIP](https://bally65.github.io/cedar-keyboards/downloads/Flux48-kit.zip) · [A4](docs/downloads/Flux48-fit.pdf) |
+| [Flux61](https://bally65.github.io/cedar-keyboards/?model=Flux61) | 磁軸錯列 · ANSI 60% | Analog Hall | [ZIP](https://bally65.github.io/cedar-keyboards/downloads/Flux61-kit.zip) · [A4](docs/downloads/Flux61-fit.pdf) |
+| [Classic61](https://bally65.github.io/cedar-keyboards/?model=Classic61) | 精簡錯列 · ANSI 60% | Soldered MX | [ZIP](https://bally65.github.io/cedar-keyboards/downloads/Classic61-kit.zip) · [A4](docs/downloads/Classic61-fit.pdf) |
+| [Classic87](https://bally65.github.io/cedar-keyboards/?model=Classic87) | 無數字區 · ANSI TKL | Soldered MX | [ZIP](https://bally65.github.io/cedar-keyboards/downloads/Classic87-kit.zip) · [A4](docs/downloads/Classic87-fit.pdf) |
+| [Classic104](https://bally65.github.io/cedar-keyboards/?model=Classic104) | 全尺寸 · ANSI full size | Soldered MX | [ZIP](https://bally65.github.io/cedar-keyboards/downloads/Classic104-kit.zip) · [A4](docs/downloads/Classic104-fit.pdf) |
+| [Cedar12](https://bally65.github.io/cedar-keyboards/?model=Cedar12) | 快捷鍵盤 · 3 × 4 | Soldered MX | [ZIP](https://bally65.github.io/cedar-keyboards/downloads/Cedar12-kit.zip) · [A4](docs/downloads/Cedar12-fit.pdf) |
+| [Cedar16](https://bally65.github.io/cedar-keyboards/?model=Cedar16) | 數字鍵盤 · 4 × 4 | Soldered MX | [ZIP](https://bally65.github.io/cedar-keyboards/downloads/Cedar16-kit.zip) · [A4](docs/downloads/Cedar16-fit.pdf) |
+| [Cedar48](https://bally65.github.io/cedar-keyboards/?model=Cedar48) | 精簡直列 · 4 × 12 | Soldered MX | [ZIP](https://bally65.github.io/cedar-keyboards/downloads/Cedar48-kit.zip) · [A4](docs/downloads/Cedar48-fit.pdf) |
+| [Cedar60](https://bally65.github.io/cedar-keyboards/?model=Cedar60) | 獨立數字列 · 5 × 12 | Soldered MX | [ZIP](https://bally65.github.io/cedar-keyboards/downloads/Cedar60-kit.zip) · [A4](docs/downloads/Cedar60-fit.pdf) |
+| [Cedar72](https://bally65.github.io/cedar-keyboards/?model=Cedar72) | 含功能鍵列 · 6 × 12 | Soldered MX | [ZIP](https://bally65.github.io/cedar-keyboards/downloads/Cedar72-kit.zip) · [A4](docs/downloads/Cedar72-fit.pdf) |
+| [Swap12](https://bally65.github.io/cedar-keyboards/?model=Swap12) | 熱插拔試軸 · 3 × 4 | Hot-swap MX | [ZIP](https://bally65.github.io/cedar-keyboards/downloads/Swap12-kit.zip) · [A4](docs/downloads/Swap12-fit.pdf) |
+| [Swap48](https://bally65.github.io/cedar-keyboards/?model=Swap48) | 熱插拔直列 · 4 × 12 | Hot-swap MX | [ZIP](https://bally65.github.io/cedar-keyboards/downloads/Swap48-kit.zip) · [A4](docs/downloads/Swap48-fit.pdf) |
+| [Breeze48](https://bally65.github.io/cedar-keyboards/?model=Breeze48) | 矮軸 · Low profile | Choc V1 | [ZIP](https://bally65.github.io/cedar-keyboards/downloads/Breeze48-kit.zip) · [A4](docs/downloads/Breeze48-fit.pdf) |
+| [Duo48](https://bally65.github.io/cedar-keyboards/?model=Duo48) | 左右分體 · 24 + 24 | MX, passive ribbon | [ZIP](https://bally65.github.io/cedar-keyboards/downloads/Duo48-kit.zip) · [A4](docs/downloads/Duo48-fit.pdf) |
+| [Touch12](https://bally65.github.io/cedar-keyboards/?model=Touch12) | 電容觸控 · 3 × 4 | Capacitive electrodes | [ZIP](https://bally65.github.io/cedar-keyboards/downloads/Touch12-kit.zip) · [A4](docs/downloads/Touch12-fit.pdf) |
 
-![Duo48 passive split keyboard render](docs/images/Duo48.png)
+![Classic104 full-size keyboard render](docs/images/Classic104.png)
 
-## Try it
+## Try a layout
 
-Open [Keymap Studio](https://bally65.github.io/cedar-keyboards/) or download the [single-file editor](docs/downloads/Cedar-Keys-Offline.html). Choose a model, select a keycap and assign a new function. Try the preview or import and export a keymap. The editor uses only local storage. The offline file needs a connection only for external downloads and documentation.
+1. Open [Keymap Studio](https://bally65.github.io/cedar-keyboards/) or the [standalone HTML editor](https://github.com/bally65/cedar-keyboards/releases/latest/download/Cedar-Keys-Offline.html). Select a model, then a physical position and its new action. Try typing in the preview. The editor works locally, without a keyboard or an account. The standalone file needs a network connection only for external links and downloads.
+2. On Flux boards, select **Tune only** to give one physical switch a separate trigger profile. Its thresholds stay with that switch across layers. The UI uses a percentage of calibrated sensor signal. It cannot infer travel in millimeters.
+3. Print the A4 sheet at 100% and measure both 100 mm scales. Check the real components. Classic boards and Flux61 take an original RP2040 Raspberry Pi Pico with Micro-USB. Other models take an Adafruit KB2040 with USB-C. The two controllers use different pinouts.
+4. Download the matching firmware or board kit. Install the matching CircuitPython build. Copy the five files inside the model's CIRCUITPY directory to the device. Back up the default keymap and replace it with your downloaded keymap.json. Flux requires serial calibration on first use. See the [installation guide](BUILD.md).
 
-The firmware ZIP for each model includes the five files to place at the root of a matching CircuitPython device. Flux keyboards require serial calibration on first use. Do not copy a matrix profile to a magnetic board. Disconnect USB before interconnecting Duo48 halves. See [assembly and testing](BUILD.md).
+![Duo48 split keyboard render](docs/images/Duo48.png)
 
-## Source and evidence
+## Source, checks and license
 
-- [Electronics](hardware/electrical) contains the data model, manual routes, local symbols and footprints, editable projects, PDF schematics, design check reports and Gerber/Excellon packages. The authoritative production geometry lives in the per-model KiCad projects. The additional tscircuit model checks the 48-key baseline.
-- [Mechanical](hardware/mechanical) contains STEP, STL and DXF. Large trays also have printable halves for smaller beds. [Geometry checks](hardware/mechanical/checks/results.json) record dimensions, signed volume, openings and topology.
-- [Firmware](firmware) separates HID state, scanners and model profiles. No background service or desktop driver is required.
-- [Checks and reproduction](VALIDATION.md) documents the design checks and remaining bench work. Run the following from the repository root with Python 3.10 or later for the offline tests.
+- [Electronics](hardware/electrical) includes the parametric physical layouts, switch matrices, routing, local symbols and footprints, editable projects, schematic PDFs and Gerber/Excellon archives. Each board has a saved set of checks. The additional tscircuit model covers the Cedar48 baseline.
+- [Mechanical CAD](hardware/mechanical) includes generated STEP, STL, cut-layer DXF for models with a plate, and [geometry checks](hardware/mechanical/checks/results.json). Wide trays have printable sections. The PCB stays in one piece except on Duo48.
+- [Firmware](firmware) includes input scanners, per-key calibration, a USB HID engine and a serial-only bench check. [Tools](tools) generate the profiles, printable templates, visual previews and archives.
+- [Reproduce the checks](VALIDATION.md) or run the unit tests in a fresh checkout with Python 3.10 or later.
 
 ```sh
 python3 -B -m unittest discover -s tests -v
 ```
 
-[MIT](LICENSE) applies to original design files, documentation, firmware and the editor. Purchased components, external tools, CircuitPython and manufacturer data retain their own licenses. No vendor endorsement is implied.
+[MIT](LICENSE) covers this project's original designs, code, drawings and documentation. Component drawings, third-party tools and CircuitPython keep their own licenses. The kits contain no third-party firmware binaries. Product names identify intended interfaces. No manufacturer endorsement is implied.

@@ -35,6 +35,12 @@ def symbol(part):
         ]
         for i, p in enumerate(part["pads"]):
             add(p, 11.43 if i >= 13 else -11.43, (6 - i % 13) * 2.54, 180 if i >= 13 else 0)
+    elif k == "Pico":
+        pts = [
+            "(rectangle (start -8.89 26.67) (end 8.89 -26.67) (stroke (width 0.25) (type default)) (fill (type background)))"
+        ]
+        for i, p in enumerate(part["pads"]):
+            add(p, 11.43 if i >= 20 else -11.43, (9.5 - i % 20) * 2.54, 180 if i >= 20 else 0)
     elif k == "Link":
         pts = [
             "(rectangle (start -3.81 13.97) (end 3.81 -13.97) (stroke (width 0.25) (type default)) (fill (type background)))"
@@ -77,7 +83,7 @@ def symbol(part):
                 poly((1.7, 0), (2.54, 0)),
             ]
     prefix = f"(symbol {q(symbol_name(part))} "
-    if k not in ("Module", "Hall", "Link"):
+    if k not in ("Module", "Pico", "Hall", "Link"):
         prefix += "(pin_numbers (hide yes)) (pin_names (offset 0) (hide yes)) "
     else:
         prefix += "(pin_names (offset 0.6)) "
@@ -107,7 +113,9 @@ def schematic(b, folder, title):
     conf = b["config"]
     analog = conf.get("analog")
     small = conf["columns"] <= 6
-    paper = "A4" if small else "A3"
+    classic = bool(conf.get("keys"))
+    paper = "A1" if classic and conf["columns"] > 18 else "A2" if classic else "A4" if small else "A3"
+    rev = "B" if classic else "A"
 
     def txt(x, y, s, sz):
         buf.append(
@@ -135,13 +143,21 @@ def schematic(b, folder, title):
         28,
         "Passive left half. J1 connects to J1 on the right, pin for pin."
         if conf.get("half") == "L"
+        else "USB at top. Pico RP2040. GP0 to GP20 select sensors. Y0 to Y2 connect to GP28 to GP26 in that order."
+        if classic and analog
+        else "USB at top. Original RP2040 Pico, GP0 to GP10 = C0 to C10. Two electrical rows per physical row."
+        if classic
         else "USB at top. The KB2040 supplies power. See hardware notes for assembly and tests.",
         1.27,
     )
     txt(
         16,
         35,
-        "Cedar  /  Rev A     •     "
+        "Cedar  /  Rev B     |     61 sensors     |     21 enables and 3 ADC lines     |     leave unused addresses 41 and 55 out of calibration"
+        if classic and analog
+        else f"Cedar  /  Rev B     •     {conf['key_count']} keys, {len(conf['row_pins'])} rows x 11 columns     •     research prototype"
+        if classic
+        else "Cedar  /  Rev A     •     "
         + str(conf["rows"])
         + " rows x "
         + str(conf["columns"])
@@ -159,12 +175,21 @@ def schematic(b, folder, title):
         if kind == "Hall":
             n -= 1  # U1 is the controller. U2 and C1 share the first switch.
         r, c = divmod(n, 12 if conf.get("half") else conf["columns"])
+        if classic and kind in ("Hall", "Cap", "MX", "D35"):
+            r, c = conf["keys"][n]["r"], conf["keys"][n]["c"]
         if conf.get("half"):
             c %= 6
         x = (66.04 + 34.29 * c) if small else (62.23 + 29.21 * c)
         y = (52.07 + r * 31.75) if small else (59.69 + r * (39.37 if conf["rows"] == 4 else 33.02))
+        if classic:
+            y = 62.23 + r * (73.66 if paper == "A1" else 55.88)
+            x = 71.12 + c * (33.02 if paper == "A1" else 30.48)
         offset = 3.81
-        if kind == "Module":
+        if kind == "Pico":
+            x = 34.29
+            y = 80.01
+            offset = 29.21
+        elif kind == "Module":
             x = 34.29
             y = 80.01
             offset = 20.32
@@ -187,8 +212,13 @@ def schematic(b, folder, title):
             x = 34.29
             y = 120.65
         elif kind == "Pull":
-            y = 149.86 if small else 215.9
-            x += 5.08
+            if classic:
+                r, c = divmod(n, 11)
+                x = 76.2 + 39.37 * c
+                y = 332.74 + 25.4 * r
+            else:
+                y = 149.86 if small else 215.9
+                x += 5.08
         elif kind == "PullADC":
             y = 236.22
             x += 5.08
@@ -224,7 +254,7 @@ def schematic(b, folder, title):
             buf.append(
                 f"(label {q(net)} (at {point} {180 if sp == 'right' else 0}) (effects (font (size 0.95 0.95)) (justify {'right' if sp == 'right' else 'left'} bottom)) (uuid {key}))"
             )
-    start = f'(kicad_sch (version 20231120) (generator "cedar") (uuid {root}) (paper "{paper}") (title_block (title "{title}") (rev "A") (company "Cedar Keys") (comment 1 "Prototype  /  Validate before manufacture"))'
+    start = f'(kicad_sch (version 20231120) (generator "cedar") (uuid {root}) (paper "{paper}") (title_block (title "{title}") (rev "{rev}") (company "Cedar Keys") (comment 1 "Prototype  /  Validate before manufacture"))'
     (folder / (title + ".kicad_sch")).write_text(
         "\n".join(
             [start, "(lib_symbols"]

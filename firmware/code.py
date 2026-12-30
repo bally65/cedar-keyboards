@@ -1,4 +1,4 @@
-"""Cedar keyboard for Adafruit KB2040 running CircuitPython. Copy files from ONE profile."""
+"""Cedar keyboard for KB2040 or Pico running CircuitPython. Copy files from ONE profile."""
 
 import gc
 import json
@@ -10,6 +10,7 @@ from hardware import HW
 
 
 def main():
+    scanner.check_controller(HW)
     with open("keymap.json") as f:
         cfg = validate(json.load(f), HW["model"], HW["key_count"])
     engine = Engine(cfg["layers"])

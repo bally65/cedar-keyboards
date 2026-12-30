@@ -97,8 +97,24 @@ def decode(s):
     return m, k
 
 
+def validate_thresholds(opt):
+    if not isinstance(opt, dict):
+        raise ValueError("missing Hall settings")
+    for key, lo, hi in (("press", 15, 95), ("release", 2, 90), ("delta", 4, 45)):
+        v = opt.get(key)
+        if type(v) is not int or not lo <= v <= hi:
+            raise ValueError("invalid " + key)
+    if opt["release"] >= opt["press"] or type(opt.get("rapid")) is not bool:
+        raise ValueError("release must be below press and rapid must be boolean")
+
+
 def validate(cfg, model, count):
-    if cfg.get("schema") != 1 or cfg.get("model") != model:
+    if (
+        not isinstance(cfg, dict)
+        or type(cfg.get("schema")) is not int
+        or cfg.get("schema") != 1
+        or cfg.get("model") != model
+    ):
         raise ValueError("keymap model or schema")
     ls = cfg.get("layers")
     if not isinstance(ls, list) or len(ls) != 3:
@@ -116,14 +132,22 @@ def validate(cfg, model, count):
         if name not in ls[0]:
             raise ValueError("keep a key for " + name)
     opt = cfg.get("hall")
-    if not isinstance(opt, dict):
-        raise ValueError("missing hall settings")
-    for key, lo, hi in (("press", 15, 95), ("release", 2, 90), ("delta", 4, 45)):
-        v = opt.get(key)
-        if type(v) is not int or not lo <= v <= hi:
-            raise ValueError("invalid " + key)
-    if opt["release"] >= opt["press"] or type(opt.get("rapid")) is not bool:
-        raise ValueError("release must be below press; rapid must be boolean")
+    validate_thresholds(opt)
+    overrides = opt.get("keys", {})
+    if not isinstance(overrides, dict) or (overrides and not model.startswith("Flux")):
+        raise ValueError("Hall overrides require a Flux board")
+    for name, thresholds in overrides.items():
+        if (
+            not isinstance(name, str)
+            or not 1 <= len(name) <= 3
+            or any(c not in "0123456789" for c in name)
+            or str(int(name)) != name
+            or not 1 <= int(name) <= count
+        ):
+            raise ValueError("invalid physical key number")
+        validate_thresholds(thresholds)
+        if len(thresholds) != 4:
+            raise ValueError("unexpected per-key parameter")
     return cfg
 
 
@@ -186,8 +210,10 @@ class Travel:
         if any(abs(v) < 1200 for v in self.span):
             raise ValueError("insufficient ADC range")
         self.rest = rest
-        self.opt = config
         n = len(rest)
+        # Physical switch numbers are one-based in the editor, PCB and JSON.
+        by_key = config.get("keys", {})
+        self.opt = [by_key.get(str(i + 1), config) for i in range(n)]
         self.low = [0] * n
         self.high = [0] * n
         self.active = [False] * n
@@ -199,7 +225,7 @@ class Travel:
 
     def update(self, i, raw):
         v = self.percent(i, raw)
-        opt = self.opt
+        opt = self.opt[i]
         if self.active[i]:
             self.high[i] = max(self.high[i], v)
             fire = v <= 2 or (self.high[i] - v >= opt["delta"] if opt["rapid"] else v <= opt["release"])

@@ -62,7 +62,11 @@ class ScannerTest(unittest.TestCase):
                     [(2, True)],
                     [(2, False)],
                 ]
-                setup = {"usb_hid": SimpleNamespace(devices=[out]), "hardware": SimpleNamespace(HW=hw)}
+                setup = {
+                    "board": SimpleNamespace(board_id=hw["board_id"]),
+                    "usb_hid": SimpleNamespace(devices=[out]),
+                    "hardware": SimpleNamespace(HW=hw),
+                }
                 name = {"Hall": "magnetic", "Touch": "capacitive"}.get(family, "mechanical")
                 flags = itertools.count()
                 with (
@@ -78,6 +82,81 @@ class ScannerTest(unittest.TestCase):
                     expected.append(bytes(e.report()))
                 self.assertEqual([r for r in out.reports if any(r)], expected)
                 self.assertEqual(out.reports[-1], bytes(8))
+
+    def test_scan_numbers_include_all_gaps(self):
+        from variants import profile
+        from collections import deque
+
+        class Queue:
+            overflowed = False
+
+            def __init__(self):
+                self.q = deque()
+
+            def get_into(self, event):
+                if not self.q:
+                    return False
+                event.key_number, event.pressed = self.q.popleft()
+                return True
+
+        for tag in ["Classic61", "Classic87", "Classic104", "Cedar48", "Duo48", "Swap12", "Breeze48"]:
+            hw = hardware(tag)
+            p = profile(tag)
+            expected = (
+                {k["scan"]: i for i, k in enumerate(p["keys"])}
+                if "keys" in p
+                else {i: i for i in range(hw["key_count"])}
+            )
+            ports = {n: n for n in hw["column_pins"] + hw["row_pins"]}
+            q = Queue()
+
+            def make_matrix(**kwargs):
+                self.assertTrue(kwargs["columns_to_anodes"])
+                self.assertEqual(list(kwargs["row_pins"]), p["row_pins"])
+                self.assertEqual(list(kwargs["column_pins"]), p["column_pins"])
+                return SimpleNamespace(events=q)
+
+            api = {
+                "board": SimpleNamespace(**ports),
+                "keypad": SimpleNamespace(Event=SimpleNamespace, KeyMatrix=make_matrix),
+            }
+            with patch.dict(sys.modules, api), patch("time.sleep", lambda dt: None):
+                gen = scanner.mechanical(hw)
+                found = set()
+                for ix in range(len(hw["row_pins"]) * len(hw["column_pins"])):
+                    for state in (True, False):
+                        q.q.append((ix, state))
+                        self.assertEqual(next(gen), [(expected[ix], state)] if ix in expected else [])
+                    if ix in expected:
+                        found.add(expected[ix])
+                self.assertEqual(found, set(range(hw["key_count"])))
+
+    def test_ansi_shortcuts_and_keypad(self):
+        for tag in ["Flux61", "Classic61", "Classic87", "Classic104"]:
+            layers = defaults(tag)["layers"]
+            e = Engine(layers)
+            fn = layers[0].index("FN1")
+            for base, usage in (
+                ("1", 58),
+                ("EQUAL", 69),
+                ("H", 80),
+                ("J", 81),
+                ("K", 82),
+                ("L", 79),
+                ("ESC", 53),
+            ):
+                ix = layers[0].index(base)
+                e.event(fn, True)
+                e.event(ix, True)
+                e.event(fn, False)
+                self.assertEqual(e.report()[2], usage)
+                e.event(ix, False)
+                self.assertEqual(e.report(), bytes(8))
+        for key, code in (("N0", 98), ("NENTER", 88), ("NADD", 87), ("NUM", 83), ("ENTER", 40)):
+            ix = layers[0].index(key)
+            e.event(ix, True)
+            self.assertEqual(e.report()[2], code)
+            e.event(ix, False)
 
     def test_touch_noise_suppression(self):
         hw = hardware("Touch12")
@@ -125,10 +204,35 @@ class ScannerTest(unittest.TestCase):
                     scanner.calibrate(read, "Flux" + str(n), n)
             self.assertEqual(data, bytearray([255] * 256))
 
+    def test_controller_guard_and_other_profile_storage(self):
+        for tag in PROFILES:
+            hw = hardware(tag)
+            correct = (
+                "raspberry_pi_pico"
+                if tag.startswith("Classic") or tag == "Flux61"
+                else "adafruit_kb2040"
+            )
+            self.assertEqual(hw["board_id"], correct)
+            with patch.dict(sys.modules, {"board": SimpleNamespace(board_id=correct)}):
+                scanner.check_controller(hw)
+            other = "adafruit_kb2040" if correct == "raspberry_pi_pico" else "raspberry_pi_pico"
+            with patch.dict(sys.modules, {"board": SimpleNamespace(board_id=other)}):
+                with self.assertRaisesRegex(RuntimeError, "Wrong controller"):
+                    scanner.check_controller(hw)
+        prior = scanner.encode_cal("Flux12", [2000] * 12, [12000] * 12) + bytearray([97] * 400)
+        backup = bytes(prior)
+        with patch.dict(
+            sys.modules,
+            {"microcontroller": SimpleNamespace(nvm=prior), "supervisor": SimpleNamespace()},
+        ):
+            with self.assertRaisesRegex(RuntimeError, "NVM in use"):
+                scanner.calibrate(None, "Flux61", 61)
+        self.assertEqual(backup, prior)
+
     def test_hall_per_key_initial_calibration(self):
         import io
 
-        for n in (12, 48):
+        for n in (12, 48, 61):
             tag = "Flux" + str(n)
             hw = SimpleNamespace(nvm=bytearray([255] * 512))
             series = iter([22000] * 48 + [37000, 22000])

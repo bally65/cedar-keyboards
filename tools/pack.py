@@ -41,6 +41,8 @@ def package(archive, paths):
 def kit(tag):
     nr, nc, family = PROFILES[tag]
     assets = {name: ROOT / name for name in ["LICENSE", "BUILD.md", "BUILD.zh-TW.md"]}
+    assets["optional/bench.py"] = fw / "bench.py"
+    assets[tag + "-fit.pdf"] = target / (tag + "-fit.pdf")
     assets["preview.png"] = web / "images" / (tag + ".png")
     for board in ["Duo48L", "Duo48R"] if tag == "Duo48" else [tag]:
         project = elec / board
@@ -62,17 +64,23 @@ def kit(tag):
                 or item.name in ("fp-lib-table", "sym-lib-table")
             ):
                 assets["electronics/" + item.relative_to(elec).as_posix()] = item
-        case = board.lower() if family == "Split" else "cedar" + str(nr * nc)
+        case = (
+            board.lower()
+            if family in ("Split", "Classic") or tag == "Flux61"
+            else "cedar" + str(nr * nc)
+        )
         for fmt in ("STEP", "STL"):
             names = [case + "_tray"]
-            if family != "Touch":
+            if fmt == "STL" and (family == "Classic" or tag == "Flux61"):
+                names.extend([case + "_" + s for s in ("left", "middle", "right")])
+            if family not in ("Touch", "Classic"):
                 names += [("breeze48" if family == "Choc" else case) + "_plate"]
             if fmt == "STL" and nc == 12 and family != "Split":
                 names += [case + "_left", case + "_right"]
             for n in names:
                 file = mech / fmt / (n + "." + fmt.lower())
                 assets["mechanical/" + file.name] = file
-        if family != "Touch":
+        if family not in ("Touch", "Classic"):
             cut = mech / "DXF" / (("breeze48" if family == "Choc" else case) + "_cut.dxf")
             assets["mechanical/" + cut.name] = cut
     return assets
@@ -82,6 +90,7 @@ def main():
     target.mkdir(exist_ok=True)
     expected = []
     for tag in PROFILES:
+        expected.append(target / (tag + "-fit.pdf"))
         firmware = payload(tag)
         files = dict(kit(tag), **{"firmware/" + name: p for name, p in firmware.items()})
         firmware["LICENSE"] = ROOT / "LICENSE"

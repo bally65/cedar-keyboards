@@ -10,6 +10,8 @@ def run(*args):
     subprocess.run([sys.executable, "-B", *args], cwd=base, check=True)
 
 
+for name in ("STEP", "STL", "DXF", "src", "checks"):
+    (base / name).mkdir(exist_ok=True)
 run("entries.py")
 for script in sorted((base / "src").glob("*.py")):
     if script.name != "geometry.py":

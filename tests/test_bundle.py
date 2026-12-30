@@ -32,6 +32,9 @@ class Kits(unittest.TestCase):
                 ):
                     self.assertIsNone(kit.testzip())
                     self.assertIsNone(fw.testzip())
+                    pdf = tag + "-fit.pdf"
+                    self.assertEqual(kit.read(pdf), (d / pdf).read_bytes())
+                    self.assertTrue(kit.read(pdf).startswith(b"%PDF"))
                     self.assertEqual(
                         set(fw.namelist()),
                         {
@@ -66,7 +69,7 @@ class Kits(unittest.TestCase):
                     self.assertTrue(any(f.endswith("_tray.stl") for f in kit.namelist()))
                     self.assertEqual(
                         sum(f.endswith(".dxf") for f in kit.namelist()),
-                        0 if tag == "Touch12" else len(boards),
+                        0 if tag == "Touch12" or tag.startswith("Classic") else len(boards),
                     )
                     self.assertEqual(
                         kit.read("preview.png"), (ROOT / "docs/images" / (tag + ".png")).read_bytes()
@@ -85,7 +88,7 @@ class Kits(unittest.TestCase):
     def test_download_hashes(self):
         d = ROOT / "docs/downloads"
         lines = (d / "SHA256SUMS").read_text().splitlines()
-        self.assertEqual(len(lines), 2 * len(PROFILES) + 1)
+        self.assertEqual(len(lines), 3 * len(PROFILES) + 1)
         for line in lines:
             sha, f = line.split("  ", 1)
             self.assertEqual(sha, hashlib.sha256((d / f).read_bytes()).hexdigest())

@@ -1055,13 +1055,20 @@ footer {
   box-shadow: 0 0 0 3px #bd491c;
 }
 .models {
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(8, minmax(0, 1fr));
 }
 #zoom {
   display: none;
   min-height: 30px;
   padding: 3px 9px;
   font-size: 0.76rem;
+}
+#board.classic-board .key {
+  border-radius: 0.63cqw;
+}
+#board.classic-board .key > span {
+  border-radius: 0.5cqw;
+  inset: 0.23cqw 0.35cqw 0.52cqw;
 }
 @media (max-width: 830px) {
   .models {
@@ -1078,6 +1085,9 @@ footer {
   .keyboard-view.zoomed #board {
     min-width: 690px;
     touch-action: pan-x pan-y;
+  }
+  .keyboard-view.zoomed #board.classic-board {
+    min-width: var(--enlarged);
   }
   .keyboard-view.zoomed #board.split-board {
     min-width: 850px;
@@ -1139,5 +1149,55 @@ footer {
   }
   .visual a {
     font-size: 0.75rem;
+  }
+}
+.key.tuned > span::after {
+  content: '';
+  width: 0.95cqw;
+  height: 0.32cqw;
+  position: absolute;
+  top: 9%;
+  border-radius: 1cqw;
+  background: #087d74;
+  box-shadow: 0 0 0 0.55px white;
+}
+.hall-scope {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 15px 0 0;
+  font-size: 0.88rem;
+}
+.hall-scope .switch {
+  font-weight: 700;
+}
+#tuneCount {
+  color: var(--small);
+  font-size: 0.76rem;
+}
+.scope-copy {
+  font-size: 0.8rem;
+  margin: 6px 0;
+}
+.guide .actions {
+  flex-wrap: wrap;
+}
+@media (min-width: 831px) and (max-width: 1080px) {
+  .models {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 400px) {
+  .models button {
+    padding: 7px 1px;
+  }
+  .models button strong {
+    font-size: 0.7rem;
+    letter-spacing: -0.025em;
+  }
+  .models button small {
+    font-size: 0.61rem;
   }
 }
