@@ -1,12 +1,22 @@
 # Cedar Keys
 
-[16 款鍵盤圖鑑 · Gallery](https://bally65.github.io/cedar-keyboards/gallery.html)　·　[改鍵工坊 · Keymap Studio](https://bally65.github.io/cedar-keyboards/?model=Flux61)　·　[繁體中文組裝手冊](BUILD.zh-TW.md)　·　[English build guide](BUILD.md)　·　[Downloads](https://github.com/bally65/cedar-keyboards/releases/latest)
+[17 款鍵盤圖鑑 · Gallery](https://bally65.github.io/cedar-keyboards/gallery.html)　·　[改鍵工坊 · Keymap Studio](https://bally65.github.io/cedar-keyboards/?model=Grove42)　·　[繁體中文組裝手冊](BUILD.zh-TW.md)　·　[English build guide](BUILD.md)　·　[Downloads](https://github.com/bally65/cedar-keyboards/releases/latest)
 
-**16 款有線鍵盤的開源設計。** 選一把鍵盤就能試排三層鍵位、下載韌體、列印原尺寸核對圖或取得整套硬體設計檔。Flux 系列可為每一顆磁軸單獨設定觸發、釋放和快速觸發。
+**17 款有線鍵盤的開源設計。** 選一把鍵盤就能試排三層鍵位、下載韌體、列印原尺寸核對圖或取得整套硬體設計檔。Flux 系列可為每一顆磁軸單獨設定觸發、釋放和快速觸發。
 
-**Rev B · Engineering prototypes.** The collection includes three Hall-effect designs, three traditional ANSI MX sizes, ortholinear boards, hot-swap and low-profile versions, a split keyboard and a capacitive touch pad. Every kit includes editable KiCad files, a bill of materials, production plots, enclosure CAD, a 1:1 A4 fit sheet, CircuitPython firmware and an optional serial input test.
+**Rev C · Engineering prototypes.** The collection includes three Hall-effect designs, three traditional ANSI MX sizes, ortholinear boards, hot-swap and low-profile versions, two split keyboards and a capacitive touch pad. Every kit includes editable KiCad files, a bill of materials, production plots, enclosure CAD, a 1:1 A4 fit sheet, CircuitPython firmware and an optional serial input test.
 
-![Flux61 staggered magnetic keyboard assembly render](docs/images/Flux61.png)
+## Grove42 · 人體工學分體鍵盤
+
+[試擺與改鍵](https://bally65.github.io/cedar-keyboards/?model=Grove42) · [兩頁原尺寸試放圖](docs/downloads/Grove42-layout.pdf) · [中文製作手冊](GROVE42.zh-TW.md) · [English instructions](GROVE42.md) · [Grove42 kit](https://bally65.github.io/cedar-keyboards/downloads/Grove42-kit.zip)
+
+左右各 18 顆錯列手指鍵和 3 顆弧形拇指鍵。兩片獨立底殼可以平放，或搭配 5°、10° 內側抬高斜座。兩側各轉 10°、預留 60 mm 間距、配 5° 斜座時，機構約佔 428 mm 桌寬。請先列印兩頁紙樣確認按鍵是否適合自己。
+
+![Grove42 split keyboard on 5 degree cradles](docs/images/Grove42.png)
+
+Grove42 uses staggered columns, six thumb keys and an optional pair of removable cradles. Try the footprint controls before printing. One USB-C controller scans both sides through a ten-wire ribbon. A Mac keymap is included.
+
+![Front elevation on the 10 degree cradles](docs/images/Grove42-tilt.png)
 
 **未製作實物。** 下方圖片與上圖皆為 CAD 組裝示意，鍵帽及電子零件使用簡化外形。已做檔案和程式測試。首次製作請先試裝軸體、平衡桿與外殼，並實測類比訊號與 USB 行為。No physical boards have been built or characterized. Review the [validation limits](VALIDATION.md) before fabrication.
 
@@ -16,6 +26,7 @@
 
 | Model | Layout | Input | Kit & scale drawing |
 | --- | --- | --- | --- |
+| [Grove42](https://bally65.github.io/cedar-keyboards/?model=Grove42) | 人體工學分體 · 21 + 21 | MX, 0° / 5° / 10° | [ZIP](https://bally65.github.io/cedar-keyboards/downloads/Grove42-kit.zip) · [A4](docs/downloads/Grove42-layout.pdf) |
 | [Flux12](https://bally65.github.io/cedar-keyboards/?model=Flux12) | 磁軸試驗小板 · 3 × 4 | Analog Hall | [ZIP](https://bally65.github.io/cedar-keyboards/downloads/Flux12-kit.zip) · [A4](docs/downloads/Flux12-fit.pdf) |
 | [Flux48](https://bally65.github.io/cedar-keyboards/?model=Flux48) | 磁軸直列 · 4 × 12 | Analog Hall | [ZIP](https://bally65.github.io/cedar-keyboards/downloads/Flux48-kit.zip) · [A4](docs/downloads/Flux48-fit.pdf) |
 | [Flux61](https://bally65.github.io/cedar-keyboards/?model=Flux61) | 磁軸錯列 · ANSI 60% | Analog Hall | [ZIP](https://bally65.github.io/cedar-keyboards/downloads/Flux61-kit.zip) · [A4](docs/downloads/Flux61-fit.pdf) |
@@ -33,6 +44,8 @@
 | [Duo48](https://bally65.github.io/cedar-keyboards/?model=Duo48) | 左右分體 · 24 + 24 | MX, passive ribbon | [ZIP](https://bally65.github.io/cedar-keyboards/downloads/Duo48-kit.zip) · [A4](docs/downloads/Duo48-fit.pdf) |
 | [Touch12](https://bally65.github.io/cedar-keyboards/?model=Touch12) | 電容觸控 · 3 × 4 | Capacitive electrodes | [ZIP](https://bally65.github.io/cedar-keyboards/downloads/Touch12-kit.zip) · [A4](docs/downloads/Touch12-fit.pdf) |
 
+![Flux61 staggered magnetic keyboard assembly render](docs/images/Flux61.png)
+
 ![Classic104 full-size keyboard render](docs/images/Classic104.png)
 
 ## Try a layout
@@ -47,7 +60,7 @@
 ## Source, checks and license
 
 - [Electronics](hardware/electrical) includes the parametric physical layouts, switch matrices, routing, local symbols and footprints, editable projects, schematic PDFs and Gerber/Excellon archives. Each board has a saved set of checks. The additional tscircuit model covers the Cedar48 baseline.
-- [Mechanical CAD](hardware/mechanical) includes generated STEP, STL, cut-layer DXF for models with a plate, and [geometry checks](hardware/mechanical/checks/results.json). Wide trays have printable sections. The PCB stays in one piece except on Duo48.
+- [Mechanical CAD](hardware/mechanical) includes generated STEP, STL, cut-layer DXF for models with a plate, and [geometry checks](hardware/mechanical/checks/results.json). Wide trays have printable sections. Only Duo48 and Grove42 have separate left and right PCBs.
 - [Firmware](firmware) includes input scanners, per-key calibration, a USB HID engine and a serial-only bench check. [Tools](tools) generate the profiles, printable templates, visual previews and archives.
 - [Reproduce the checks](VALIDATION.md) or run the unit tests in a fresh checkout with Python 3.10 or later.
 

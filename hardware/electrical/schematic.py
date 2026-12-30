@@ -115,7 +115,8 @@ def schematic(b, folder, title):
     small = conf["columns"] <= 6
     classic = bool(conf.get("keys"))
     paper = "A1" if classic and conf["columns"] > 18 else "A2" if classic else "A4" if small else "A3"
-    rev = "B" if classic else "A"
+    ergo = conf["family"] == "Ergo"
+    rev = "C" if ergo else "B" if classic else "A"
 
     def txt(x, y, s, sz):
         buf.append(
@@ -153,7 +154,9 @@ def schematic(b, folder, title):
     txt(
         16,
         35,
-        "Cedar  /  Rev B     |     61 sensors     |     21 enables and 3 ADC lines     |     leave unused addresses 41 and 55 out of calibration"
+        "Grove42   /   Rev C     |     18 staggered keys and 3 thumb keys     |     J1.1-6 = C0-5, J1.7-10 = R0-3"
+        if ergo
+        else "Cedar  /  Rev B     |     61 sensors     |     21 enables and 3 ADC lines     |     leave unused addresses 41 and 55 out of calibration"
         if classic and analog
         else f"Cedar  /  Rev B     •     {conf['key_count']} keys, {len(conf['row_pins'])} rows x 11 columns     •     research prototype"
         if classic
@@ -175,6 +178,9 @@ def schematic(b, folder, title):
         if kind == "Hall":
             n -= 1  # U1 is the controller. U2 and C1 share the first switch.
         r, c = divmod(n, 12 if conf.get("half") else conf["columns"])
+        if ergo and kind in ("MX", "D35"):
+            key = next(k for k in conf["ergokeys"] if k["index"] == n)
+            r, c = key["r"], key["c"]
         if classic and kind in ("Hall", "Cap", "MX", "D35"):
             r, c = conf["keys"][n]["r"], conf["keys"][n]["c"]
         if conf.get("half"):

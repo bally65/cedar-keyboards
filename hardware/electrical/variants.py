@@ -18,15 +18,23 @@ PROFILES = {
     "Swap48": (4, 12, "Socket"),
     "Touch12": (3, 4, "Touch"),
     "Duo48": (4, 12, "Split"),
+    "Grove42": (4, 12, "Ergo"),
     # For the staggered family these are physical rows and occupied width in key units.
     "Classic61": (5, 15, "Classic"),
     "Classic87": (6, 18.25, "Classic"),
     "Classic104": (6, 22.5, "Classic"),
 }
-BOARDS = [tag for tag in PROFILES if tag != "Duo48"] + ["Duo48L", "Duo48R"]
+HALVES = {"Duo48": ["Duo48L", "Duo48R"], "Grove42": ["Grove42L", "Grove42R"]}
+BOARDS = [tag for tag in PROFILES if tag not in HALVES] + [
+    item for pair in HALVES.values() for item in pair
+]
 
 
 def profile(tag):
+    if tag in ("Grove42", "Grove42L", "Grove42R"):
+        import grove
+
+        return grove.profile(tag)
     if tag == "Flux61":
         from staggered_hall import flux_profile
 

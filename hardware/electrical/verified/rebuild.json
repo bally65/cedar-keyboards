@@ -3,10 +3,10 @@
   "gerber_primitives_match": true,
   "cad_inspection_report_match": true,
   "totals": {
-    "layers": 137,
-    "drill_files": 34,
-    "primitives": 154508,
-    "boards": 17
+    "layers": 151,
+    "drill_files": 38,
+    "primitives": 163059,
+    "boards": 19
   },
   "projects": {
     "Breeze48": {
@@ -78,6 +78,16 @@
       "layers": 10,
       "drill_files": 2,
       "primitives": 15948
+    },
+    "Grove42L": {
+      "layers": 7,
+      "drill_files": 2,
+      "primitives": 3925
+    },
+    "Grove42R": {
+      "layers": 7,
+      "drill_files": 2,
+      "primitives": 4626
     },
     "Swap12": {
       "layers": 8,

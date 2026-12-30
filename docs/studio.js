@@ -3,6 +3,17 @@ const $ = (id) => document.getElementById(id)
 const models = CEDAR.models,
   clone = (x) => JSON.parse(JSON.stringify(x))
 const word = {
+  deskGap: ['左右預留間距', 'Clear gap'],
+  deskYaw: ['每側外轉', 'Angle per half'],
+  deskTilt: ['內側墊高', 'Tenting'],
+  deskFlat: ['平放', 'Flat'],
+  deskNote: [
+    '擺位示意不寫入鍵位檔。排線要留餘長。',
+    'Pose is a preview only. Leave slack in the cable.',
+  ],
+  deskReset: ['重設擺位', 'Reset pose'],
+  deskPaper: ['A4 試放圖 ↗', 'A4 hand fit ↗'],
+  angleFigure: ['Grove42 裝上 10° 斜座時的正面示意圖。', 'Front view of Grove42 on the 10° cradles.'],
   large: ['放大檢視 ↗', 'Open render ↗'],
   mockup: [
     '組裝圖依各款機構模型繪製，鍵帽及電子零件為簡化外形。圖中為預設配置，尚未打樣。',
@@ -58,6 +69,7 @@ const layouts = {
   Swap48: ['熱插拔', 'Hot-swap'],
   Touch12: ['電容觸控', 'Touch pad'],
   Duo48: ['分體鍵盤', 'Split MX'],
+  Grove42: ['人體工學分體', 'Ergonomic split'],
   Cedar12: ['快捷鍵盤', 'Shortcut pad'],
   Cedar16: ['數字鍵盤', 'Number pad'],
   Cedar48: ['精簡直列', 'Compact MX'],
@@ -349,11 +361,14 @@ function switchModel(tag) {
   history = []
   redo = []
   layer = 0
-  selection = models[tag].positions
-    ? models[tag].positions.findIndex((k) => k.code === 'A')
-    : models[tag].columns === 12
-      ? (models[tag].rows - 3) * 12 + 1
-      : 0
+  selection =
+    tag === 'Grove42'
+      ? 37
+      : models[tag].positions
+        ? models[tag].positions.findIndex((k) => k.code === 'A')
+        : models[tag].columns === 12
+          ? (models[tag].rows - 3) * 12 + 1
+          : 0
   testing = false
   clearHeld()
   combo.clear()
@@ -393,74 +408,81 @@ function boardUI() {
   const m = models[model],
     split = m.family === 'Split',
     touch = m.family === 'Touch',
-    classic = !!m.positions,
-    w = split ? 335 : m.w + 6,
-    h = m.h + 6,
+    ergo = m.family === 'Ergo',
+    classic = !!m.positions && !ergo,
+    pose = ergo ? GROVE.plan(m, english) : null,
+    w = ergo ? pose.w : split ? 335 : m.w + 6,
+    h = ergo ? pose.h : m.h + 6,
     b = $('board')
+  b.classList.toggle('ergo-board', ergo)
+  $('desk').hidden = !ergo
   b.classList.toggle('split-board', split)
   b.classList.toggle('touch-board', touch)
   b.classList.toggle('classic-board', classic)
   b.style.setProperty('--enlarged', Math.ceil(w * 2.6) + 'px')
-  const width = classic ? 1090 : split ? 1020 : m.columns > 6 ? 940 : Math.round(w * 4.05)
+  const width = classic || ergo ? 1090 : split ? 1020 : m.columns > 6 ? 940 : Math.round(w * 4.05)
   b.style.width = 'min(100%,' + width + 'px)'
   b.style.setProperty('--ratio', w + '/' + h)
   b.style.setProperty('--small-label', Math.min(1.3, (45 / w) * 5.7) + 'cqw')
   b.replaceChildren()
-  const deck = document.createElement('div')
-  deck.className = 'deck'
-  b.append(deck)
   const toX = (x) => ((x + 3) / w) * 100 + '%',
     toY = (y) => ((y + 3) / h) * 100 + '%'
-  if (split) {
-    deck.style.left = '0'
-    deck.style.width = (143 / w) * 100 + '%'
-    deck.style.top = '0'
-    deck.style.bottom = '0'
-    const second = deck.cloneNode()
-    second.style.left = ((w - 173.7) / w) * 100 + '%'
-    second.style.width = (173.7 / w) * 100 + '%'
-    const bridge = document.createElement('span')
-    bridge.className = 'bridge'
-    b.append(second, bridge)
+  if (ergo) b.append(pose.svg)
+  else {
+    const deck = document.createElement('div')
+    deck.className = 'deck'
+    b.append(deck)
+    if (split) {
+      deck.style.left = '0'
+      deck.style.width = (143 / w) * 100 + '%'
+      deck.style.top = '0'
+      deck.style.bottom = '0'
+      const second = deck.cloneNode()
+      second.style.left = ((w - 173.7) / w) * 100 + '%'
+      second.style.width = (173.7 / w) * 100 + '%'
+      const bridge = document.createElement('span')
+      bridge.className = 'bridge'
+      b.append(second, bridge)
+    }
+    const marker = document.createElement('div')
+    marker.className = 'boardlabel'
+    marker.textContent = model.replace(/(\D)(\d)/, '$1  /  $2').toUpperCase()
+    Object.assign(marker.style, { left: toX(12), top: toY(7.6), fontSize: (100 * 2.95) / w + 'cqw' })
+    b.append(marker)
+    for (const [x, y] of split
+      ? [
+          [5, 4.5],
+          [114, 4.5],
+          [5, 95.5],
+          [114, 95.5],
+          [132, 95.5],
+          [182.3, 4.5],
+          [298.5, 4.5],
+          [166.3, 95.5],
+          [298.5, 95.5],
+          [323, 95.5],
+        ]
+      : m.mounts) {
+      let p = document.createElement('i')
+      p.className = 'screw'
+      Object.assign(p.style, { width: (100 * 4.9) / w + '%', left: toX(x), top: toY(y) })
+      b.append(p)
+    }
+    let ctrl = document.createElement('div')
+    ctrl.className = 'cpu'
+    ctrl.setAttribute('aria-hidden', 'true')
+    Object.assign(ctrl.style, {
+      width: (100 * (classic ? 21 : 17.78)) / w + '%',
+      height: (100 * (classic ? 51 : 33.02)) / h + '%',
+      top: toY(classic ? 0.53 : 0.63),
+      left: toX((split ? 316 : m.ctrl) - (classic ? 10.5 : 8.89)),
+    })
+    ctrl.innerHTML = '<span class="usb"></span><span class="chip"></span><i></i><i></i>'
+    b.append(ctrl)
   }
-  const marker = document.createElement('div')
-  marker.className = 'boardlabel'
-  marker.textContent = model.replace(/(\D)(\d)/, '$1  /  $2').toUpperCase()
-  Object.assign(marker.style, { left: toX(12), top: toY(7.6), fontSize: (100 * 2.95) / w + 'cqw' })
-  b.append(marker)
-  for (const [x, y] of split
-    ? [
-        [5, 4.5],
-        [114, 4.5],
-        [5, 95.5],
-        [114, 95.5],
-        [132, 95.5],
-        [182.3, 4.5],
-        [298.5, 4.5],
-        [166.3, 95.5],
-        [298.5, 95.5],
-        [323, 95.5],
-      ]
-    : m.mounts) {
-    let p = document.createElement('i')
-    p.className = 'screw'
-    Object.assign(p.style, { width: (100 * 4.9) / w + '%', left: toX(x), top: toY(y) })
-    b.append(p)
-  }
-  let ctrl = document.createElement('div')
-  ctrl.className = 'cpu'
-  ctrl.setAttribute('aria-hidden', 'true')
-  Object.assign(ctrl.style, {
-    width: (100 * (classic ? 21 : 17.78)) / w + '%',
-    height: (100 * (classic ? 51 : 33.02)) / h + '%',
-    top: toY(classic ? 0.53 : 0.63),
-    left: toX((split ? 316 : m.ctrl) - (classic ? 10.5 : 8.89)),
-  })
-  ctrl.innerHTML = '<span class="usb"></span><span class="chip"></span><i></i><i></i>'
-  b.append(ctrl)
   const side = 17.93
   for (let i = 0; i < m.hw.key_count; i++) {
-    const pos = m.positions?.[i],
+    const pos = ergo ? pose.positions[i] : m.positions?.[i],
       r = pos?.r ?? Math.floor(i / m.columns),
       c = pos?.c ?? i % m.columns,
       keyW = side + m.pitch * ((pos?.u ?? 1) - 1),
@@ -475,7 +497,7 @@ function boardUI() {
     const cap = button(
       '',
       () => clickKey(i, src),
-      (classic ? 'SW' + (i + 1) : [r + 1, c + 1].join('·')) + '　' + label(src),
+      (classic || ergo ? 'SW' + (i + 1) : [r + 1, c + 1].join('·')) + '　' + label(src),
     )
     let color = fn
       ? 'fn'
@@ -484,6 +506,7 @@ function boardUI() {
         : /^[A-Z0-9]$/.test(src) || src === 'SPACE' || src === 'NONE' || /^N\d$/.test(src)
           ? ''
           : 'mod'
+    if (ergo && !fn && [37, 40].includes(i)) color = 'hot'
     let span = document.createElement('span')
     span.textContent = t
     let selected = !testing && selection === i
@@ -508,15 +531,20 @@ function boardUI() {
       width: (keyW * 100) / w + '%',
       height: (keyH * 100) / h + '%',
     })
+    if (ergo) {
+      cap.style.rotate = pos.turn + 'deg'
+      if ([16, 19].includes(i)) cap.classList.add('ridge')
+    }
     cap.append(span)
     b.append(cap)
   }
   $('name').textContent = model.replace(/(\D)(\d)/, '$1 $2')
   $('desc').textContent =
-    (classic ? m.hw.key_count + tr(' 鍵', ' keys') : m.rows + ' × ' + m.columns) +
+    (classic || ergo ? m.hw.key_count + tr(' 鍵', ' keys') : m.rows + ' × ' + m.columns) +
     '  /  ' +
     {
       Classic: 'ANSI MX',
+      Ergo: tr('人體工學分體', 'Ergonomic split'),
       MX: tr('MX 焊接式', 'Soldered MX'),
       Hall: tr('磁軸 · 類比感測', 'Magnetic · Hall'),
       Choc: 'Choc V1',
@@ -775,6 +803,7 @@ function guide() {
   const switches = {
     MX: 'Cherry MX',
     Classic: tr('五腳 MX', '5-pin MX'),
+    Ergo: tr('五腳 MX 分體', 'split MX'),
     Hall: 'Gateron Magnetic Jade Pro',
     Choc: 'Kailh Choc V1',
     Socket: 'MX + CPG151101S11',
@@ -785,8 +814,8 @@ function guide() {
     n +
     ' × ' +
     switches[f.family] +
-    (f.positions ? ' · Raspberry Pi Pico · ' : ' · KB2040 · ') +
-    (f.family === 'Split' ? '137 + 167.7' : f.w) +
+    (f.positions && !f.halves ? ' · Raspberry Pi Pico · ' : ' · KB2040 · ') +
+    (f.halves ? '2 × 158' : f.family === 'Split' ? '137 + 167.7' : f.w) +
     ' × ' +
     f.h +
     ' mm PCB · ' +
@@ -816,7 +845,35 @@ function guide() {
       'Back up the existing layout and copy your exported keymap.json to the root of CIRCUITPY. The board reloads.',
     ],
   )
-  if (f.positions) {
+  $('groveSide').hidden = !f.halves || !!window.CEDAR_OFFLINE
+  if (f.halves) {
+    $('manualLink').href =
+      'https://github.com/bally65/cedar-keyboards/blob/main/' +
+      (english ? 'GROVE42.md' : 'GROVE42.zh-TW.md')
+    const root = window.CEDAR_OFFLINE ? 'https://bally65.github.io/cedar-keyboards/' : ''
+    $('paper').href = root + 'downloads/Grove42-layout.pdf'
+    if (!window.CEDAR_OFFLINE && !$('risePhoto').getAttribute('src'))
+      $('risePhoto').src = 'images/Grove42-tilt.png'
+    list[0] = tr(
+      '先用 A4 試放圖確認手指位置。左手拇指中央是空白鍵，右手是退格鍵。',
+      'Print the A4 hand sheets first. The middle thumb keys are Space on the left and Backspace on the right.',
+    )
+    list.splice(
+      1,
+      0,
+      tr(
+        '先斷電，再把左右 J1 的第 1 腳對接。右側 KB2040 接 USB-C。平放或選同一角度的左右斜座。',
+        'Unplug power before connecting both J1 headers pin to pin. USB-C goes to the right KB2040. Use flat feet or a matching pair of cradles.',
+      ),
+    )
+    list.push(
+      tr(
+        '按住左側 Fn 1 輸入數字和符號。按住右側 Fn 2 加 H、J、K、L 操作方向鍵。Mac 配置在套件 optional 資料夾。',
+        'Hold left Fn 1 for numbers and symbols, right Fn 2 with H, J, K or L for arrows. The Mac keymap is in the optional folder.',
+      ),
+    )
+  }
+  if (f.positions && !f.halves) {
     list[0] = tr(
       '先試裝 PCB 平衡桿及 6.25u 空白鍵。採五腳 MX 直接焊接，免定位板。',
       'Check PCB stabilizers and the 6.25u spacebar. Solder five-pin MX switches to the PCB without a plate.',
@@ -881,6 +938,7 @@ function render() {
   $('search').placeholder = tr('搜尋按鍵或代碼', 'Search keys')
   $('models').replaceChildren()
   const order = [
+    'Grove42',
     'Cedar12',
     'Cedar16',
     'Cedar48',
@@ -911,6 +969,12 @@ function render() {
     press(b, tag === model)
     $('models').append(b)
   }
+  const gallery = document.createElement('a')
+  gallery.className = 'gallery-link'
+  gallery.href =
+    (window.CEDAR_OFFLINE ? 'https://bally65.github.io/cedar-keyboards/' : '') + 'gallery.html'
+  gallery.textContent = tr('看全部圖鑑 ↗', 'Gallery ↗')
+  $('models').append(gallery)
   $('zoom').textContent = $('view').classList.contains('zoomed') ? tr('縮回', 'Fit') : tr('放大', 'Zoom')
   $('undo').disabled = history.length === 0
   $('redo').disabled = redo.length === 0
@@ -1049,6 +1113,7 @@ try {
   if (Number.isInteger(s.theme) && s.theme >= 0 && s.theme < swatches.length) theme = s.theme
   if (Object.hasOwn(models, s.model)) model = s.model
 } catch {}
+GROVE.init(boardUI)
 const requested = new URLSearchParams(location.search).get('model')
 if (requested && Object.hasOwn(models, requested)) model = requested
 switchModel(model)

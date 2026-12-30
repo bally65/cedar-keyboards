@@ -1,0 +1,13 @@
+Designators,Qty,Part
+J1,1,2.54 mm 1x10 vertical header for 1:1 ribbon harness
+SW1 SW2 SW3 SW4 SW5 SW6 SW13 SW14 SW15 SW16 SW17 SW18 SW25 SW26 SW27 SW28 SW29 SW30 SW37 SW38 SW39,21,"5-pin PCB-mount MX, soldered, 1u"
+D1 D2 D3 D4 D5 D6 D13 D14 D15 D16 D17 D18 D25 D26 D27 D28 D29 D30 D37 D38 D39,21,"1N4148 DO-35, 7.62 mm axial pitch, fit on reverse"
+H1 H2 H3 H4 H5 H6,6,"M3 through-bolt and nut, see mechanical guide"
+Harness,1,"1:1 10-way short female cable, J1.1 to J1.1, passive signals only"
+Caps,21,MX-stem 1u
+Plate,1,"Nonmagnetic, 1.5 mm"
+Tray,1,"Printed, insulated"
+Spacers,6,Nylon M3 x 3.5 mm
+Feet,4,Flat-only rubber feet > hardware protrusion. Remove before fitting cradle.
+Washers,6,"M3 insulating washers, screw head <= 6.5 mm OD"
+Cradle,1,Optional left/right-specific open cradle. Choose 5 or 10 degrees.

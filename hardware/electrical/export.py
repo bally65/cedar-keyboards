@@ -61,7 +61,7 @@ def drills(b, folder, name):
                 got.append((float(m[1]), -float(m[2]), dia))
         # Metric Excellon stores three decimal places. Quarter-unit switch
         # centres can land between them. Match every hit exactly once.
-        if b["config"].get("keys"):
+        if b["config"].get("keys") or b["config"].get("ergokeys"):
             hits = list(got)
             for x, y, d in pts:
                 idx = next(
@@ -154,7 +154,7 @@ def bom(b, folder):
             ["Headers", 2, "1x13 male 2.54 mm for KB2040"],
             [
                 "Caps",
-                conf["columns"] * conf["rows"],
+                conf.get("key_count", conf["columns"] * conf["rows"]),
                 "Choc V1 1u" if conf["family"] == "Choc" else "MX-stem 1u",
             ],
             ["Plate", 1, "Nonmagnetic, " + str(conf["plate_mm"]) + " mm"],
@@ -164,6 +164,14 @@ def bom(b, folder):
         ]
         if conf.get("half") == "L":
             rows = [r for r in rows if r[0] != "Headers"]
+        if conf["family"] == "Ergo":
+            rows.extend(
+                [
+                    ["Washers", 6, "M3 insulating washers, screw head <= 6.5 mm OD"],
+                    ["Cradle", 1, "Optional left/right-specific open cradle. Choose 5 or 10 degrees."],
+                ]
+            )
+            rows[-3][2] = "Flat-only rubber feet > hardware protrusion. Remove before fitting cradle."
         if conf["family"] == "Touch":
             rows = [r for r in rows if r[0] not in ("Caps", "Spacers", "Plate")]
         if conf.get("keys"):
@@ -208,7 +216,11 @@ def build(tag):
     sch = folder / (tag + ".kicad_sch")
     checks = folder / "checks"
     checks.mkdir(exist_ok=True)
-    if tag == "Flux61":
+    if tag.startswith("Grove42"):
+        from grove_checks import verify
+
+        a = verify(b)
+    elif tag == "Flux61":
         from staggered_hall import verify_flux61
 
         a = verify_flux61(b)

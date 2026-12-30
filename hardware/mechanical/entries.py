@@ -9,6 +9,8 @@ def entry(name, tag, expr, formats):
     name = name.lower()
     types = ", ".join(formats)
     lines = ["from cadgen import " + types, "from geometry import params, tray, plate, outline", "", ""]
+    if tag.startswith("Grove"):
+        lines[1] = "from geometry import params, tray, plate, outline, cradle"
     for k in formats:
         lines.append(f'@{k}(out="../{k.upper()}/{name}.{k}")')
     lines += [
@@ -39,3 +41,11 @@ for tag in ["Classic61", "Classic87", "Classic104", "Flux61"]:
     entry(tag + "_tray", tag, "tray(TAG)", ["step"])
     for side in ("left", "middle", "right"):
         entry(tag + "_" + side, tag, f'tray(TAG, "{side}")', ["stl"])
+
+
+for tag in ("Grove42L", "Grove42R"):
+    entry(tag + "_plate", tag, "plate(TAG)", ["step"])
+    entry(tag + "_tray", tag, "tray(TAG)", ["step"])
+    entry(tag + "_cut", tag, "outline(params(TAG))", ["dxf"])
+    for rise in (5, 10):
+        entry(tag + f"_rise{rise:02d}", tag, f"cradle(TAG,{rise})", ["step"])

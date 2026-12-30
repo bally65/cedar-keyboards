@@ -10,10 +10,11 @@ def run(*args):
     subprocess.run([sys.executable, "-B", *args], cwd=base, check=True)
 
 
-for name in ("STEP", "STL", "DXF", "src", "checks"):
+for name in ("STEP", "STL", "DXF", "Review", "src", "checks"):
     (base / name).mkdir(exist_ok=True)
 run("entries.py")
 for script in sorted((base / "src").glob("*.py")):
-    if script.name != "geometry.py":
+    if script.name not in ("geometry.py", "grove42_assembly.py"):
         run(str(script))
-run("checks/geometry.py", "--export-plate-stl")
+run("src/grove42_assembly.py")
+run("checks/geometry.py", "--tessellate")

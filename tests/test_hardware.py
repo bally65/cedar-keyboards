@@ -76,7 +76,7 @@ class Boards(unittest.TestCase):
             c = profile(name)
             tag = (
                 name
-                if name.startswith(("Duo", "Classic", "Flux61"))
+                if name.startswith(("Duo", "Classic", "Flux61", "Grove42"))
                 else "Cedar" + str(c["rows"] * c["columns"])
             )
             shape = report["parts"][tag.lower() + "_tray"]
@@ -89,7 +89,7 @@ class Boards(unittest.TestCase):
                     tag = "Breeze48"
                 self.assertEqual(
                     report["dxfs"][tag]["apertures"],
-                    hardware(name)["key_count"] if name == "Flux61" else c["rows"] * c["columns"],
+                    c.get("key_count", c["rows"] * c["columns"]),
                 )
                 self.assertEqual(report["dxfs"][tag]["screw_holes"], len(c["mounts"]))
                 self.assertEqual(report["parts"][tag.lower() + "_plate"]["size"][2], c["plate_mm"])

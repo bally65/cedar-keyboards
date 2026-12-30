@@ -1,0 +1,46 @@
+{
+  "id": "Grove42R",
+  "KiCad": "10.0.9",
+  "geometry": {
+    "keys": 21,
+    "bridge_pins": 10,
+    "matrix": "PASS",
+    "physical_measurements": false,
+    "min_cap_gap_mm": 0.65,
+    "cap_to_head_mm": 3.95,
+    "cap_to_pcb_edge_mm": 5.6,
+    "cap_to_header_mm": 1.86,
+    "post_to_pad_mm": 5.821,
+    "cap_envelope_mm": 18.4,
+    "connected_nets": 37,
+    "matrix_contacts": 110,
+    "switches": 21,
+    "diodes": 21,
+    "plated_component_pads": 120,
+    "vias": 6,
+    "unplated_holes": 69,
+    "min_gap_mm": 0.2949,
+    "closest_pair": [
+      "SW40.17.9506,107.5118",
+      "T46"
+    ],
+    "min_edge_mm": 1.05,
+    "min_drill_gap_mm": 1.2399
+  },
+  "board_mm": [
+    158.0,
+    124.0,
+    1.6
+  ],
+  "layers": 2,
+  "netlist_checked": 37,
+  "verified_drill_hits": {
+    "PTH": 126,
+    "NPTH": 69
+  },
+  "ERC": 0,
+  "DRC": 0,
+  "parity": 0,
+  "unconnected": 0,
+  "as_built": false
+}

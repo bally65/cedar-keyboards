@@ -90,7 +90,8 @@ def make_board(b, folder, title):
      (48 "B.Fab" user) (49 "F.Fab" user))
      (setup (pad_to_mask_clearance 0.04) (solder_mask_min_width 0.10))""",
     ]
-    rev = "B" if conf.get("keys") else "A"
+    ergo = conf["family"] == "Ergo"
+    rev = "C" if ergo else "B" if conf.get("keys") else "A"
     if b.get("signal_inner"):
         buf[1] = buf[1].replace('"A3"', '"A2"')
         buf[2] = buf[2].replace(
@@ -101,19 +102,27 @@ def make_board(b, folder, title):
             '(31 "B.Cu" signal)', '(1 "In1.Cu" power) (2 "In2.Cu" power) (31 "B.Cu" signal)'
         )
     buf.extend(f"(net {n} {name_of(k)})" for k, n in nets.items())
-    buf += outline(w, h, conf["corner_mm"])
-    buf.append(text(title + "   /   REV " + rev, w * 0.26, 4, "F.SilkS", 1.35, 0.24))
+    if ergo:
+        from grove import outline_kicad
+
+        buf += outline_kicad(conf)
+    else:
+        buf += outline(w, h, conf["corner_mm"])
+    label_x = (92 if conf.get("half") == "L" else 66) if ergo else None
+    buf.append(text(title + "   /   REV " + rev, label_x or w * 0.26, 4, "F.SilkS", 1.35, 0.24))
     choc = conf.get("family") == "Choc"
     if conf.get("half") != "L":
         buf.append(text("USB", conf["controller_center_x"], 1.55, "F.SilkS", 0.8))
-    buf.append(text(title + "    REV " + rev, w * 0.28, 4, "B.SilkS", 1.3, 0.23))
+    buf.append(text(title + "    REV " + rev, label_x or w * 0.28, 4, "B.SilkS", 1.3, 0.23))
     if conf["family"] == "Touch":
         buf.append(text("TOUCH", w * 0.55, 4, "B.SilkS", 0.85))
     elif not conf.get("analog"):
         buf.append(
             text(
                 "BAND  >  K" if choc else "K  <  BAND",
-                (w * 0.68 if w > 200 else w * 0.55),
+                (130 if conf.get("half") == "L" else 101)
+                if ergo
+                else (w * 0.68 if w > 200 else w * 0.55),
                 4,
                 "B.SilkS",
                 0.85,
@@ -137,7 +146,16 @@ def make_board(b, folder, title):
         )
         if kind == "Electrode":
             attr = "smd exclude_from_pos_files exclude_from_bom"
-        header = f'(footprint "{fp}" (layer "{layer}.Cu") (uuid {uid(title + "/pcb/" + ref)}) (at {coords([x, y])})'
+        angle = p.get("angle", 0)
+
+        def mark(s, dx, dy, side, h=0.9, width=0.15):
+            from grove import rotate
+
+            pos = rotate((x, y), angle, dx, dy)
+            return text(s, *pos, side, h, width, -angle)
+
+        spin = " " + num(-angle) if angle else ""
+        header = f'(footprint "{fp}" (layer "{layer}.Cu") (uuid {uid(title + "/pcb/" + ref)}) (at {coords([x, y])}{spin})'
         bits = []
         for key, val, dy in [("Reference", ref, -1.5), ("Value", p["value"], 1.5)]:
             bits.append(
@@ -201,8 +219,8 @@ def make_board(b, folder, title):
             buf.append(text(ref, x + 2.4, y, "B.SilkS", 0.83, 0.13))
         elif kind in ("MX", "Choc", "Magnetic", "Socket"):
             bits.append(rect((-7.65, -7.12), (7.65, 8.02), "F.SilkS", 0.12))
-            buf.append(text(ref, x, y + 3.55, "F.SilkS", 0.95, 0.16))
-            buf.append(text(ref, x - 4.25, y - 6.3, "B.SilkS", 0.82, 0.13))
+            buf.append(mark(ref, 0, 3.55, "F.SilkS", 0.95, 0.16))
+            buf.append(mark(ref, -4.25, -6.3, "B.SilkS", 0.82, 0.13))
         elif kind == "D35":
             rev = -1 if choc else 1
             for l in ["F.SilkS", "B.SilkS"]:
@@ -210,8 +228,8 @@ def make_board(b, folder, title):
                     rect((-2.2, -1.18), (2.2, 1.18), l, 0.16),
                     line((rev * 1.4, -1.16), (rev * 1.4, 1.16), l, 0.48),
                 ]
-            buf.append(text(ref, x - rev * 0.42, y, "B.SilkS", 0.8, 0.115))
-            buf.append(text("K", x + rev * 5.69, y, "B.SilkS", 0.82, 0.12))
+            buf.append(mark(ref, -rev * 0.42, 0, "B.SilkS", 0.8, 0.115))
+            buf.append(mark("K", rev * 5.69, 0, "B.SilkS", 0.82, 0.12))
         elif kind == "Hall":
             bits += [
                 line((0.54, -1.28), (1.03, -1.28), "B.SilkS", 0.20),
@@ -232,8 +250,8 @@ def make_board(b, folder, title):
             bits.extend(p["draw"])
         padlist = []
         plain = []
-        for pad in p["pads"]:
-            pos = coords((pad["x"] - x, pad["y"] - y))
+        for idx, pad in enumerate(p["pads"]):
+            pos = coords(p["local"][idx]) if "local" in p else coords((pad["x"] - x, pad["y"] - y))
             if smd and "w" in pad:
                 sz = coords([pad["w"], pad["h"]])
                 details = f'smd rect (at {pos}) (size {sz}) (layers "{layer}.Cu" "{layer}.Paste" "{layer}.Mask")'
@@ -241,10 +259,12 @@ def make_board(b, folder, title):
                     details = f'smd rect (at {pos}) (size {sz}) (layers "F.Cu")'
             else:
                 ty = "thru_hole" if pad["pin"] else "np_thru_hole"
-                details = f'{ty} {pad["shape"]} (at {pos}) (size {pad["od"]} {pad["od"]}) (drill {pad["drill"]}) (layers "*.Cu" "*.Mask")'
+                details = f'{ty} {pad["shape"]} (at {pos}{spin}) (size {pad["od"]} {pad["od"]}) (drill {pad["drill"]}) (layers "*.Cu" "*.Mask")'
             attached = f" (net {nets[padnet(p, pad)]} {name_of(padnet(p, pad))})" if pad["pin"] else ""
             body = f"(pad {q(pad['pin'])} {details}"
             padlist.append(body + attached + ")")
+            if angle:
+                body = body.replace("(at " + pos + spin + ")", "(at " + pos + ")")
             plain.append(body + ")")
         buf.append("\n".join([header] + bits + padlist + [")"]))
         if fp not in mods:

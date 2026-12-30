@@ -12,7 +12,18 @@ from engine import MODS, SIMPLE, SHIFTED, validate
 def defaults(tag):
     nr, nc, fam = PROFILES[tag]
     count = nr * nc
-    if fam == "Classic" or tag == "Flux61":
+    if fam == "Ergo":
+        count = 42
+        base = " ".join(k["code"] for k in profile(tag)["ergokeys"])
+        lower = """GRAVE 1 2 3 4 5   6 7 8 9 0 TRNS
+            CAPS EXCL AT HASH DOLLAR PERCENT    CARET AMP STAR LP RP BSL
+            TRNS LB RB MINUS EQUAL PIPE    LC RC UNDER PLUS TILDE TRNS
+            TRNS TAB TRNS   TRNS DEL TRNS"""
+        upper = """F1 F2 F3 F4 F5 F6   F7 F8 F9 F10 F11 F12
+            TRNS HOME LEFT DOWN UP RIGHT    LEFT DOWN UP RIGHT END PRT
+            TRNS CTRL+Z CTRL+X CTRL+C CTRL+V PGDN   PGUP INS LT GT QMARK TRNS
+            TRNS TRNS TRNS   TRNS DEL TRNS"""
+    elif fam == "Classic" or tag == "Flux61":
         keys = [k["code"] for k in profile(tag)["keys"]]
         count = len(keys)
         nav = {
@@ -102,9 +113,9 @@ def hardware(tag):
             key_count=len(p["touch_pins"]),
         )
     extra = {}
-    if p.get("keys"):
+    if p.get("keys") or p.get("ergokeys"):
         lookup = [-1] * (len(p["row_pins"]) * len(p["column_pins"]))
-        for i, k in enumerate(p["keys"]):
+        for i, k in enumerate(p.get("ergokeys") or p["keys"]):
             if lookup[k["scan"]] != -1:
                 raise ValueError("ambiguous key position")
             lookup[k["scan"]] = i
@@ -133,6 +144,21 @@ def main():
             + "\n"
         )
         (folder / "keymap.json").write_text(json.dumps(k, indent=2) + "\n")
+        if tag == "Grove42":
+            mac = json.loads(json.dumps(k))
+            mac["layers"] = [
+                [
+                    "GUI"
+                    if name == "CTRL"
+                    else "CTRL"
+                    if name == "GUI"
+                    else name.replace("CTRL+", "GUI+")
+                    for name in layer
+                ]
+                for layer in k["layers"]
+            ]
+            validate(mac, tag, 42)
+            (folder / "keymap-mac.json").write_text(json.dumps(mac, indent=2) + "\n")
         models[tag] = {
             "hw": hardware(tag),
             "keymap": k,
@@ -149,6 +175,21 @@ def main():
         }
         if "keys" in p:
             models[tag]["positions"] = p["keys"]
+        if p["family"] == "Ergo":
+            from grove import rounds
+
+            measured = json.loads((ROOT / "hardware/mechanical/checks/results.json").read_text())
+            models[tag]["desk"] = measured["desk_bounds"]
+
+            models[tag]["positions"] = p["ergokeys"]
+            models[tag]["halves"] = {
+                side: dict(
+                    outline=rounds(profile(tag + side)),
+                    mounts=profile(tag + side)["mounts"],
+                    link=profile(tag + side)["link_x"],
+                )
+                for side in ("L", "R")
+            }
     blob = {"models": models, "simple": SIMPLE, "mods": MODS, "shifted": SHIFTED}
     (ROOT / "docs/data.js").write_text(
         "// Generated from the electronics profiles and USB engine.\nconst CEDAR = "

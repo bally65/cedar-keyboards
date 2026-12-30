@@ -9,9 +9,11 @@ Each build regenerates its target project directory. Commit manual changes or wo
 python3 board.py
 python3 verify.py
 python3 export.py Cedar48
-# All 17 PCBs
+# All 19 PCBs
 python3 export.py
 ```
+
+**Grove42.** Run `python3 export.py Grove42L Grove42R` for the two halves. With the tscircuit dependencies installed, `python3 ts_grove.py` also checks their netlists, holes and trace coordinates and exports reference drawings into dist. These extra tscircuit plots use a rectangular envelope and circular pads. Only KiCad defines the final board perimeter and pads. The rotating switches use local coordinates and whole-footprint rotations. J1 is straight-through, and the controller is on the right only.
 
 **Staggered variants.** The original Pico uses its own USB and regulator. The Classic boards fold each physical row over eleven shared columns. Their four copper layers are signals. Flux61 uses an enable bus, ground and 3V3 planes, and analog returns. Its 21 × 3 table has two unused cells. The firmware builder emits a physical switch lookup, skipping those cells. Each profile records switch positions in mm from the upper-left board corner. Its array index plus one equals the SW reference.
 

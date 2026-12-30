@@ -23,7 +23,7 @@ def stats(fn, repair):
     stl = ROOT / "STL" / (fn.stem + ".stl")
     shape = bd.import_step(fn)
     require(shape.is_valid and len(shape.solids()) == 1 and shape.volume > 0, fn.name + " shape")
-    if repair and (fn.stem.endswith("_plate") or fn.stem.startswith(("classic", "flux61"))):
+    if repair and (fn.stem.endswith("_plate") or fn.stem.startswith(("classic", "flux61", "grove42"))):
         # Triangulate the serialized B-rep with OpenCascade. Avoid open mesh seams
         # at repeated apertures and posts in the default 0.6.6 tessellation.
         stl.parent.mkdir(exist_ok=True)
@@ -40,6 +40,174 @@ def stats(fn, repair):
     )
 
 
+def check_grove(report, tag, stem, typ, obj, p):
+    """Test articulated assembly placement using only serialized profiles and saved STEP files."""
+    import math
+
+    w, h = p["width_mm"], p["height_mm"]
+    require(p["half"] in ("L", "R") and len(p["ergokeys"]) == 21, "Grove42 profile")
+
+    def part(kind):
+        return bd.import_step(ROOT / "STEP" / (stem + "_" + kind + ".step"))
+
+    def intersection(a, b):
+        # Compare placed TopoDS shapes, not the unmoved children of a STEP compound.
+        from OCP.BRepAlgoAPI import BRepAlgoAPI_Common
+        from OCP.BRepGProp import BRepGProp
+        from OCP.GProp import GProp_GProps
+
+        op = BRepAlgoAPI_Common(a.wrapped, b.wrapped)
+        require(op.IsDone(), "Boolean intersection failed")
+        props = GProp_GProps()
+        BRepGProp.VolumeProperties_s(op.Shape(), props)
+        return abs(props.Mass())
+
+    if typ == "tray":
+        require(
+            obj["size"] == [w + 6, h + 6, 12] and obj["mesh_euler"] == 2 - 2 * len(p["mounts"]),
+            "tray geometry",
+        )
+        case = part(typ)
+        for x, y in p["mounts"]:
+            bore = bd.Cylinder(1.69, 12).moved(bd.Location((x, h - y, 5)))
+            require(intersection(case, bore) < 1e-6, "tray bolt bore")
+        if p["half"] == "R":
+            window = bd.Box(19.9, 6, 6).moved(bd.Location((28, h + 1.5, 10.1)))
+            require(intersection(case, window) < 1e-6, "USB notch")
+        return
+    if typ.startswith("rise"):
+        angle = int(typ[-2:])
+        sgn = 1 if p["half"] == "L" else -1
+        alpha = math.radians(angle)
+        z0 = 8 + (w * math.sin(alpha) if sgn == -1 else 0)
+        tray = part("tray")
+        base = part(typ)
+
+        def place(s):
+            return s.rotate(bd.Axis.Y, -sgn * angle).moved(bd.Location((0, 0, z0)))
+
+        shell = place(tray)
+        require(
+            obj["mesh_euler"] == 0 and max(obj["size"]) < 180 and abs(base.bounding_box().min.Z) < 1e-5,
+            "base shape",
+        )
+        foot = sum(
+            face.area
+            for face in base.faces()
+            if max(abs(face.bounding_box().min.Z), abs(face.bounding_box().max.Z)) < 1e-5
+        )
+        require(foot > 2000, "desk contact area")
+        # Use a section 0.05 mm below the seat to verify actual support, not just tangency.
+        actual = intersection(base, shell)
+        require(actual < 1e-4, "cradle intersects case")
+        low = place(tray.moved(bd.Location((0, 0, -0.05))))
+        contact = intersection(base, low) / 0.05
+        require(contact > 1200, "tray bearing area")
+        for dx, dy in [(0.5, 0), (-0.5, 0), (0, 0.5), (0, -0.5)]:
+            shifted = place(tray.moved(bd.Location((dx, dy, 0))))
+            require(intersection(base, shifted) < 1e-4, "nest clearance")
+        minimum = 100
+        for x, y in p["mounts"]:
+            # 7 mm diameter by 5 mm deep reserved space for each nut and projecting screw.
+            nut = place(bd.Cylinder(3.5, 5).moved(bd.Location((x, h - y, -2.5))))
+            require(intersection(base, nut) < 1e-5, "bolt space")
+            minimum = min(minimum, nut.bounding_box().min.Z)
+        require(minimum > 2, "clearance below nuts")
+        report.setdefault("tent", {})[stem + "_" + typ] = dict(
+            inner_rise_deg=angle,
+            axis="front-back",
+            tray_overlap_mm3=rounded(actual),
+            desk_footprint_mm2=rounded(foot),
+            bearing_mm2=rounded(contact),
+            nut_to_desk_min_mm=rounded(minimum),
+        )
+        return
+    require(
+        typ == "plate" and obj["size"] == [w, h, p["plate_mm"]] and obj["mesh_euler"] == 2 - 2 * 27,
+        "plate",
+    )
+    fn = ROOT / "DXF" / (stem + "_cut.dxf")
+    require(not list(validate_dxf_file(str(fn))), "DXF audit")
+    doc = ezdxf.readfile(fn)
+    entities = doc.modelspace()
+    require(doc.units == 4, "units")
+    holes = sorted(
+        (rounded(e.dxf.center.x), rounded(h - e.dxf.center.y), rounded(2 * e.dxf.radius))
+        for e in entities.query('CIRCLE[layer=="CUT"]')
+    )
+    require(holes == sorted((x, y, p["hole_mm"]) for x, y in p["mounts"]), "fixed hole locations")
+    lines = [
+        ((e.dxf.start.x, e.dxf.start.y), (e.dxf.end.x, e.dxf.end.y))
+        for e in entities.query('LINE[layer=="CUT"]')
+    ]
+    require(len(lines) == 92 and len(entities.query('ARC[layer=="CUT"]')) == 5, "perimeter edges")
+    for k in p["ergokeys"]:
+        a = math.radians(-k["angle"])
+        cs, sn = math.cos(a), math.sin(a)
+        coords = [
+            (k["x"] + u * cs - v * sn, h - k["y"] + u * sn + v * cs)
+            for u, v in [(-7, -7), (7, -7), (7, 7), (-7, 7)]
+        ]
+        for a, b in zip(coords, coords[1:] + coords[:1]):
+            require(
+                any(
+                    max(math.dist(a, d), math.dist(b, e)) < 0.001
+                    for x, y in lines
+                    for d, e in ((x, y), (y, x))
+                ),
+                "rotated aperture",
+            )
+    plate = part("plate")
+    cable = bd.Box(5, 28, 5).moved(bd.Location((p["link_x"], h - 17.43, 1)))
+    require(intersection(cable, plate) < 1e-5, "link window")
+    if p["half"] == "R":
+        controller = bd.Box(17.78, 33.02, 5).moved(bd.Location((28, h - 17.14, 1)))
+        require(intersection(controller, plate) < 1e-5, "controller fit")
+    report["dxfs"][tag] = dict(
+        apertures=21, screw_holes=6, width_mm=14, thumb_angles=[k["angle"] for k in p["ergokeys"][-3:]]
+    )
+
+
+def desk_bounds():
+    """Project both printed rims onto the desk at the editor's 75 poses.
+
+    X is measured relative to the center of each PCB in the resting plane.
+    Convert CAD +Y away from the user to the screen convention before yaw.
+    """
+    import math
+
+    result = {}
+    for tilt in (0, 5, 10):
+        pair = []
+        for side, sign in [("l", 1), ("r", -1)]:
+            cfg = json.loads(
+                (
+                    ROOT.parent
+                    / "electrical"
+                    / "projects"
+                    / ("Grove42" + side.upper())
+                    / "profile.json"
+                ).read_text()
+            )
+            w, h = cfg["width_mm"], cfg["height_mm"]
+            part = "tray" if not tilt else f"rise{tilt:02d}"
+            mesh = trimesh.load_mesh(ROOT / "STL" / f"grove42{side}_{part}.stl")
+            x = (mesh.vertices[:, 0] - w * math.cos(math.radians(tilt)) / 2) * sign
+            y = h / 2 - mesh.vertices[:, 1]
+            bounds = []
+            for yaw in range(25):
+                a = math.radians(yaw)
+                d = x * math.cos(a) - y * math.sin(a)
+                bounds.append([float(min(d)), float(max(d))])
+            pair.append(bounds)
+        for one, two in zip(*pair):
+            require(max(abs(a - b) for a, b in zip(one, two)) < 0.02, "asymmetric footprint")
+        result[str(tilt)] = [
+            [round(min(a[0], b[0]), 2), round(max(a[1], b[1]), 2)] for a, b in zip(*pair)
+        ]
+    return result
+
+
 def run(repair=False):
     report = {"parts": {}, "split": {}, "dxfs": {}}
     for file in sorted((ROOT / "STEP").glob("*.step")):
@@ -47,10 +215,14 @@ def run(repair=False):
         report["parts"][file.stem] = obj
         stem, typ = file.stem.split("_")
         tag = stem[0].upper() + stem[1:]
-        if tag.startswith("Duo"):
+        if tag.startswith(("Duo", "Grove")):
             tag = tag[:-1] + tag[-1].upper()
         p = json.loads((ROOT.parent / "electrical" / "projects" / tag / "profile.json").read_text())
         w, h = p["width_mm"], p["height_mm"]
+        if tag.startswith("Grove"):
+            check_grove(report, tag, stem, typ, obj, p)
+            print(file.stem, obj["size"], "OK", flush=True)
+            continue
         if typ == "tray":
             require(obj["size"] == [rounded(w + 6), rounded(h + 6), 12.0], file.stem + " size")
             require(obj["mesh_euler"] == 2 - 2 * len(p["mounts"]), file.stem + " screw count")
@@ -154,7 +326,19 @@ def run(repair=False):
             if stabs:
                 report["dxfs"][tag]["stabilizer_windows"] = stabs
         print(file.stem, obj["size"], "OK", flush=True)
-    require(len(report["dxfs"]) >= 9 and len(report["parts"]) >= 20, "missing outputs")
+    require(len(report["dxfs"]) >= 11 and len(report["parts"]) >= 28, "missing outputs")
+    assembly = bd.import_step(ROOT / "Review/grove42_assembly.step")
+    require(assembly.is_valid and len(assembly.solids()) == 96, "Grove42 assembly")
+    require(sorted(len(a.solids()) for a in assembly.children) == [47, 49], "Grove42 halves")
+    require(abs(assembly.bounding_box().min.Z) < 0.0001, "level ground")
+    report["desk_bounds"] = desk_bounds()
+    report["review"] = {
+        "grove42_assembly": {
+            "solids": 96,
+            "size": [rounded(v) for v in assembly.bounding_box().size],
+            "prototype_only": True,
+        }
+    }
     (ROOT / "checks" / "results.json").write_text(json.dumps(report, indent=2, default=int) + "\n")
 
 

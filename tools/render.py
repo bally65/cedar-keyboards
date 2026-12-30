@@ -35,6 +35,7 @@ scene.unit_settings.system = "METRIC"
 scene.unit_settings.scale_length = 0.001
 scene.render.film_transparent = False
 colors = {
+    "Grove": ("133C35", "4B7366", "FCF3DC", "AFCCB7", "FF985B"),
     "Classic": ("233146", "485B73", "F1ECE2", "A8BFD9", "F5A551"),
     "Breeze": ("354A7D", "8094B3", "F3F3E9", "B3D1E9", "F4AC70"),
     "Flux": ("25293A", "5E637A", "DEDFF4", "B8B6D8", "A1E0D7"),
@@ -238,6 +239,12 @@ def cap(x, y, z, k, u=1, v=1):
             }
         )
         labels.update({"N" + str(i): str(i) for i in range(10)})
+    if family == "Grove":
+        labels.update({"SPACE": "Space", "ENTER": "Enter", "BSP": "Back", "RSHIFT": "Shift"})
+        if k in ("SPACE", "BSP"):
+            m = accent
+        if k == "ENTER":
+            m = mod
     val = labels.get(k, k.replace("CTRL+", "Ctrl+"))
     if not touch:
         if (u, v) not in caps:
@@ -347,7 +354,15 @@ def add_board(code, offset):
     return w, h
 
 
-if family == "Duo":
+if family == "Grove":
+    sys.path.insert(0, str(base / "tools"))
+    from grove_scene import build
+
+    tilt = 10 if "--tilt" in sys.argv else 5
+    w, h = build(globals(), tilt)
+    if tilt == 10:
+        scene.render.filepath = str(out / (tag + "-tilt.png"))
+elif family == "Duo":
     w, h = 335, 100
     add_board("Duo48L", -w / 2)
     add_board("Duo48R", w / 2 - 167.7)
@@ -377,6 +392,12 @@ look(cam, (0, 0, 8))
 scene.camera = cam
 size = max(w + 28, 0.966 * w + 0.26 * h + 26)
 cam.data.ortho_scale = max(size, (0.78 * h + 0.19 * w + 46) * 1440 / 860)
+if family == "Grove":
+    cam.location = (58, -370, 635) if tilt == 5 else (33, -545, 201)
+    look(cam, (0, 0, 23 if tilt == 5 else 28))
+    cam.data.ortho_scale = 436 if tilt == 5 else 445
+    if tilt == 10:
+        scene.render.resolution_y = 626
 cam.data.clip_end = 2800
 for loc, energy, diam in [
     ((-175, -125, 350), 1900000, 215),

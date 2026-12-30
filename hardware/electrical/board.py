@@ -33,6 +33,10 @@ def dog(pts, r=0.38):
 
 
 def generate(tag="Cedar48", route=True):
+    if tag.startswith("Grove42"):
+        import grove
+
+        return grove.generate(tag)
     if tag == "Flux61":
         from staggered_hall import flux61
 

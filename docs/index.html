@@ -35,6 +35,23 @@
     <div><h2 id="name"></h2><span id="desc" class="muted"></span></div>
     <div class="row"><button type="button" id="zoom" aria-pressed="false">放大</button><div class="swatches" id="themes"></div></div>
   </div>
+  <div id="desk" hidden>
+    <div class="desk-controls">
+      <label for="desk-gap"><span id="gapLabel" data-t="deskGap">左右預留間距</span><output for="desk-gap" id="gapOut"></output>
+        <input type="range" min="10" max="270" step="5" id="desk-gap" aria-labelledby="gapLabel" value="60"></label>
+      <label for="desk-yaw"><span id="yawLabel" data-t="deskYaw">每側外轉</span><output for="desk-yaw" id="yawOut"></output>
+        <input type="range" min="0" max="24" step="1" id="desk-yaw" aria-labelledby="yawLabel" value="10"></label>
+      <div><span data-t="deskTilt">內側墊高</span>
+        <div id="tenting" class="tabs"><button data-degrees="0" data-t="deskFlat">平放</button><button data-degrees="5">5°</button><button data-degrees="10">10°</button></div>
+      </div>
+      <div class="desk-elevation">
+        <svg id="deskFront" aria-hidden="true" viewBox="0 0 356 58"></svg>
+        <div><span id="deskSpan"></span><span id="deskRise"></span></div>
+      </div>
+    </div>
+    <div class="desk-meta"><span data-t="deskNote">擺位只供預覽，設定檔只會寫入鍵位。</span><button id="deskReset" data-t="deskReset">重設擺位</button>
+    <a id="paper" href="downloads/Grove42-layout.pdf" data-t="deskPaper" target="_blank" rel="noopener">A4 試放圖 ↗</a></div>
+  </div>
   <div class="keyboard-view" id="view">
    <div id="board" aria-label="Keyboard"></div>
   </div>
@@ -85,10 +102,14 @@
  <label><span id="depthText"></span><input type="range" id="depth" min="0" max="100" value="0" step="1"><span class="muted" data-t="depthHint">來回拖曳，觀察觸發和釋放。</span></label>
  </div></div>
 </section>
-<figure class="visual" id="assembly">
+<figure class="visual" id="assembly" aria-label="Assembly render">
 <div class="meta"><strong id="figureName"></strong><a id="photoLink" target="_blank" rel="noopener" data-t="large">放大檢視 ↗</a></div>
 <img id="photo" width="1440" height="860" loading="lazy" alt="">
 <figcaption data-t="mockup">組裝示意圖以各款機構模型繪製，鍵帽與控制板為簡化外形，尚未打樣。</figcaption>
+</figure>
+<figure class="visual" id="groveSide" hidden>
+ <img width="1440" height="626" id="risePhoto" loading="lazy" alt="Grove42"/>
+ <figcaption data-t="angleFigure">10° 斜座正面示意圖。鍵帽和排線為簡化外形。</figcaption>
 </figure>
 <section id="guide" class="guide">
  <div><div class="eyebrow" data-t="buildHead">從螢幕到桌面</div><h2 id="buildTitle"></h2>
@@ -97,10 +118,11 @@
  </div>
  <ol id="instructions"></ol>
 </section>
-<footer><span>Cedar Keys · Rev B · <a href="https://github.com/bally65/cedar-keyboards/blob/main/LICENSE">MIT</a></span>
+<footer><span>Cedar Keys · Rev C · <a href="https://github.com/bally65/cedar-keyboards/blob/main/LICENSE">MIT</a></span>
 <a href="https://github.com/bally65/cedar-keyboards/blob/main/BUILD.zh-TW.md" id="manualLink" data-t="manual">硬體與校正手冊 ↗</a>
 <span data-t="privacy">不連接鍵盤，不上傳輸入內容。</span></footer>
 </main>
 <script src="data.js"></script>
+<script src="grove.js"></script>
 <script src="studio.js"></script>
 </body></html>

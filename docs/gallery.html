@@ -6,7 +6,7 @@
     <meta name="referrer" content="no-referrer" />
     <meta
       name="description"
-      content="Cedar Keys 開源鍵盤圖鑑。Explore 16 open keyboard designs, compare layouts and download the matching files."
+      content="Cedar Keys 開源鍵盤圖鑑。Explore 17 open keyboard designs, compare layouts and download the matching files."
     />
     <title>Cedar Keys · 鍵盤圖鑑 / Keyboard gallery</title>
     <style>
@@ -241,23 +241,26 @@
     <main>
       <header>
         <button type="button" id="language" hidden>English</button>
-        <small>CEDAR KEYS　/　REV B　·　MIT</small>
-        <h1><span class="zh">16 款開源鍵盤</span><span class="en">16 open keyboards</span></h1>
+        <small>CEDAR KEYS　/　REV C　·　MIT</small>
+        <h1><span class="zh">17 款開源鍵盤</span><span class="en">17 open keyboards</span></h1>
         <p class="zh">點圖片看大圖，選「改鍵」試排鍵位。每款套件都附電路、機構、韌體與組裝說明。</p>
         <p class="en">
           Open an image for the full view or try a layout in the editor. Each kit includes electronics,
           CAD, firmware and build notes.
         </p>
         <nav>
+          <a href="./?model=Grove42"
+            ><span class="zh">體驗分體擺位</span><span class="en">Try split positioning</span></a
+          >
           <a href="./?model=Flux61"
             ><span class="zh">試玩磁軸改鍵</span><span class="en">Try the Hall editor</span></a
           >
-          <a href="https://github.com/bally65/cedar-keyboards/releases/tag/rev-b"
+          <a href="https://github.com/bally65/cedar-keyboards/releases/latest"
             ><span class="zh">完整專案</span><span class="en">Release</span></a
           >
-          <a class="zh" href="https://github.com/bally65/cedar-keyboards/blob/rev-b/BUILD.zh-TW.md"
+          <a class="zh" href="https://github.com/bally65/cedar-keyboards/blob/main/BUILD.zh-TW.md"
             >組裝手冊</a
-          ><a class="en" href="https://github.com/bally65/cedar-keyboards/blob/rev-b/BUILD.md"
+          ><a class="en" href="https://github.com/bally65/cedar-keyboards/blob/main/BUILD.md"
             >Build guide</a
           >
           <a href="downloads/Cedar-Keys-Offline.html" download
@@ -277,6 +280,8 @@
       <div id="filters" hidden>
         <button type="button" data-filter="all" aria-pressed="true">
           <span class="zh">全部</span><span class="en">All</span></button
+        ><button type="button" data-filter="ergo" aria-pressed="false">
+          <span class="zh">人體工學</span><span class="en">Ergonomic</span></button
         ><button type="button" data-filter="hall" aria-pressed="false">
           <span class="zh">磁軸</span><span class="en">Hall</span></button
         ><button type="button" data-filter="ansi" aria-pressed="false">
@@ -291,9 +296,37 @@
           <span class="zh">分體</span><span class="en">Split</span></button
         ><button type="button" data-filter="touch" aria-pressed="false">
           <span class="zh">電容</span><span class="en">Touch</span></button
-        ><output id="total" aria-live="polite">16 / 16</output>
+        ><output id="total" aria-live="polite">17 / 17</output>
       </div>
       <section>
+        <article data-type="ergo split mx">
+          <a href="images/Grove42.png"
+            ><img width="1440" height="860" src="images/Grove42.png" loading="eager" alt="Grove42 / CAD"
+          /></a>
+          <div>
+            <small><span class="zh">人體工學</span><span class="en">Ergonomic</span></small>
+            <h2>Grove42</h2>
+            <p>
+              <span class="zh"
+                >21 + 21 鍵分體 · KB2040 · USB-C<br />弧形拇指鍵，平放、5° 或 10° 斜座</span
+              ><span class="en"
+                >21 + 21 split · KB2040 · USB-C<br />Thumb fans with flat, 5° or 10° bases</span
+              >
+            </p>
+            <nav>
+              <a href="./?model=Grove42"><span class="zh">改鍵</span><span class="en">Edit</span></a>
+              <a href="downloads/Grove42-kit.zip" download
+                ><span class="zh">套件</span><span class="en">Kit</span></a
+              >
+              <a href="downloads/Grove42-layout.pdf"
+                ><span class="zh">試放圖</span><span class="en">Fit</span></a
+              >
+              <a href="downloads/Grove42-firmware.zip" download
+                ><span class="zh">韌體</span><span class="en">Firmware</span></a
+              >
+            </nav>
+          </div>
+        </article>
         <article data-type="hall ansi">
           <a href="images/Flux61.png"
             ><img width="1440" height="860" src="images/Flux61.png" loading="eager" alt="Flux61 / CAD"
@@ -743,8 +776,8 @@
         </article>
       </section>
       <footer>
-        Cedar Keys · <a href="https://github.com/bally65/cedar-keyboards/blob/rev-b/LICENSE">MIT</a> ·
-        <a href="https://github.com/bally65/cedar-keyboards/blob/rev-b/VALIDATION.md"
+        Cedar Keys · <a href="https://github.com/bally65/cedar-keyboards/blob/main/LICENSE">MIT</a> ·
+        <a href="https://github.com/bally65/cedar-keyboards/blob/main/VALIDATION.md"
           ><span class="zh">檔案與測試紀錄</span><span class="en">Files and test results</span></a
         >
       </footer>

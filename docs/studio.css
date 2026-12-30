@@ -1201,3 +1201,216 @@ footer {
     font-size: 0.61rem;
   }
 }
+/* Grove42 desk preview and navigable collection */
+#board.ergo-board {
+  background: none;
+  box-shadow: none;
+}
+#board.ergo-board .key {
+  border-radius: 0.65cqw;
+}
+#board.ergo-board .key > span {
+  border-radius: 0.58cqw;
+}
+#board.ergo-board .key.ridge > span::before {
+  content: '';
+  position: absolute;
+  top: 8%;
+  height: 5%;
+  width: 25%;
+  background: currentColor;
+  opacity: 0.35;
+  border-radius: 30px;
+}
+.desk-plan {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 0 #17362a) drop-shadow(0 9px 6px #17251b36);
+}
+.models {
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+}
+.models .gallery-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.2;
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--green);
+  font-size: 0.85rem;
+  font-weight: 700;
+  border: 1px dashed #8a9e96;
+  background: #fff8;
+  padding: 6px;
+}
+.models .gallery-link:hover {
+  background: #e7ece2;
+}
+.models button small {
+  line-height: 1.4;
+}
+#desk {
+  background: #ffffff9e;
+  border: 1px solid #c7d6ce;
+  border-radius: 14px;
+  margin-top: 16px;
+  padding: 14px 19px 9px;
+}
+.desk-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr minmax(155px, 0.95fr) minmax(245px, 1.37fr);
+  gap: 24px;
+  align-items: center;
+}
+.desk-controls > * {
+  min-width: 0;
+}
+.desk-controls label,
+.desk-controls > div {
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+.desk-controls input {
+  display: block;
+  width: 100%;
+  margin: 10px 0 0;
+}
+.desk-controls output {
+  float: right;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--green);
+}
+#tenting {
+  margin-top: 5px;
+  display: flex;
+  width: 100%;
+}
+#tenting button {
+  font-weight: 600;
+  min-height: 30px;
+  padding: 3px 4px;
+  flex: 1;
+  font-size: 0.82rem;
+}
+.desk-elevation svg {
+  display: block;
+  width: 100%;
+  max-height: 47px;
+  margin: 0 auto;
+}
+.desk-elevation div {
+  display: flex;
+  gap: 6px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-top: 3px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--small);
+}
+.desk-meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  border-top: 1px solid #dce4db;
+  margin-top: 10px;
+  padding-top: 7px;
+  color: var(--small);
+  font-size: 0.79rem;
+}
+.desk-meta span {
+  margin-right: auto;
+}
+.desk-meta button,
+.desk-meta a {
+  font-size: inherit;
+  color: var(--green);
+  font-weight: 600;
+}
+.desk-meta button {
+  background: transparent;
+  border: none;
+  padding: 2px 3px;
+  min-height: 26px;
+}
+#desk + .keyboard-view {
+  padding-top: 23px;
+  padding-bottom: 31px;
+}
+@media (max-width: 1130px) and (min-width: 831px) {
+  .models {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+@media (max-width: 940px) {
+  .desk-controls {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 23px;
+  }
+}
+@media (max-width: 830px) {
+  .models {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .models button[data-tag='Grove42'],
+  .models .gallery-link {
+    grid-column: span 2;
+  }
+  .models button[data-tag='Grove42'] {
+    grid-row: 1;
+  }
+  .keyboard-view.zoomed #board.ergo-board {
+    min-width: var(--enlarged);
+  }
+}
+@media (max-width: 600px) {
+  #desk {
+    padding: 10px 11px 6px;
+    border-radius: 10px;
+  }
+  .desk-controls {
+    gap: 10px 14px;
+  }
+  .desk-controls label,
+  .desk-controls > div {
+    font-size: 0.74rem;
+  }
+  .desk-meta {
+    font-size: 0.73rem;
+    gap: 2px 9px;
+  }
+  .desk-meta span {
+    width: 100%;
+  }
+  .desk-meta button {
+    padding-left: 0;
+  }
+  .desk-elevation div {
+    display: block;
+    font-size: 0.67rem;
+  }
+  .desk-elevation span {
+    display: block;
+    white-space: nowrap;
+  }
+  .desk-meta a {
+    margin-left: auto;
+  }
+  #tenting button {
+    font-size: 0.68rem;
+  }
+  .desk-plan {
+    filter: drop-shadow(0 3px 0 #17362a) drop-shadow(0 5px 3px #17251b26);
+  }
+  .models .gallery-link {
+    font-size: 0.75rem;
+  }
+}

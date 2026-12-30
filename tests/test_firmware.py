@@ -27,7 +27,13 @@ class Keys(unittest.TestCase):
             self.assertEqual(hw, hardware(tag))
             self.assertEqual(
                 hw["key_count"],
-                61 if tag == "Flux61" else int(tag[7:]) if typ == "Classic" else rows * cols,
+                42
+                if typ == "Ergo"
+                else 61
+                if tag == "Flux61"
+                else int(tag[7:])
+                if typ == "Classic"
+                else rows * cols,
             )
             if typ != "Touch":
                 self.assertEqual(
@@ -37,7 +43,9 @@ class Keys(unittest.TestCase):
             self.assertEqual(json.loads((folder / "keymap.json").read_text()), defaults(tag))
             self.assertEqual(web["models"][tag]["hw"], hw)
             self.assertEqual(web["models"][tag]["keymap"], defaults(tag))
-            u = generate("Duo48R" if tag == "Duo48" else tag, route=False)["parts"][0]["pads"]
+            u = generate(tag + "R" if typ in ("Split", "Ergo") else tag, route=False)["parts"][0][
+                "pads"
+            ]
             mapping = {p["label"]: p["net"] for p in u}
             if typ == "Touch":
                 self.assertEqual(len(set(hw["touch_pins"])), 12)

@@ -3,6 +3,7 @@
 import hashlib, zipfile, json
 from profiles import PROFILES, ROOT, hardware
 from engine import validate
+from variants import HALVES
 
 fw = ROOT / "firmware"
 web = ROOT / "docs"
@@ -44,7 +45,14 @@ def kit(tag):
     assets["optional/bench.py"] = fw / "bench.py"
     assets[tag + "-fit.pdf"] = target / (tag + "-fit.pdf")
     assets["preview.png"] = web / "images" / (tag + ".png")
-    for board in ["Duo48L", "Duo48R"] if tag == "Duo48" else [tag]:
+    if family == "Ergo":
+        for name in ("GROVE42.md", "GROVE42.zh-TW.md"):
+            assets[name] = ROOT / name
+        assets["Grove42-layout.pdf"] = target / "Grove42-layout.pdf"
+        assets["optional/keymap-mac.json"] = fw / "profiles" / tag / "keymap-mac.json"
+        assets["Grove42-tilt.png"] = web / "images" / "Grove42-tilt.png"
+        assets["preview/Grove42-assembly.step"] = mech / "Review/grove42_assembly.step"
+    for board in HALVES.get(tag, [tag]):
         project = elec / board
         for item in project.rglob("*"):
             if (
@@ -66,16 +74,18 @@ def kit(tag):
                 assets["electronics/" + item.relative_to(elec).as_posix()] = item
         case = (
             board.lower()
-            if family in ("Split", "Classic") or tag == "Flux61"
+            if family in ("Split", "Classic", "Ergo") or tag == "Flux61"
             else "cedar" + str(nr * nc)
         )
         for fmt in ("STEP", "STL"):
             names = [case + "_tray"]
+            if family == "Ergo":
+                names.extend([case + "_rise05", case + "_rise10"])
             if fmt == "STL" and (family == "Classic" or tag == "Flux61"):
                 names.extend([case + "_" + s for s in ("left", "middle", "right")])
             if family not in ("Touch", "Classic"):
                 names += [("breeze48" if family == "Choc" else case) + "_plate"]
-            if fmt == "STL" and nc == 12 and family != "Split":
+            if fmt == "STL" and nc == 12 and family not in ("Split", "Ergo"):
                 names += [case + "_left", case + "_right"]
             for n in names:
                 file = mech / fmt / (n + "." + fmt.lower())
@@ -88,7 +98,7 @@ def kit(tag):
 
 def main():
     target.mkdir(exist_ok=True)
-    expected = []
+    expected = [target / "Grove42-layout.pdf"]
     for tag in PROFILES:
         expected.append(target / (tag + "-fit.pdf"))
         firmware = payload(tag)
@@ -107,6 +117,9 @@ def main():
     h = h.replace(
         '<script src="data.js"></script>',
         "<script>window.CEDAR_OFFLINE=true;\n" + (web / "data.js").read_text() + "</script>",
+    )
+    h = h.replace(
+        '<script src="grove.js"></script>', "<script>\n" + (web / "grove.js").read_text() + "</script>"
     )
     h = h.replace(
         '<script src="studio.js"></script>',

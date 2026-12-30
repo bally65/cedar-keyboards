@@ -56,6 +56,16 @@ def check(b):
         "unexpected matrix connection",
     )
     board = box(3, 3, f["width_mm"] - 3, f["height_mm"] - 3).buffer(3)
+    return geometry_checks(b, board, elt, count)
+
+
+def geometry_checks(b, board, elt, count):
+    def require(ok, msg):
+        if not ok:
+            raise ValueError(msg)
+
+    nets = {pad["net"] for p in elt.values() for pad in p["pads"] if pad["net"]}
+    contacts = sum(1 for p in elt.values() for pad in p["pads"] if pad["net"])
     items = []
     holes = []
     plated = 0
@@ -73,6 +83,10 @@ def check(b):
                 if pad["shape"] == "rect"
                 else Point(x, y).buffer(r, quad_segs=48)
             )
+            if p.get("angle") and pad["shape"] == "rect":
+                from shapely.affinity import rotate
+
+                shape = rotate(shape, p["angle"], origin=(x, y))
             name = f"{ref}.{pad['pin'] or (str(x) + ',' + str(y))}"
             add(name, pad["net"], "FB", shape)
             holes.append((name, Point(x, y).buffer(pad["drill"] / 2)))
@@ -120,7 +134,7 @@ def check(b):
     return {
         "matrix": "PASS",
         "connected_nets": len(nets),
-        "matrix_contacts": 4 * count + nc + nr,
+        "matrix_contacts": contacts,
         "switches": count,
         "diodes": count,
         "plated_component_pads": plated,

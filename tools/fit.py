@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 EC = ROOT / "hardware/electrical"
 sys.path.insert(0, str(EC))
 from board import generate
-from variants import PROFILES
+from variants import PROFILES, HALVES
 
 INK = "#1B3634"
 PINE = "#14624F"
@@ -79,7 +79,7 @@ def render(pdf, tag, board, part, pages):
 
     caption(14, 193.5, "CEDAR  /  KEYS", 10, "Helvetica-Bold", PINE)
     caption(55, 193, board, 15, "Helvetica-Bold")
-    rev = "B" if c.get("keys") else "A"
+    rev = "C" if c.get("ergokeys") else "B" if c.get("keys") else "A"
     caption(
         99,
         193.5,
@@ -101,7 +101,7 @@ def render(pdf, tag, board, part, pages):
     caption(
         14,
         185.7,
-        "TOP VIEW    /    USB edge up" if not board.endswith("48L") else "TOP VIEW    /    J1 to right",
+        "TOP VIEW    /    USB edge up" if not board.endswith("L") else "TOP VIEW    /    J1 to right",
         8,
         "Helvetica-Bold",
     )
@@ -133,7 +133,12 @@ def render(pdf, tag, board, part, pages):
     pdf.clipPath(clip, stroke=0)
     pdf.setLineWidth(0.22)
     pdf.setStrokeColor(HexColor(INK))
-    pdf.roundRect(x0, yt - h, w, h, c["corner_mm"], stroke=1, fill=0)
+    if c.get("ergokeys"):
+        from grove_paper import trace
+
+        pdf.drawPath(trace(pdf, c, x0, yt), stroke=1, fill=0)
+    else:
+        pdf.roundRect(x0, yt - h, w, h, c["corner_mm"], stroke=1, fill=0)
     for item in d["parts"]:
         x = x0 + item["center"][0]
         y = yt - item["center"][1]
@@ -164,11 +169,25 @@ def render(pdf, tag, board, part, pages):
         pdf.setStrokeColor(HexColor(DIM))
         pdf.setLineWidth(0.12)
         pdf.setDash(0.85, 0.65)
-        pdf.roundRect(x - a / 2, y - b / 2, a, b, 1.3, stroke=1, fill=0)
+        if item.get("angle"):
+            pdf.saveState()
+            pdf.translate(x, y)
+            pdf.rotate(-item["angle"])
+            pdf.roundRect(-a / 2, -b / 2, a, b, 1.3, stroke=1, fill=0)
+            pdf.restoreState()
+        else:
+            pdf.roundRect(x - a / 2, y - b / 2, a, b, 1.3, stroke=1, fill=0)
         pdf.setDash()
         if k in ("Magnetic", "Electrode"):
             cross(x, y, 1.1)
-        caption(x, y - 3.9, ref, 5.4, "Helvetica-Bold", PINE, "mid")
+        if item.get("angle"):
+            pdf.saveState()
+            pdf.translate(x, y)
+            pdf.rotate(-item["angle"])
+            caption(0, -3.9, ref, 5.4, "Helvetica-Bold", PINE, "mid")
+            pdf.restoreState()
+        else:
+            caption(x, y - 3.9, ref, 5.4, "Helvetica-Bold", PINE, "mid")
     # Black outlines = drilled holes. Dark green indicates plated holes.
     for x, y, dia, kind in holes:
         pdf.setStrokeColor(HexColor(INK if kind == "NPTH" else PINE))
@@ -206,8 +225,12 @@ def render(pdf, tag, board, part, pages):
 def main():
     dest = ROOT / "docs/downloads"
     dest.mkdir(exist_ok=True)
-    for tag in PROFILES:
-        boards = ["Duo48L", "Duo48R"] if tag == "Duo48" else [tag]
+    for tag in sys.argv[1:] or PROFILES:
+        if tag == "Grove42":
+            from grove_paper import make
+
+            make(dest)
+        boards = HALVES.get(tag, [tag])
         tiled = tag.startswith("Classic") or tag == "Flux61"
         pages = 2 if len(boards) == 2 or tiled else 1
         out = dest / (tag + "-fit.pdf")

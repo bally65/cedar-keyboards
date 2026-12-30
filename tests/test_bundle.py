@@ -6,6 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "firmware"), str(ROOT / "tools")]
 from profiles import PROFILES, defaults
+from variants import HALVES
 
 TEST = """from hardware import HW
 from engine import Engine,validate
@@ -53,7 +54,7 @@ class Kits(unittest.TestCase):
                         if n != "LICENSE":
                             self.assertEqual(fw.read(n), kit.read("firmware/" + n))
                     self.assertEqual(json.loads(fw.read("CIRCUITPY/keymap.json")), defaults(tag))
-                    boards = ["Duo48L", "Duo48R"] if tag == "Duo48" else [tag]
+                    boards = HALVES.get(tag, [tag])
                     for pcb in boards:
                         path = "electronics/" + pcb + "/"
                         for suff in (
@@ -88,7 +89,7 @@ class Kits(unittest.TestCase):
     def test_download_hashes(self):
         d = ROOT / "docs/downloads"
         lines = (d / "SHA256SUMS").read_text().splitlines()
-        self.assertEqual(len(lines), 3 * len(PROFILES) + 1)
+        self.assertEqual(len(lines), 3 * len(PROFILES) + 2)
         for line in lines:
             sha, f = line.split("  ", 1)
             self.assertEqual(sha, hashlib.sha256((d / f).read_bytes()).hexdigest())

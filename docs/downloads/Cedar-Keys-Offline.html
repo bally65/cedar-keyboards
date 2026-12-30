@@ -1232,6 +1232,219 @@ footer {
     font-size: 0.61rem;
   }
 }
+/* Grove42 desk preview and navigable collection */
+#board.ergo-board {
+  background: none;
+  box-shadow: none;
+}
+#board.ergo-board .key {
+  border-radius: 0.65cqw;
+}
+#board.ergo-board .key > span {
+  border-radius: 0.58cqw;
+}
+#board.ergo-board .key.ridge > span::before {
+  content: '';
+  position: absolute;
+  top: 8%;
+  height: 5%;
+  width: 25%;
+  background: currentColor;
+  opacity: 0.35;
+  border-radius: 30px;
+}
+.desk-plan {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 0 #17362a) drop-shadow(0 9px 6px #17251b36);
+}
+.models {
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+}
+.models .gallery-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.2;
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--green);
+  font-size: 0.85rem;
+  font-weight: 700;
+  border: 1px dashed #8a9e96;
+  background: #fff8;
+  padding: 6px;
+}
+.models .gallery-link:hover {
+  background: #e7ece2;
+}
+.models button small {
+  line-height: 1.4;
+}
+#desk {
+  background: #ffffff9e;
+  border: 1px solid #c7d6ce;
+  border-radius: 14px;
+  margin-top: 16px;
+  padding: 14px 19px 9px;
+}
+.desk-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr minmax(155px, 0.95fr) minmax(245px, 1.37fr);
+  gap: 24px;
+  align-items: center;
+}
+.desk-controls > * {
+  min-width: 0;
+}
+.desk-controls label,
+.desk-controls > div {
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+.desk-controls input {
+  display: block;
+  width: 100%;
+  margin: 10px 0 0;
+}
+.desk-controls output {
+  float: right;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--green);
+}
+#tenting {
+  margin-top: 5px;
+  display: flex;
+  width: 100%;
+}
+#tenting button {
+  font-weight: 600;
+  min-height: 30px;
+  padding: 3px 4px;
+  flex: 1;
+  font-size: 0.82rem;
+}
+.desk-elevation svg {
+  display: block;
+  width: 100%;
+  max-height: 47px;
+  margin: 0 auto;
+}
+.desk-elevation div {
+  display: flex;
+  gap: 6px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-top: 3px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--small);
+}
+.desk-meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  border-top: 1px solid #dce4db;
+  margin-top: 10px;
+  padding-top: 7px;
+  color: var(--small);
+  font-size: 0.79rem;
+}
+.desk-meta span {
+  margin-right: auto;
+}
+.desk-meta button,
+.desk-meta a {
+  font-size: inherit;
+  color: var(--green);
+  font-weight: 600;
+}
+.desk-meta button {
+  background: transparent;
+  border: none;
+  padding: 2px 3px;
+  min-height: 26px;
+}
+#desk + .keyboard-view {
+  padding-top: 23px;
+  padding-bottom: 31px;
+}
+@media (max-width: 1130px) and (min-width: 831px) {
+  .models {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+@media (max-width: 940px) {
+  .desk-controls {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 23px;
+  }
+}
+@media (max-width: 830px) {
+  .models {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .models button[data-tag='Grove42'],
+  .models .gallery-link {
+    grid-column: span 2;
+  }
+  .models button[data-tag='Grove42'] {
+    grid-row: 1;
+  }
+  .keyboard-view.zoomed #board.ergo-board {
+    min-width: var(--enlarged);
+  }
+}
+@media (max-width: 600px) {
+  #desk {
+    padding: 10px 11px 6px;
+    border-radius: 10px;
+  }
+  .desk-controls {
+    gap: 10px 14px;
+  }
+  .desk-controls label,
+  .desk-controls > div {
+    font-size: 0.74rem;
+  }
+  .desk-meta {
+    font-size: 0.73rem;
+    gap: 2px 9px;
+  }
+  .desk-meta span {
+    width: 100%;
+  }
+  .desk-meta button {
+    padding-left: 0;
+  }
+  .desk-elevation div {
+    display: block;
+    font-size: 0.67rem;
+  }
+  .desk-elevation span {
+    display: block;
+    white-space: nowrap;
+  }
+  .desk-meta a {
+    margin-left: auto;
+  }
+  #tenting button {
+    font-size: 0.68rem;
+  }
+  .desk-plan {
+    filter: drop-shadow(0 3px 0 #17362a) drop-shadow(0 5px 3px #17251b26);
+  }
+  .models .gallery-link {
+    font-size: 0.75rem;
+  }
+}
 </style>
 </head>
 <body>
@@ -1260,6 +1473,23 @@ footer {
   <div class="row board-head">
     <div><h2 id="name"></h2><span id="desc" class="muted"></span></div>
     <div class="row"><button type="button" id="zoom" aria-pressed="false">放大</button><div class="swatches" id="themes"></div></div>
+  </div>
+  <div id="desk" hidden>
+    <div class="desk-controls">
+      <label for="desk-gap"><span id="gapLabel" data-t="deskGap">左右預留間距</span><output for="desk-gap" id="gapOut"></output>
+        <input type="range" min="10" max="270" step="5" id="desk-gap" aria-labelledby="gapLabel" value="60"></label>
+      <label for="desk-yaw"><span id="yawLabel" data-t="deskYaw">每側外轉</span><output for="desk-yaw" id="yawOut"></output>
+        <input type="range" min="0" max="24" step="1" id="desk-yaw" aria-labelledby="yawLabel" value="10"></label>
+      <div><span data-t="deskTilt">內側墊高</span>
+        <div id="tenting" class="tabs"><button data-degrees="0" data-t="deskFlat">平放</button><button data-degrees="5">5°</button><button data-degrees="10">10°</button></div>
+      </div>
+      <div class="desk-elevation">
+        <svg id="deskFront" aria-hidden="true" viewBox="0 0 356 58"></svg>
+        <div><span id="deskSpan"></span><span id="deskRise"></span></div>
+      </div>
+    </div>
+    <div class="desk-meta"><span data-t="deskNote">擺位只供預覽，設定檔只會寫入鍵位。</span><button id="deskReset" data-t="deskReset">重設擺位</button>
+    <a id="paper" href="downloads/Grove42-layout.pdf" data-t="deskPaper" target="_blank" rel="noopener">A4 試放圖 ↗</a></div>
   </div>
   <div class="keyboard-view" id="view">
    <div id="board" aria-label="Keyboard"></div>
@@ -1311,10 +1541,14 @@ footer {
  <label><span id="depthText"></span><input type="range" id="depth" min="0" max="100" value="0" step="1"><span class="muted" data-t="depthHint">來回拖曳，觀察觸發和釋放。</span></label>
  </div></div>
 </section>
-<figure class="visual" id="assembly">
+<figure class="visual" id="assembly" aria-label="Assembly render">
 <div class="meta"><strong id="figureName"></strong><a id="photoLink" target="_blank" rel="noopener" data-t="large">放大檢視 ↗</a></div>
 <img id="photo" width="1440" height="860" loading="lazy" alt="">
 <figcaption data-t="mockup">組裝示意圖以各款機構模型繪製，鍵帽與控制板為簡化外形，尚未打樣。</figcaption>
+</figure>
+<figure class="visual" id="groveSide" hidden>
+ <img width="1440" height="626" id="risePhoto" loading="lazy" alt="Grove42"/>
+ <figcaption data-t="angleFigure">10° 斜座正面示意圖。鍵帽和排線為簡化外形。</figcaption>
 </figure>
 <section id="guide" class="guide">
  <div><div class="eyebrow" data-t="buildHead">從螢幕到桌面</div><h2 id="buildTitle"></h2>
@@ -1323,13 +1557,210 @@ footer {
  </div>
  <ol id="instructions"></ol>
 </section>
-<footer><span>Cedar Keys · Rev B · <a href="https://github.com/bally65/cedar-keyboards/blob/main/LICENSE">MIT</a></span>
+<footer><span>Cedar Keys · Rev C · <a href="https://github.com/bally65/cedar-keyboards/blob/main/LICENSE">MIT</a></span>
 <a href="https://github.com/bally65/cedar-keyboards/blob/main/BUILD.zh-TW.md" id="manualLink" data-t="manual">硬體與校正手冊 ↗</a>
 <span data-t="privacy">不連接鍵盤，不上傳輸入內容。</span></footer>
 </main>
 <script>window.CEDAR_OFFLINE=true;
 // Generated from the electronics profiles and USB engine.
-const CEDAR = {"models":{"Cedar12":{"hw":{"model":"Cedar12","board_id":"adafruit_kb2040","row_pins":["MISO","MOSI","D10"],"column_pins":["D0","D1","A3","A2"],"analog":false,"key_count":12},"keymap":{"schema":1,"model":"Cedar12","layers":[["CTRL+Z","CTRL+X","CTRL+C","CTRL+V","CTRL+S","CTRL+F","CTRL+A","CTRL+P","FN1","TAB","ENTER","FN2"],["F1","F2","F3","F4","F5","F6","F7","F8","TRNS","F9","F10","TRNS"],["HOME","UP","END","PGUP","LEFT","DOWN","RIGHT","PGDN","TRNS","DEL","BSP","TRNS"]],"hall":{"press":48,"release":31,"rapid":false,"delta":12}},"rows":3,"columns":4,"family":"MX","w":111.6,"h":80.95,"xy":[14.2,25.0],"pitch":19.05,"mounts":[[5,4.5],[81.1,4.5],[5,76.45],[81.1,76.45],[105.6,76.45]],"ctrl":98.6,"thickness":1.6},"Cedar16":{"hw":{"model":"Cedar16","board_id":"adafruit_kb2040","row_pins":["SCK","MISO","MOSI","D10"],"column_pins":["D0","D1","A3","A2"],"analog":false,"key_count":16},"keymap":{"schema":1,"model":"Cedar16","layers":[["7","8","9","FN1","4","5","6","FN2","1","2","3","BSP","0","DOT","EQUAL","ENTER"],["LP","RP","SLASH","TRNS","HOME","UP","STAR","TRNS","LEFT","DOWN","RIGHT","MINUS","TRNS","TRNS","PLUS","ENTER"],["N7","N8","N9","TRNS","N4","N5","N6","TRNS","N1","N2","N3","NUM","N0","NDOT","NADD","NENTER"]],"hall":{"press":48,"release":31,"rapid":false,"delta":12}},"rows":4,"columns":4,"family":"MX","w":111.6,"h":100.0,"xy":[14.2,25.0],"pitch":19.05,"mounts":[[5,4.5],[81.1,4.5],[5,95.5],[81.1,95.5],[105.6,95.5]],"ctrl":98.6,"thickness":1.6},"Cedar48":{"hw":{"model":"Cedar48","board_id":"adafruit_kb2040","row_pins":["SCK","MISO","MOSI","D10"],"column_pins":["D0","D1","A3","A2","D2","D3","D4","D5","D6","D7","D8","D9"],"analog":false,"key_count":48},"keymap":{"schema":1,"model":"Cedar48","layers":[["TAB","Q","W","E","R","T","Y","U","I","O","P","BSP","ESC","A","S","D","F","G","H","J","K","L","SEMI","ENTER","SHIFT","Z","X","C","V","B","N","M","COMMA","DOT","UP","SLASH","CTRL","GUI","ALT","FN1","SPACE","SPACE","FN2","QUOTE","LEFT","DOWN","RIGHT","DEL"],["GRAVE","1","2","3","4","5","6","7","8","9","0","TRNS","CAPS","EXCL","AT","HASH","DOLLAR","PERCENT","CARET","AMP","STAR","LP","RP","TRNS","TRNS","TILDE","UNDER","MINUS","PLUS","EQUAL","LB","RB","LC","RC","PGUP","PIPE","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","BSL","HOME","PGDN","END","INS"],["F1","F2","F3","F4","F5","F6","F7","F8","F9","F10","F11","F12","TRNS","CTRL+A","CTRL+S","CTRL+D","CTRL+F","CTRL+G","LEFT","DOWN","UP","RIGHT","COLON","TRNS","TRNS","CTRL+Z","CTRL+X","CTRL+C","CTRL+V","CTRL+B","CTRL+N","CTRL+M","LT","GT","PGUP","QMARK","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","DQUOTE","HOME","PGDN","END","PRT"]],"hall":{"press":48,"release":31,"rapid":false,"delta":12}},"rows":4,"columns":12,"family":"MX","w":264,"h":100,"xy":[14.2,25.0],"pitch":19.05,"mounts":[[5,4.5],[119,4.5],[233.5,4.5],[5,95.5],[119,95.5],[233.5,95.5],[258,95.5]],"ctrl":251.0,"thickness":1.6},"Cedar60":{"hw":{"model":"Cedar60","board_id":"adafruit_kb2040","row_pins":["A0","SCK","MISO","MOSI","D10"],"column_pins":["D0","D1","A3","A2","D2","D3","D4","D5","D6","D7","D8","D9"],"analog":false,"key_count":60},"keymap":{"schema":1,"model":"Cedar60","layers":[["GRAVE","1","2","3","4","5","6","7","8","9","0","MINUS","TAB","Q","W","E","R","T","Y","U","I","O","P","BSP","ESC","A","S","D","F","G","H","J","K","L","SEMI","ENTER","SHIFT","Z","X","C","V","B","N","M","COMMA","DOT","UP","SLASH","CTRL","GUI","ALT","FN1","SPACE","SPACE","FN2","QUOTE","LEFT","DOWN","RIGHT","DEL"],["TILDE","EXCL","AT","HASH","DOLLAR","PERCENT","CARET","AMP","STAR","LP","RP","UNDER","GRAVE","1","2","3","4","5","6","7","8","9","0","TRNS","CAPS","EXCL","AT","HASH","DOLLAR","PERCENT","CARET","AMP","STAR","LP","RP","TRNS","TRNS","TILDE","UNDER","MINUS","PLUS","EQUAL","LB","RB","LC","RC","PGUP","PIPE","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","BSL","HOME","PGDN","END","INS"],["ESC","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","EQUAL","F1","F2","F3","F4","F5","F6","F7","F8","F9","F10","F11","F12","TRNS","CTRL+A","CTRL+S","CTRL+D","CTRL+F","CTRL+G","LEFT","DOWN","UP","RIGHT","COLON","TRNS","TRNS","CTRL+Z","CTRL+X","CTRL+C","CTRL+V","CTRL+B","CTRL+N","CTRL+M","LT","GT","PGUP","QMARK","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","DQUOTE","HOME","PGDN","END","PRT"]],"hall":{"press":48,"release":31,"rapid":false,"delta":12}},"rows":5,"columns":12,"family":"MX","w":264.0,"h":119.05,"xy":[14.2,25.0],"pitch":19.05,"mounts":[[5,4.5],[119,4.5],[233.5,4.5],[5,114.55],[119,114.55],[233.5,114.55],[258.0,114.55]],"ctrl":251.0,"thickness":1.6},"Cedar72":{"hw":{"model":"Cedar72","board_id":"adafruit_kb2040","row_pins":["A1","A0","SCK","MISO","MOSI","D10"],"column_pins":["D0","D1","A3","A2","D2","D3","D4","D5","D6","D7","D8","D9"],"analog":false,"key_count":72},"keymap":{"schema":1,"model":"Cedar72","layers":[["F1","F2","F3","F4","F5","F6","F7","F8","F9","F10","F11","F12","GRAVE","1","2","3","4","5","6","7","8","9","0","MINUS","TAB","Q","W","E","R","T","Y","U","I","O","P","BSP","ESC","A","S","D","F","G","H","J","K","L","SEMI","ENTER","SHIFT","Z","X","C","V","B","N","M","COMMA","DOT","UP","SLASH","CTRL","GUI","ALT","FN1","SPACE","SPACE","FN2","QUOTE","LEFT","DOWN","RIGHT","DEL"],["HOME","END","PGUP","PGDN","LEFT","RIGHT","UP","DOWN","INS","DEL","BSP","PRT","TILDE","EXCL","AT","HASH","DOLLAR","PERCENT","CARET","AMP","STAR","LP","RP","UNDER","GRAVE","1","2","3","4","5","6","7","8","9","0","TRNS","CAPS","EXCL","AT","HASH","DOLLAR","PERCENT","CARET","AMP","STAR","LP","RP","TRNS","TRNS","TILDE","UNDER","MINUS","PLUS","EQUAL","LB","RB","LC","RC","PGUP","PIPE","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","BSL","HOME","PGDN","END","INS"],["CAPS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","PAUSE","ESC","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","EQUAL","F1","F2","F3","F4","F5","F6","F7","F8","F9","F10","F11","F12","TRNS","CTRL+A","CTRL+S","CTRL+D","CTRL+F","CTRL+G","LEFT","DOWN","UP","RIGHT","COLON","TRNS","TRNS","CTRL+Z","CTRL+X","CTRL+C","CTRL+V","CTRL+B","CTRL+N","CTRL+M","LT","GT","PGUP","QMARK","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","DQUOTE","HOME","PGDN","END","PRT"]],"hall":{"press":48,"release":31,"rapid":false,"delta":12}},"rows":6,"columns":12,"family":"MX","w":264.0,"h":138.1,"xy":[14.2,25.0],"pitch":19.05,"mounts":[[5,4.5],[119,4.5],[233.5,4.5],[5,133.6],[119,133.6],[233.5,133.6],[258.0,133.6]],"ctrl":251.0,"thickness":1.6},"Breeze48":{"hw":{"model":"Breeze48","board_id":"adafruit_kb2040","row_pins":["SCK","MISO","MOSI","D10"],"column_pins":["D0","D1","A3","A2","D2","D3","D4","D5","D6","D7","D8","D9"],"analog":false,"key_count":48},"keymap":{"schema":1,"model":"Breeze48","layers":[["TAB","Q","W","E","R","T","Y","U","I","O","P","BSP","ESC","A","S","D","F","G","H","J","K","L","SEMI","ENTER","SHIFT","Z","X","C","V","B","N","M","COMMA","DOT","UP","SLASH","CTRL","GUI","ALT","FN1","SPACE","SPACE","FN2","QUOTE","LEFT","DOWN","RIGHT","DEL"],["GRAVE","1","2","3","4","5","6","7","8","9","0","TRNS","CAPS","EXCL","AT","HASH","DOLLAR","PERCENT","CARET","AMP","STAR","LP","RP","TRNS","TRNS","TILDE","UNDER","MINUS","PLUS","EQUAL","LB","RB","LC","RC","PGUP","PIPE","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","BSL","HOME","PGDN","END","INS"],["F1","F2","F3","F4","F5","F6","F7","F8","F9","F10","F11","F12","TRNS","CTRL+A","CTRL+S","CTRL+D","CTRL+F","CTRL+G","LEFT","DOWN","UP","RIGHT","COLON","TRNS","TRNS","CTRL+Z","CTRL+X","CTRL+C","CTRL+V","CTRL+B","CTRL+N","CTRL+M","LT","GT","PGUP","QMARK","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","DQUOTE","HOME","PGDN","END","PRT"]],"hall":{"press":48,"release":31,"rapid":false,"delta":12}},"rows":4,"columns":12,"family":"Choc","w":264.0,"h":100.0,"xy":[14.2,25.0],"pitch":19.05,"mounts":[[5,4.5],[119,4.5],[233.5,4.5],[5,95.5],[119,95.5],[233.5,95.5],[258.0,95.5]],"ctrl":251.0,"thickness":1.6},"Flux12":{"hw":{"model":"Flux12","board_id":"adafruit_kb2040","row_pins":["A3","A2","A1"],"column_pins":["D0","D1","D2","D3"],"analog":true,"key_count":12},"keymap":{"schema":1,"model":"Flux12","layers":[["CTRL+Z","CTRL+X","CTRL+C","CTRL+V","CTRL+S","CTRL+F","CTRL+A","CTRL+P","FN1","TAB","ENTER","FN2"],["F1","F2","F3","F4","F5","F6","F7","F8","TRNS","F9","F10","TRNS"],["HOME","UP","END","PGUP","LEFT","DOWN","RIGHT","PGDN","TRNS","DEL","BSP","TRNS"]],"hall":{"press":48,"release":31,"rapid":false,"delta":12}},"rows":3,"columns":4,"family":"Hall","w":111.6,"h":80.95,"xy":[14.2,25.0],"pitch":19.05,"mounts":[[5,4.5],[81.1,4.5],[5,76.45],[81.1,76.45],[105.6,76.45]],"ctrl":98.6,"thickness":1.2},"Flux48":{"hw":{"model":"Flux48","board_id":"adafruit_kb2040","row_pins":["A3","A2","A1","A0"],"column_pins":["D0","D1","D2","D3","D4","D5","D6","D7","D8","D9","MOSI","D10"],"analog":true,"key_count":48},"keymap":{"schema":1,"model":"Flux48","layers":[["TAB","Q","W","E","R","T","Y","U","I","O","P","BSP","ESC","A","S","D","F","G","H","J","K","L","SEMI","ENTER","SHIFT","Z","X","C","V","B","N","M","COMMA","DOT","UP","SLASH","CTRL","GUI","ALT","FN1","SPACE","SPACE","FN2","QUOTE","LEFT","DOWN","RIGHT","DEL"],["GRAVE","1","2","3","4","5","6","7","8","9","0","TRNS","CAPS","EXCL","AT","HASH","DOLLAR","PERCENT","CARET","AMP","STAR","LP","RP","TRNS","TRNS","TILDE","UNDER","MINUS","PLUS","EQUAL","LB","RB","LC","RC","PGUP","PIPE","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","BSL","HOME","PGDN","END","INS"],["F1","F2","F3","F4","F5","F6","F7","F8","F9","F10","F11","F12","TRNS","CTRL+A","CTRL+S","CTRL+D","CTRL+F","CTRL+G","LEFT","DOWN","UP","RIGHT","COLON","TRNS","TRNS","CTRL+Z","CTRL+X","CTRL+C","CTRL+V","CTRL+B","CTRL+N","CTRL+M","LT","GT","PGUP","QMARK","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","DQUOTE","HOME","PGDN","END","PRT"]],"hall":{"press":48,"release":31,"rapid":false,"delta":12}},"rows":4,"columns":12,"family":"Hall","w":264.0,"h":100.0,"xy":[14.2,25.0],"pitch":19.05,"mounts":[[5,4.5],[119,4.5],[233.5,4.5],[5,95.5],[119,95.5],[233.5,95.5],[258.0,95.5]],"ctrl":251.0,"thickness":1.2},"Flux61":{"hw":{"model":"Flux61","board_id":"raspberry_pi_pico","row_pins":["GP28","GP27","GP26"],"column_pins":["GP0","GP1","GP2","GP3","GP4","GP5","GP6","GP7","GP8","GP9","GP10","GP11","GP12","GP13","GP14","GP15","GP16","GP17","GP18","GP19","GP20"],"analog":true,"key_count":61,"scan_map":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,41,42,43,44,45,46,47,14,15,16,17,18,19,20,21,22,23,24,25,26,27,48,49,50,51,52,60,-1,28,29,30,31,32,33,34,35,36,37,38,39,40,-1,53,54,55,56,57,58,59]},"keymap":{"schema":1,"model":"Flux61","layers":[["ESC","1","2","3","4","5","6","7","8","9","0","MINUS","EQUAL","BSP","TAB","Q","W","E","R","T","Y","U","I","O","P","LB","RB","BSL","CAPS","A","S","D","F","G","H","J","K","L","SEMI","QUOTE","ENTER","SHIFT","Z","X","C","V","B","N","M","COMMA","DOT","SLASH","RSHIFT","CTRL","GUI","ALT","SPACE","RALT","FN1","FN2","RCTRL"],["GRAVE","F1","F2","F3","F4","F5","F6","F7","F8","F9","F10","F11","F12","DEL","TRNS","TRNS","TRNS","TRNS","TRNS","INS","PRT","HOME","PGUP","PGDN","END","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","LEFT","DOWN","UP","RIGHT","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","RGUI","TRNS","TRNS","APP"],["TILDE","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","CTRL+BSP","CTRL+TAB","ALT+F4","CTRL+W","TRNS","CTRL+R","CTRL+T","TRNS","TRNS","TRNS","TRNS","CTRL+P","TRNS","TRNS","TRNS","TRNS","CTRL+A","CTRL+S","CTRL+D","CTRL+F","TRNS","HOME","PGDN","PGUP","END","TRNS","TRNS","TRNS","TRNS","CTRL+Z","CTRL+X","CTRL+C","CTRL+V","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS"]],"hall":{"press":48,"release":31,"rapid":false,"delta":12}},"rows":5,"columns":15,"family":"Hall","w":332.75,"h":127.725,"xy":[14.525,27],"pitch":19.05,"mounts":[[5,4.5],[104.6637,4.5],[197.8575,4.5],[285.75,4.5],[5,123.225],[104.6637,123.225],[197.8575,123.225],[285.75,123.225],[326.75,123.225]],"ctrl":318.25,"thickness":1.2,"positions":[{"code":"ESC","u":1,"v":1,"x":14.525,"y":27.0,"r":0,"c":0,"scan":0},{"code":"1","u":1,"v":1,"x":33.575,"y":27.0,"r":0,"c":1,"scan":1},{"code":"2","u":1,"v":1,"x":52.625,"y":27.0,"r":0,"c":2,"scan":2},{"code":"3","u":1,"v":1,"x":71.675,"y":27.0,"r":0,"c":3,"scan":3},{"code":"4","u":1,"v":1,"x":90.725,"y":27.0,"r":0,"c":4,"scan":4},{"code":"5","u":1,"v":1,"x":109.775,"y":27.0,"r":0,"c":5,"scan":5},{"code":"6","u":1,"v":1,"x":128.825,"y":27.0,"r":0,"c":6,"scan":6},{"code":"7","u":1,"v":1,"x":147.875,"y":27.0,"r":0,"c":7,"scan":7},{"code":"8","u":1,"v":1,"x":166.925,"y":27.0,"r":0,"c":8,"scan":8},{"code":"9","u":1,"v":1,"x":185.975,"y":27.0,"r":0,"c":9,"scan":9},{"code":"0","u":1,"v":1,"x":205.025,"y":27.0,"r":0,"c":10,"scan":10},{"code":"MINUS","u":1,"v":1,"x":224.075,"y":27.0,"r":0,"c":11,"scan":11},{"code":"EQUAL","u":1,"v":1,"x":243.125,"y":27.0,"r":0,"c":12,"scan":12},{"code":"BSP","u":2.0,"v":1,"x":271.7,"y":27.0,"r":0,"c":13,"scan":13},{"code":"TAB","u":1.5,"v":1,"x":19.2875,"y":46.05,"r":1,"c":0,"scan":21},{"code":"Q","u":1,"v":1,"x":43.1,"y":46.05,"r":1,"c":1,"scan":22},{"code":"W","u":1,"v":1,"x":62.15,"y":46.05,"r":1,"c":2,"scan":23},{"code":"E","u":1,"v":1,"x":81.2,"y":46.05,"r":1,"c":3,"scan":24},{"code":"R","u":1,"v":1,"x":100.25,"y":46.05,"r":1,"c":4,"scan":25},{"code":"T","u":1,"v":1,"x":119.3,"y":46.05,"r":1,"c":5,"scan":26},{"code":"Y","u":1,"v":1,"x":138.35,"y":46.05,"r":1,"c":6,"scan":27},{"code":"U","u":1,"v":1,"x":157.4,"y":46.05,"r":1,"c":7,"scan":28},{"code":"I","u":1,"v":1,"x":176.45,"y":46.05,"r":1,"c":8,"scan":29},{"code":"O","u":1,"v":1,"x":195.5,"y":46.05,"r":1,"c":9,"scan":30},{"code":"P","u":1,"v":1,"x":214.55,"y":46.05,"r":1,"c":10,"scan":31},{"code":"LB","u":1,"v":1,"x":233.6,"y":46.05,"r":1,"c":11,"scan":32},{"code":"RB","u":1,"v":1,"x":252.65,"y":46.05,"r":1,"c":12,"scan":33},{"code":"BSL","u":1.5,"v":1,"x":276.4625,"y":46.05,"r":1,"c":14,"scan":34},{"code":"CAPS","u":1.75,"v":1,"x":21.6687,"y":65.1,"r":2,"c":0,"scan":42},{"code":"A","u":1,"v":1,"x":47.8625,"y":65.1,"r":2,"c":2,"scan":43},{"code":"S","u":1,"v":1,"x":66.9125,"y":65.1,"r":2,"c":3,"scan":44},{"code":"D","u":1,"v":1,"x":85.9625,"y":65.1,"r":2,"c":4,"scan":45},{"code":"F","u":1,"v":1,"x":105.0125,"y":65.1,"r":2,"c":5,"scan":46},{"code":"G","u":1,"v":1,"x":124.0625,"y":65.1,"r":2,"c":6,"scan":47},{"code":"H","u":1,"v":1,"x":143.1125,"y":65.1,"r":2,"c":7,"scan":48},{"code":"J","u":1,"v":1,"x":162.1625,"y":65.1,"r":2,"c":8,"scan":49},{"code":"K","u":1,"v":1,"x":181.2125,"y":65.1,"r":2,"c":9,"scan":50},{"code":"L","u":1,"v":1,"x":200.2625,"y":65.1,"r":2,"c":10,"scan":51},{"code":"SEMI","u":1,"v":1,"x":219.3125,"y":65.1,"r":2,"c":11,"scan":52},{"code":"QUOTE","u":1,"v":1,"x":238.3625,"y":65.1,"r":2,"c":12,"scan":53},{"code":"ENTER","u":2.25,"v":1,"x":269.3188,"y":65.1,"r":2,"c":13,"scan":54},{"code":"SHIFT","u":2.25,"v":1,"x":26.4313,"y":84.15,"r":3,"c":1,"scan":14},{"code":"Z","u":1,"v":1,"x":57.3875,"y":84.15,"r":3,"c":2,"scan":15},{"code":"X","u":1,"v":1,"x":76.4375,"y":84.15,"r":3,"c":3,"scan":16},{"code":"C","u":1,"v":1,"x":95.4875,"y":84.15,"r":3,"c":4,"scan":17},{"code":"V","u":1,"v":1,"x":114.5375,"y":84.15,"r":3,"c":5,"scan":18},{"code":"B","u":1,"v":1,"x":133.5875,"y":84.15,"r":3,"c":6,"scan":19},{"code":"N","u":1,"v":1,"x":152.6375,"y":84.15,"r":3,"c":7,"scan":20},{"code":"M","u":1,"v":1,"x":171.6875,"y":84.15,"r":3,"c":8,"scan":35},{"code":"COMMA","u":1,"v":1,"x":190.7375,"y":84.15,"r":3,"c":9,"scan":36},{"code":"DOT","u":1,"v":1,"x":209.7875,"y":84.15,"r":3,"c":10,"scan":37},{"code":"SLASH","u":1,"v":1,"x":228.8375,"y":84.15,"r":3,"c":11,"scan":38},{"code":"RSHIFT","u":2.75,"v":1,"x":264.5563,"y":84.15,"r":3,"c":13,"scan":39},{"code":"CTRL","u":1.25,"v":1,"x":16.9062,"y":103.2,"r":4,"c":0,"scan":56},{"code":"GUI","u":1.25,"v":1,"x":40.7188,"y":103.2,"r":4,"c":1,"scan":57},{"code":"ALT","u":1.25,"v":1,"x":64.5312,"y":103.2,"r":4,"c":3,"scan":58},{"code":"SPACE","u":6.25,"v":1,"x":135.9688,"y":103.2,"r":4,"c":6,"scan":59},{"code":"RALT","u":1.25,"v":1,"x":207.4062,"y":103.2,"r":4,"c":10,"scan":60},{"code":"FN1","u":1.25,"v":1,"x":231.2188,"y":103.2,"r":4,"c":11,"scan":61},{"code":"FN2","u":1.25,"v":1,"x":255.0312,"y":103.2,"r":4,"c":13,"scan":62},{"code":"RCTRL","u":1.25,"v":1,"x":278.8438,"y":103.2,"r":4,"c":14,"scan":40}]},"Swap12":{"hw":{"model":"Swap12","board_id":"adafruit_kb2040","row_pins":["MISO","MOSI","D10"],"column_pins":["D0","D1","A3","A2"],"analog":false,"key_count":12},"keymap":{"schema":1,"model":"Swap12","layers":[["CTRL+Z","CTRL+X","CTRL+C","CTRL+V","CTRL+S","CTRL+F","CTRL+A","CTRL+P","FN1","TAB","ENTER","FN2"],["F1","F2","F3","F4","F5","F6","F7","F8","TRNS","F9","F10","TRNS"],["HOME","UP","END","PGUP","LEFT","DOWN","RIGHT","PGDN","TRNS","DEL","BSP","TRNS"]],"hall":{"press":48,"release":31,"rapid":false,"delta":12}},"rows":3,"columns":4,"family":"Socket","w":111.6,"h":80.95,"xy":[14.2,25.0],"pitch":19.05,"mounts":[[5,4.5],[81.1,4.5],[5,76.45],[81.1,76.45],[105.6,76.45]],"ctrl":98.6,"thickness":1.6},"Swap48":{"hw":{"model":"Swap48","board_id":"adafruit_kb2040","row_pins":["SCK","MISO","MOSI","D10"],"column_pins":["D0","D1","A3","A2","D2","D3","D4","D5","D6","D7","D8","D9"],"analog":false,"key_count":48},"keymap":{"schema":1,"model":"Swap48","layers":[["TAB","Q","W","E","R","T","Y","U","I","O","P","BSP","ESC","A","S","D","F","G","H","J","K","L","SEMI","ENTER","SHIFT","Z","X","C","V","B","N","M","COMMA","DOT","UP","SLASH","CTRL","GUI","ALT","FN1","SPACE","SPACE","FN2","QUOTE","LEFT","DOWN","RIGHT","DEL"],["GRAVE","1","2","3","4","5","6","7","8","9","0","TRNS","CAPS","EXCL","AT","HASH","DOLLAR","PERCENT","CARET","AMP","STAR","LP","RP","TRNS","TRNS","TILDE","UNDER","MINUS","PLUS","EQUAL","LB","RB","LC","RC","PGUP","PIPE","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","BSL","HOME","PGDN","END","INS"],["F1","F2","F3","F4","F5","F6","F7","F8","F9","F10","F11","F12","TRNS","CTRL+A","CTRL+S","CTRL+D","CTRL+F","CTRL+G","LEFT","DOWN","UP","RIGHT","COLON","TRNS","TRNS","CTRL+Z","CTRL+X","CTRL+C","CTRL+V","CTRL+B","CTRL+N","CTRL+M","LT","GT","PGUP","QMARK","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","DQUOTE","HOME","PGDN","END","PRT"]],"hall":{"press":48,"release":31,"rapid":false,"delta":12}},"rows":4,"columns":12,"family":"Socket","w":264.0,"h":100.0,"xy":[14.2,25.0],"pitch":19.05,"mounts":[[5,4.5],[119,4.5],[233.5,4.5],[5,95.5],[119,95.5],[233.5,95.5],[258.0,95.5]],"ctrl":251.0,"thickness":1.6},"Touch12":{"hw":{"model":"Touch12","board_id":"adafruit_kb2040","analog":false,"touch_pins":["D0","A2","D4","D7","D1","D2","D5","D8","A3","D3","D6","D9"],"key_count":12},"keymap":{"schema":1,"model":"Touch12","layers":[["CTRL+Z","CTRL+X","CTRL+C","CTRL+V","CTRL+S","CTRL+F","CTRL+A","CTRL+P","FN1","TAB","ENTER","FN2"],["F1","F2","F3","F4","F5","F6","F7","F8","TRNS","F9","F10","TRNS"],["HOME","UP","END","PGUP","LEFT","DOWN","RIGHT","PGDN","TRNS","DEL","BSP","TRNS"]],"hall":{"press":48,"release":31,"rapid":false,"delta":12}},"rows":3,"columns":4,"family":"Touch","w":111.6,"h":80.95,"xy":[14.2,25.0],"pitch":19.05,"mounts":[[5,4.5],[81.1,4.5],[5,76.45],[81.1,76.45],[105.6,76.45]],"ctrl":98.6,"thickness":1.6},"Duo48":{"hw":{"model":"Duo48","board_id":"adafruit_kb2040","row_pins":["SCK","MISO","MOSI","D10"],"column_pins":["D0","D1","A3","A2","D2","D3","D4","D5","D6","D7","D8","D9"],"analog":false,"key_count":48},"keymap":{"schema":1,"model":"Duo48","layers":[["TAB","Q","W","E","R","T","Y","U","I","O","P","BSP","ESC","A","S","D","F","G","H","J","K","L","SEMI","ENTER","SHIFT","Z","X","C","V","B","N","M","COMMA","DOT","UP","SLASH","CTRL","GUI","ALT","FN1","SPACE","SPACE","FN2","QUOTE","LEFT","DOWN","RIGHT","DEL"],["GRAVE","1","2","3","4","5","6","7","8","9","0","TRNS","CAPS","EXCL","AT","HASH","DOLLAR","PERCENT","CARET","AMP","STAR","LP","RP","TRNS","TRNS","TILDE","UNDER","MINUS","PLUS","EQUAL","LB","RB","LC","RC","PGUP","PIPE","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","BSL","HOME","PGDN","END","INS"],["F1","F2","F3","F4","F5","F6","F7","F8","F9","F10","F11","F12","TRNS","CTRL+A","CTRL+S","CTRL+D","CTRL+F","CTRL+G","LEFT","DOWN","UP","RIGHT","COLON","TRNS","TRNS","CTRL+Z","CTRL+X","CTRL+C","CTRL+V","CTRL+B","CTRL+N","CTRL+M","LT","GT","PGUP","QMARK","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","DQUOTE","HOME","PGDN","END","PRT"]],"hall":{"press":48,"release":31,"rapid":false,"delta":12}},"rows":4,"columns":12,"family":"Split","w":264.0,"h":100.0,"xy":[14.2,25.0],"pitch":19.05,"mounts":[[5,4.5],[119,4.5],[233.5,4.5],[5,95.5],[119,95.5],[233.5,95.5],[258.0,95.5]],"ctrl":251.0,"thickness":1.6},"Classic61":{"hw":{"model":"Classic61","board_id":"raspberry_pi_pico","row_pins":["GP28","GP27","GP26","GP22","GP21","GP20","GP19","GP11","GP12","GP13"],"column_pins":["GP0","GP1","GP2","GP3","GP4","GP5","GP6","GP7","GP8","GP9","GP10"],"analog":false,"key_count":61,"scan_map":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,-1,-1,-1,-1,-1,-1,-1,-1,14,15,16,17,18,19,20,21,22,23,24,25,26,-1,27,-1,-1,-1,-1,-1,-1,-1,28,-1,29,30,31,32,33,34,35,36,37,38,39,40,-1,-1,-1,-1,-1,-1,-1,-1,-1,41,42,43,44,45,46,47,48,49,50,51,-1,52,-1,-1,-1,-1,-1,-1,-1,-1,53,54,-1,55,-1,-1,56,-1,-1,-1,57,58,-1,59,60,-1,-1,-1,-1,-1,-1,-1]},"keymap":{"schema":1,"model":"Classic61","layers":[["ESC","1","2","3","4","5","6","7","8","9","0","MINUS","EQUAL","BSP","TAB","Q","W","E","R","T","Y","U","I","O","P","LB","RB","BSL","CAPS","A","S","D","F","G","H","J","K","L","SEMI","QUOTE","ENTER","SHIFT","Z","X","C","V","B","N","M","COMMA","DOT","SLASH","RSHIFT","CTRL","GUI","ALT","SPACE","RALT","FN1","FN2","RCTRL"],["GRAVE","F1","F2","F3","F4","F5","F6","F7","F8","F9","F10","F11","F12","DEL","TRNS","TRNS","TRNS","TRNS","TRNS","INS","PRT","HOME","PGUP","PGDN","END","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","LEFT","DOWN","UP","RIGHT","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","RGUI","TRNS","TRNS","APP"],["TILDE","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","CTRL+BSP","CTRL+TAB","ALT+F4","CTRL+W","TRNS","CTRL+R","CTRL+T","TRNS","TRNS","TRNS","TRNS","CTRL+P","TRNS","TRNS","TRNS","TRNS","CTRL+A","CTRL+S","CTRL+D","CTRL+F","TRNS","HOME","PGDN","PGUP","END","TRNS","TRNS","TRNS","TRNS","CTRL+Z","CTRL+X","CTRL+C","CTRL+V","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS"]],"hall":{"press":48,"release":31,"rapid":false,"delta":12}},"rows":5,"columns":15,"family":"Classic","w":332.75,"h":120.725,"xy":[14.525,27],"pitch":19.05,"mounts":[[5,4.5],[104.6637,4.5],[197.8575,4.5],[285.75,4.5],[5,116.225],[104.6637,116.225],[197.8575,116.225],[285.75,116.225],[326.75,116.225]],"ctrl":318.25,"thickness":1.6,"positions":[{"code":"ESC","u":1,"v":1,"x":14.525,"y":27.0,"r":0,"c":0,"scan":0},{"code":"1","u":1,"v":1,"x":33.575,"y":27.0,"r":0,"c":1,"scan":1},{"code":"2","u":1,"v":1,"x":52.625,"y":27.0,"r":0,"c":2,"scan":2},{"code":"3","u":1,"v":1,"x":71.675,"y":27.0,"r":0,"c":3,"scan":3},{"code":"4","u":1,"v":1,"x":90.725,"y":27.0,"r":0,"c":4,"scan":4},{"code":"5","u":1,"v":1,"x":109.775,"y":27.0,"r":0,"c":5,"scan":5},{"code":"6","u":1,"v":1,"x":128.825,"y":27.0,"r":0,"c":6,"scan":6},{"code":"7","u":1,"v":1,"x":147.875,"y":27.0,"r":0,"c":7,"scan":7},{"code":"8","u":1,"v":1,"x":166.925,"y":27.0,"r":0,"c":8,"scan":8},{"code":"9","u":1,"v":1,"x":185.975,"y":27.0,"r":0,"c":9,"scan":9},{"code":"0","u":1,"v":1,"x":205.025,"y":27.0,"r":0,"c":10,"scan":10},{"code":"MINUS","u":1,"v":1,"x":224.075,"y":27.0,"r":0,"c":11,"scan":11},{"code":"EQUAL","u":1,"v":1,"x":243.125,"y":27.0,"r":0,"c":12,"scan":12},{"code":"BSP","u":2.0,"v":1,"x":271.7,"y":27.0,"r":0,"c":13,"scan":13},{"code":"TAB","u":1.5,"v":1,"x":19.2875,"y":46.05,"r":1,"c":0,"scan":22},{"code":"Q","u":1,"v":1,"x":43.1,"y":46.05,"r":1,"c":1,"scan":23},{"code":"W","u":1,"v":1,"x":62.15,"y":46.05,"r":1,"c":2,"scan":24},{"code":"E","u":1,"v":1,"x":81.2,"y":46.05,"r":1,"c":3,"scan":25},{"code":"R","u":1,"v":1,"x":100.25,"y":46.05,"r":1,"c":4,"scan":26},{"code":"T","u":1,"v":1,"x":119.3,"y":46.05,"r":1,"c":5,"scan":27},{"code":"Y","u":1,"v":1,"x":138.35,"y":46.05,"r":1,"c":6,"scan":28},{"code":"U","u":1,"v":1,"x":157.4,"y":46.05,"r":1,"c":7,"scan":29},{"code":"I","u":1,"v":1,"x":176.45,"y":46.05,"r":1,"c":8,"scan":30},{"code":"O","u":1,"v":1,"x":195.5,"y":46.05,"r":1,"c":9,"scan":31},{"code":"P","u":1,"v":1,"x":214.55,"y":46.05,"r":1,"c":10,"scan":32},{"code":"LB","u":1,"v":1,"x":233.6,"y":46.05,"r":1,"c":11,"scan":33},{"code":"RB","u":1,"v":1,"x":252.65,"y":46.05,"r":1,"c":12,"scan":34},{"code":"BSL","u":1.5,"v":1,"x":276.4625,"y":46.05,"r":1,"c":14,"scan":36},{"code":"CAPS","u":1.75,"v":1,"x":21.6687,"y":65.1,"r":2,"c":0,"scan":44},{"code":"A","u":1,"v":1,"x":47.8625,"y":65.1,"r":2,"c":2,"scan":46},{"code":"S","u":1,"v":1,"x":66.9125,"y":65.1,"r":2,"c":3,"scan":47},{"code":"D","u":1,"v":1,"x":85.9625,"y":65.1,"r":2,"c":4,"scan":48},{"code":"F","u":1,"v":1,"x":105.0125,"y":65.1,"r":2,"c":5,"scan":49},{"code":"G","u":1,"v":1,"x":124.0625,"y":65.1,"r":2,"c":6,"scan":50},{"code":"H","u":1,"v":1,"x":143.1125,"y":65.1,"r":2,"c":7,"scan":51},{"code":"J","u":1,"v":1,"x":162.1625,"y":65.1,"r":2,"c":8,"scan":52},{"code":"K","u":1,"v":1,"x":181.2125,"y":65.1,"r":2,"c":9,"scan":53},{"code":"L","u":1,"v":1,"x":200.2625,"y":65.1,"r":2,"c":10,"scan":54},{"code":"SEMI","u":1,"v":1,"x":219.3125,"y":65.1,"r":2,"c":11,"scan":55},{"code":"QUOTE","u":1,"v":1,"x":238.3625,"y":65.1,"r":2,"c":12,"scan":56},{"code":"ENTER","u":2.25,"v":1,"x":269.3188,"y":65.1,"r":2,"c":13,"scan":57},{"code":"SHIFT","u":2.25,"v":1,"x":26.4313,"y":84.15,"r":3,"c":1,"scan":67},{"code":"Z","u":1,"v":1,"x":57.3875,"y":84.15,"r":3,"c":2,"scan":68},{"code":"X","u":1,"v":1,"x":76.4375,"y":84.15,"r":3,"c":3,"scan":69},{"code":"C","u":1,"v":1,"x":95.4875,"y":84.15,"r":3,"c":4,"scan":70},{"code":"V","u":1,"v":1,"x":114.5375,"y":84.15,"r":3,"c":5,"scan":71},{"code":"B","u":1,"v":1,"x":133.5875,"y":84.15,"r":3,"c":6,"scan":72},{"code":"N","u":1,"v":1,"x":152.6375,"y":84.15,"r":3,"c":7,"scan":73},{"code":"M","u":1,"v":1,"x":171.6875,"y":84.15,"r":3,"c":8,"scan":74},{"code":"COMMA","u":1,"v":1,"x":190.7375,"y":84.15,"r":3,"c":9,"scan":75},{"code":"DOT","u":1,"v":1,"x":209.7875,"y":84.15,"r":3,"c":10,"scan":76},{"code":"SLASH","u":1,"v":1,"x":228.8375,"y":84.15,"r":3,"c":11,"scan":77},{"code":"RSHIFT","u":2.75,"v":1,"x":264.5563,"y":84.15,"r":3,"c":13,"scan":79},{"code":"CTRL","u":1.25,"v":1,"x":16.9062,"y":103.2,"r":4,"c":0,"scan":88},{"code":"GUI","u":1.25,"v":1,"x":40.7188,"y":103.2,"r":4,"c":1,"scan":89},{"code":"ALT","u":1.25,"v":1,"x":64.5312,"y":103.2,"r":4,"c":3,"scan":91},{"code":"SPACE","u":6.25,"v":1,"x":135.9688,"y":103.2,"r":4,"c":6,"scan":94},{"code":"RALT","u":1.25,"v":1,"x":207.4062,"y":103.2,"r":4,"c":10,"scan":98},{"code":"FN1","u":1.25,"v":1,"x":231.2188,"y":103.2,"r":4,"c":11,"scan":99},{"code":"FN2","u":1.25,"v":1,"x":255.0312,"y":103.2,"r":4,"c":13,"scan":101},{"code":"RCTRL","u":1.25,"v":1,"x":278.8438,"y":103.2,"r":4,"c":14,"scan":102}]},"Classic87":{"hw":{"model":"Classic87","board_id":"raspberry_pi_pico","row_pins":["GP28","GP27","GP26","GP22","GP21","GP20","GP19","GP11","GP12","GP13","GP14","GP15"],"column_pins":["GP0","GP1","GP2","GP3","GP4","GP5","GP6","GP7","GP8","GP9","GP10"],"analog":false,"key_count":87,"scan_map":[0,-1,1,2,3,4,5,6,7,8,-1,9,10,11,12,13,14,15,-1,-1,-1,-1,16,17,18,19,20,21,22,23,24,25,26,27,28,29,-1,30,31,32,-1,-1,-1,-1,33,34,35,36,37,38,39,40,41,42,43,44,45,-1,46,47,48,49,-1,-1,-1,-1,50,-1,51,52,53,54,55,56,57,58,59,60,61,62,-1,-1,-1,-1,-1,-1,-1,-1,-1,63,64,65,66,67,68,69,70,71,72,73,-1,74,-1,-1,75,-1,-1,-1,-1,-1,76,77,-1,78,-1,-1,79,-1,-1,-1,80,81,-1,82,83,84,85,86,-1,-1,-1,-1]},"keymap":{"schema":1,"model":"Classic87","layers":[["ESC","F1","F2","F3","F4","F5","F6","F7","F8","F9","F10","F11","F12","PRT","SCROLL","PAUSE","GRAVE","1","2","3","4","5","6","7","8","9","0","MINUS","EQUAL","BSP","INS","HOME","PGUP","TAB","Q","W","E","R","T","Y","U","I","O","P","LB","RB","BSL","DEL","END","PGDN","CAPS","A","S","D","F","G","H","J","K","L","SEMI","QUOTE","ENTER","SHIFT","Z","X","C","V","B","N","M","COMMA","DOT","SLASH","RSHIFT","UP","CTRL","GUI","ALT","SPACE","RALT","FN1","FN2","RCTRL","LEFT","DOWN","RIGHT"],["GRAVE","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","F1","F2","F3","F4","F5","F6","F7","F8","F9","F10","F11","F12","DEL","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","INS","PRT","HOME","PGUP","PGDN","END","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","LEFT","DOWN","UP","RIGHT","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","RGUI","TRNS","TRNS","APP","TRNS","TRNS","TRNS"],["TILDE","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","CTRL+BSP","TRNS","TRNS","TRNS","CTRL+TAB","ALT+F4","CTRL+W","TRNS","CTRL+R","CTRL+T","TRNS","TRNS","TRNS","TRNS","CTRL+P","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","CTRL+A","CTRL+S","CTRL+D","CTRL+F","TRNS","HOME","PGDN","PGUP","END","TRNS","TRNS","TRNS","TRNS","CTRL+Z","CTRL+X","CTRL+C","CTRL+V","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS"]],"hall":{"press":48,"release":31,"rapid":false,"delta":12}},"rows":6,"columns":18.25,"family":"Classic","w":394.6625,"h":149.3,"xy":[14.525,27],"pitch":19.05,"mounts":[[5,4.5],[127.2618,4.5],[240.5771,4.5],[347.6625,4.5],[5,144.8],[127.2618,144.8],[240.5771,144.8],[347.6625,144.8],[388.6625,144.8]],"ctrl":380.1625,"thickness":1.6,"positions":[{"code":"ESC","u":1,"v":1,"x":14.525,"y":27.0,"r":0,"c":0,"scan":0},{"code":"F1","u":1,"v":1,"x":52.625,"y":27.0,"r":0,"c":2,"scan":2},{"code":"F2","u":1,"v":1,"x":71.675,"y":27.0,"r":0,"c":3,"scan":3},{"code":"F3","u":1,"v":1,"x":90.725,"y":27.0,"r":0,"c":4,"scan":4},{"code":"F4","u":1,"v":1,"x":109.775,"y":27.0,"r":0,"c":5,"scan":5},{"code":"F5","u":1,"v":1,"x":138.35,"y":27.0,"r":0,"c":6,"scan":6},{"code":"F6","u":1,"v":1,"x":157.4,"y":27.0,"r":0,"c":7,"scan":7},{"code":"F7","u":1,"v":1,"x":176.45,"y":27.0,"r":0,"c":8,"scan":8},{"code":"F8","u":1,"v":1,"x":195.5,"y":27.0,"r":0,"c":9,"scan":9},{"code":"F9","u":1,"v":1,"x":224.075,"y":27.0,"r":0,"c":11,"scan":11},{"code":"F10","u":1,"v":1,"x":243.125,"y":27.0,"r":0,"c":12,"scan":12},{"code":"F11","u":1,"v":1,"x":262.175,"y":27.0,"r":0,"c":13,"scan":13},{"code":"F12","u":1,"v":1,"x":281.225,"y":27.0,"r":0,"c":14,"scan":14},{"code":"PRT","u":1,"v":1,"x":305.0375,"y":27.0,"r":0,"c":15,"scan":15},{"code":"SCROLL","u":1,"v":1,"x":324.0875,"y":27.0,"r":0,"c":16,"scan":16},{"code":"PAUSE","u":1,"v":1,"x":343.1375,"y":27.0,"r":0,"c":17,"scan":17},{"code":"GRAVE","u":1,"v":1,"x":14.525,"y":55.575,"r":1,"c":0,"scan":22},{"code":"1","u":1,"v":1,"x":33.575,"y":55.575,"r":1,"c":1,"scan":23},{"code":"2","u":1,"v":1,"x":52.625,"y":55.575,"r":1,"c":2,"scan":24},{"code":"3","u":1,"v":1,"x":71.675,"y":55.575,"r":1,"c":3,"scan":25},{"code":"4","u":1,"v":1,"x":90.725,"y":55.575,"r":1,"c":4,"scan":26},{"code":"5","u":1,"v":1,"x":109.775,"y":55.575,"r":1,"c":5,"scan":27},{"code":"6","u":1,"v":1,"x":128.825,"y":55.575,"r":1,"c":6,"scan":28},{"code":"7","u":1,"v":1,"x":147.875,"y":55.575,"r":1,"c":7,"scan":29},{"code":"8","u":1,"v":1,"x":166.925,"y":55.575,"r":1,"c":8,"scan":30},{"code":"9","u":1,"v":1,"x":185.975,"y":55.575,"r":1,"c":9,"scan":31},{"code":"0","u":1,"v":1,"x":205.025,"y":55.575,"r":1,"c":10,"scan":32},{"code":"MINUS","u":1,"v":1,"x":224.075,"y":55.575,"r":1,"c":11,"scan":33},{"code":"EQUAL","u":1,"v":1,"x":243.125,"y":55.575,"r":1,"c":12,"scan":34},{"code":"BSP","u":2.0,"v":1,"x":271.7,"y":55.575,"r":1,"c":13,"scan":35},{"code":"INS","u":1,"v":1,"x":305.0375,"y":55.575,"r":1,"c":15,"scan":37},{"code":"HOME","u":1,"v":1,"x":324.0875,"y":55.575,"r":1,"c":16,"scan":38},{"code":"PGUP","u":1,"v":1,"x":343.1375,"y":55.575,"r":1,"c":17,"scan":39},{"code":"TAB","u":1.5,"v":1,"x":19.2875,"y":74.625,"r":2,"c":0,"scan":44},{"code":"Q","u":1,"v":1,"x":43.1,"y":74.625,"r":2,"c":1,"scan":45},{"code":"W","u":1,"v":1,"x":62.15,"y":74.625,"r":2,"c":2,"scan":46},{"code":"E","u":1,"v":1,"x":81.2,"y":74.625,"r":2,"c":3,"scan":47},{"code":"R","u":1,"v":1,"x":100.25,"y":74.625,"r":2,"c":4,"scan":48},{"code":"T","u":1,"v":1,"x":119.3,"y":74.625,"r":2,"c":5,"scan":49},{"code":"Y","u":1,"v":1,"x":138.35,"y":74.625,"r":2,"c":6,"scan":50},{"code":"U","u":1,"v":1,"x":157.4,"y":74.625,"r":2,"c":7,"scan":51},{"code":"I","u":1,"v":1,"x":176.45,"y":74.625,"r":2,"c":8,"scan":52},{"code":"O","u":1,"v":1,"x":195.5,"y":74.625,"r":2,"c":9,"scan":53},{"code":"P","u":1,"v":1,"x":214.55,"y":74.625,"r":2,"c":10,"scan":54},{"code":"LB","u":1,"v":1,"x":233.6,"y":74.625,"r":2,"c":11,"scan":55},{"code":"RB","u":1,"v":1,"x":252.65,"y":74.625,"r":2,"c":12,"scan":56},{"code":"BSL","u":1.5,"v":1,"x":276.4625,"y":74.625,"r":2,"c":14,"scan":58},{"code":"DEL","u":1,"v":1,"x":305.0375,"y":74.625,"r":2,"c":15,"scan":59},{"code":"END","u":1,"v":1,"x":324.0875,"y":74.625,"r":2,"c":16,"scan":60},{"code":"PGDN","u":1,"v":1,"x":343.1375,"y":74.625,"r":2,"c":17,"scan":61},{"code":"CAPS","u":1.75,"v":1,"x":21.6687,"y":93.675,"r":3,"c":0,"scan":66},{"code":"A","u":1,"v":1,"x":47.8625,"y":93.675,"r":3,"c":2,"scan":68},{"code":"S","u":1,"v":1,"x":66.9125,"y":93.675,"r":3,"c":3,"scan":69},{"code":"D","u":1,"v":1,"x":85.9625,"y":93.675,"r":3,"c":4,"scan":70},{"code":"F","u":1,"v":1,"x":105.0125,"y":93.675,"r":3,"c":5,"scan":71},{"code":"G","u":1,"v":1,"x":124.0625,"y":93.675,"r":3,"c":6,"scan":72},{"code":"H","u":1,"v":1,"x":143.1125,"y":93.675,"r":3,"c":7,"scan":73},{"code":"J","u":1,"v":1,"x":162.1625,"y":93.675,"r":3,"c":8,"scan":74},{"code":"K","u":1,"v":1,"x":181.2125,"y":93.675,"r":3,"c":9,"scan":75},{"code":"L","u":1,"v":1,"x":200.2625,"y":93.675,"r":3,"c":10,"scan":76},{"code":"SEMI","u":1,"v":1,"x":219.3125,"y":93.675,"r":3,"c":11,"scan":77},{"code":"QUOTE","u":1,"v":1,"x":238.3625,"y":93.675,"r":3,"c":12,"scan":78},{"code":"ENTER","u":2.25,"v":1,"x":269.3188,"y":93.675,"r":3,"c":13,"scan":79},{"code":"SHIFT","u":2.25,"v":1,"x":26.4313,"y":112.725,"r":4,"c":1,"scan":89},{"code":"Z","u":1,"v":1,"x":57.3875,"y":112.725,"r":4,"c":2,"scan":90},{"code":"X","u":1,"v":1,"x":76.4375,"y":112.725,"r":4,"c":3,"scan":91},{"code":"C","u":1,"v":1,"x":95.4875,"y":112.725,"r":4,"c":4,"scan":92},{"code":"V","u":1,"v":1,"x":114.5375,"y":112.725,"r":4,"c":5,"scan":93},{"code":"B","u":1,"v":1,"x":133.5875,"y":112.725,"r":4,"c":6,"scan":94},{"code":"N","u":1,"v":1,"x":152.6375,"y":112.725,"r":4,"c":7,"scan":95},{"code":"M","u":1,"v":1,"x":171.6875,"y":112.725,"r":4,"c":8,"scan":96},{"code":"COMMA","u":1,"v":1,"x":190.7375,"y":112.725,"r":4,"c":9,"scan":97},{"code":"DOT","u":1,"v":1,"x":209.7875,"y":112.725,"r":4,"c":10,"scan":98},{"code":"SLASH","u":1,"v":1,"x":228.8375,"y":112.725,"r":4,"c":11,"scan":99},{"code":"RSHIFT","u":2.75,"v":1,"x":264.5563,"y":112.725,"r":4,"c":13,"scan":101},{"code":"UP","u":1,"v":1,"x":324.0875,"y":112.725,"r":4,"c":16,"scan":104},{"code":"CTRL","u":1.25,"v":1,"x":16.9062,"y":131.775,"r":5,"c":0,"scan":110},{"code":"GUI","u":1.25,"v":1,"x":40.7188,"y":131.775,"r":5,"c":1,"scan":111},{"code":"ALT","u":1.25,"v":1,"x":64.5312,"y":131.775,"r":5,"c":3,"scan":113},{"code":"SPACE","u":6.25,"v":1,"x":135.9688,"y":131.775,"r":5,"c":6,"scan":116},{"code":"RALT","u":1.25,"v":1,"x":207.4062,"y":131.775,"r":5,"c":10,"scan":120},{"code":"FN1","u":1.25,"v":1,"x":231.2188,"y":131.775,"r":5,"c":11,"scan":121},{"code":"FN2","u":1.25,"v":1,"x":255.0312,"y":131.775,"r":5,"c":13,"scan":123},{"code":"RCTRL","u":1.25,"v":1,"x":278.8438,"y":131.775,"r":5,"c":14,"scan":124},{"code":"LEFT","u":1,"v":1,"x":305.0375,"y":131.775,"r":5,"c":15,"scan":125},{"code":"DOWN","u":1,"v":1,"x":324.0875,"y":131.775,"r":5,"c":16,"scan":126},{"code":"RIGHT","u":1,"v":1,"x":343.1375,"y":131.775,"r":5,"c":17,"scan":127}]},"Classic104":{"hw":{"model":"Classic104","board_id":"raspberry_pi_pico","row_pins":["GP28","GP27","GP26","GP22","GP21","GP20","GP19","GP11","GP12","GP13","GP14","GP15"],"column_pins":["GP0","GP1","GP2","GP3","GP4","GP5","GP6","GP7","GP8","GP9","GP10"],"analog":false,"key_count":104,"scan_map":[0,-1,1,2,3,4,5,6,7,8,-1,9,10,11,12,13,14,15,-1,-1,-1,-1,16,17,18,19,20,21,22,23,24,25,26,27,28,29,-1,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,-1,50,51,52,53,54,55,56,57,58,-1,59,60,61,62,63,64,65,66,67,68,69,70,-1,-1,-1,-1,71,72,73,-1,-1,74,75,76,77,78,79,80,81,82,83,84,-1,85,-1,-1,86,-1,87,88,89,90,91,92,-1,93,-1,-1,94,-1,-1,-1,95,96,-1,97,98,99,100,101,-1,102,103,-1]},"keymap":{"schema":1,"model":"Classic104","layers":[["ESC","F1","F2","F3","F4","F5","F6","F7","F8","F9","F10","F11","F12","PRT","SCROLL","PAUSE","GRAVE","1","2","3","4","5","6","7","8","9","0","MINUS","EQUAL","BSP","INS","HOME","PGUP","NUM","NDIV","NMUL","NSUB","TAB","Q","W","E","R","T","Y","U","I","O","P","LB","RB","BSL","DEL","END","PGDN","N7","N8","N9","NADD","CAPS","A","S","D","F","G","H","J","K","L","SEMI","QUOTE","ENTER","N4","N5","N6","SHIFT","Z","X","C","V","B","N","M","COMMA","DOT","SLASH","RSHIFT","UP","N1","N2","N3","NENTER","CTRL","GUI","ALT","SPACE","RALT","FN1","FN2","RCTRL","LEFT","DOWN","RIGHT","N0","NDOT"],["GRAVE","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","F1","F2","F3","F4","F5","F6","F7","F8","F9","F10","F11","F12","DEL","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","INS","PRT","HOME","PGUP","PGDN","END","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","LEFT","DOWN","UP","RIGHT","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","RGUI","TRNS","TRNS","APP","TRNS","TRNS","TRNS","TRNS","TRNS"],["TILDE","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","CTRL+BSP","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","CTRL+TAB","ALT+F4","CTRL+W","TRNS","CTRL+R","CTRL+T","TRNS","TRNS","TRNS","TRNS","CTRL+P","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","CTRL+A","CTRL+S","CTRL+D","CTRL+F","TRNS","HOME","PGDN","PGUP","END","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","CTRL+Z","CTRL+X","CTRL+C","CTRL+V","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS"]],"hall":{"press":48,"release":31,"rapid":false,"delta":12}},"rows":6,"columns":22.5,"family":"Classic","w":475.625,"h":149.3,"xy":[14.525,27],"pitch":19.05,"mounts":[[5,4.5],[156.8131,4.5],[296.4412,4.5],[428.625,4.5],[5,144.8],[156.8131,144.8],[296.4412,144.8],[428.625,144.8],[469.625,144.8]],"ctrl":461.125,"thickness":1.6,"positions":[{"code":"ESC","u":1,"v":1,"x":14.525,"y":27.0,"r":0,"c":0,"scan":0},{"code":"F1","u":1,"v":1,"x":52.625,"y":27.0,"r":0,"c":2,"scan":2},{"code":"F2","u":1,"v":1,"x":71.675,"y":27.0,"r":0,"c":3,"scan":3},{"code":"F3","u":1,"v":1,"x":90.725,"y":27.0,"r":0,"c":4,"scan":4},{"code":"F4","u":1,"v":1,"x":109.775,"y":27.0,"r":0,"c":5,"scan":5},{"code":"F5","u":1,"v":1,"x":138.35,"y":27.0,"r":0,"c":6,"scan":6},{"code":"F6","u":1,"v":1,"x":157.4,"y":27.0,"r":0,"c":7,"scan":7},{"code":"F7","u":1,"v":1,"x":176.45,"y":27.0,"r":0,"c":8,"scan":8},{"code":"F8","u":1,"v":1,"x":195.5,"y":27.0,"r":0,"c":9,"scan":9},{"code":"F9","u":1,"v":1,"x":224.075,"y":27.0,"r":0,"c":11,"scan":11},{"code":"F10","u":1,"v":1,"x":243.125,"y":27.0,"r":0,"c":12,"scan":12},{"code":"F11","u":1,"v":1,"x":262.175,"y":27.0,"r":0,"c":13,"scan":13},{"code":"F12","u":1,"v":1,"x":281.225,"y":27.0,"r":0,"c":14,"scan":14},{"code":"PRT","u":1,"v":1,"x":305.0375,"y":27.0,"r":0,"c":15,"scan":15},{"code":"SCROLL","u":1,"v":1,"x":324.0875,"y":27.0,"r":0,"c":16,"scan":16},{"code":"PAUSE","u":1,"v":1,"x":343.1375,"y":27.0,"r":0,"c":17,"scan":17},{"code":"GRAVE","u":1,"v":1,"x":14.525,"y":55.575,"r":1,"c":0,"scan":22},{"code":"1","u":1,"v":1,"x":33.575,"y":55.575,"r":1,"c":1,"scan":23},{"code":"2","u":1,"v":1,"x":52.625,"y":55.575,"r":1,"c":2,"scan":24},{"code":"3","u":1,"v":1,"x":71.675,"y":55.575,"r":1,"c":3,"scan":25},{"code":"4","u":1,"v":1,"x":90.725,"y":55.575,"r":1,"c":4,"scan":26},{"code":"5","u":1,"v":1,"x":109.775,"y":55.575,"r":1,"c":5,"scan":27},{"code":"6","u":1,"v":1,"x":128.825,"y":55.575,"r":1,"c":6,"scan":28},{"code":"7","u":1,"v":1,"x":147.875,"y":55.575,"r":1,"c":7,"scan":29},{"code":"8","u":1,"v":1,"x":166.925,"y":55.575,"r":1,"c":8,"scan":30},{"code":"9","u":1,"v":1,"x":185.975,"y":55.575,"r":1,"c":9,"scan":31},{"code":"0","u":1,"v":1,"x":205.025,"y":55.575,"r":1,"c":10,"scan":32},{"code":"MINUS","u":1,"v":1,"x":224.075,"y":55.575,"r":1,"c":11,"scan":33},{"code":"EQUAL","u":1,"v":1,"x":243.125,"y":55.575,"r":1,"c":12,"scan":34},{"code":"BSP","u":2.0,"v":1,"x":271.7,"y":55.575,"r":1,"c":13,"scan":35},{"code":"INS","u":1,"v":1,"x":305.0375,"y":55.575,"r":1,"c":15,"scan":37},{"code":"HOME","u":1,"v":1,"x":324.0875,"y":55.575,"r":1,"c":16,"scan":38},{"code":"PGUP","u":1,"v":1,"x":343.1375,"y":55.575,"r":1,"c":17,"scan":39},{"code":"NUM","u":1,"v":1,"x":366.95,"y":55.575,"r":1,"c":18,"scan":40},{"code":"NDIV","u":1,"v":1,"x":386.0,"y":55.575,"r":1,"c":19,"scan":41},{"code":"NMUL","u":1,"v":1,"x":405.05,"y":55.575,"r":1,"c":20,"scan":42},{"code":"NSUB","u":1,"v":1,"x":424.1,"y":55.575,"r":1,"c":21,"scan":43},{"code":"TAB","u":1.5,"v":1,"x":19.2875,"y":74.625,"r":2,"c":0,"scan":44},{"code":"Q","u":1,"v":1,"x":43.1,"y":74.625,"r":2,"c":1,"scan":45},{"code":"W","u":1,"v":1,"x":62.15,"y":74.625,"r":2,"c":2,"scan":46},{"code":"E","u":1,"v":1,"x":81.2,"y":74.625,"r":2,"c":3,"scan":47},{"code":"R","u":1,"v":1,"x":100.25,"y":74.625,"r":2,"c":4,"scan":48},{"code":"T","u":1,"v":1,"x":119.3,"y":74.625,"r":2,"c":5,"scan":49},{"code":"Y","u":1,"v":1,"x":138.35,"y":74.625,"r":2,"c":6,"scan":50},{"code":"U","u":1,"v":1,"x":157.4,"y":74.625,"r":2,"c":7,"scan":51},{"code":"I","u":1,"v":1,"x":176.45,"y":74.625,"r":2,"c":8,"scan":52},{"code":"O","u":1,"v":1,"x":195.5,"y":74.625,"r":2,"c":9,"scan":53},{"code":"P","u":1,"v":1,"x":214.55,"y":74.625,"r":2,"c":10,"scan":54},{"code":"LB","u":1,"v":1,"x":233.6,"y":74.625,"r":2,"c":11,"scan":55},{"code":"RB","u":1,"v":1,"x":252.65,"y":74.625,"r":2,"c":12,"scan":56},{"code":"BSL","u":1.5,"v":1,"x":276.4625,"y":74.625,"r":2,"c":14,"scan":58},{"code":"DEL","u":1,"v":1,"x":305.0375,"y":74.625,"r":2,"c":15,"scan":59},{"code":"END","u":1,"v":1,"x":324.0875,"y":74.625,"r":2,"c":16,"scan":60},{"code":"PGDN","u":1,"v":1,"x":343.1375,"y":74.625,"r":2,"c":17,"scan":61},{"code":"N7","u":1,"v":1,"x":366.95,"y":74.625,"r":2,"c":18,"scan":62},{"code":"N8","u":1,"v":1,"x":386.0,"y":74.625,"r":2,"c":19,"scan":63},{"code":"N9","u":1,"v":1,"x":405.05,"y":74.625,"r":2,"c":20,"scan":64},{"code":"NADD","u":1.0,"v":2.0,"x":424.1,"y":84.15,"r":2,"c":21,"scan":65},{"code":"CAPS","u":1.75,"v":1,"x":21.6687,"y":93.675,"r":3,"c":0,"scan":66},{"code":"A","u":1,"v":1,"x":47.8625,"y":93.675,"r":3,"c":2,"scan":68},{"code":"S","u":1,"v":1,"x":66.9125,"y":93.675,"r":3,"c":3,"scan":69},{"code":"D","u":1,"v":1,"x":85.9625,"y":93.675,"r":3,"c":4,"scan":70},{"code":"F","u":1,"v":1,"x":105.0125,"y":93.675,"r":3,"c":5,"scan":71},{"code":"G","u":1,"v":1,"x":124.0625,"y":93.675,"r":3,"c":6,"scan":72},{"code":"H","u":1,"v":1,"x":143.1125,"y":93.675,"r":3,"c":7,"scan":73},{"code":"J","u":1,"v":1,"x":162.1625,"y":93.675,"r":3,"c":8,"scan":74},{"code":"K","u":1,"v":1,"x":181.2125,"y":93.675,"r":3,"c":9,"scan":75},{"code":"L","u":1,"v":1,"x":200.2625,"y":93.675,"r":3,"c":10,"scan":76},{"code":"SEMI","u":1,"v":1,"x":219.3125,"y":93.675,"r":3,"c":11,"scan":77},{"code":"QUOTE","u":1,"v":1,"x":238.3625,"y":93.675,"r":3,"c":12,"scan":78},{"code":"ENTER","u":2.25,"v":1,"x":269.3188,"y":93.675,"r":3,"c":13,"scan":79},{"code":"N4","u":1,"v":1,"x":366.95,"y":93.675,"r":3,"c":18,"scan":84},{"code":"N5","u":1,"v":1,"x":386.0,"y":93.675,"r":3,"c":19,"scan":85},{"code":"N6","u":1,"v":1,"x":405.05,"y":93.675,"r":3,"c":20,"scan":86},{"code":"SHIFT","u":2.25,"v":1,"x":26.4313,"y":112.725,"r":4,"c":1,"scan":89},{"code":"Z","u":1,"v":1,"x":57.3875,"y":112.725,"r":4,"c":2,"scan":90},{"code":"X","u":1,"v":1,"x":76.4375,"y":112.725,"r":4,"c":3,"scan":91},{"code":"C","u":1,"v":1,"x":95.4875,"y":112.725,"r":4,"c":4,"scan":92},{"code":"V","u":1,"v":1,"x":114.5375,"y":112.725,"r":4,"c":5,"scan":93},{"code":"B","u":1,"v":1,"x":133.5875,"y":112.725,"r":4,"c":6,"scan":94},{"code":"N","u":1,"v":1,"x":152.6375,"y":112.725,"r":4,"c":7,"scan":95},{"code":"M","u":1,"v":1,"x":171.6875,"y":112.725,"r":4,"c":8,"scan":96},{"code":"COMMA","u":1,"v":1,"x":190.7375,"y":112.725,"r":4,"c":9,"scan":97},{"code":"DOT","u":1,"v":1,"x":209.7875,"y":112.725,"r":4,"c":10,"scan":98},{"code":"SLASH","u":1,"v":1,"x":228.8375,"y":112.725,"r":4,"c":11,"scan":99},{"code":"RSHIFT","u":2.75,"v":1,"x":264.5563,"y":112.725,"r":4,"c":13,"scan":101},{"code":"UP","u":1,"v":1,"x":324.0875,"y":112.725,"r":4,"c":16,"scan":104},{"code":"N1","u":1,"v":1,"x":366.95,"y":112.725,"r":4,"c":18,"scan":106},{"code":"N2","u":1,"v":1,"x":386.0,"y":112.725,"r":4,"c":19,"scan":107},{"code":"N3","u":1,"v":1,"x":405.05,"y":112.725,"r":4,"c":20,"scan":108},{"code":"NENTER","u":1.0,"v":2.0,"x":424.1,"y":122.25,"r":4,"c":21,"scan":109},{"code":"CTRL","u":1.25,"v":1,"x":16.9062,"y":131.775,"r":5,"c":0,"scan":110},{"code":"GUI","u":1.25,"v":1,"x":40.7188,"y":131.775,"r":5,"c":1,"scan":111},{"code":"ALT","u":1.25,"v":1,"x":64.5312,"y":131.775,"r":5,"c":3,"scan":113},{"code":"SPACE","u":6.25,"v":1,"x":135.9688,"y":131.775,"r":5,"c":6,"scan":116},{"code":"RALT","u":1.25,"v":1,"x":207.4062,"y":131.775,"r":5,"c":10,"scan":120},{"code":"FN1","u":1.25,"v":1,"x":231.2188,"y":131.775,"r":5,"c":11,"scan":121},{"code":"FN2","u":1.25,"v":1,"x":255.0312,"y":131.775,"r":5,"c":13,"scan":123},{"code":"RCTRL","u":1.25,"v":1,"x":278.8438,"y":131.775,"r":5,"c":14,"scan":124},{"code":"LEFT","u":1,"v":1,"x":305.0375,"y":131.775,"r":5,"c":15,"scan":125},{"code":"DOWN","u":1,"v":1,"x":324.0875,"y":131.775,"r":5,"c":16,"scan":126},{"code":"RIGHT","u":1,"v":1,"x":343.1375,"y":131.775,"r":5,"c":17,"scan":127},{"code":"N0","u":2.0,"v":1,"x":376.475,"y":131.775,"r":5,"c":19,"scan":129},{"code":"NDOT","u":1,"v":1,"x":405.05,"y":131.775,"r":5,"c":20,"scan":130}]}},"simple":{"A":4,"B":5,"C":6,"D":7,"E":8,"F":9,"G":10,"H":11,"I":12,"J":13,"K":14,"L":15,"M":16,"N":17,"O":18,"P":19,"Q":20,"R":21,"S":22,"T":23,"U":24,"V":25,"W":26,"X":27,"Y":28,"Z":29,"1":30,"2":31,"3":32,"4":33,"5":34,"6":35,"7":36,"8":37,"9":38,"0":39,"ENTER":40,"ESC":41,"BSP":42,"TAB":43,"SPACE":44,"MINUS":45,"EQUAL":46,"LB":47,"RB":48,"BSL":49,"SEMI":51,"QUOTE":52,"GRAVE":53,"COMMA":54,"DOT":55,"SLASH":56,"CAPS":57,"PRT":70,"SCROLL":71,"PAUSE":72,"INS":73,"HOME":74,"PGUP":75,"DEL":76,"END":77,"PGDN":78,"RIGHT":79,"LEFT":80,"DOWN":81,"UP":82,"NUM":83,"NDIV":84,"NMUL":85,"NSUB":86,"NADD":87,"NENTER":88,"N0":98,"NDOT":99,"APP":101,"F1":58,"F2":59,"F3":60,"F4":61,"F5":62,"F6":63,"F7":64,"F8":65,"F9":66,"F10":67,"F11":68,"F12":69,"N1":89,"N2":90,"N3":91,"N4":92,"N5":93,"N6":94,"N7":95,"N8":96,"N9":97},"mods":{"CTRL":1,"SHIFT":2,"ALT":4,"GUI":8,"RCTRL":16,"RSHIFT":32,"RALT":64,"RGUI":128},"shifted":{"EXCL":"1","AT":"2","HASH":"3","DOLLAR":"4","PERCENT":"5","CARET":"6","AMP":"7","STAR":"8","LP":"9","RP":"0","UNDER":"MINUS","PLUS":"EQUAL","LC":"LB","RC":"RB","PIPE":"BSL","COLON":"SEMI","DQUOTE":"QUOTE","TILDE":"GRAVE","LT":"COMMA","GT":"DOT","QMARK":"SLASH"}};
+const CEDAR = {"models":{"Cedar12":{"hw":{"model":"Cedar12","board_id":"adafruit_kb2040","row_pins":["MISO","MOSI","D10"],"column_pins":["D0","D1","A3","A2"],"analog":false,"key_count":12},"keymap":{"schema":1,"model":"Cedar12","layers":[["CTRL+Z","CTRL+X","CTRL+C","CTRL+V","CTRL+S","CTRL+F","CTRL+A","CTRL+P","FN1","TAB","ENTER","FN2"],["F1","F2","F3","F4","F5","F6","F7","F8","TRNS","F9","F10","TRNS"],["HOME","UP","END","PGUP","LEFT","DOWN","RIGHT","PGDN","TRNS","DEL","BSP","TRNS"]],"hall":{"press":48,"release":31,"rapid":false,"delta":12}},"rows":3,"columns":4,"family":"MX","w":111.6,"h":80.95,"xy":[14.2,25.0],"pitch":19.05,"mounts":[[5,4.5],[81.1,4.5],[5,76.45],[81.1,76.45],[105.6,76.45]],"ctrl":98.6,"thickness":1.6},"Cedar16":{"hw":{"model":"Cedar16","board_id":"adafruit_kb2040","row_pins":["SCK","MISO","MOSI","D10"],"column_pins":["D0","D1","A3","A2"],"analog":false,"key_count":16},"keymap":{"schema":1,"model":"Cedar16","layers":[["7","8","9","FN1","4","5","6","FN2","1","2","3","BSP","0","DOT","EQUAL","ENTER"],["LP","RP","SLASH","TRNS","HOME","UP","STAR","TRNS","LEFT","DOWN","RIGHT","MINUS","TRNS","TRNS","PLUS","ENTER"],["N7","N8","N9","TRNS","N4","N5","N6","TRNS","N1","N2","N3","NUM","N0","NDOT","NADD","NENTER"]],"hall":{"press":48,"release":31,"rapid":false,"delta":12}},"rows":4,"columns":4,"family":"MX","w":111.6,"h":100.0,"xy":[14.2,25.0],"pitch":19.05,"mounts":[[5,4.5],[81.1,4.5],[5,95.5],[81.1,95.5],[105.6,95.5]],"ctrl":98.6,"thickness":1.6},"Cedar48":{"hw":{"model":"Cedar48","board_id":"adafruit_kb2040","row_pins":["SCK","MISO","MOSI","D10"],"column_pins":["D0","D1","A3","A2","D2","D3","D4","D5","D6","D7","D8","D9"],"analog":false,"key_count":48},"keymap":{"schema":1,"model":"Cedar48","layers":[["TAB","Q","W","E","R","T","Y","U","I","O","P","BSP","ESC","A","S","D","F","G","H","J","K","L","SEMI","ENTER","SHIFT","Z","X","C","V","B","N","M","COMMA","DOT","UP","SLASH","CTRL","GUI","ALT","FN1","SPACE","SPACE","FN2","QUOTE","LEFT","DOWN","RIGHT","DEL"],["GRAVE","1","2","3","4","5","6","7","8","9","0","TRNS","CAPS","EXCL","AT","HASH","DOLLAR","PERCENT","CARET","AMP","STAR","LP","RP","TRNS","TRNS","TILDE","UNDER","MINUS","PLUS","EQUAL","LB","RB","LC","RC","PGUP","PIPE","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","BSL","HOME","PGDN","END","INS"],["F1","F2","F3","F4","F5","F6","F7","F8","F9","F10","F11","F12","TRNS","CTRL+A","CTRL+S","CTRL+D","CTRL+F","CTRL+G","LEFT","DOWN","UP","RIGHT","COLON","TRNS","TRNS","CTRL+Z","CTRL+X","CTRL+C","CTRL+V","CTRL+B","CTRL+N","CTRL+M","LT","GT","PGUP","QMARK","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","DQUOTE","HOME","PGDN","END","PRT"]],"hall":{"press":48,"release":31,"rapid":false,"delta":12}},"rows":4,"columns":12,"family":"MX","w":264,"h":100,"xy":[14.2,25.0],"pitch":19.05,"mounts":[[5,4.5],[119,4.5],[233.5,4.5],[5,95.5],[119,95.5],[233.5,95.5],[258,95.5]],"ctrl":251.0,"thickness":1.6},"Cedar60":{"hw":{"model":"Cedar60","board_id":"adafruit_kb2040","row_pins":["A0","SCK","MISO","MOSI","D10"],"column_pins":["D0","D1","A3","A2","D2","D3","D4","D5","D6","D7","D8","D9"],"analog":false,"key_count":60},"keymap":{"schema":1,"model":"Cedar60","layers":[["GRAVE","1","2","3","4","5","6","7","8","9","0","MINUS","TAB","Q","W","E","R","T","Y","U","I","O","P","BSP","ESC","A","S","D","F","G","H","J","K","L","SEMI","ENTER","SHIFT","Z","X","C","V","B","N","M","COMMA","DOT","UP","SLASH","CTRL","GUI","ALT","FN1","SPACE","SPACE","FN2","QUOTE","LEFT","DOWN","RIGHT","DEL"],["TILDE","EXCL","AT","HASH","DOLLAR","PERCENT","CARET","AMP","STAR","LP","RP","UNDER","GRAVE","1","2","3","4","5","6","7","8","9","0","TRNS","CAPS","EXCL","AT","HASH","DOLLAR","PERCENT","CARET","AMP","STAR","LP","RP","TRNS","TRNS","TILDE","UNDER","MINUS","PLUS","EQUAL","LB","RB","LC","RC","PGUP","PIPE","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","BSL","HOME","PGDN","END","INS"],["ESC","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","EQUAL","F1","F2","F3","F4","F5","F6","F7","F8","F9","F10","F11","F12","TRNS","CTRL+A","CTRL+S","CTRL+D","CTRL+F","CTRL+G","LEFT","DOWN","UP","RIGHT","COLON","TRNS","TRNS","CTRL+Z","CTRL+X","CTRL+C","CTRL+V","CTRL+B","CTRL+N","CTRL+M","LT","GT","PGUP","QMARK","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","DQUOTE","HOME","PGDN","END","PRT"]],"hall":{"press":48,"release":31,"rapid":false,"delta":12}},"rows":5,"columns":12,"family":"MX","w":264.0,"h":119.05,"xy":[14.2,25.0],"pitch":19.05,"mounts":[[5,4.5],[119,4.5],[233.5,4.5],[5,114.55],[119,114.55],[233.5,114.55],[258.0,114.55]],"ctrl":251.0,"thickness":1.6},"Cedar72":{"hw":{"model":"Cedar72","board_id":"adafruit_kb2040","row_pins":["A1","A0","SCK","MISO","MOSI","D10"],"column_pins":["D0","D1","A3","A2","D2","D3","D4","D5","D6","D7","D8","D9"],"analog":false,"key_count":72},"keymap":{"schema":1,"model":"Cedar72","layers":[["F1","F2","F3","F4","F5","F6","F7","F8","F9","F10","F11","F12","GRAVE","1","2","3","4","5","6","7","8","9","0","MINUS","TAB","Q","W","E","R","T","Y","U","I","O","P","BSP","ESC","A","S","D","F","G","H","J","K","L","SEMI","ENTER","SHIFT","Z","X","C","V","B","N","M","COMMA","DOT","UP","SLASH","CTRL","GUI","ALT","FN1","SPACE","SPACE","FN2","QUOTE","LEFT","DOWN","RIGHT","DEL"],["HOME","END","PGUP","PGDN","LEFT","RIGHT","UP","DOWN","INS","DEL","BSP","PRT","TILDE","EXCL","AT","HASH","DOLLAR","PERCENT","CARET","AMP","STAR","LP","RP","UNDER","GRAVE","1","2","3","4","5","6","7","8","9","0","TRNS","CAPS","EXCL","AT","HASH","DOLLAR","PERCENT","CARET","AMP","STAR","LP","RP","TRNS","TRNS","TILDE","UNDER","MINUS","PLUS","EQUAL","LB","RB","LC","RC","PGUP","PIPE","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","BSL","HOME","PGDN","END","INS"],["CAPS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","PAUSE","ESC","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","EQUAL","F1","F2","F3","F4","F5","F6","F7","F8","F9","F10","F11","F12","TRNS","CTRL+A","CTRL+S","CTRL+D","CTRL+F","CTRL+G","LEFT","DOWN","UP","RIGHT","COLON","TRNS","TRNS","CTRL+Z","CTRL+X","CTRL+C","CTRL+V","CTRL+B","CTRL+N","CTRL+M","LT","GT","PGUP","QMARK","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","DQUOTE","HOME","PGDN","END","PRT"]],"hall":{"press":48,"release":31,"rapid":false,"delta":12}},"rows":6,"columns":12,"family":"MX","w":264.0,"h":138.1,"xy":[14.2,25.0],"pitch":19.05,"mounts":[[5,4.5],[119,4.5],[233.5,4.5],[5,133.6],[119,133.6],[233.5,133.6],[258.0,133.6]],"ctrl":251.0,"thickness":1.6},"Breeze48":{"hw":{"model":"Breeze48","board_id":"adafruit_kb2040","row_pins":["SCK","MISO","MOSI","D10"],"column_pins":["D0","D1","A3","A2","D2","D3","D4","D5","D6","D7","D8","D9"],"analog":false,"key_count":48},"keymap":{"schema":1,"model":"Breeze48","layers":[["TAB","Q","W","E","R","T","Y","U","I","O","P","BSP","ESC","A","S","D","F","G","H","J","K","L","SEMI","ENTER","SHIFT","Z","X","C","V","B","N","M","COMMA","DOT","UP","SLASH","CTRL","GUI","ALT","FN1","SPACE","SPACE","FN2","QUOTE","LEFT","DOWN","RIGHT","DEL"],["GRAVE","1","2","3","4","5","6","7","8","9","0","TRNS","CAPS","EXCL","AT","HASH","DOLLAR","PERCENT","CARET","AMP","STAR","LP","RP","TRNS","TRNS","TILDE","UNDER","MINUS","PLUS","EQUAL","LB","RB","LC","RC","PGUP","PIPE","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","BSL","HOME","PGDN","END","INS"],["F1","F2","F3","F4","F5","F6","F7","F8","F9","F10","F11","F12","TRNS","CTRL+A","CTRL+S","CTRL+D","CTRL+F","CTRL+G","LEFT","DOWN","UP","RIGHT","COLON","TRNS","TRNS","CTRL+Z","CTRL+X","CTRL+C","CTRL+V","CTRL+B","CTRL+N","CTRL+M","LT","GT","PGUP","QMARK","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","DQUOTE","HOME","PGDN","END","PRT"]],"hall":{"press":48,"release":31,"rapid":false,"delta":12}},"rows":4,"columns":12,"family":"Choc","w":264.0,"h":100.0,"xy":[14.2,25.0],"pitch":19.05,"mounts":[[5,4.5],[119,4.5],[233.5,4.5],[5,95.5],[119,95.5],[233.5,95.5],[258.0,95.5]],"ctrl":251.0,"thickness":1.6},"Flux12":{"hw":{"model":"Flux12","board_id":"adafruit_kb2040","row_pins":["A3","A2","A1"],"column_pins":["D0","D1","D2","D3"],"analog":true,"key_count":12},"keymap":{"schema":1,"model":"Flux12","layers":[["CTRL+Z","CTRL+X","CTRL+C","CTRL+V","CTRL+S","CTRL+F","CTRL+A","CTRL+P","FN1","TAB","ENTER","FN2"],["F1","F2","F3","F4","F5","F6","F7","F8","TRNS","F9","F10","TRNS"],["HOME","UP","END","PGUP","LEFT","DOWN","RIGHT","PGDN","TRNS","DEL","BSP","TRNS"]],"hall":{"press":48,"release":31,"rapid":false,"delta":12}},"rows":3,"columns":4,"family":"Hall","w":111.6,"h":80.95,"xy":[14.2,25.0],"pitch":19.05,"mounts":[[5,4.5],[81.1,4.5],[5,76.45],[81.1,76.45],[105.6,76.45]],"ctrl":98.6,"thickness":1.2},"Flux48":{"hw":{"model":"Flux48","board_id":"adafruit_kb2040","row_pins":["A3","A2","A1","A0"],"column_pins":["D0","D1","D2","D3","D4","D5","D6","D7","D8","D9","MOSI","D10"],"analog":true,"key_count":48},"keymap":{"schema":1,"model":"Flux48","layers":[["TAB","Q","W","E","R","T","Y","U","I","O","P","BSP","ESC","A","S","D","F","G","H","J","K","L","SEMI","ENTER","SHIFT","Z","X","C","V","B","N","M","COMMA","DOT","UP","SLASH","CTRL","GUI","ALT","FN1","SPACE","SPACE","FN2","QUOTE","LEFT","DOWN","RIGHT","DEL"],["GRAVE","1","2","3","4","5","6","7","8","9","0","TRNS","CAPS","EXCL","AT","HASH","DOLLAR","PERCENT","CARET","AMP","STAR","LP","RP","TRNS","TRNS","TILDE","UNDER","MINUS","PLUS","EQUAL","LB","RB","LC","RC","PGUP","PIPE","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","BSL","HOME","PGDN","END","INS"],["F1","F2","F3","F4","F5","F6","F7","F8","F9","F10","F11","F12","TRNS","CTRL+A","CTRL+S","CTRL+D","CTRL+F","CTRL+G","LEFT","DOWN","UP","RIGHT","COLON","TRNS","TRNS","CTRL+Z","CTRL+X","CTRL+C","CTRL+V","CTRL+B","CTRL+N","CTRL+M","LT","GT","PGUP","QMARK","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","DQUOTE","HOME","PGDN","END","PRT"]],"hall":{"press":48,"release":31,"rapid":false,"delta":12}},"rows":4,"columns":12,"family":"Hall","w":264.0,"h":100.0,"xy":[14.2,25.0],"pitch":19.05,"mounts":[[5,4.5],[119,4.5],[233.5,4.5],[5,95.5],[119,95.5],[233.5,95.5],[258.0,95.5]],"ctrl":251.0,"thickness":1.2},"Flux61":{"hw":{"model":"Flux61","board_id":"raspberry_pi_pico","row_pins":["GP28","GP27","GP26"],"column_pins":["GP0","GP1","GP2","GP3","GP4","GP5","GP6","GP7","GP8","GP9","GP10","GP11","GP12","GP13","GP14","GP15","GP16","GP17","GP18","GP19","GP20"],"analog":true,"key_count":61,"scan_map":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,41,42,43,44,45,46,47,14,15,16,17,18,19,20,21,22,23,24,25,26,27,48,49,50,51,52,60,-1,28,29,30,31,32,33,34,35,36,37,38,39,40,-1,53,54,55,56,57,58,59]},"keymap":{"schema":1,"model":"Flux61","layers":[["ESC","1","2","3","4","5","6","7","8","9","0","MINUS","EQUAL","BSP","TAB","Q","W","E","R","T","Y","U","I","O","P","LB","RB","BSL","CAPS","A","S","D","F","G","H","J","K","L","SEMI","QUOTE","ENTER","SHIFT","Z","X","C","V","B","N","M","COMMA","DOT","SLASH","RSHIFT","CTRL","GUI","ALT","SPACE","RALT","FN1","FN2","RCTRL"],["GRAVE","F1","F2","F3","F4","F5","F6","F7","F8","F9","F10","F11","F12","DEL","TRNS","TRNS","TRNS","TRNS","TRNS","INS","PRT","HOME","PGUP","PGDN","END","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","LEFT","DOWN","UP","RIGHT","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","RGUI","TRNS","TRNS","APP"],["TILDE","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","CTRL+BSP","CTRL+TAB","ALT+F4","CTRL+W","TRNS","CTRL+R","CTRL+T","TRNS","TRNS","TRNS","TRNS","CTRL+P","TRNS","TRNS","TRNS","TRNS","CTRL+A","CTRL+S","CTRL+D","CTRL+F","TRNS","HOME","PGDN","PGUP","END","TRNS","TRNS","TRNS","TRNS","CTRL+Z","CTRL+X","CTRL+C","CTRL+V","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS"]],"hall":{"press":48,"release":31,"rapid":false,"delta":12}},"rows":5,"columns":15,"family":"Hall","w":332.75,"h":127.725,"xy":[14.525,27],"pitch":19.05,"mounts":[[5,4.5],[104.6637,4.5],[197.8575,4.5],[285.75,4.5],[5,123.225],[104.6637,123.225],[197.8575,123.225],[285.75,123.225],[326.75,123.225]],"ctrl":318.25,"thickness":1.2,"positions":[{"code":"ESC","u":1,"v":1,"x":14.525,"y":27.0,"r":0,"c":0,"scan":0},{"code":"1","u":1,"v":1,"x":33.575,"y":27.0,"r":0,"c":1,"scan":1},{"code":"2","u":1,"v":1,"x":52.625,"y":27.0,"r":0,"c":2,"scan":2},{"code":"3","u":1,"v":1,"x":71.675,"y":27.0,"r":0,"c":3,"scan":3},{"code":"4","u":1,"v":1,"x":90.725,"y":27.0,"r":0,"c":4,"scan":4},{"code":"5","u":1,"v":1,"x":109.775,"y":27.0,"r":0,"c":5,"scan":5},{"code":"6","u":1,"v":1,"x":128.825,"y":27.0,"r":0,"c":6,"scan":6},{"code":"7","u":1,"v":1,"x":147.875,"y":27.0,"r":0,"c":7,"scan":7},{"code":"8","u":1,"v":1,"x":166.925,"y":27.0,"r":0,"c":8,"scan":8},{"code":"9","u":1,"v":1,"x":185.975,"y":27.0,"r":0,"c":9,"scan":9},{"code":"0","u":1,"v":1,"x":205.025,"y":27.0,"r":0,"c":10,"scan":10},{"code":"MINUS","u":1,"v":1,"x":224.075,"y":27.0,"r":0,"c":11,"scan":11},{"code":"EQUAL","u":1,"v":1,"x":243.125,"y":27.0,"r":0,"c":12,"scan":12},{"code":"BSP","u":2.0,"v":1,"x":271.7,"y":27.0,"r":0,"c":13,"scan":13},{"code":"TAB","u":1.5,"v":1,"x":19.2875,"y":46.05,"r":1,"c":0,"scan":21},{"code":"Q","u":1,"v":1,"x":43.1,"y":46.05,"r":1,"c":1,"scan":22},{"code":"W","u":1,"v":1,"x":62.15,"y":46.05,"r":1,"c":2,"scan":23},{"code":"E","u":1,"v":1,"x":81.2,"y":46.05,"r":1,"c":3,"scan":24},{"code":"R","u":1,"v":1,"x":100.25,"y":46.05,"r":1,"c":4,"scan":25},{"code":"T","u":1,"v":1,"x":119.3,"y":46.05,"r":1,"c":5,"scan":26},{"code":"Y","u":1,"v":1,"x":138.35,"y":46.05,"r":1,"c":6,"scan":27},{"code":"U","u":1,"v":1,"x":157.4,"y":46.05,"r":1,"c":7,"scan":28},{"code":"I","u":1,"v":1,"x":176.45,"y":46.05,"r":1,"c":8,"scan":29},{"code":"O","u":1,"v":1,"x":195.5,"y":46.05,"r":1,"c":9,"scan":30},{"code":"P","u":1,"v":1,"x":214.55,"y":46.05,"r":1,"c":10,"scan":31},{"code":"LB","u":1,"v":1,"x":233.6,"y":46.05,"r":1,"c":11,"scan":32},{"code":"RB","u":1,"v":1,"x":252.65,"y":46.05,"r":1,"c":12,"scan":33},{"code":"BSL","u":1.5,"v":1,"x":276.4625,"y":46.05,"r":1,"c":14,"scan":34},{"code":"CAPS","u":1.75,"v":1,"x":21.6687,"y":65.1,"r":2,"c":0,"scan":42},{"code":"A","u":1,"v":1,"x":47.8625,"y":65.1,"r":2,"c":2,"scan":43},{"code":"S","u":1,"v":1,"x":66.9125,"y":65.1,"r":2,"c":3,"scan":44},{"code":"D","u":1,"v":1,"x":85.9625,"y":65.1,"r":2,"c":4,"scan":45},{"code":"F","u":1,"v":1,"x":105.0125,"y":65.1,"r":2,"c":5,"scan":46},{"code":"G","u":1,"v":1,"x":124.0625,"y":65.1,"r":2,"c":6,"scan":47},{"code":"H","u":1,"v":1,"x":143.1125,"y":65.1,"r":2,"c":7,"scan":48},{"code":"J","u":1,"v":1,"x":162.1625,"y":65.1,"r":2,"c":8,"scan":49},{"code":"K","u":1,"v":1,"x":181.2125,"y":65.1,"r":2,"c":9,"scan":50},{"code":"L","u":1,"v":1,"x":200.2625,"y":65.1,"r":2,"c":10,"scan":51},{"code":"SEMI","u":1,"v":1,"x":219.3125,"y":65.1,"r":2,"c":11,"scan":52},{"code":"QUOTE","u":1,"v":1,"x":238.3625,"y":65.1,"r":2,"c":12,"scan":53},{"code":"ENTER","u":2.25,"v":1,"x":269.3188,"y":65.1,"r":2,"c":13,"scan":54},{"code":"SHIFT","u":2.25,"v":1,"x":26.4313,"y":84.15,"r":3,"c":1,"scan":14},{"code":"Z","u":1,"v":1,"x":57.3875,"y":84.15,"r":3,"c":2,"scan":15},{"code":"X","u":1,"v":1,"x":76.4375,"y":84.15,"r":3,"c":3,"scan":16},{"code":"C","u":1,"v":1,"x":95.4875,"y":84.15,"r":3,"c":4,"scan":17},{"code":"V","u":1,"v":1,"x":114.5375,"y":84.15,"r":3,"c":5,"scan":18},{"code":"B","u":1,"v":1,"x":133.5875,"y":84.15,"r":3,"c":6,"scan":19},{"code":"N","u":1,"v":1,"x":152.6375,"y":84.15,"r":3,"c":7,"scan":20},{"code":"M","u":1,"v":1,"x":171.6875,"y":84.15,"r":3,"c":8,"scan":35},{"code":"COMMA","u":1,"v":1,"x":190.7375,"y":84.15,"r":3,"c":9,"scan":36},{"code":"DOT","u":1,"v":1,"x":209.7875,"y":84.15,"r":3,"c":10,"scan":37},{"code":"SLASH","u":1,"v":1,"x":228.8375,"y":84.15,"r":3,"c":11,"scan":38},{"code":"RSHIFT","u":2.75,"v":1,"x":264.5563,"y":84.15,"r":3,"c":13,"scan":39},{"code":"CTRL","u":1.25,"v":1,"x":16.9062,"y":103.2,"r":4,"c":0,"scan":56},{"code":"GUI","u":1.25,"v":1,"x":40.7188,"y":103.2,"r":4,"c":1,"scan":57},{"code":"ALT","u":1.25,"v":1,"x":64.5312,"y":103.2,"r":4,"c":3,"scan":58},{"code":"SPACE","u":6.25,"v":1,"x":135.9688,"y":103.2,"r":4,"c":6,"scan":59},{"code":"RALT","u":1.25,"v":1,"x":207.4062,"y":103.2,"r":4,"c":10,"scan":60},{"code":"FN1","u":1.25,"v":1,"x":231.2188,"y":103.2,"r":4,"c":11,"scan":61},{"code":"FN2","u":1.25,"v":1,"x":255.0312,"y":103.2,"r":4,"c":13,"scan":62},{"code":"RCTRL","u":1.25,"v":1,"x":278.8438,"y":103.2,"r":4,"c":14,"scan":40}]},"Swap12":{"hw":{"model":"Swap12","board_id":"adafruit_kb2040","row_pins":["MISO","MOSI","D10"],"column_pins":["D0","D1","A3","A2"],"analog":false,"key_count":12},"keymap":{"schema":1,"model":"Swap12","layers":[["CTRL+Z","CTRL+X","CTRL+C","CTRL+V","CTRL+S","CTRL+F","CTRL+A","CTRL+P","FN1","TAB","ENTER","FN2"],["F1","F2","F3","F4","F5","F6","F7","F8","TRNS","F9","F10","TRNS"],["HOME","UP","END","PGUP","LEFT","DOWN","RIGHT","PGDN","TRNS","DEL","BSP","TRNS"]],"hall":{"press":48,"release":31,"rapid":false,"delta":12}},"rows":3,"columns":4,"family":"Socket","w":111.6,"h":80.95,"xy":[14.2,25.0],"pitch":19.05,"mounts":[[5,4.5],[81.1,4.5],[5,76.45],[81.1,76.45],[105.6,76.45]],"ctrl":98.6,"thickness":1.6},"Swap48":{"hw":{"model":"Swap48","board_id":"adafruit_kb2040","row_pins":["SCK","MISO","MOSI","D10"],"column_pins":["D0","D1","A3","A2","D2","D3","D4","D5","D6","D7","D8","D9"],"analog":false,"key_count":48},"keymap":{"schema":1,"model":"Swap48","layers":[["TAB","Q","W","E","R","T","Y","U","I","O","P","BSP","ESC","A","S","D","F","G","H","J","K","L","SEMI","ENTER","SHIFT","Z","X","C","V","B","N","M","COMMA","DOT","UP","SLASH","CTRL","GUI","ALT","FN1","SPACE","SPACE","FN2","QUOTE","LEFT","DOWN","RIGHT","DEL"],["GRAVE","1","2","3","4","5","6","7","8","9","0","TRNS","CAPS","EXCL","AT","HASH","DOLLAR","PERCENT","CARET","AMP","STAR","LP","RP","TRNS","TRNS","TILDE","UNDER","MINUS","PLUS","EQUAL","LB","RB","LC","RC","PGUP","PIPE","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","BSL","HOME","PGDN","END","INS"],["F1","F2","F3","F4","F5","F6","F7","F8","F9","F10","F11","F12","TRNS","CTRL+A","CTRL+S","CTRL+D","CTRL+F","CTRL+G","LEFT","DOWN","UP","RIGHT","COLON","TRNS","TRNS","CTRL+Z","CTRL+X","CTRL+C","CTRL+V","CTRL+B","CTRL+N","CTRL+M","LT","GT","PGUP","QMARK","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","DQUOTE","HOME","PGDN","END","PRT"]],"hall":{"press":48,"release":31,"rapid":false,"delta":12}},"rows":4,"columns":12,"family":"Socket","w":264.0,"h":100.0,"xy":[14.2,25.0],"pitch":19.05,"mounts":[[5,4.5],[119,4.5],[233.5,4.5],[5,95.5],[119,95.5],[233.5,95.5],[258.0,95.5]],"ctrl":251.0,"thickness":1.6},"Touch12":{"hw":{"model":"Touch12","board_id":"adafruit_kb2040","analog":false,"touch_pins":["D0","A2","D4","D7","D1","D2","D5","D8","A3","D3","D6","D9"],"key_count":12},"keymap":{"schema":1,"model":"Touch12","layers":[["CTRL+Z","CTRL+X","CTRL+C","CTRL+V","CTRL+S","CTRL+F","CTRL+A","CTRL+P","FN1","TAB","ENTER","FN2"],["F1","F2","F3","F4","F5","F6","F7","F8","TRNS","F9","F10","TRNS"],["HOME","UP","END","PGUP","LEFT","DOWN","RIGHT","PGDN","TRNS","DEL","BSP","TRNS"]],"hall":{"press":48,"release":31,"rapid":false,"delta":12}},"rows":3,"columns":4,"family":"Touch","w":111.6,"h":80.95,"xy":[14.2,25.0],"pitch":19.05,"mounts":[[5,4.5],[81.1,4.5],[5,76.45],[81.1,76.45],[105.6,76.45]],"ctrl":98.6,"thickness":1.6},"Duo48":{"hw":{"model":"Duo48","board_id":"adafruit_kb2040","row_pins":["SCK","MISO","MOSI","D10"],"column_pins":["D0","D1","A3","A2","D2","D3","D4","D5","D6","D7","D8","D9"],"analog":false,"key_count":48},"keymap":{"schema":1,"model":"Duo48","layers":[["TAB","Q","W","E","R","T","Y","U","I","O","P","BSP","ESC","A","S","D","F","G","H","J","K","L","SEMI","ENTER","SHIFT","Z","X","C","V","B","N","M","COMMA","DOT","UP","SLASH","CTRL","GUI","ALT","FN1","SPACE","SPACE","FN2","QUOTE","LEFT","DOWN","RIGHT","DEL"],["GRAVE","1","2","3","4","5","6","7","8","9","0","TRNS","CAPS","EXCL","AT","HASH","DOLLAR","PERCENT","CARET","AMP","STAR","LP","RP","TRNS","TRNS","TILDE","UNDER","MINUS","PLUS","EQUAL","LB","RB","LC","RC","PGUP","PIPE","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","BSL","HOME","PGDN","END","INS"],["F1","F2","F3","F4","F5","F6","F7","F8","F9","F10","F11","F12","TRNS","CTRL+A","CTRL+S","CTRL+D","CTRL+F","CTRL+G","LEFT","DOWN","UP","RIGHT","COLON","TRNS","TRNS","CTRL+Z","CTRL+X","CTRL+C","CTRL+V","CTRL+B","CTRL+N","CTRL+M","LT","GT","PGUP","QMARK","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","DQUOTE","HOME","PGDN","END","PRT"]],"hall":{"press":48,"release":31,"rapid":false,"delta":12}},"rows":4,"columns":12,"family":"Split","w":264.0,"h":100.0,"xy":[14.2,25.0],"pitch":19.05,"mounts":[[5,4.5],[119,4.5],[233.5,4.5],[5,95.5],[119,95.5],[233.5,95.5],[258.0,95.5]],"ctrl":251.0,"thickness":1.6},"Grove42":{"hw":{"model":"Grove42","board_id":"adafruit_kb2040","row_pins":["D6","D7","D8","D9"],"column_pins":["D0","D1","D2","D3","D4","D5","MISO","SCK","A0","A1","A2","A3"],"analog":false,"key_count":42,"scan_map":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,-1,-1,-1,36,37,38,39,40,41,-1,-1,-1]},"keymap":{"schema":1,"model":"Grove42","layers":[["TAB","Q","W","E","R","T","Y","U","I","O","P","GUI","ESC","A","S","D","F","G","H","J","K","L","SEMI","QUOTE","SHIFT","Z","X","C","V","B","N","M","COMMA","DOT","SLASH","ALT","CTRL","SPACE","FN1","FN2","BSP","ENTER"],["GRAVE","1","2","3","4","5","6","7","8","9","0","TRNS","CAPS","EXCL","AT","HASH","DOLLAR","PERCENT","CARET","AMP","STAR","LP","RP","BSL","TRNS","LB","RB","MINUS","EQUAL","PIPE","LC","RC","UNDER","PLUS","TILDE","TRNS","TRNS","TAB","TRNS","TRNS","DEL","TRNS"],["F1","F2","F3","F4","F5","F6","F7","F8","F9","F10","F11","F12","TRNS","HOME","LEFT","DOWN","UP","RIGHT","LEFT","DOWN","UP","RIGHT","END","PRT","TRNS","CTRL+Z","CTRL+X","CTRL+C","CTRL+V","PGDN","PGUP","INS","LT","GT","QMARK","TRNS","TRNS","TRNS","TRNS","TRNS","DEL","TRNS"]],"hall":{"press":48,"release":31,"rapid":false,"delta":12}},"rows":4,"columns":12,"family":"Ergo","w":158.0,"h":124.0,"xy":[14.8,37.0],"pitch":19.05,"mounts":[[6,17],[72,5.2],[112,5.2],[20,91.5],[65,102.2],[152,118]],"ctrl":28,"thickness":1.6,"desk":{"0":[[-82.0,82.0],[-82.43,82.96],[-82.84,83.91],[-83.23,84.83],[-83.6,85.73],[-83.94,86.6],[-84.26,87.45],[-84.56,88.28],[-84.83,89.08],[-85.08,89.86],[-85.31,90.61],[-85.52,91.34],[-85.7,92.05],[-85.85,92.72],[-85.99,93.38],[-86.1,94.01],[-86.19,94.6],[-86.25,95.18],[-86.29,95.73],[-86.31,96.25],[-86.3,96.75],[-86.27,97.22],[-86.22,97.66],[-86.14,98.08],[-86.04,98.46]],"5":[[-85.31,86.93],[-85.74,87.89],[-86.14,88.84],[-86.54,89.76],[-86.9,90.65],[-87.24,91.52],[-87.56,92.37],[-87.86,93.2],[-88.14,94.0],[-88.39,94.77],[-88.62,95.52],[-88.82,96.24],[-89.0,96.94],[-89.16,97.61],[-89.3,98.26],[-89.41,98.88],[-89.49,99.47],[-89.56,100.04],[-89.6,100.58],[-89.62,101.09],[-89.61,101.57],[-89.58,102.04],[-89.53,102.47],[-89.45,102.87],[-89.34,103.25]],"10":[[-84.66,90.45],[-85.1,91.41],[-85.5,92.35],[-85.9,93.27],[-86.26,94.16],[-86.6,95.03],[-86.93,95.87],[-87.23,96.69],[-87.5,97.48],[-87.75,98.24],[-87.99,98.98],[-88.19,99.69],[-88.38,100.38],[-88.53,101.03],[-88.68,101.67],[-88.79,102.27],[-88.88,102.84],[-88.95,103.39],[-89.0,103.92],[-89.02,104.41],[-89.01,104.87],[-88.99,105.31],[-88.94,105.72],[-88.87,106.1],[-88.77,106.45]]},"positions":[{"index":0,"code":"TAB","side":"L","r":0,"c":0,"scan":0,"x":14.8,"y":37.0,"angle":0,"u":1,"v":1},{"index":1,"code":"Q","side":"L","r":0,"c":1,"scan":1,"x":33.85,"y":35.0,"angle":0,"u":1,"v":1},{"index":2,"code":"W","side":"L","r":0,"c":2,"scan":2,"x":52.9,"y":29.0,"angle":0,"u":1,"v":1},{"index":3,"code":"E","side":"L","r":0,"c":3,"scan":3,"x":71.95,"y":26.0,"angle":0,"u":1,"v":1},{"index":4,"code":"R","side":"L","r":0,"c":4,"scan":4,"x":91.0,"y":29.0,"angle":0,"u":1,"v":1},{"index":5,"code":"T","side":"L","r":0,"c":5,"scan":5,"x":110.05,"y":33.0,"angle":0,"u":1,"v":1},{"index":6,"code":"Y","side":"R","r":0,"c":6,"scan":6,"x":47.95,"y":33.0,"angle":0,"u":1,"v":1},{"index":7,"code":"U","side":"R","r":0,"c":7,"scan":7,"x":67.0,"y":29.0,"angle":0,"u":1,"v":1},{"index":8,"code":"I","side":"R","r":0,"c":8,"scan":8,"x":86.05,"y":26.0,"angle":0,"u":1,"v":1},{"index":9,"code":"O","side":"R","r":0,"c":9,"scan":9,"x":105.1,"y":29.0,"angle":0,"u":1,"v":1},{"index":10,"code":"P","side":"R","r":0,"c":10,"scan":10,"x":124.15,"y":35.0,"angle":0,"u":1,"v":1},{"index":11,"code":"GUI","side":"R","r":0,"c":11,"scan":11,"x":143.2,"y":37.0,"angle":0,"u":1,"v":1},{"index":12,"code":"ESC","side":"L","r":1,"c":0,"scan":12,"x":14.8,"y":56.05,"angle":0,"u":1,"v":1},{"index":13,"code":"A","side":"L","r":1,"c":1,"scan":13,"x":33.85,"y":54.05,"angle":0,"u":1,"v":1},{"index":14,"code":"S","side":"L","r":1,"c":2,"scan":14,"x":52.9,"y":48.05,"angle":0,"u":1,"v":1},{"index":15,"code":"D","side":"L","r":1,"c":3,"scan":15,"x":71.95,"y":45.05,"angle":0,"u":1,"v":1},{"index":16,"code":"F","side":"L","r":1,"c":4,"scan":16,"x":91.0,"y":48.05,"angle":0,"u":1,"v":1},{"index":17,"code":"G","side":"L","r":1,"c":5,"scan":17,"x":110.05,"y":52.05,"angle":0,"u":1,"v":1},{"index":18,"code":"H","side":"R","r":1,"c":6,"scan":18,"x":47.95,"y":52.05,"angle":0,"u":1,"v":1},{"index":19,"code":"J","side":"R","r":1,"c":7,"scan":19,"x":67.0,"y":48.05,"angle":0,"u":1,"v":1},{"index":20,"code":"K","side":"R","r":1,"c":8,"scan":20,"x":86.05,"y":45.05,"angle":0,"u":1,"v":1},{"index":21,"code":"L","side":"R","r":1,"c":9,"scan":21,"x":105.1,"y":48.05,"angle":0,"u":1,"v":1},{"index":22,"code":"SEMI","side":"R","r":1,"c":10,"scan":22,"x":124.15,"y":54.05,"angle":0,"u":1,"v":1},{"index":23,"code":"QUOTE","side":"R","r":1,"c":11,"scan":23,"x":143.2,"y":56.05,"angle":0,"u":1,"v":1},{"index":24,"code":"SHIFT","side":"L","r":2,"c":0,"scan":24,"x":14.8,"y":75.1,"angle":0,"u":1,"v":1},{"index":25,"code":"Z","side":"L","r":2,"c":1,"scan":25,"x":33.85,"y":73.1,"angle":0,"u":1,"v":1},{"index":26,"code":"X","side":"L","r":2,"c":2,"scan":26,"x":52.9,"y":67.1,"angle":0,"u":1,"v":1},{"index":27,"code":"C","side":"L","r":2,"c":3,"scan":27,"x":71.95,"y":64.1,"angle":0,"u":1,"v":1},{"index":28,"code":"V","side":"L","r":2,"c":4,"scan":28,"x":91.0,"y":67.1,"angle":0,"u":1,"v":1},{"index":29,"code":"B","side":"L","r":2,"c":5,"scan":29,"x":110.05,"y":71.1,"angle":0,"u":1,"v":1},{"index":30,"code":"N","side":"R","r":2,"c":6,"scan":30,"x":47.95,"y":71.1,"angle":0,"u":1,"v":1},{"index":31,"code":"M","side":"R","r":2,"c":7,"scan":31,"x":67.0,"y":67.1,"angle":0,"u":1,"v":1},{"index":32,"code":"COMMA","side":"R","r":2,"c":8,"scan":32,"x":86.05,"y":64.1,"angle":0,"u":1,"v":1},{"index":33,"code":"DOT","side":"R","r":2,"c":9,"scan":33,"x":105.1,"y":67.1,"angle":0,"u":1,"v":1},{"index":34,"code":"SLASH","side":"R","r":2,"c":10,"scan":34,"x":124.15,"y":73.1,"angle":0,"u":1,"v":1},{"index":35,"code":"ALT","side":"R","r":2,"c":11,"scan":35,"x":143.2,"y":75.1,"angle":0,"u":1,"v":1},{"index":36,"code":"CTRL","side":"L","r":3,"c":3,"scan":39,"x":92.65,"y":93.45,"angle":0,"u":1,"v":1},{"index":37,"code":"SPACE","side":"L","r":3,"c":4,"scan":40,"x":114.9084,"y":96.3804,"angle":15,"u":1,"v":1},{"index":38,"code":"FN1","side":"L","r":3,"c":5,"scan":41,"x":135.65,"y":104.9718,"angle":30,"u":1,"v":1},{"index":39,"code":"FN2","side":"R","r":3,"c":6,"scan":42,"x":22.35,"y":104.9718,"angle":-30,"u":1,"v":1},{"index":40,"code":"BSP","side":"R","r":3,"c":7,"scan":43,"x":43.0916,"y":96.3804,"angle":-15,"u":1,"v":1},{"index":41,"code":"ENTER","side":"R","r":3,"c":8,"scan":44,"x":65.35,"y":93.45,"angle":0,"u":1,"v":1}],"halves":{"L":{"outline":[[[0.0,16.832059],[1.326992,13.068684],[4.720998,10.969964]],[[54.367933,0.137905],[55.003728,0.034576],[55.646936,0.0]],[[152.0,0.0],[156.242641,1.757359],[158.0,6.0]],[[158.0,118.0],[156.242641,122.242641],[152.0,124.0]],[[114.82614,124.0],[114.007722,123.943921],[113.204602,123.77673]],[[4.378462,93.229042],[1.218304,91.076589],[0.0,87.452312]]],"mounts":[[6,17],[72,5.2],[112,5.2],[20,91.5],[65,102.2],[152,118]],"link":150},"R":{"outline":[[[158.0,16.832059],[156.673008,13.068684],[153.279002,10.969964]],[[103.632067,0.137905],[102.996272,0.034576],[102.353064,0.0]],[[6.0,0.0],[1.757359,1.757359],[0.0,6.0]],[[0.0,118.0],[1.757359,122.242641],[6.0,124.0]],[[43.17386,124.0],[43.992278,123.943921],[44.795398,123.77673]],[[153.621538,93.229042],[156.781696,91.076589],[158.0,87.452312]]],"mounts":[[152.0,17],[86.0,5.2],[46.0,5.2],[138.0,91.5],[93.0,102.2],[6.0,118]],"link":8.0}}},"Classic61":{"hw":{"model":"Classic61","board_id":"raspberry_pi_pico","row_pins":["GP28","GP27","GP26","GP22","GP21","GP20","GP19","GP11","GP12","GP13"],"column_pins":["GP0","GP1","GP2","GP3","GP4","GP5","GP6","GP7","GP8","GP9","GP10"],"analog":false,"key_count":61,"scan_map":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,-1,-1,-1,-1,-1,-1,-1,-1,14,15,16,17,18,19,20,21,22,23,24,25,26,-1,27,-1,-1,-1,-1,-1,-1,-1,28,-1,29,30,31,32,33,34,35,36,37,38,39,40,-1,-1,-1,-1,-1,-1,-1,-1,-1,41,42,43,44,45,46,47,48,49,50,51,-1,52,-1,-1,-1,-1,-1,-1,-1,-1,53,54,-1,55,-1,-1,56,-1,-1,-1,57,58,-1,59,60,-1,-1,-1,-1,-1,-1,-1]},"keymap":{"schema":1,"model":"Classic61","layers":[["ESC","1","2","3","4","5","6","7","8","9","0","MINUS","EQUAL","BSP","TAB","Q","W","E","R","T","Y","U","I","O","P","LB","RB","BSL","CAPS","A","S","D","F","G","H","J","K","L","SEMI","QUOTE","ENTER","SHIFT","Z","X","C","V","B","N","M","COMMA","DOT","SLASH","RSHIFT","CTRL","GUI","ALT","SPACE","RALT","FN1","FN2","RCTRL"],["GRAVE","F1","F2","F3","F4","F5","F6","F7","F8","F9","F10","F11","F12","DEL","TRNS","TRNS","TRNS","TRNS","TRNS","INS","PRT","HOME","PGUP","PGDN","END","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","LEFT","DOWN","UP","RIGHT","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","RGUI","TRNS","TRNS","APP"],["TILDE","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","CTRL+BSP","CTRL+TAB","ALT+F4","CTRL+W","TRNS","CTRL+R","CTRL+T","TRNS","TRNS","TRNS","TRNS","CTRL+P","TRNS","TRNS","TRNS","TRNS","CTRL+A","CTRL+S","CTRL+D","CTRL+F","TRNS","HOME","PGDN","PGUP","END","TRNS","TRNS","TRNS","TRNS","CTRL+Z","CTRL+X","CTRL+C","CTRL+V","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS"]],"hall":{"press":48,"release":31,"rapid":false,"delta":12}},"rows":5,"columns":15,"family":"Classic","w":332.75,"h":120.725,"xy":[14.525,27],"pitch":19.05,"mounts":[[5,4.5],[104.6637,4.5],[197.8575,4.5],[285.75,4.5],[5,116.225],[104.6637,116.225],[197.8575,116.225],[285.75,116.225],[326.75,116.225]],"ctrl":318.25,"thickness":1.6,"positions":[{"code":"ESC","u":1,"v":1,"x":14.525,"y":27.0,"r":0,"c":0,"scan":0},{"code":"1","u":1,"v":1,"x":33.575,"y":27.0,"r":0,"c":1,"scan":1},{"code":"2","u":1,"v":1,"x":52.625,"y":27.0,"r":0,"c":2,"scan":2},{"code":"3","u":1,"v":1,"x":71.675,"y":27.0,"r":0,"c":3,"scan":3},{"code":"4","u":1,"v":1,"x":90.725,"y":27.0,"r":0,"c":4,"scan":4},{"code":"5","u":1,"v":1,"x":109.775,"y":27.0,"r":0,"c":5,"scan":5},{"code":"6","u":1,"v":1,"x":128.825,"y":27.0,"r":0,"c":6,"scan":6},{"code":"7","u":1,"v":1,"x":147.875,"y":27.0,"r":0,"c":7,"scan":7},{"code":"8","u":1,"v":1,"x":166.925,"y":27.0,"r":0,"c":8,"scan":8},{"code":"9","u":1,"v":1,"x":185.975,"y":27.0,"r":0,"c":9,"scan":9},{"code":"0","u":1,"v":1,"x":205.025,"y":27.0,"r":0,"c":10,"scan":10},{"code":"MINUS","u":1,"v":1,"x":224.075,"y":27.0,"r":0,"c":11,"scan":11},{"code":"EQUAL","u":1,"v":1,"x":243.125,"y":27.0,"r":0,"c":12,"scan":12},{"code":"BSP","u":2.0,"v":1,"x":271.7,"y":27.0,"r":0,"c":13,"scan":13},{"code":"TAB","u":1.5,"v":1,"x":19.2875,"y":46.05,"r":1,"c":0,"scan":22},{"code":"Q","u":1,"v":1,"x":43.1,"y":46.05,"r":1,"c":1,"scan":23},{"code":"W","u":1,"v":1,"x":62.15,"y":46.05,"r":1,"c":2,"scan":24},{"code":"E","u":1,"v":1,"x":81.2,"y":46.05,"r":1,"c":3,"scan":25},{"code":"R","u":1,"v":1,"x":100.25,"y":46.05,"r":1,"c":4,"scan":26},{"code":"T","u":1,"v":1,"x":119.3,"y":46.05,"r":1,"c":5,"scan":27},{"code":"Y","u":1,"v":1,"x":138.35,"y":46.05,"r":1,"c":6,"scan":28},{"code":"U","u":1,"v":1,"x":157.4,"y":46.05,"r":1,"c":7,"scan":29},{"code":"I","u":1,"v":1,"x":176.45,"y":46.05,"r":1,"c":8,"scan":30},{"code":"O","u":1,"v":1,"x":195.5,"y":46.05,"r":1,"c":9,"scan":31},{"code":"P","u":1,"v":1,"x":214.55,"y":46.05,"r":1,"c":10,"scan":32},{"code":"LB","u":1,"v":1,"x":233.6,"y":46.05,"r":1,"c":11,"scan":33},{"code":"RB","u":1,"v":1,"x":252.65,"y":46.05,"r":1,"c":12,"scan":34},{"code":"BSL","u":1.5,"v":1,"x":276.4625,"y":46.05,"r":1,"c":14,"scan":36},{"code":"CAPS","u":1.75,"v":1,"x":21.6687,"y":65.1,"r":2,"c":0,"scan":44},{"code":"A","u":1,"v":1,"x":47.8625,"y":65.1,"r":2,"c":2,"scan":46},{"code":"S","u":1,"v":1,"x":66.9125,"y":65.1,"r":2,"c":3,"scan":47},{"code":"D","u":1,"v":1,"x":85.9625,"y":65.1,"r":2,"c":4,"scan":48},{"code":"F","u":1,"v":1,"x":105.0125,"y":65.1,"r":2,"c":5,"scan":49},{"code":"G","u":1,"v":1,"x":124.0625,"y":65.1,"r":2,"c":6,"scan":50},{"code":"H","u":1,"v":1,"x":143.1125,"y":65.1,"r":2,"c":7,"scan":51},{"code":"J","u":1,"v":1,"x":162.1625,"y":65.1,"r":2,"c":8,"scan":52},{"code":"K","u":1,"v":1,"x":181.2125,"y":65.1,"r":2,"c":9,"scan":53},{"code":"L","u":1,"v":1,"x":200.2625,"y":65.1,"r":2,"c":10,"scan":54},{"code":"SEMI","u":1,"v":1,"x":219.3125,"y":65.1,"r":2,"c":11,"scan":55},{"code":"QUOTE","u":1,"v":1,"x":238.3625,"y":65.1,"r":2,"c":12,"scan":56},{"code":"ENTER","u":2.25,"v":1,"x":269.3188,"y":65.1,"r":2,"c":13,"scan":57},{"code":"SHIFT","u":2.25,"v":1,"x":26.4313,"y":84.15,"r":3,"c":1,"scan":67},{"code":"Z","u":1,"v":1,"x":57.3875,"y":84.15,"r":3,"c":2,"scan":68},{"code":"X","u":1,"v":1,"x":76.4375,"y":84.15,"r":3,"c":3,"scan":69},{"code":"C","u":1,"v":1,"x":95.4875,"y":84.15,"r":3,"c":4,"scan":70},{"code":"V","u":1,"v":1,"x":114.5375,"y":84.15,"r":3,"c":5,"scan":71},{"code":"B","u":1,"v":1,"x":133.5875,"y":84.15,"r":3,"c":6,"scan":72},{"code":"N","u":1,"v":1,"x":152.6375,"y":84.15,"r":3,"c":7,"scan":73},{"code":"M","u":1,"v":1,"x":171.6875,"y":84.15,"r":3,"c":8,"scan":74},{"code":"COMMA","u":1,"v":1,"x":190.7375,"y":84.15,"r":3,"c":9,"scan":75},{"code":"DOT","u":1,"v":1,"x":209.7875,"y":84.15,"r":3,"c":10,"scan":76},{"code":"SLASH","u":1,"v":1,"x":228.8375,"y":84.15,"r":3,"c":11,"scan":77},{"code":"RSHIFT","u":2.75,"v":1,"x":264.5563,"y":84.15,"r":3,"c":13,"scan":79},{"code":"CTRL","u":1.25,"v":1,"x":16.9062,"y":103.2,"r":4,"c":0,"scan":88},{"code":"GUI","u":1.25,"v":1,"x":40.7188,"y":103.2,"r":4,"c":1,"scan":89},{"code":"ALT","u":1.25,"v":1,"x":64.5312,"y":103.2,"r":4,"c":3,"scan":91},{"code":"SPACE","u":6.25,"v":1,"x":135.9688,"y":103.2,"r":4,"c":6,"scan":94},{"code":"RALT","u":1.25,"v":1,"x":207.4062,"y":103.2,"r":4,"c":10,"scan":98},{"code":"FN1","u":1.25,"v":1,"x":231.2188,"y":103.2,"r":4,"c":11,"scan":99},{"code":"FN2","u":1.25,"v":1,"x":255.0312,"y":103.2,"r":4,"c":13,"scan":101},{"code":"RCTRL","u":1.25,"v":1,"x":278.8438,"y":103.2,"r":4,"c":14,"scan":102}]},"Classic87":{"hw":{"model":"Classic87","board_id":"raspberry_pi_pico","row_pins":["GP28","GP27","GP26","GP22","GP21","GP20","GP19","GP11","GP12","GP13","GP14","GP15"],"column_pins":["GP0","GP1","GP2","GP3","GP4","GP5","GP6","GP7","GP8","GP9","GP10"],"analog":false,"key_count":87,"scan_map":[0,-1,1,2,3,4,5,6,7,8,-1,9,10,11,12,13,14,15,-1,-1,-1,-1,16,17,18,19,20,21,22,23,24,25,26,27,28,29,-1,30,31,32,-1,-1,-1,-1,33,34,35,36,37,38,39,40,41,42,43,44,45,-1,46,47,48,49,-1,-1,-1,-1,50,-1,51,52,53,54,55,56,57,58,59,60,61,62,-1,-1,-1,-1,-1,-1,-1,-1,-1,63,64,65,66,67,68,69,70,71,72,73,-1,74,-1,-1,75,-1,-1,-1,-1,-1,76,77,-1,78,-1,-1,79,-1,-1,-1,80,81,-1,82,83,84,85,86,-1,-1,-1,-1]},"keymap":{"schema":1,"model":"Classic87","layers":[["ESC","F1","F2","F3","F4","F5","F6","F7","F8","F9","F10","F11","F12","PRT","SCROLL","PAUSE","GRAVE","1","2","3","4","5","6","7","8","9","0","MINUS","EQUAL","BSP","INS","HOME","PGUP","TAB","Q","W","E","R","T","Y","U","I","O","P","LB","RB","BSL","DEL","END","PGDN","CAPS","A","S","D","F","G","H","J","K","L","SEMI","QUOTE","ENTER","SHIFT","Z","X","C","V","B","N","M","COMMA","DOT","SLASH","RSHIFT","UP","CTRL","GUI","ALT","SPACE","RALT","FN1","FN2","RCTRL","LEFT","DOWN","RIGHT"],["GRAVE","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","F1","F2","F3","F4","F5","F6","F7","F8","F9","F10","F11","F12","DEL","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","INS","PRT","HOME","PGUP","PGDN","END","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","LEFT","DOWN","UP","RIGHT","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","RGUI","TRNS","TRNS","APP","TRNS","TRNS","TRNS"],["TILDE","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","CTRL+BSP","TRNS","TRNS","TRNS","CTRL+TAB","ALT+F4","CTRL+W","TRNS","CTRL+R","CTRL+T","TRNS","TRNS","TRNS","TRNS","CTRL+P","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","CTRL+A","CTRL+S","CTRL+D","CTRL+F","TRNS","HOME","PGDN","PGUP","END","TRNS","TRNS","TRNS","TRNS","CTRL+Z","CTRL+X","CTRL+C","CTRL+V","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS"]],"hall":{"press":48,"release":31,"rapid":false,"delta":12}},"rows":6,"columns":18.25,"family":"Classic","w":394.6625,"h":149.3,"xy":[14.525,27],"pitch":19.05,"mounts":[[5,4.5],[127.2618,4.5],[240.5771,4.5],[347.6625,4.5],[5,144.8],[127.2618,144.8],[240.5771,144.8],[347.6625,144.8],[388.6625,144.8]],"ctrl":380.1625,"thickness":1.6,"positions":[{"code":"ESC","u":1,"v":1,"x":14.525,"y":27.0,"r":0,"c":0,"scan":0},{"code":"F1","u":1,"v":1,"x":52.625,"y":27.0,"r":0,"c":2,"scan":2},{"code":"F2","u":1,"v":1,"x":71.675,"y":27.0,"r":0,"c":3,"scan":3},{"code":"F3","u":1,"v":1,"x":90.725,"y":27.0,"r":0,"c":4,"scan":4},{"code":"F4","u":1,"v":1,"x":109.775,"y":27.0,"r":0,"c":5,"scan":5},{"code":"F5","u":1,"v":1,"x":138.35,"y":27.0,"r":0,"c":6,"scan":6},{"code":"F6","u":1,"v":1,"x":157.4,"y":27.0,"r":0,"c":7,"scan":7},{"code":"F7","u":1,"v":1,"x":176.45,"y":27.0,"r":0,"c":8,"scan":8},{"code":"F8","u":1,"v":1,"x":195.5,"y":27.0,"r":0,"c":9,"scan":9},{"code":"F9","u":1,"v":1,"x":224.075,"y":27.0,"r":0,"c":11,"scan":11},{"code":"F10","u":1,"v":1,"x":243.125,"y":27.0,"r":0,"c":12,"scan":12},{"code":"F11","u":1,"v":1,"x":262.175,"y":27.0,"r":0,"c":13,"scan":13},{"code":"F12","u":1,"v":1,"x":281.225,"y":27.0,"r":0,"c":14,"scan":14},{"code":"PRT","u":1,"v":1,"x":305.0375,"y":27.0,"r":0,"c":15,"scan":15},{"code":"SCROLL","u":1,"v":1,"x":324.0875,"y":27.0,"r":0,"c":16,"scan":16},{"code":"PAUSE","u":1,"v":1,"x":343.1375,"y":27.0,"r":0,"c":17,"scan":17},{"code":"GRAVE","u":1,"v":1,"x":14.525,"y":55.575,"r":1,"c":0,"scan":22},{"code":"1","u":1,"v":1,"x":33.575,"y":55.575,"r":1,"c":1,"scan":23},{"code":"2","u":1,"v":1,"x":52.625,"y":55.575,"r":1,"c":2,"scan":24},{"code":"3","u":1,"v":1,"x":71.675,"y":55.575,"r":1,"c":3,"scan":25},{"code":"4","u":1,"v":1,"x":90.725,"y":55.575,"r":1,"c":4,"scan":26},{"code":"5","u":1,"v":1,"x":109.775,"y":55.575,"r":1,"c":5,"scan":27},{"code":"6","u":1,"v":1,"x":128.825,"y":55.575,"r":1,"c":6,"scan":28},{"code":"7","u":1,"v":1,"x":147.875,"y":55.575,"r":1,"c":7,"scan":29},{"code":"8","u":1,"v":1,"x":166.925,"y":55.575,"r":1,"c":8,"scan":30},{"code":"9","u":1,"v":1,"x":185.975,"y":55.575,"r":1,"c":9,"scan":31},{"code":"0","u":1,"v":1,"x":205.025,"y":55.575,"r":1,"c":10,"scan":32},{"code":"MINUS","u":1,"v":1,"x":224.075,"y":55.575,"r":1,"c":11,"scan":33},{"code":"EQUAL","u":1,"v":1,"x":243.125,"y":55.575,"r":1,"c":12,"scan":34},{"code":"BSP","u":2.0,"v":1,"x":271.7,"y":55.575,"r":1,"c":13,"scan":35},{"code":"INS","u":1,"v":1,"x":305.0375,"y":55.575,"r":1,"c":15,"scan":37},{"code":"HOME","u":1,"v":1,"x":324.0875,"y":55.575,"r":1,"c":16,"scan":38},{"code":"PGUP","u":1,"v":1,"x":343.1375,"y":55.575,"r":1,"c":17,"scan":39},{"code":"TAB","u":1.5,"v":1,"x":19.2875,"y":74.625,"r":2,"c":0,"scan":44},{"code":"Q","u":1,"v":1,"x":43.1,"y":74.625,"r":2,"c":1,"scan":45},{"code":"W","u":1,"v":1,"x":62.15,"y":74.625,"r":2,"c":2,"scan":46},{"code":"E","u":1,"v":1,"x":81.2,"y":74.625,"r":2,"c":3,"scan":47},{"code":"R","u":1,"v":1,"x":100.25,"y":74.625,"r":2,"c":4,"scan":48},{"code":"T","u":1,"v":1,"x":119.3,"y":74.625,"r":2,"c":5,"scan":49},{"code":"Y","u":1,"v":1,"x":138.35,"y":74.625,"r":2,"c":6,"scan":50},{"code":"U","u":1,"v":1,"x":157.4,"y":74.625,"r":2,"c":7,"scan":51},{"code":"I","u":1,"v":1,"x":176.45,"y":74.625,"r":2,"c":8,"scan":52},{"code":"O","u":1,"v":1,"x":195.5,"y":74.625,"r":2,"c":9,"scan":53},{"code":"P","u":1,"v":1,"x":214.55,"y":74.625,"r":2,"c":10,"scan":54},{"code":"LB","u":1,"v":1,"x":233.6,"y":74.625,"r":2,"c":11,"scan":55},{"code":"RB","u":1,"v":1,"x":252.65,"y":74.625,"r":2,"c":12,"scan":56},{"code":"BSL","u":1.5,"v":1,"x":276.4625,"y":74.625,"r":2,"c":14,"scan":58},{"code":"DEL","u":1,"v":1,"x":305.0375,"y":74.625,"r":2,"c":15,"scan":59},{"code":"END","u":1,"v":1,"x":324.0875,"y":74.625,"r":2,"c":16,"scan":60},{"code":"PGDN","u":1,"v":1,"x":343.1375,"y":74.625,"r":2,"c":17,"scan":61},{"code":"CAPS","u":1.75,"v":1,"x":21.6687,"y":93.675,"r":3,"c":0,"scan":66},{"code":"A","u":1,"v":1,"x":47.8625,"y":93.675,"r":3,"c":2,"scan":68},{"code":"S","u":1,"v":1,"x":66.9125,"y":93.675,"r":3,"c":3,"scan":69},{"code":"D","u":1,"v":1,"x":85.9625,"y":93.675,"r":3,"c":4,"scan":70},{"code":"F","u":1,"v":1,"x":105.0125,"y":93.675,"r":3,"c":5,"scan":71},{"code":"G","u":1,"v":1,"x":124.0625,"y":93.675,"r":3,"c":6,"scan":72},{"code":"H","u":1,"v":1,"x":143.1125,"y":93.675,"r":3,"c":7,"scan":73},{"code":"J","u":1,"v":1,"x":162.1625,"y":93.675,"r":3,"c":8,"scan":74},{"code":"K","u":1,"v":1,"x":181.2125,"y":93.675,"r":3,"c":9,"scan":75},{"code":"L","u":1,"v":1,"x":200.2625,"y":93.675,"r":3,"c":10,"scan":76},{"code":"SEMI","u":1,"v":1,"x":219.3125,"y":93.675,"r":3,"c":11,"scan":77},{"code":"QUOTE","u":1,"v":1,"x":238.3625,"y":93.675,"r":3,"c":12,"scan":78},{"code":"ENTER","u":2.25,"v":1,"x":269.3188,"y":93.675,"r":3,"c":13,"scan":79},{"code":"SHIFT","u":2.25,"v":1,"x":26.4313,"y":112.725,"r":4,"c":1,"scan":89},{"code":"Z","u":1,"v":1,"x":57.3875,"y":112.725,"r":4,"c":2,"scan":90},{"code":"X","u":1,"v":1,"x":76.4375,"y":112.725,"r":4,"c":3,"scan":91},{"code":"C","u":1,"v":1,"x":95.4875,"y":112.725,"r":4,"c":4,"scan":92},{"code":"V","u":1,"v":1,"x":114.5375,"y":112.725,"r":4,"c":5,"scan":93},{"code":"B","u":1,"v":1,"x":133.5875,"y":112.725,"r":4,"c":6,"scan":94},{"code":"N","u":1,"v":1,"x":152.6375,"y":112.725,"r":4,"c":7,"scan":95},{"code":"M","u":1,"v":1,"x":171.6875,"y":112.725,"r":4,"c":8,"scan":96},{"code":"COMMA","u":1,"v":1,"x":190.7375,"y":112.725,"r":4,"c":9,"scan":97},{"code":"DOT","u":1,"v":1,"x":209.7875,"y":112.725,"r":4,"c":10,"scan":98},{"code":"SLASH","u":1,"v":1,"x":228.8375,"y":112.725,"r":4,"c":11,"scan":99},{"code":"RSHIFT","u":2.75,"v":1,"x":264.5563,"y":112.725,"r":4,"c":13,"scan":101},{"code":"UP","u":1,"v":1,"x":324.0875,"y":112.725,"r":4,"c":16,"scan":104},{"code":"CTRL","u":1.25,"v":1,"x":16.9062,"y":131.775,"r":5,"c":0,"scan":110},{"code":"GUI","u":1.25,"v":1,"x":40.7188,"y":131.775,"r":5,"c":1,"scan":111},{"code":"ALT","u":1.25,"v":1,"x":64.5312,"y":131.775,"r":5,"c":3,"scan":113},{"code":"SPACE","u":6.25,"v":1,"x":135.9688,"y":131.775,"r":5,"c":6,"scan":116},{"code":"RALT","u":1.25,"v":1,"x":207.4062,"y":131.775,"r":5,"c":10,"scan":120},{"code":"FN1","u":1.25,"v":1,"x":231.2188,"y":131.775,"r":5,"c":11,"scan":121},{"code":"FN2","u":1.25,"v":1,"x":255.0312,"y":131.775,"r":5,"c":13,"scan":123},{"code":"RCTRL","u":1.25,"v":1,"x":278.8438,"y":131.775,"r":5,"c":14,"scan":124},{"code":"LEFT","u":1,"v":1,"x":305.0375,"y":131.775,"r":5,"c":15,"scan":125},{"code":"DOWN","u":1,"v":1,"x":324.0875,"y":131.775,"r":5,"c":16,"scan":126},{"code":"RIGHT","u":1,"v":1,"x":343.1375,"y":131.775,"r":5,"c":17,"scan":127}]},"Classic104":{"hw":{"model":"Classic104","board_id":"raspberry_pi_pico","row_pins":["GP28","GP27","GP26","GP22","GP21","GP20","GP19","GP11","GP12","GP13","GP14","GP15"],"column_pins":["GP0","GP1","GP2","GP3","GP4","GP5","GP6","GP7","GP8","GP9","GP10"],"analog":false,"key_count":104,"scan_map":[0,-1,1,2,3,4,5,6,7,8,-1,9,10,11,12,13,14,15,-1,-1,-1,-1,16,17,18,19,20,21,22,23,24,25,26,27,28,29,-1,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,-1,50,51,52,53,54,55,56,57,58,-1,59,60,61,62,63,64,65,66,67,68,69,70,-1,-1,-1,-1,71,72,73,-1,-1,74,75,76,77,78,79,80,81,82,83,84,-1,85,-1,-1,86,-1,87,88,89,90,91,92,-1,93,-1,-1,94,-1,-1,-1,95,96,-1,97,98,99,100,101,-1,102,103,-1]},"keymap":{"schema":1,"model":"Classic104","layers":[["ESC","F1","F2","F3","F4","F5","F6","F7","F8","F9","F10","F11","F12","PRT","SCROLL","PAUSE","GRAVE","1","2","3","4","5","6","7","8","9","0","MINUS","EQUAL","BSP","INS","HOME","PGUP","NUM","NDIV","NMUL","NSUB","TAB","Q","W","E","R","T","Y","U","I","O","P","LB","RB","BSL","DEL","END","PGDN","N7","N8","N9","NADD","CAPS","A","S","D","F","G","H","J","K","L","SEMI","QUOTE","ENTER","N4","N5","N6","SHIFT","Z","X","C","V","B","N","M","COMMA","DOT","SLASH","RSHIFT","UP","N1","N2","N3","NENTER","CTRL","GUI","ALT","SPACE","RALT","FN1","FN2","RCTRL","LEFT","DOWN","RIGHT","N0","NDOT"],["GRAVE","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","F1","F2","F3","F4","F5","F6","F7","F8","F9","F10","F11","F12","DEL","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","INS","PRT","HOME","PGUP","PGDN","END","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","LEFT","DOWN","UP","RIGHT","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","RGUI","TRNS","TRNS","APP","TRNS","TRNS","TRNS","TRNS","TRNS"],["TILDE","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","CTRL+BSP","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","CTRL+TAB","ALT+F4","CTRL+W","TRNS","CTRL+R","CTRL+T","TRNS","TRNS","TRNS","TRNS","CTRL+P","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","CTRL+A","CTRL+S","CTRL+D","CTRL+F","TRNS","HOME","PGDN","PGUP","END","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","CTRL+Z","CTRL+X","CTRL+C","CTRL+V","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS","TRNS"]],"hall":{"press":48,"release":31,"rapid":false,"delta":12}},"rows":6,"columns":22.5,"family":"Classic","w":475.625,"h":149.3,"xy":[14.525,27],"pitch":19.05,"mounts":[[5,4.5],[156.8131,4.5],[296.4412,4.5],[428.625,4.5],[5,144.8],[156.8131,144.8],[296.4412,144.8],[428.625,144.8],[469.625,144.8]],"ctrl":461.125,"thickness":1.6,"positions":[{"code":"ESC","u":1,"v":1,"x":14.525,"y":27.0,"r":0,"c":0,"scan":0},{"code":"F1","u":1,"v":1,"x":52.625,"y":27.0,"r":0,"c":2,"scan":2},{"code":"F2","u":1,"v":1,"x":71.675,"y":27.0,"r":0,"c":3,"scan":3},{"code":"F3","u":1,"v":1,"x":90.725,"y":27.0,"r":0,"c":4,"scan":4},{"code":"F4","u":1,"v":1,"x":109.775,"y":27.0,"r":0,"c":5,"scan":5},{"code":"F5","u":1,"v":1,"x":138.35,"y":27.0,"r":0,"c":6,"scan":6},{"code":"F6","u":1,"v":1,"x":157.4,"y":27.0,"r":0,"c":7,"scan":7},{"code":"F7","u":1,"v":1,"x":176.45,"y":27.0,"r":0,"c":8,"scan":8},{"code":"F8","u":1,"v":1,"x":195.5,"y":27.0,"r":0,"c":9,"scan":9},{"code":"F9","u":1,"v":1,"x":224.075,"y":27.0,"r":0,"c":11,"scan":11},{"code":"F10","u":1,"v":1,"x":243.125,"y":27.0,"r":0,"c":12,"scan":12},{"code":"F11","u":1,"v":1,"x":262.175,"y":27.0,"r":0,"c":13,"scan":13},{"code":"F12","u":1,"v":1,"x":281.225,"y":27.0,"r":0,"c":14,"scan":14},{"code":"PRT","u":1,"v":1,"x":305.0375,"y":27.0,"r":0,"c":15,"scan":15},{"code":"SCROLL","u":1,"v":1,"x":324.0875,"y":27.0,"r":0,"c":16,"scan":16},{"code":"PAUSE","u":1,"v":1,"x":343.1375,"y":27.0,"r":0,"c":17,"scan":17},{"code":"GRAVE","u":1,"v":1,"x":14.525,"y":55.575,"r":1,"c":0,"scan":22},{"code":"1","u":1,"v":1,"x":33.575,"y":55.575,"r":1,"c":1,"scan":23},{"code":"2","u":1,"v":1,"x":52.625,"y":55.575,"r":1,"c":2,"scan":24},{"code":"3","u":1,"v":1,"x":71.675,"y":55.575,"r":1,"c":3,"scan":25},{"code":"4","u":1,"v":1,"x":90.725,"y":55.575,"r":1,"c":4,"scan":26},{"code":"5","u":1,"v":1,"x":109.775,"y":55.575,"r":1,"c":5,"scan":27},{"code":"6","u":1,"v":1,"x":128.825,"y":55.575,"r":1,"c":6,"scan":28},{"code":"7","u":1,"v":1,"x":147.875,"y":55.575,"r":1,"c":7,"scan":29},{"code":"8","u":1,"v":1,"x":166.925,"y":55.575,"r":1,"c":8,"scan":30},{"code":"9","u":1,"v":1,"x":185.975,"y":55.575,"r":1,"c":9,"scan":31},{"code":"0","u":1,"v":1,"x":205.025,"y":55.575,"r":1,"c":10,"scan":32},{"code":"MINUS","u":1,"v":1,"x":224.075,"y":55.575,"r":1,"c":11,"scan":33},{"code":"EQUAL","u":1,"v":1,"x":243.125,"y":55.575,"r":1,"c":12,"scan":34},{"code":"BSP","u":2.0,"v":1,"x":271.7,"y":55.575,"r":1,"c":13,"scan":35},{"code":"INS","u":1,"v":1,"x":305.0375,"y":55.575,"r":1,"c":15,"scan":37},{"code":"HOME","u":1,"v":1,"x":324.0875,"y":55.575,"r":1,"c":16,"scan":38},{"code":"PGUP","u":1,"v":1,"x":343.1375,"y":55.575,"r":1,"c":17,"scan":39},{"code":"NUM","u":1,"v":1,"x":366.95,"y":55.575,"r":1,"c":18,"scan":40},{"code":"NDIV","u":1,"v":1,"x":386.0,"y":55.575,"r":1,"c":19,"scan":41},{"code":"NMUL","u":1,"v":1,"x":405.05,"y":55.575,"r":1,"c":20,"scan":42},{"code":"NSUB","u":1,"v":1,"x":424.1,"y":55.575,"r":1,"c":21,"scan":43},{"code":"TAB","u":1.5,"v":1,"x":19.2875,"y":74.625,"r":2,"c":0,"scan":44},{"code":"Q","u":1,"v":1,"x":43.1,"y":74.625,"r":2,"c":1,"scan":45},{"code":"W","u":1,"v":1,"x":62.15,"y":74.625,"r":2,"c":2,"scan":46},{"code":"E","u":1,"v":1,"x":81.2,"y":74.625,"r":2,"c":3,"scan":47},{"code":"R","u":1,"v":1,"x":100.25,"y":74.625,"r":2,"c":4,"scan":48},{"code":"T","u":1,"v":1,"x":119.3,"y":74.625,"r":2,"c":5,"scan":49},{"code":"Y","u":1,"v":1,"x":138.35,"y":74.625,"r":2,"c":6,"scan":50},{"code":"U","u":1,"v":1,"x":157.4,"y":74.625,"r":2,"c":7,"scan":51},{"code":"I","u":1,"v":1,"x":176.45,"y":74.625,"r":2,"c":8,"scan":52},{"code":"O","u":1,"v":1,"x":195.5,"y":74.625,"r":2,"c":9,"scan":53},{"code":"P","u":1,"v":1,"x":214.55,"y":74.625,"r":2,"c":10,"scan":54},{"code":"LB","u":1,"v":1,"x":233.6,"y":74.625,"r":2,"c":11,"scan":55},{"code":"RB","u":1,"v":1,"x":252.65,"y":74.625,"r":2,"c":12,"scan":56},{"code":"BSL","u":1.5,"v":1,"x":276.4625,"y":74.625,"r":2,"c":14,"scan":58},{"code":"DEL","u":1,"v":1,"x":305.0375,"y":74.625,"r":2,"c":15,"scan":59},{"code":"END","u":1,"v":1,"x":324.0875,"y":74.625,"r":2,"c":16,"scan":60},{"code":"PGDN","u":1,"v":1,"x":343.1375,"y":74.625,"r":2,"c":17,"scan":61},{"code":"N7","u":1,"v":1,"x":366.95,"y":74.625,"r":2,"c":18,"scan":62},{"code":"N8","u":1,"v":1,"x":386.0,"y":74.625,"r":2,"c":19,"scan":63},{"code":"N9","u":1,"v":1,"x":405.05,"y":74.625,"r":2,"c":20,"scan":64},{"code":"NADD","u":1.0,"v":2.0,"x":424.1,"y":84.15,"r":2,"c":21,"scan":65},{"code":"CAPS","u":1.75,"v":1,"x":21.6687,"y":93.675,"r":3,"c":0,"scan":66},{"code":"A","u":1,"v":1,"x":47.8625,"y":93.675,"r":3,"c":2,"scan":68},{"code":"S","u":1,"v":1,"x":66.9125,"y":93.675,"r":3,"c":3,"scan":69},{"code":"D","u":1,"v":1,"x":85.9625,"y":93.675,"r":3,"c":4,"scan":70},{"code":"F","u":1,"v":1,"x":105.0125,"y":93.675,"r":3,"c":5,"scan":71},{"code":"G","u":1,"v":1,"x":124.0625,"y":93.675,"r":3,"c":6,"scan":72},{"code":"H","u":1,"v":1,"x":143.1125,"y":93.675,"r":3,"c":7,"scan":73},{"code":"J","u":1,"v":1,"x":162.1625,"y":93.675,"r":3,"c":8,"scan":74},{"code":"K","u":1,"v":1,"x":181.2125,"y":93.675,"r":3,"c":9,"scan":75},{"code":"L","u":1,"v":1,"x":200.2625,"y":93.675,"r":3,"c":10,"scan":76},{"code":"SEMI","u":1,"v":1,"x":219.3125,"y":93.675,"r":3,"c":11,"scan":77},{"code":"QUOTE","u":1,"v":1,"x":238.3625,"y":93.675,"r":3,"c":12,"scan":78},{"code":"ENTER","u":2.25,"v":1,"x":269.3188,"y":93.675,"r":3,"c":13,"scan":79},{"code":"N4","u":1,"v":1,"x":366.95,"y":93.675,"r":3,"c":18,"scan":84},{"code":"N5","u":1,"v":1,"x":386.0,"y":93.675,"r":3,"c":19,"scan":85},{"code":"N6","u":1,"v":1,"x":405.05,"y":93.675,"r":3,"c":20,"scan":86},{"code":"SHIFT","u":2.25,"v":1,"x":26.4313,"y":112.725,"r":4,"c":1,"scan":89},{"code":"Z","u":1,"v":1,"x":57.3875,"y":112.725,"r":4,"c":2,"scan":90},{"code":"X","u":1,"v":1,"x":76.4375,"y":112.725,"r":4,"c":3,"scan":91},{"code":"C","u":1,"v":1,"x":95.4875,"y":112.725,"r":4,"c":4,"scan":92},{"code":"V","u":1,"v":1,"x":114.5375,"y":112.725,"r":4,"c":5,"scan":93},{"code":"B","u":1,"v":1,"x":133.5875,"y":112.725,"r":4,"c":6,"scan":94},{"code":"N","u":1,"v":1,"x":152.6375,"y":112.725,"r":4,"c":7,"scan":95},{"code":"M","u":1,"v":1,"x":171.6875,"y":112.725,"r":4,"c":8,"scan":96},{"code":"COMMA","u":1,"v":1,"x":190.7375,"y":112.725,"r":4,"c":9,"scan":97},{"code":"DOT","u":1,"v":1,"x":209.7875,"y":112.725,"r":4,"c":10,"scan":98},{"code":"SLASH","u":1,"v":1,"x":228.8375,"y":112.725,"r":4,"c":11,"scan":99},{"code":"RSHIFT","u":2.75,"v":1,"x":264.5563,"y":112.725,"r":4,"c":13,"scan":101},{"code":"UP","u":1,"v":1,"x":324.0875,"y":112.725,"r":4,"c":16,"scan":104},{"code":"N1","u":1,"v":1,"x":366.95,"y":112.725,"r":4,"c":18,"scan":106},{"code":"N2","u":1,"v":1,"x":386.0,"y":112.725,"r":4,"c":19,"scan":107},{"code":"N3","u":1,"v":1,"x":405.05,"y":112.725,"r":4,"c":20,"scan":108},{"code":"NENTER","u":1.0,"v":2.0,"x":424.1,"y":122.25,"r":4,"c":21,"scan":109},{"code":"CTRL","u":1.25,"v":1,"x":16.9062,"y":131.775,"r":5,"c":0,"scan":110},{"code":"GUI","u":1.25,"v":1,"x":40.7188,"y":131.775,"r":5,"c":1,"scan":111},{"code":"ALT","u":1.25,"v":1,"x":64.5312,"y":131.775,"r":5,"c":3,"scan":113},{"code":"SPACE","u":6.25,"v":1,"x":135.9688,"y":131.775,"r":5,"c":6,"scan":116},{"code":"RALT","u":1.25,"v":1,"x":207.4062,"y":131.775,"r":5,"c":10,"scan":120},{"code":"FN1","u":1.25,"v":1,"x":231.2188,"y":131.775,"r":5,"c":11,"scan":121},{"code":"FN2","u":1.25,"v":1,"x":255.0312,"y":131.775,"r":5,"c":13,"scan":123},{"code":"RCTRL","u":1.25,"v":1,"x":278.8438,"y":131.775,"r":5,"c":14,"scan":124},{"code":"LEFT","u":1,"v":1,"x":305.0375,"y":131.775,"r":5,"c":15,"scan":125},{"code":"DOWN","u":1,"v":1,"x":324.0875,"y":131.775,"r":5,"c":16,"scan":126},{"code":"RIGHT","u":1,"v":1,"x":343.1375,"y":131.775,"r":5,"c":17,"scan":127},{"code":"N0","u":2.0,"v":1,"x":376.475,"y":131.775,"r":5,"c":19,"scan":129},{"code":"NDOT","u":1,"v":1,"x":405.05,"y":131.775,"r":5,"c":20,"scan":130}]}},"simple":{"A":4,"B":5,"C":6,"D":7,"E":8,"F":9,"G":10,"H":11,"I":12,"J":13,"K":14,"L":15,"M":16,"N":17,"O":18,"P":19,"Q":20,"R":21,"S":22,"T":23,"U":24,"V":25,"W":26,"X":27,"Y":28,"Z":29,"1":30,"2":31,"3":32,"4":33,"5":34,"6":35,"7":36,"8":37,"9":38,"0":39,"ENTER":40,"ESC":41,"BSP":42,"TAB":43,"SPACE":44,"MINUS":45,"EQUAL":46,"LB":47,"RB":48,"BSL":49,"SEMI":51,"QUOTE":52,"GRAVE":53,"COMMA":54,"DOT":55,"SLASH":56,"CAPS":57,"PRT":70,"SCROLL":71,"PAUSE":72,"INS":73,"HOME":74,"PGUP":75,"DEL":76,"END":77,"PGDN":78,"RIGHT":79,"LEFT":80,"DOWN":81,"UP":82,"NUM":83,"NDIV":84,"NMUL":85,"NSUB":86,"NADD":87,"NENTER":88,"N0":98,"NDOT":99,"APP":101,"F1":58,"F2":59,"F3":60,"F4":61,"F5":62,"F6":63,"F7":64,"F8":65,"F9":66,"F10":67,"F11":68,"F12":69,"N1":89,"N2":90,"N3":91,"N4":92,"N5":93,"N6":94,"N7":95,"N8":96,"N9":97},"mods":{"CTRL":1,"SHIFT":2,"ALT":4,"GUI":8,"RCTRL":16,"RSHIFT":32,"RALT":64,"RGUI":128},"shifted":{"EXCL":"1","AT":"2","HASH":"3","DOLLAR":"4","PERCENT":"5","CARET":"6","AMP":"7","STAR":"8","LP":"9","RP":"0","UNDER":"MINUS","PLUS":"EQUAL","LC":"LB","RC":"RB","PIPE":"BSL","COLON":"SEMI","DQUOTE":"QUOTE","TILDE":"GRAVE","LT":"COMMA","GT":"DOT","QMARK":"SLASH"}};
+</script>
+<script>
+'use strict'
+// Top view in board millimetres. The physical key coordinates always come from
+// the PCB profile. Pose is a desk preview only and is kept out of keymap.json.
+const GROVE = (() => {
+  const byId = (name) => document.getElementById(name)
+  const vals = { gap: 60, yaw: 10, tilt: 5 }
+  const defaults = { ...vals }
+  const rad = Math.PI / 180
+  const setText = (id, label) => {
+    byId(id).textContent = label
+  }
+  function init(redraw) {
+    try {
+      const stored = JSON.parse(localStorage.getItem('cedar.grove.pose') || '{}')
+      if (Number.isInteger(stored.gap) && stored.gap % 5 === 0 && stored.gap >= 10 && stored.gap <= 270)
+        vals.gap = stored.gap
+      if (Number.isInteger(stored.yaw) && stored.yaw >= 0 && stored.yaw <= 24) vals.yaw = stored.yaw
+      if ([0, 5, 10].includes(stored.tilt)) vals.tilt = stored.tilt
+    } catch {}
+    function update() {
+      try {
+        localStorage.setItem('cedar.grove.pose', JSON.stringify(vals))
+      } catch {}
+      redraw()
+    }
+    for (const key of ['gap', 'yaw']) {
+      const el = byId('desk-' + key)
+      el.oninput = () => {
+        vals[key] = Number(el.value)
+        update()
+      }
+    }
+    for (const btn of byId('tenting').querySelectorAll('button')) {
+      btn.onclick = () => {
+        vals.tilt = Number(btn.dataset.degrees)
+        update()
+      }
+    }
+    byId('deskReset').onclick = () => {
+      Object.assign(vals, defaults)
+      update()
+    }
+  }
+  const pathFor = (data, sign) =>
+    data.outline
+      .map(
+        ([a, m, b], i) =>
+          (i ? 'L' : 'M') + a.join(' ') + ' A6 6 0 0 ' + (sign === 1 ? '1' : '0') + ' ' + b.join(' '),
+      )
+      .join(' ') + ' Z'
+  function plan(m, en) {
+    const t = (a, b) => (en ? b : a)
+    const { gap, yaw, tilt } = vals
+    const ct = Math.cos(tilt * rad),
+      sn = Math.sin(yaw * rad),
+      cs = Math.cos(yaw * rad)
+    const margin = tilt ? 7 : 3
+    const [outer, inner] = m.desk[tilt][yaw]
+    const span = inner - outer
+    const height = (m.w + 2 * margin) * ct * sn + (m.h + 2 * margin) * cs
+    const w = span * 2 + gap + 12,
+      h = height + 10
+    const project = (s, x, y) => {
+      const a = ct * (x - m.w / 2),
+        b = y - m.h / 2
+      return [w / 2 - s * (inner + gap / 2) + cs * a - s * sn * b, h / 2 + s * sn * a + cs * b]
+    }
+    const positions = m.positions.map((k) => {
+      const sign = k.side === 'L' ? 1 : -1
+      const [x, y] = project(sign, k.x, k.y)
+      return { ...k, x: x - 3, y: y - 3, turn: k.angle + sign * yaw }
+    })
+    let back = '',
+      ends = []
+    for (const sign of [1, -1]) {
+      const side = sign === 1 ? 'L' : 'R',
+        p = m.halves[side]
+      const [cx, cy] = project(sign, m.w / 2, m.h / 2)
+      const path = pathFor(p, sign)
+      const shape = (fill, width) =>
+        '<path d="' +
+        path +
+        '" fill="' +
+        fill +
+        '" stroke="' +
+        fill +
+        '" stroke-width="' +
+        width +
+        '" stroke-linejoin="round"/>'
+      const group =
+        'translate(' +
+        cx +
+        ' ' +
+        cy +
+        ') rotate(' +
+        sign * yaw +
+        ') scale(' +
+        ct +
+        ' 1) translate(' +
+        -m.w / 2 +
+        ' ' +
+        -m.h / 2 +
+        ')'
+      back += '<g transform="' + group + '">'
+      if (tilt) back += shape('#ba6946', 12.6)
+      back += shape('var(--kbd)', 6) + shape('var(--plate)', 0.1)
+      for (const [x, y] of p.mounts)
+        back +=
+          '<circle cx="' +
+          x +
+          '" cy="' +
+          y +
+          '" r="2.35" fill="#d4d9d0" stroke="#233e35" stroke-width=".3"/><path d="M' +
+          (x - 1) +
+          ' ' +
+          (y - 1) +
+          'l2 2" stroke="#414940" stroke-width=".4"/>'
+      back +=
+        '<text x="' +
+        (sign > 0 ? 91 : 66) +
+        '" y="8.4" font-family="Arial,sans-serif" font-size="3.2" fill="#fffce7" text-anchor="middle" font-weight="700" letter-spacing=".6">GROVE 42</text>'
+      if (sign < 0) {
+        back +=
+          '<rect x="19.1" y=".6" width="17.8" height="33" rx="1.6" fill="#223139"/><rect x="23.5" y="-.4" width="9" height="7.4" rx="1" fill="#d9e0db"/><path d="M28 11l5 5-5 5-5-5z" fill="#545b5d"/><circle cx="28" cy="27.5" r="1.8" fill="#989b93"/>'
+        for (const x of [20.38, 35.62])
+          for (let j = 0; j < 13; j++)
+            back += '<circle cx="' + x + '" cy="' + (1.9 + j * 2.54) + '" r=".66" fill="#cfb072"/>'
+      }
+      back += '<rect x="' + (p.link - 2.5) + '" y="4" width="5" height="27" rx=".9" fill="#252c2d"/></g>'
+      ends.push(project(sign, p.link, 17.43))
+    }
+    const [[xl, yl], [xr, yr]] = ends
+    const cable =
+      'M' +
+      xl +
+      ' ' +
+      yl +
+      ' C' +
+      (xl + 10) +
+      ' ' +
+      (yl - 12) +
+      ' ' +
+      (xr - 10) +
+      ' ' +
+      (yr - 12) +
+      ' ' +
+      xr +
+      ' ' +
+      yr
+    back +=
+      '<path d="' +
+      cable +
+      '" stroke="#343f3e" stroke-width="7" fill="none"/><path d="' +
+      cable +
+      '" stroke="#d4845e" stroke-width=".7" fill="none"/>'
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+    svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h)
+    svg.setAttribute('aria-hidden', 'true')
+    svg.classList.add('desk-plan')
+    svg.innerHTML = back
+    for (const k of ['gap', 'yaw']) byId('desk-' + k).value = vals[k]
+    byId('desk-gap').setAttribute('aria-valuetext', gap + ' mm')
+    byId('desk-yaw').setAttribute('aria-valuetext', yaw + '°')
+    setText('gapOut', gap + ' mm')
+    setText('yawOut', yaw + '°')
+    for (const btn of byId('tenting').querySelectorAll('button'))
+      btn.setAttribute('aria-pressed', String(+btn.dataset.degrees === tilt))
+    setText('deskSpan', t('約佔桌寬 ', 'Approx. width ') + Math.round(span * 2 + gap) + ' mm')
+    setText('deskRise', t('內緣高差 ', 'Inner rise ') + (m.w * Math.sin(tilt * rad)).toFixed(1) + ' mm')
+    const spanPx = 157 * Math.cos(tilt * rad),
+      risePx = 157 * Math.sin(tilt * rad)
+    const left = 'M8 48 L' + (8 + spanPx) + ' ' + (48 - risePx) + ' L' + (8 + spanPx) + ' 53 L8 53Z'
+    const rail = 'M8 46 L' + (8 + spanPx) + ' ' + (46 - risePx)
+    byId('deskFront').innerHTML =
+      '<line x1="1" x2="355" y1="55" y2="55" stroke="#919e97" stroke-width=".8"/>' +
+      ['', 'translate(356,0) scale(-1,1)']
+        .map(
+          (rot) =>
+            '<g transform="' +
+            rot +
+            '"><path d="' +
+            left +
+            '" fill="' +
+            (tilt ? '#b9603c' : '#738681') +
+            '"/><path d="' +
+            rail +
+            '" fill="none" stroke="var(--kbd)" stroke-width="6"/><path transform="translate(0,-7)" d="' +
+            rail +
+            '" fill="none" stroke="var(--plate)" stroke-width="6" stroke-dasharray="17,2"/></g>',
+        )
+        .join('')
+    return { positions, svg, w, h }
+  }
+  return { init, plan }
+})()
 </script>
 <script>
 'use strict'
@@ -1337,6 +1768,17 @@ const $ = (id) => document.getElementById(id)
 const models = CEDAR.models,
   clone = (x) => JSON.parse(JSON.stringify(x))
 const word = {
+  deskGap: ['左右預留間距', 'Clear gap'],
+  deskYaw: ['每側外轉', 'Angle per half'],
+  deskTilt: ['內側墊高', 'Tenting'],
+  deskFlat: ['平放', 'Flat'],
+  deskNote: [
+    '擺位示意不寫入鍵位檔。排線要留餘長。',
+    'Pose is a preview only. Leave slack in the cable.',
+  ],
+  deskReset: ['重設擺位', 'Reset pose'],
+  deskPaper: ['A4 試放圖 ↗', 'A4 hand fit ↗'],
+  angleFigure: ['Grove42 裝上 10° 斜座時的正面示意圖。', 'Front view of Grove42 on the 10° cradles.'],
   large: ['放大檢視 ↗', 'Open render ↗'],
   mockup: [
     '組裝圖依各款機構模型繪製，鍵帽及電子零件為簡化外形。圖中為預設配置，尚未打樣。',
@@ -1392,6 +1834,7 @@ const layouts = {
   Swap48: ['熱插拔', 'Hot-swap'],
   Touch12: ['電容觸控', 'Touch pad'],
   Duo48: ['分體鍵盤', 'Split MX'],
+  Grove42: ['人體工學分體', 'Ergonomic split'],
   Cedar12: ['快捷鍵盤', 'Shortcut pad'],
   Cedar16: ['數字鍵盤', 'Number pad'],
   Cedar48: ['精簡直列', 'Compact MX'],
@@ -1683,11 +2126,14 @@ function switchModel(tag) {
   history = []
   redo = []
   layer = 0
-  selection = models[tag].positions
-    ? models[tag].positions.findIndex((k) => k.code === 'A')
-    : models[tag].columns === 12
-      ? (models[tag].rows - 3) * 12 + 1
-      : 0
+  selection =
+    tag === 'Grove42'
+      ? 37
+      : models[tag].positions
+        ? models[tag].positions.findIndex((k) => k.code === 'A')
+        : models[tag].columns === 12
+          ? (models[tag].rows - 3) * 12 + 1
+          : 0
   testing = false
   clearHeld()
   combo.clear()
@@ -1727,74 +2173,81 @@ function boardUI() {
   const m = models[model],
     split = m.family === 'Split',
     touch = m.family === 'Touch',
-    classic = !!m.positions,
-    w = split ? 335 : m.w + 6,
-    h = m.h + 6,
+    ergo = m.family === 'Ergo',
+    classic = !!m.positions && !ergo,
+    pose = ergo ? GROVE.plan(m, english) : null,
+    w = ergo ? pose.w : split ? 335 : m.w + 6,
+    h = ergo ? pose.h : m.h + 6,
     b = $('board')
+  b.classList.toggle('ergo-board', ergo)
+  $('desk').hidden = !ergo
   b.classList.toggle('split-board', split)
   b.classList.toggle('touch-board', touch)
   b.classList.toggle('classic-board', classic)
   b.style.setProperty('--enlarged', Math.ceil(w * 2.6) + 'px')
-  const width = classic ? 1090 : split ? 1020 : m.columns > 6 ? 940 : Math.round(w * 4.05)
+  const width = classic || ergo ? 1090 : split ? 1020 : m.columns > 6 ? 940 : Math.round(w * 4.05)
   b.style.width = 'min(100%,' + width + 'px)'
   b.style.setProperty('--ratio', w + '/' + h)
   b.style.setProperty('--small-label', Math.min(1.3, (45 / w) * 5.7) + 'cqw')
   b.replaceChildren()
-  const deck = document.createElement('div')
-  deck.className = 'deck'
-  b.append(deck)
   const toX = (x) => ((x + 3) / w) * 100 + '%',
     toY = (y) => ((y + 3) / h) * 100 + '%'
-  if (split) {
-    deck.style.left = '0'
-    deck.style.width = (143 / w) * 100 + '%'
-    deck.style.top = '0'
-    deck.style.bottom = '0'
-    const second = deck.cloneNode()
-    second.style.left = ((w - 173.7) / w) * 100 + '%'
-    second.style.width = (173.7 / w) * 100 + '%'
-    const bridge = document.createElement('span')
-    bridge.className = 'bridge'
-    b.append(second, bridge)
+  if (ergo) b.append(pose.svg)
+  else {
+    const deck = document.createElement('div')
+    deck.className = 'deck'
+    b.append(deck)
+    if (split) {
+      deck.style.left = '0'
+      deck.style.width = (143 / w) * 100 + '%'
+      deck.style.top = '0'
+      deck.style.bottom = '0'
+      const second = deck.cloneNode()
+      second.style.left = ((w - 173.7) / w) * 100 + '%'
+      second.style.width = (173.7 / w) * 100 + '%'
+      const bridge = document.createElement('span')
+      bridge.className = 'bridge'
+      b.append(second, bridge)
+    }
+    const marker = document.createElement('div')
+    marker.className = 'boardlabel'
+    marker.textContent = model.replace(/(\D)(\d)/, '$1  /  $2').toUpperCase()
+    Object.assign(marker.style, { left: toX(12), top: toY(7.6), fontSize: (100 * 2.95) / w + 'cqw' })
+    b.append(marker)
+    for (const [x, y] of split
+      ? [
+          [5, 4.5],
+          [114, 4.5],
+          [5, 95.5],
+          [114, 95.5],
+          [132, 95.5],
+          [182.3, 4.5],
+          [298.5, 4.5],
+          [166.3, 95.5],
+          [298.5, 95.5],
+          [323, 95.5],
+        ]
+      : m.mounts) {
+      let p = document.createElement('i')
+      p.className = 'screw'
+      Object.assign(p.style, { width: (100 * 4.9) / w + '%', left: toX(x), top: toY(y) })
+      b.append(p)
+    }
+    let ctrl = document.createElement('div')
+    ctrl.className = 'cpu'
+    ctrl.setAttribute('aria-hidden', 'true')
+    Object.assign(ctrl.style, {
+      width: (100 * (classic ? 21 : 17.78)) / w + '%',
+      height: (100 * (classic ? 51 : 33.02)) / h + '%',
+      top: toY(classic ? 0.53 : 0.63),
+      left: toX((split ? 316 : m.ctrl) - (classic ? 10.5 : 8.89)),
+    })
+    ctrl.innerHTML = '<span class="usb"></span><span class="chip"></span><i></i><i></i>'
+    b.append(ctrl)
   }
-  const marker = document.createElement('div')
-  marker.className = 'boardlabel'
-  marker.textContent = model.replace(/(\D)(\d)/, '$1  /  $2').toUpperCase()
-  Object.assign(marker.style, { left: toX(12), top: toY(7.6), fontSize: (100 * 2.95) / w + 'cqw' })
-  b.append(marker)
-  for (const [x, y] of split
-    ? [
-        [5, 4.5],
-        [114, 4.5],
-        [5, 95.5],
-        [114, 95.5],
-        [132, 95.5],
-        [182.3, 4.5],
-        [298.5, 4.5],
-        [166.3, 95.5],
-        [298.5, 95.5],
-        [323, 95.5],
-      ]
-    : m.mounts) {
-    let p = document.createElement('i')
-    p.className = 'screw'
-    Object.assign(p.style, { width: (100 * 4.9) / w + '%', left: toX(x), top: toY(y) })
-    b.append(p)
-  }
-  let ctrl = document.createElement('div')
-  ctrl.className = 'cpu'
-  ctrl.setAttribute('aria-hidden', 'true')
-  Object.assign(ctrl.style, {
-    width: (100 * (classic ? 21 : 17.78)) / w + '%',
-    height: (100 * (classic ? 51 : 33.02)) / h + '%',
-    top: toY(classic ? 0.53 : 0.63),
-    left: toX((split ? 316 : m.ctrl) - (classic ? 10.5 : 8.89)),
-  })
-  ctrl.innerHTML = '<span class="usb"></span><span class="chip"></span><i></i><i></i>'
-  b.append(ctrl)
   const side = 17.93
   for (let i = 0; i < m.hw.key_count; i++) {
-    const pos = m.positions?.[i],
+    const pos = ergo ? pose.positions[i] : m.positions?.[i],
       r = pos?.r ?? Math.floor(i / m.columns),
       c = pos?.c ?? i % m.columns,
       keyW = side + m.pitch * ((pos?.u ?? 1) - 1),
@@ -1809,7 +2262,7 @@ function boardUI() {
     const cap = button(
       '',
       () => clickKey(i, src),
-      (classic ? 'SW' + (i + 1) : [r + 1, c + 1].join('·')) + '　' + label(src),
+      (classic || ergo ? 'SW' + (i + 1) : [r + 1, c + 1].join('·')) + '　' + label(src),
     )
     let color = fn
       ? 'fn'
@@ -1818,6 +2271,7 @@ function boardUI() {
         : /^[A-Z0-9]$/.test(src) || src === 'SPACE' || src === 'NONE' || /^N\d$/.test(src)
           ? ''
           : 'mod'
+    if (ergo && !fn && [37, 40].includes(i)) color = 'hot'
     let span = document.createElement('span')
     span.textContent = t
     let selected = !testing && selection === i
@@ -1842,15 +2296,20 @@ function boardUI() {
       width: (keyW * 100) / w + '%',
       height: (keyH * 100) / h + '%',
     })
+    if (ergo) {
+      cap.style.rotate = pos.turn + 'deg'
+      if ([16, 19].includes(i)) cap.classList.add('ridge')
+    }
     cap.append(span)
     b.append(cap)
   }
   $('name').textContent = model.replace(/(\D)(\d)/, '$1 $2')
   $('desc').textContent =
-    (classic ? m.hw.key_count + tr(' 鍵', ' keys') : m.rows + ' × ' + m.columns) +
+    (classic || ergo ? m.hw.key_count + tr(' 鍵', ' keys') : m.rows + ' × ' + m.columns) +
     '  /  ' +
     {
       Classic: 'ANSI MX',
+      Ergo: tr('人體工學分體', 'Ergonomic split'),
       MX: tr('MX 焊接式', 'Soldered MX'),
       Hall: tr('磁軸 · 類比感測', 'Magnetic · Hall'),
       Choc: 'Choc V1',
@@ -2109,6 +2568,7 @@ function guide() {
   const switches = {
     MX: 'Cherry MX',
     Classic: tr('五腳 MX', '5-pin MX'),
+    Ergo: tr('五腳 MX 分體', 'split MX'),
     Hall: 'Gateron Magnetic Jade Pro',
     Choc: 'Kailh Choc V1',
     Socket: 'MX + CPG151101S11',
@@ -2119,8 +2579,8 @@ function guide() {
     n +
     ' × ' +
     switches[f.family] +
-    (f.positions ? ' · Raspberry Pi Pico · ' : ' · KB2040 · ') +
-    (f.family === 'Split' ? '137 + 167.7' : f.w) +
+    (f.positions && !f.halves ? ' · Raspberry Pi Pico · ' : ' · KB2040 · ') +
+    (f.halves ? '2 × 158' : f.family === 'Split' ? '137 + 167.7' : f.w) +
     ' × ' +
     f.h +
     ' mm PCB · ' +
@@ -2150,7 +2610,35 @@ function guide() {
       'Back up the existing layout and copy your exported keymap.json to the root of CIRCUITPY. The board reloads.',
     ],
   )
-  if (f.positions) {
+  $('groveSide').hidden = !f.halves || !!window.CEDAR_OFFLINE
+  if (f.halves) {
+    $('manualLink').href =
+      'https://github.com/bally65/cedar-keyboards/blob/main/' +
+      (english ? 'GROVE42.md' : 'GROVE42.zh-TW.md')
+    const root = window.CEDAR_OFFLINE ? 'https://bally65.github.io/cedar-keyboards/' : ''
+    $('paper').href = root + 'downloads/Grove42-layout.pdf'
+    if (!window.CEDAR_OFFLINE && !$('risePhoto').getAttribute('src'))
+      $('risePhoto').src = 'images/Grove42-tilt.png'
+    list[0] = tr(
+      '先用 A4 試放圖確認手指位置。左手拇指中央是空白鍵，右手是退格鍵。',
+      'Print the A4 hand sheets first. The middle thumb keys are Space on the left and Backspace on the right.',
+    )
+    list.splice(
+      1,
+      0,
+      tr(
+        '先斷電，再把左右 J1 的第 1 腳對接。右側 KB2040 接 USB-C。平放或選同一角度的左右斜座。',
+        'Unplug power before connecting both J1 headers pin to pin. USB-C goes to the right KB2040. Use flat feet or a matching pair of cradles.',
+      ),
+    )
+    list.push(
+      tr(
+        '按住左側 Fn 1 輸入數字和符號。按住右側 Fn 2 加 H、J、K、L 操作方向鍵。Mac 配置在套件 optional 資料夾。',
+        'Hold left Fn 1 for numbers and symbols, right Fn 2 with H, J, K or L for arrows. The Mac keymap is in the optional folder.',
+      ),
+    )
+  }
+  if (f.positions && !f.halves) {
     list[0] = tr(
       '先試裝 PCB 平衡桿及 6.25u 空白鍵。採五腳 MX 直接焊接，免定位板。',
       'Check PCB stabilizers and the 6.25u spacebar. Solder five-pin MX switches to the PCB without a plate.',
@@ -2215,6 +2703,7 @@ function render() {
   $('search').placeholder = tr('搜尋按鍵或代碼', 'Search keys')
   $('models').replaceChildren()
   const order = [
+    'Grove42',
     'Cedar12',
     'Cedar16',
     'Cedar48',
@@ -2245,6 +2734,12 @@ function render() {
     press(b, tag === model)
     $('models').append(b)
   }
+  const gallery = document.createElement('a')
+  gallery.className = 'gallery-link'
+  gallery.href =
+    (window.CEDAR_OFFLINE ? 'https://bally65.github.io/cedar-keyboards/' : '') + 'gallery.html'
+  gallery.textContent = tr('看全部圖鑑 ↗', 'Gallery ↗')
+  $('models').append(gallery)
   $('zoom').textContent = $('view').classList.contains('zoomed') ? tr('縮回', 'Fit') : tr('放大', 'Zoom')
   $('undo').disabled = history.length === 0
   $('redo').disabled = redo.length === 0
@@ -2383,6 +2878,7 @@ try {
   if (Number.isInteger(s.theme) && s.theme >= 0 && s.theme < swatches.length) theme = s.theme
   if (Object.hasOwn(models, s.model)) model = s.model
 } catch {}
+GROVE.init(boardUI)
 const requested = new URLSearchParams(location.search).get('model')
 if (requested && Object.hasOwn(models, requested)) model = requested
 switchModel(model)

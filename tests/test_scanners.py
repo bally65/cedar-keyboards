@@ -99,12 +99,21 @@ class ScannerTest(unittest.TestCase):
                 event.key_number, event.pressed = self.q.popleft()
                 return True
 
-        for tag in ["Classic61", "Classic87", "Classic104", "Cedar48", "Duo48", "Swap12", "Breeze48"]:
+        for tag in [
+            "Grove42",
+            "Classic61",
+            "Classic87",
+            "Classic104",
+            "Cedar48",
+            "Duo48",
+            "Swap12",
+            "Breeze48",
+        ]:
             hw = hardware(tag)
             p = profile(tag)
             expected = (
-                {k["scan"]: i for i, k in enumerate(p["keys"])}
-                if "keys" in p
+                {k["scan"]: i for i, k in enumerate(p.get("ergokeys") or p["keys"])}
+                if "keys" in p or "ergokeys" in p
                 else {i: i for i in range(hw["key_count"])}
             )
             ports = {n: n for n in hw["column_pins"] + hw["row_pins"]}
