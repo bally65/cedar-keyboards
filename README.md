@@ -4,7 +4,25 @@
 
 **17 款有線鍵盤的開源設計。** 選一把鍵盤就能試排三層鍵位、下載韌體、列印原尺寸核對圖或取得整套硬體設計檔。Flux 系列可為每一顆磁軸單獨設定觸發、釋放和快速觸發。
 
-**Rev E · Engineering prototypes.** The collection includes three Hall-effect designs, three traditional ANSI MX sizes, ortholinear boards, hot-swap and low-profile versions, two split keyboards and a capacitive touch pad. Every kit includes editable KiCad files, a bill of materials, production plots, enclosure CAD, a 1:1 A4 fit sheet, CircuitPython firmware and an optional serial input test.
+**Rev F · Engineering prototypes.** The collection includes three Hall-effect designs, three traditional ANSI MX sizes, ortholinear boards, hot-swap and low-profile versions, two split keyboards and a capacitive touch pad. Every kit includes editable KiCad files, a bill of materials, production plots, enclosure CAD, a 1:1 A4 fit sheet, CircuitPython firmware and an optional serial input test.
+
+## Grove42 Flex · 每隻手一片凹面軟板
+
+[操作 3D 走線圖 · Interactive circuit](https://bally65.github.io/cedar-keyboards/flex.html) · [1:1 試折紙樣](docs/downloads/Grove42-Flex-paper.pdf) · [五頁圖解](docs/downloads/Grove42-Flex-guide.pdf) · [完整套件](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Flex-kit.zip)
+
+![Grove42 Flex exploded assembly with the continuous amber circuit, green backers, deck and forming bed](docs/images/Grove42-Flex-stack.png)
+
+左手與右手各有一片雙層聚醯亞胺軟板。每片連接 21 顆按鍵，只有鍵間的 14 個區段要彎曲。每個開關下方黏合 FR-4 補強片，上蓋固定軸體，底托支撐軟板。原本要剪的 84 條短線全數省去，保留 84 個直接焊接的開關接腳，以及兩手之間的一條十芯排線。
+
+[中文手冊](FLEX.zh-TW.md) · [English guide](FLEX.md) · [Board sources and verification](hardware/flex/) · [Flex board files](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Flex-FPC.zip) · [Printable parts](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Flex-print.zip) · [Small custom builder](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Flex-builder.zip)
+
+![Solder-side render of the formed flex circuit with the traces emphasized](docs/images/Grove42-Flex-foil.png)
+
+**Which Grove42 kit fits your build?** Flex uses one shaped circuit per hand. Arc adapts a rigid board with two insulated wires per switch. The flat version mounts switches directly on rigid boards. They share one controller layout, firmware and keymap editor. Use a matching set of boards and switch decks. Changing finger curvature requires fresh Flex artwork, decks and forming beds.
+
+All designs are unbuilt prototypes. Before fabrication, review the [top reinforcement, coverlay and diode notes](hardware/flex/FAB-NOTES.md) with a flex supplier. The pictures show CAD renders. Manufacturing tolerances, durability, comfort and switch retention still need samples.
+
+![Grove42 Flex on 5 degree cradles](docs/images/Grove42-Flex-assembly.png)
 
 ## Grove42 Arc · 十指凹面鍵區
 
@@ -48,7 +66,7 @@ Rev D keeps the existing PCB, switch plate and firmware. The 32 mm concave secti
 
 | Model | Layout | Input | Kit & scale drawing |
 | --- | --- | --- | --- |
-| [Grove42](https://bally65.github.io/cedar-keyboards/?model=Grove42) | 人體工學分體 · 21 + 21 | MX, 0° / 5° / 10° | [Arc](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Arc-kit.zip) · [Flat](https://bally65.github.io/cedar-keyboards/downloads/Grove42-kit.zip) · [Arc A4](docs/downloads/Grove42-Arc-layout.pdf) |
+| [Grove42](https://bally65.github.io/cedar-keyboards/?model=Grove42) | 人體工學分體 · 21 + 21 | MX, 0° / 5° / 10° | [Flex](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Flex-kit.zip) · [Arc](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Arc-kit.zip) · [Flat](https://bally65.github.io/cedar-keyboards/downloads/Grove42-kit.zip) · [Arc A4](docs/downloads/Grove42-Arc-layout.pdf) |
 | [Flux12](https://bally65.github.io/cedar-keyboards/?model=Flux12) | 磁軸試驗小板 · 3 × 4 | Analog Hall | [ZIP](https://bally65.github.io/cedar-keyboards/downloads/Flux12-kit.zip) · [A4](docs/downloads/Flux12-fit.pdf) |
 | [Flux48](https://bally65.github.io/cedar-keyboards/?model=Flux48) | 磁軸直列 · 4 × 12 | Analog Hall | [ZIP](https://bally65.github.io/cedar-keyboards/downloads/Flux48-kit.zip) · [A4](docs/downloads/Flux48-fit.pdf) |
 | [Flux61](https://bally65.github.io/cedar-keyboards/?model=Flux61) | 磁軸錯列 · ANSI 60% | Analog Hall | [ZIP](https://bally65.github.io/cedar-keyboards/downloads/Flux61-kit.zip) · [A4](docs/downloads/Flux61-fit.pdf) |
@@ -92,4 +110,4 @@ python3 -B -m unittest discover -s tests -v
 
 [MIT](LICENSE) covers this project's original designs, code, drawings and documentation. Component drawings, third-party tools and CircuitPython keep their own licenses. The kits contain no third-party firmware binaries. Product names identify intended interfaces. No manufacturer endorsement is implied.
 
-The Arc viewer bundles [Three.js](docs/three-LICENSE.txt) under its MIT license. Offline files include the license and use no remote scripts. Network access is needed for downloads and external links.
+The Arc and Flex viewers bundle [Three.js](docs/three-LICENSE.txt) under its MIT license. Offline files include the license and use no remote scripts. Network access is needed for downloads and external links.

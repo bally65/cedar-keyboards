@@ -1,0 +1,6 @@
+Refs,Quantity,Part,Installation
+SW1 SW2 SW3 SW4 SW5 SW6 SW13 SW14 SW15 SW16 SW17 SW18 SW25 SW26 SW27 SW28 SW29 SW30 SW37 SW38 SW39,21,MX 1u plate clip,F side. Solder two pins from the back after forming
+D1 D2 D3 D4 D5 D6 D13 D14 D15 D16 D17 D18 D25 D26 D27 D28 D29 D30 D37 D38 D39,21,1N4148W-7-F SOD123,Bottom. Band to K on pad 2. Verify with cathodes.csv
+J1,1,Straight 1x10 2.54 mm,Top. Square pad = pin 1
+J1-J1,1,10-conductor female ribbon,1:1 passive link
+H1-H4,4,M2x10 through sets,Hold reinforced IO tab to upper plate

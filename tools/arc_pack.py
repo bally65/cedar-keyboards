@@ -11,7 +11,7 @@ DEST = WEB / "downloads"
 def offline():
     page = (WEB / "arc.html").read_text()
     # Resolve only external resources. Internal anchors and downloaded blobs stay local.
-    for prefix in ("./?model=", "downloads/", "gallery.html", "three-LICENSE.txt"):
+    for prefix in ("./?model=", "downloads/", "gallery.html", "flex.html", "three-LICENSE.txt"):
         page = page.replace('href="' + prefix, 'href="' + SITE + prefix)
     page = page.replace(
         '<link rel="stylesheet" href="arc.css">',

@@ -1,0 +1,21 @@
+Grove42 Flex  /  Rev F  /  Custom geometry
+
+先讀 FLEX.zh-TW.md。這一包用來重建不同手型的板件。
+預設值可直接測試。自訂時只替換最上層的 Grove42-Arc-fit.json。
+不要替換原板座標。輸出採新的資料夾名稱。
+請使用同一次輸出的定位架、底托、軟板與折彎座標。
+本包沒有完整韌體、網頁預覽素材和共用列印件，請另取完整版。
+形狀改動不會寫入主控。電路板是一次成形。
+
+Read FLEX.md first. The custom command builds both hands. Replace the top-level
+Grove42-Arc-fit.json only. Keep the new upper decks, forming beds and FPC jobs
+together. Use the full kit for shared parts, firmware and final assembly.
+Start with Python 3.12 and KiCad CLI 10.0.9. Set KICAD_CLI if necessary.
+
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements-design.txt
+python hardware/flex/build.py Grove42-Arc-fit.json --out my-flex
+
+https://bally65.github.io/cedar-keyboards/flex.html
+https://github.com/bally65/cedar-keyboards/releases/tag/rev-f

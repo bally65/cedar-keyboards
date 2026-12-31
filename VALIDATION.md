@@ -1,6 +1,6 @@
 # What was checked
 
-Release scope is **17 configurations, 19 PCB projects, no physical samples**. A passing design check only establishes the tested property. The bundled reports keep KiCad's ignored check list and all findings visible.
+Release scope is **17 keymaps, 19 rigid PCB projects, 2 additional flexible PCB projects, no physical samples**. A passing design check only establishes the tested property. The bundled reports keep KiCad's ignored check list and all findings visible.
 
 | Evidence | Test | Limitation |
 | --- | --- | --- |
@@ -15,6 +15,17 @@ Release scope is **17 configurations, 19 PCB projects, no physical samples**. A 
 | Mechanical | Load STEP files, check single valid solids, STL volume and watertightness, compare volumes, count and locate DXF cutouts, check split seam and dimensions. | Process shrinkage, plate stiffness, USB plug fit and switch retention must be prototyped. |
 | Firmware | Replay every physical key across three layers. Check modifier handling, release order, repeated keys, six-key overflow, and rejected invalid model/configuration data. | Desktop Python and simulated I/O do not establish CircuitPython timing or real USB enumeration. |
 | Editor | Use browser input, export JSON, reimport it, check model rejection and feed a changed binding into the same firmware logic. | The browser sends no OS keyboard events. |
+
+## Rev F · Grove42 Flex
+
+[Architecture and reproduction](hardware/flex/README.md) · [Left job](hardware/flex/projects/Grove42FlexL/checks/summary.json) · [Right job](hardware/flex/projects/Grove42FlexR/checks/summary.json) · [Assembly fits](hardware/flex/CAD/verified.json) · [CAD read-back](hardware/flex/CAD/assembly-check.json)
+
+- **Electrical.** Both new jobs passed KiCad 10.0.9 ERC, trace DRC, schematic parity, unconnected checks and saved-board reread. The reports retain KiCad's own ignored-check list. The independent pin contract covers 31 net identities on the left and 37 on the right. Shared J1 labels occur in both counts. The tscircuit 0.0.1985 cross-check covers 119 and 145 component holes, 42 bottom SMD pads and 19 vias on each hand, plus 121 and 131 trace paths. It verifies pin nets and XY centers. KiCad defines actual rotated pads, mask, outline and fabrication files.
+- **Fabrication data.** The flat pattern checker recomputes clearance and connectivity from intersecting copper. On the standard pattern distinct conductors are at least 0.27 mm apart and copper-to-outline is at least 0.47 mm. The plotted data check reads all 930 individual copper segments, flashed contacts, via locations, 84 paste apertures, two closed profiles and separate FR4 reinforcement regions. The two jobs have 168 plated drills including 38 vias and 134 non-plated drills. The 264 clearance holes on the stiffener layer are separate. A [fresh rebuild](hardware/flex/checks/reproduced.json) matched 7,864 parsed primitives across 16 Gerber layers, four Excellon files and 18 saved drawings or reports, ignoring volatile metadata.
+- **Bends.** Each of 28 hinges carries two straight, laterally staggered tracks with no changes of direction within the bend. No lands or vias are in these regions. Default nearest stiffener distance is 3.836 mm, nearest via center 5.816 mm. A [screen of 78 flat patterns](hardware/flex/checks/sweep.json) covers every discrete value of every finger control in 39 mixed pairs. It does not enumerate every combination or replace a check on the generated parts.
+- **Mechanical.** Each reimported formed circuit has one continuous substrate and 22 reinforcement pieces. Flex volume was compared to flat area less drills times 0.12 mm. Five new single-body structural part designs have watertight STLs. The checks include 168 retaining-lip probes, all 210 switch hole centers and sizes, header and fastener registration, and 41 sets of solid comparisons per hand. A straight solder-tool envelope tapers from 3.70 mm in diameter at 14 mm reach to a 1.30 mm tip. In the default model the 4 mm cap stroke envelope gives 1.27034 mm minimum lateral clearance between caps. The 270-solid reference assembly has 42 spherical contact surfaces transformed to within 0.0001 mm of their expected centers.
+- **Custom export.** In addition to the default, complete boards, decks, beds and checks were generated for 52 mm left and 90 mm right with opposing 4°/12° thumb angles in both orders, and for an asymmetric example with a 53 mm left pinky and thumb angles of 9°/7°. The small builder regenerated this last example after extraction, matching the physical reports, switch poses and fold maps.
+- **Digital limits.** There is no vendor-confirmed CAM, coupon, solder process, thermal fatigue result or fabricated prototype. The 8 mm neutral radius is a modeled static bend. Actual neutral axis, adhesive flow, coverlay webs, local curvature between supports, polarity and feeder rotation, plug and pin envelopes, printed warpage and fatigue require real process and fit checks. This is a geometric design. No force, lifetime, comfort, latency or cost measurements were made.
 
 ## Rev E · Grove42 Arc
 
@@ -69,8 +80,13 @@ python3 tools/arc_profile.py
 python3 tools/arc_paper.py
 python3 tools/arc_web.py
 python3 tools/arc_trials.py
+python3 hardware/flex/build.py --standard
+python3 hardware/flex/checks/sweep.py
+python3 hardware/flex/src/flex_assets.py
+python3 hardware/flex/src/flex_book.py
 python3 tools/pack.py
 node tools/verify_arc.mjs
+node tools/verify_flex.mjs
 python3 -B -m unittest discover -s tests -v
 ```
 

@@ -89,7 +89,7 @@ class Kits(unittest.TestCase):
     def test_download_hashes(self):
         d = ROOT / "docs/downloads"
         lines = (d / "SHA256SUMS").read_text().splitlines()
-        self.assertEqual(len(lines), 3 * len(PROFILES) + 11)
+        self.assertEqual(len(lines), 3 * len(PROFILES) + 18)
         for line in lines:
             sha, f = line.split("  ", 1)
             self.assertEqual(sha, hashlib.sha256((d / f).read_bytes()).hexdigest())

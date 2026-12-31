@@ -1,0 +1,21 @@
+Group,Ref,Qty,Unit,Specification,備註
+Flex,Grove42FlexL,1,piece,Left 2-layer PI flex 0.12 mm and 22 top FR4 regions,左手。圖檔需包含 fr4t_1.2.gbr
+Flex,Grove42FlexR,1,piece,Right 2-layer PI flex 0.12 mm and 22 top FR4 regions,右手。不可直接鏡射左板
+SMT,D1-D42,42,piece,Diodes Inc 1N4148W-7-F SOD123,背面焊。色環向 K。專案 pad 1 為 A 和 pad 2 為 K
+Keys,SW1-SW42,42,piece,MX solder type 1u with plate clips,14 mm 開孔與 1.5 mm 卡扣。先試三顆
+Controller,U1,1,piece,Adafruit KB2040 5302,右手。USB-C 朝後
+Controller,U1 headers,2,strip,1x13 male 2.54 mm pitch,上板排距 15.24 mm。先確認針腳長度
+Link,J1,2,piece,1x10 straight male header 2.54 mm pitch,開關面。第 1 腳為方焊盤
+Link,J1 ribbon,1,cable,10-way 2.54 mm straight-through female ribbon,十芯一對一短排線。兩端同號相連
+Power,USB,1,cable,USB-C data cable,只有右手接主機
+Print,grove42l_upper + grove42r_upper,2,part,One left and one right Flex deck,左右立體定位架各一
+Print,grove42l_lower + grove42r_lower,2,part,One left and one right forming bed,左右底托各一。含六個一體支柱
+Print,flex_shim,2,part,2.00 mm IO spreader,每手一片 U 形墊框。開口向後
+Print,grove42l_tray + grove42r_tray,2,part,Rev D insulated palm trays,沿用同版左右底殼
+Print,arc_cap117 or arc_cap120 or arc_cap125,42,part,Arc R36 dished 1u caps,先用 arc_fit 試配。三種軸心尺寸擇一
+Hardware,H1-H4 per half,8,set,M2x10 mm through bolt and nut,螺絲頭外徑至多 4.0 mm。螺帽向下。實際長度按堆疊選擇
+Hardware,Tray mounts,12,set,M3x25 mm screw with nut and insulating washer,頭與墊片外徑至多 6.5 mm。下方突出量至多 5 mm
+Option,Flat feet,8,part,Insulated adhesive feet taller than underside protrusions,平放用。用斜座時移除
+Option,Cradles,2,part,Rev D rise05 or rise10,5 或 10 度。同角度左右各一
+Option,arc_lift,2,part,8 mm optional palm riser,先試不加高。確認手高合適再用
+Trial,arc_fit,1,part,MX cross test piece,識別孔一至三個分別為 1.17、1.20、1.25 mm

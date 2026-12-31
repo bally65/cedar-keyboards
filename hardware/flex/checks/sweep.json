@@ -1,0 +1,1098 @@
+{
+  "physical_sample": false,
+  "method": "39 mixed parameter sets on both hands. All individual control values covered. PCB geometry only.",
+  "profiles": [
+    {
+      "L": {
+        "fit": {
+          "pinky": 52,
+          "ring": 90,
+          "middle": 75,
+          "index": 66,
+          "thumb": 8
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.51808,
+        "via_to_bend_mm": 5.49808
+      },
+      "R": {
+        "fit": {
+          "pinky": 52,
+          "ring": 90,
+          "middle": 75,
+          "index": 66,
+          "thumb": 8
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.51808,
+        "via_to_bend_mm": 5.49808
+      }
+    },
+    {
+      "L": {
+        "fit": {
+          "pinky": 53,
+          "ring": 89,
+          "middle": 80,
+          "index": 73,
+          "thumb": 9
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.53422,
+        "via_to_bend_mm": 5.51422
+      },
+      "R": {
+        "fit": {
+          "pinky": 90,
+          "ring": 52,
+          "middle": 70,
+          "index": 59,
+          "thumb": 7
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.51808,
+        "via_to_bend_mm": 5.49808
+      }
+    },
+    {
+      "L": {
+        "fit": {
+          "pinky": 54,
+          "ring": 88,
+          "middle": 85,
+          "index": 80,
+          "thumb": 10
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.55077,
+        "via_to_bend_mm": 5.53077
+      },
+      "R": {
+        "fit": {
+          "pinky": 89,
+          "ring": 53,
+          "middle": 65,
+          "index": 52,
+          "thumb": 6
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.53422,
+        "via_to_bend_mm": 5.51422
+      }
+    },
+    {
+      "L": {
+        "fit": {
+          "pinky": 55,
+          "ring": 87,
+          "middle": 90,
+          "index": 87,
+          "thumb": 11
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.51808,
+        "via_to_bend_mm": 5.49808
+      },
+      "R": {
+        "fit": {
+          "pinky": 88,
+          "ring": 54,
+          "middle": 60,
+          "index": 84,
+          "thumb": 5
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.55077,
+        "via_to_bend_mm": 5.53077
+      }
+    },
+    {
+      "L": {
+        "fit": {
+          "pinky": 56,
+          "ring": 86,
+          "middle": 56,
+          "index": 55,
+          "thumb": 12
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.58517,
+        "via_to_bend_mm": 5.56517
+      },
+      "R": {
+        "fit": {
+          "pinky": 87,
+          "ring": 55,
+          "middle": 55,
+          "index": 77,
+          "thumb": 4
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.56775,
+        "via_to_bend_mm": 5.54775
+      }
+    },
+    {
+      "L": {
+        "fit": {
+          "pinky": 57,
+          "ring": 85,
+          "middle": 61,
+          "index": 62,
+          "thumb": 4
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.60305,
+        "via_to_bend_mm": 5.58305
+      },
+      "R": {
+        "fit": {
+          "pinky": 86,
+          "ring": 56,
+          "middle": 89,
+          "index": 70,
+          "thumb": 12
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.53422,
+        "via_to_bend_mm": 5.51422
+      }
+    },
+    {
+      "L": {
+        "fit": {
+          "pinky": 58,
+          "ring": 84,
+          "middle": 66,
+          "index": 69,
+          "thumb": 5
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.62141,
+        "via_to_bend_mm": 5.60141
+      },
+      "R": {
+        "fit": {
+          "pinky": 85,
+          "ring": 57,
+          "middle": 84,
+          "index": 63,
+          "thumb": 11
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.60305,
+        "via_to_bend_mm": 5.58305
+      }
+    },
+    {
+      "L": {
+        "fit": {
+          "pinky": 59,
+          "ring": 83,
+          "middle": 71,
+          "index": 76,
+          "thumb": 6
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.64026,
+        "via_to_bend_mm": 5.62026
+      },
+      "R": {
+        "fit": {
+          "pinky": 84,
+          "ring": 58,
+          "middle": 79,
+          "index": 56,
+          "thumb": 10
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.62141,
+        "via_to_bend_mm": 5.60141
+      }
+    },
+    {
+      "L": {
+        "fit": {
+          "pinky": 60,
+          "ring": 82,
+          "middle": 76,
+          "index": 83,
+          "thumb": 7
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.64026,
+        "via_to_bend_mm": 5.62026
+      },
+      "R": {
+        "fit": {
+          "pinky": 83,
+          "ring": 59,
+          "middle": 74,
+          "index": 88,
+          "thumb": 9
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.55077,
+        "via_to_bend_mm": 5.53077
+      }
+    },
+    {
+      "L": {
+        "fit": {
+          "pinky": 61,
+          "ring": 81,
+          "middle": 81,
+          "index": 90,
+          "thumb": 8
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.51808,
+        "via_to_bend_mm": 5.49808
+      },
+      "R": {
+        "fit": {
+          "pinky": 82,
+          "ring": 60,
+          "middle": 69,
+          "index": 81,
+          "thumb": 8
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.65964,
+        "via_to_bend_mm": 5.63964
+      }
+    },
+    {
+      "L": {
+        "fit": {
+          "pinky": 62,
+          "ring": 80,
+          "middle": 86,
+          "index": 58,
+          "thumb": 9
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.58517,
+        "via_to_bend_mm": 5.56517
+      },
+      "R": {
+        "fit": {
+          "pinky": 81,
+          "ring": 61,
+          "middle": 64,
+          "index": 74,
+          "thumb": 7
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.67956,
+        "via_to_bend_mm": 5.65956
+      }
+    },
+    {
+      "L": {
+        "fit": {
+          "pinky": 63,
+          "ring": 79,
+          "middle": 52,
+          "index": 65,
+          "thumb": 10
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.72111,
+        "via_to_bend_mm": 5.70111
+      },
+      "R": {
+        "fit": {
+          "pinky": 80,
+          "ring": 62,
+          "middle": 59,
+          "index": 67,
+          "thumb": 6
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.70004,
+        "via_to_bend_mm": 5.68004
+      }
+    },
+    {
+      "L": {
+        "fit": {
+          "pinky": 64,
+          "ring": 78,
+          "middle": 57,
+          "index": 72,
+          "thumb": 11
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.7428,
+        "via_to_bend_mm": 5.7228
+      },
+      "R": {
+        "fit": {
+          "pinky": 79,
+          "ring": 63,
+          "middle": 54,
+          "index": 60,
+          "thumb": 5
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.72111,
+        "via_to_bend_mm": 5.70111
+      }
+    },
+    {
+      "L": {
+        "fit": {
+          "pinky": 65,
+          "ring": 77,
+          "middle": 62,
+          "index": 79,
+          "thumb": 12
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.72111,
+        "via_to_bend_mm": 5.70111
+      },
+      "R": {
+        "fit": {
+          "pinky": 78,
+          "ring": 64,
+          "middle": 88,
+          "index": 53,
+          "thumb": 4
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.55077,
+        "via_to_bend_mm": 5.53077
+      }
+    },
+    {
+      "L": {
+        "fit": {
+          "pinky": 66,
+          "ring": 76,
+          "middle": 67,
+          "index": 86,
+          "thumb": 4
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.58517,
+        "via_to_bend_mm": 5.56517
+      },
+      "R": {
+        "fit": {
+          "pinky": 77,
+          "ring": 65,
+          "middle": 83,
+          "index": 85,
+          "thumb": 12
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.60305,
+        "via_to_bend_mm": 5.58305
+      }
+    },
+    {
+      "L": {
+        "fit": {
+          "pinky": 67,
+          "ring": 75,
+          "middle": 72,
+          "index": 54,
+          "thumb": 5
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.81183,
+        "via_to_bend_mm": 5.79183
+      },
+      "R": {
+        "fit": {
+          "pinky": 76,
+          "ring": 66,
+          "middle": 78,
+          "index": 78,
+          "thumb": 11
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.7428,
+        "via_to_bend_mm": 5.7228
+      }
+    },
+    {
+      "L": {
+        "fit": {
+          "pinky": 68,
+          "ring": 74,
+          "middle": 77,
+          "index": 61,
+          "thumb": 6
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.76513,
+        "via_to_bend_mm": 5.74513
+      },
+      "R": {
+        "fit": {
+          "pinky": 75,
+          "ring": 67,
+          "middle": 73,
+          "index": 71,
+          "thumb": 10
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.81183,
+        "via_to_bend_mm": 5.79183
+      }
+    },
+    {
+      "L": {
+        "fit": {
+          "pinky": 69,
+          "ring": 73,
+          "middle": 82,
+          "index": 68,
+          "thumb": 7
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.65964,
+        "via_to_bend_mm": 5.63964
+      },
+      "R": {
+        "fit": {
+          "pinky": 74,
+          "ring": 68,
+          "middle": 68,
+          "index": 64,
+          "thumb": 9
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.83627,
+        "via_to_bend_mm": 5.81627
+      }
+    },
+    {
+      "L": {
+        "fit": {
+          "pinky": 70,
+          "ring": 72,
+          "middle": 87,
+          "index": 75,
+          "thumb": 8
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.56775,
+        "via_to_bend_mm": 5.54775
+      },
+      "R": {
+        "fit": {
+          "pinky": 73,
+          "ring": 69,
+          "middle": 63,
+          "index": 57,
+          "thumb": 8
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.86148,
+        "via_to_bend_mm": 5.84148
+      }
+    },
+    {
+      "L": {
+        "fit": {
+          "pinky": 71,
+          "ring": 71,
+          "middle": 53,
+          "index": 82,
+          "thumb": 9
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.65964,
+        "via_to_bend_mm": 5.63964
+      },
+      "R": {
+        "fit": {
+          "pinky": 72,
+          "ring": 70,
+          "middle": 58,
+          "index": 89,
+          "thumb": 7
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.53422,
+        "via_to_bend_mm": 5.51422
+      }
+    },
+    {
+      "L": {
+        "fit": {
+          "pinky": 72,
+          "ring": 70,
+          "middle": 58,
+          "index": 89,
+          "thumb": 10
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.53422,
+        "via_to_bend_mm": 5.51422
+      },
+      "R": {
+        "fit": {
+          "pinky": 71,
+          "ring": 71,
+          "middle": 53,
+          "index": 82,
+          "thumb": 6
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.65964,
+        "via_to_bend_mm": 5.63964
+      }
+    },
+    {
+      "L": {
+        "fit": {
+          "pinky": 73,
+          "ring": 69,
+          "middle": 63,
+          "index": 57,
+          "thumb": 11
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.86148,
+        "via_to_bend_mm": 5.84148
+      },
+      "R": {
+        "fit": {
+          "pinky": 70,
+          "ring": 72,
+          "middle": 87,
+          "index": 75,
+          "thumb": 5
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.56775,
+        "via_to_bend_mm": 5.54775
+      }
+    },
+    {
+      "L": {
+        "fit": {
+          "pinky": 74,
+          "ring": 68,
+          "middle": 68,
+          "index": 64,
+          "thumb": 12
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.83627,
+        "via_to_bend_mm": 5.81627
+      },
+      "R": {
+        "fit": {
+          "pinky": 69,
+          "ring": 73,
+          "middle": 82,
+          "index": 68,
+          "thumb": 4
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.65964,
+        "via_to_bend_mm": 5.63964
+      }
+    },
+    {
+      "L": {
+        "fit": {
+          "pinky": 75,
+          "ring": 67,
+          "middle": 73,
+          "index": 71,
+          "thumb": 4
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.71663,
+        "via_to_bend_mm": 5.79183
+      },
+      "R": {
+        "fit": {
+          "pinky": 68,
+          "ring": 74,
+          "middle": 77,
+          "index": 61,
+          "thumb": 12
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.76513,
+        "via_to_bend_mm": 5.74513
+      }
+    },
+    {
+      "L": {
+        "fit": {
+          "pinky": 76,
+          "ring": 66,
+          "middle": 78,
+          "index": 78,
+          "thumb": 5
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.7428,
+        "via_to_bend_mm": 5.7228
+      },
+      "R": {
+        "fit": {
+          "pinky": 67,
+          "ring": 75,
+          "middle": 72,
+          "index": 54,
+          "thumb": 11
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.81183,
+        "via_to_bend_mm": 5.79183
+      }
+    },
+    {
+      "L": {
+        "fit": {
+          "pinky": 77,
+          "ring": 65,
+          "middle": 83,
+          "index": 85,
+          "thumb": 6
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.60305,
+        "via_to_bend_mm": 5.58305
+      },
+      "R": {
+        "fit": {
+          "pinky": 66,
+          "ring": 76,
+          "middle": 67,
+          "index": 86,
+          "thumb": 10
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.58517,
+        "via_to_bend_mm": 5.56517
+      }
+    },
+    {
+      "L": {
+        "fit": {
+          "pinky": 78,
+          "ring": 64,
+          "middle": 88,
+          "index": 53,
+          "thumb": 7
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.55077,
+        "via_to_bend_mm": 5.53077
+      },
+      "R": {
+        "fit": {
+          "pinky": 65,
+          "ring": 77,
+          "middle": 62,
+          "index": 79,
+          "thumb": 9
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.72111,
+        "via_to_bend_mm": 5.70111
+      }
+    },
+    {
+      "L": {
+        "fit": {
+          "pinky": 79,
+          "ring": 63,
+          "middle": 54,
+          "index": 60,
+          "thumb": 8
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.72111,
+        "via_to_bend_mm": 5.70111
+      },
+      "R": {
+        "fit": {
+          "pinky": 64,
+          "ring": 78,
+          "middle": 57,
+          "index": 72,
+          "thumb": 8
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.7428,
+        "via_to_bend_mm": 5.7228
+      }
+    },
+    {
+      "L": {
+        "fit": {
+          "pinky": 80,
+          "ring": 62,
+          "middle": 59,
+          "index": 67,
+          "thumb": 9
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.70004,
+        "via_to_bend_mm": 5.68004
+      },
+      "R": {
+        "fit": {
+          "pinky": 63,
+          "ring": 79,
+          "middle": 52,
+          "index": 65,
+          "thumb": 7
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.72111,
+        "via_to_bend_mm": 5.70111
+      }
+    },
+    {
+      "L": {
+        "fit": {
+          "pinky": 81,
+          "ring": 61,
+          "middle": 64,
+          "index": 74,
+          "thumb": 10
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.67956,
+        "via_to_bend_mm": 5.65956
+      },
+      "R": {
+        "fit": {
+          "pinky": 62,
+          "ring": 80,
+          "middle": 86,
+          "index": 58,
+          "thumb": 6
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.58517,
+        "via_to_bend_mm": 5.56517
+      }
+    },
+    {
+      "L": {
+        "fit": {
+          "pinky": 82,
+          "ring": 60,
+          "middle": 69,
+          "index": 81,
+          "thumb": 11
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.65964,
+        "via_to_bend_mm": 5.63964
+      },
+      "R": {
+        "fit": {
+          "pinky": 61,
+          "ring": 81,
+          "middle": 81,
+          "index": 90,
+          "thumb": 5
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.51808,
+        "via_to_bend_mm": 5.49808
+      }
+    },
+    {
+      "L": {
+        "fit": {
+          "pinky": 83,
+          "ring": 59,
+          "middle": 74,
+          "index": 88,
+          "thumb": 12
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.55077,
+        "via_to_bend_mm": 5.53077
+      },
+      "R": {
+        "fit": {
+          "pinky": 60,
+          "ring": 82,
+          "middle": 76,
+          "index": 83,
+          "thumb": 4
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.64026,
+        "via_to_bend_mm": 5.62026
+      }
+    },
+    {
+      "L": {
+        "fit": {
+          "pinky": 84,
+          "ring": 58,
+          "middle": 79,
+          "index": 56,
+          "thumb": 4
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.62141,
+        "via_to_bend_mm": 5.60141
+      },
+      "R": {
+        "fit": {
+          "pinky": 59,
+          "ring": 83,
+          "middle": 71,
+          "index": 76,
+          "thumb": 12
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.64026,
+        "via_to_bend_mm": 5.62026
+      }
+    },
+    {
+      "L": {
+        "fit": {
+          "pinky": 85,
+          "ring": 57,
+          "middle": 84,
+          "index": 63,
+          "thumb": 5
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.60305,
+        "via_to_bend_mm": 5.58305
+      },
+      "R": {
+        "fit": {
+          "pinky": 58,
+          "ring": 84,
+          "middle": 66,
+          "index": 69,
+          "thumb": 11
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.62141,
+        "via_to_bend_mm": 5.60141
+      }
+    },
+    {
+      "L": {
+        "fit": {
+          "pinky": 86,
+          "ring": 56,
+          "middle": 89,
+          "index": 70,
+          "thumb": 6
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.53422,
+        "via_to_bend_mm": 5.51422
+      },
+      "R": {
+        "fit": {
+          "pinky": 57,
+          "ring": 85,
+          "middle": 61,
+          "index": 62,
+          "thumb": 10
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.60305,
+        "via_to_bend_mm": 5.58305
+      }
+    },
+    {
+      "L": {
+        "fit": {
+          "pinky": 87,
+          "ring": 55,
+          "middle": 55,
+          "index": 77,
+          "thumb": 7
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.56775,
+        "via_to_bend_mm": 5.54775
+      },
+      "R": {
+        "fit": {
+          "pinky": 56,
+          "ring": 86,
+          "middle": 56,
+          "index": 55,
+          "thumb": 9
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.58517,
+        "via_to_bend_mm": 5.56517
+      }
+    },
+    {
+      "L": {
+        "fit": {
+          "pinky": 88,
+          "ring": 54,
+          "middle": 60,
+          "index": 84,
+          "thumb": 8
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.55077,
+        "via_to_bend_mm": 5.53077
+      },
+      "R": {
+        "fit": {
+          "pinky": 55,
+          "ring": 87,
+          "middle": 90,
+          "index": 87,
+          "thumb": 8
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.51808,
+        "via_to_bend_mm": 5.49808
+      }
+    },
+    {
+      "L": {
+        "fit": {
+          "pinky": 89,
+          "ring": 53,
+          "middle": 65,
+          "index": 52,
+          "thumb": 9
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.53422,
+        "via_to_bend_mm": 5.51422
+      },
+      "R": {
+        "fit": {
+          "pinky": 54,
+          "ring": 88,
+          "middle": 85,
+          "index": 80,
+          "thumb": 7
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.55077,
+        "via_to_bend_mm": 5.53077
+      }
+    },
+    {
+      "L": {
+        "fit": {
+          "pinky": 90,
+          "ring": 52,
+          "middle": 70,
+          "index": 59,
+          "thumb": 10
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.51808,
+        "via_to_bend_mm": 5.49808
+      },
+      "R": {
+        "fit": {
+          "pinky": 53,
+          "ring": 89,
+          "middle": 80,
+          "index": 73,
+          "thumb": 6
+        },
+        "edge_clearance_mm": 0.47,
+        "copper_clearance_mm": 0.27,
+        "stiffener_to_bend_mm": 3.53422,
+        "via_to_bend_mm": 5.51422
+      }
+    }
+  ]
+}

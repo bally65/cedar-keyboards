@@ -166,7 +166,10 @@ def main():
     expected.append(f)
     from arc_pack import build_arc
 
+    from flex_pack import build_flex
+
     expected.extend(build_arc(package, kit, payload))
+    expected.extend(build_flex(package, payload))
     (target / "SHA256SUMS").write_text(
         "".join(
             hashlib.sha256(n.read_bytes()).hexdigest() + "  " + n.name + "\n" for n in sorted(expected)

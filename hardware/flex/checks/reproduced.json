@@ -1,0 +1,25 @@
+{
+  "plots": 16,
+  "drills": 4,
+  "primitives": 7864,
+  "matched": [
+    "projects/Grove42FlexL/BOM.csv",
+    "projects/Grove42FlexL/placements.csv",
+    "projects/Grove42FlexL/cathodes.csv",
+    "projects/Grove42FlexL/FR4-relief.csv",
+    "projects/Grove42FlexL/fold-map.csv",
+    "projects/Grove42FlexL/formed-poses.json",
+    "projects/Grove42FlexL/checks/summary.json",
+    "projects/Grove42FlexL/Grove42FlexL.kicad_sch",
+    "projects/Grove42FlexR/BOM.csv",
+    "projects/Grove42FlexR/placements.csv",
+    "projects/Grove42FlexR/cathodes.csv",
+    "projects/Grove42FlexR/FR4-relief.csv",
+    "projects/Grove42FlexR/fold-map.csv",
+    "projects/Grove42FlexR/formed-poses.json",
+    "projects/Grove42FlexR/checks/summary.json",
+    "projects/Grove42FlexR/Grove42FlexR.kicad_sch",
+    "CAD/verified.json",
+    "CAD/assembly-check.json"
+  ]
+}

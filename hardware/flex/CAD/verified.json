@@ -1,0 +1,202 @@
+{
+  "physical_sample": false,
+  "keys": 42,
+  "travel_mm": 4,
+  "trial_fit": {
+    "model": "Grove42-Arc",
+    "version": 1,
+    "L": {
+      "pinky": 54,
+      "ring": 64,
+      "middle": 74,
+      "index": 66,
+      "thumb": 8
+    },
+    "R": {
+      "pinky": 54,
+      "ring": 64,
+      "middle": 74,
+      "index": 66,
+      "thumb": 8
+    }
+  },
+  "parts": {
+    "flex_shim": {
+      "size_mm": [
+        35.5,
+        36.95,
+        2.0
+      ],
+      "watertight": true,
+      "solids": 1,
+      "mesh_volume_error": 1.08e-05,
+      "Euler": -6
+    },
+    "grove42l_upper": {
+      "size_mm": [
+        158.0,
+        124.0,
+        10.5322
+      ],
+      "watertight": true,
+      "solids": 1,
+      "mesh_volume_error": 4.9e-06,
+      "Euler": -88
+    },
+    "grove42l_lower": {
+      "size_mm": [
+        158.0,
+        124.0,
+        11.8517
+      ],
+      "watertight": true,
+      "solids": 1,
+      "mesh_volume_error": 1.2e-06,
+      "Euler": -52
+    },
+    "grove42r_upper": {
+      "size_mm": [
+        158.0,
+        124.0,
+        10.5322
+      ],
+      "watertight": true,
+      "solids": 1,
+      "mesh_volume_error": 4.8e-06,
+      "Euler": -88
+    },
+    "grove42r_lower": {
+      "size_mm": [
+        158.0,
+        124.0,
+        11.8517
+      ],
+      "watertight": true,
+      "solids": 1,
+      "mesh_volume_error": 1.2e-06,
+      "Euler": -52
+    }
+  },
+  "fit": {
+    "L": {
+      "hand": "L",
+      "lip_checks": 84,
+      "stiffener_probes": 42,
+      "aligned_switch_holes": 105,
+      "header_contacts": 10,
+      "solder_tool_envelopes": 42,
+      "tool_tip_diameter_mm": 1.3,
+      "tool_diameter_at_14mm_mm": 3.7,
+      "pairs_checked": 41,
+      "tested_pairs": [
+        "plate / bed",
+        "plate / FPC",
+        "plate / tray",
+        "plate / lift",
+        "plate / shim",
+        "plate / strokes",
+        "plate / bodies",
+        "plate / pins",
+        "plate / screws",
+        "plate / IO",
+        "bed / FPC",
+        "bed / tray",
+        "bed / lift",
+        "bed / shim",
+        "bed / pins",
+        "bed / diode",
+        "bed / access",
+        "bed / screws",
+        "bed / IO",
+        "bed / header_pins",
+        "FPC / tray",
+        "FPC / lift",
+        "FPC / shim",
+        "FPC / screws",
+        "tray / pins",
+        "tray / IO",
+        "tray / header_pins",
+        "shim / strokes",
+        "shim / screws",
+        "shim / IO",
+        "shim / header_pins",
+        "access / diode",
+        "access / screws",
+        "strokes / screws",
+        "strokes / lift",
+        "strokes / IO",
+        "pins / FPC",
+        "pins / diode",
+        "pins / screws",
+        "screws / IO",
+        "screws / header_pins"
+      ],
+      "overlaps": 0,
+      "min_cap_gap_mm": 1.27034,
+      "min_cap_to_M3_head_mm": 2.79994,
+      "flex_volume_error_mm3": 0.0,
+      "flex_pieces": 1,
+      "stiffener_count": 22
+    },
+    "R": {
+      "hand": "R",
+      "lip_checks": 84,
+      "stiffener_probes": 42,
+      "aligned_switch_holes": 105,
+      "header_contacts": 36,
+      "solder_tool_envelopes": 42,
+      "tool_tip_diameter_mm": 1.3,
+      "tool_diameter_at_14mm_mm": 3.7,
+      "pairs_checked": 41,
+      "tested_pairs": [
+        "plate / bed",
+        "plate / FPC",
+        "plate / tray",
+        "plate / lift",
+        "plate / shim",
+        "plate / strokes",
+        "plate / bodies",
+        "plate / pins",
+        "plate / screws",
+        "plate / IO",
+        "bed / FPC",
+        "bed / tray",
+        "bed / lift",
+        "bed / shim",
+        "bed / pins",
+        "bed / diode",
+        "bed / access",
+        "bed / screws",
+        "bed / IO",
+        "bed / header_pins",
+        "FPC / tray",
+        "FPC / lift",
+        "FPC / shim",
+        "FPC / screws",
+        "tray / pins",
+        "tray / IO",
+        "tray / header_pins",
+        "shim / strokes",
+        "shim / screws",
+        "shim / IO",
+        "shim / header_pins",
+        "access / diode",
+        "access / screws",
+        "strokes / screws",
+        "strokes / lift",
+        "strokes / IO",
+        "pins / FPC",
+        "pins / diode",
+        "pins / screws",
+        "screws / IO",
+        "screws / header_pins"
+      ],
+      "overlaps": 0,
+      "min_cap_gap_mm": 1.27034,
+      "min_cap_to_M3_head_mm": 2.79994,
+      "flex_volume_error_mm3": 0.0,
+      "flex_pieces": 1,
+      "stiffener_count": 22
+    }
+  }
+}

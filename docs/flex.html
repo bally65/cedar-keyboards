@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Grove42 Flex 左右手各一片軟性電路板。把 42 個開關直接焊在成形的軟板上，省去 84 條引線。可查看 3D 彎折、實際走線及製作檔。">
+<title>Grove42 Flex · 凹面鍵盤軟板設計</title>
+<link rel="stylesheet" href="flex.css">
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="gallery.html"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#174337"/><path d="M17 4 8.5 15h4L6.5 23h9v6h3v-6h9l-6-8h4Z" fill="#fff7dc"/><circle cx="25.5" cy="8.5" r="3" fill="#ff9b50"/></svg>Cedar Keys</a>
+<nav><a href="arc.html" data-en="Fit">調弧度</a><a href="./?model=Grove42" data-en="Keymap">改鍵</a><a href="#get" data-en="Files">下載</a><button id="lang">EN</button></nav>
+</div></header>
+<main class="wrap">
+<div class="lead"><div>
+<div class="micro">REV F　/　GROVE42　+　FPC</div>
+<h1>Grove42 Flex</h1>
+<p data-en="One flexible circuit per hand. Connect 42 switches without cutting 84 individual wires.">左右手各一片軟板。42 顆開關直接落在焊盤上，省掉 84 條短線。</p>
+</div><div class="toplinks"><a class="btn" href="downloads/Grove42-Flex-paper.pdf" data-en="Print at 1:1">原尺寸紙樣</a><a class="btn fill" href="downloads/Grove42-Flex-kit.zip" data-en="Full kit ↓">完整套件 ↓</a></div></div>
+<div class="work">
+<div class="frame">
+<div class="top"><div class="toggles"><button data-hand="L" data-en="Left">左手</button><button data-hand="R" data-en="Right">右手</button></div>
+<div class="toggles"><button data-cam="front" data-en="Switch side">開關面</button><button data-cam="back" data-en="Back">焊接面</button><button data-cam="edge" data-en="Side">側面</button></div></div>
+<div class="screen"><canvas aria-label="Grove42 Flex 3D" id="view"></canvas>
+<img id="backup" src="images/Grove42-Flex-front.png" width="1512" height="1022" alt="Grove42 Flex FPC CAD" hidden>
+<div class="zoom"><button data-cam="near" aria-label="Zoom in">＋</button><button data-cam="far" aria-label="Zoom out">−</button><button data-cam="reset" aria-label="Reset view">⟲</button></div>
+</div>
+<div class="bottom"><strong id="chosen"></strong><span id="hint"></span></div>
+</div>
+<aside>
+<div class="micro" data-en="01　/　FORMATION">01　/　軟板成形</div>
+<div class="modes"><button data-mode="flat" data-en="Flat">攤平</button><button data-mode="fold" data-en="Formed">凹面</button><button data-mode="parts" data-en="Layers">拆解</button><button data-mode="keys" data-en="Built">組裝</button></div>
+<div class="row"><label for="fold" data-en="Forming progress">彎曲程度</label><output id="percent" for="fold">100%</output></div>
+<input type="range" id="fold" min="0" max="100" step="1" value="100">
+<div class="row tiny"><span data-en="Flat artwork">平面製造圖</span><span data-en="Assembly shape">安裝形狀</span></div>
+<p id="stage" class="note"></p>
+<div class="rule"></div>
+<div class="micro" data-en="02　/　FOLLOW A KEY">02　/　追蹤單鍵</div>
+<div class="row choose"><select id="key" aria-label="Switch"></select><label><input type="checkbox" id="copper" checked> <span data-en="Trace overlay">走線疊圖</span></label></div>
+<div class="nets"><div><span data-en="Column">欄線</span><strong id="col"></strong></div><div><span data-en="Diode">二極體</span><strong id="diode"></strong></div><div><span data-en="Row">列線</span><strong id="row"></strong></div></div>
+<p id="path" class="note"></p>
+</aside></div>
+<div class="facts">
+<div><b>2</b><span data-en="flex circuits">片獨立軟板</span></div>
+<div><b>28</b><span data-en="formed bends">處靜態彎折</span></div>
+<div><b>0</b><span data-en="switch jumper wires">條開關引線</span></div>
+<div><b>84</b><span data-en="switch joints">個開關焊點</span></div>
+</div>
+<section class="panel">
+<img loading="lazy" src="images/Grove42-Flex-stack.png" width="1512" height="1440" alt="Grove42 Flex exploded view">
+<div><div class="micro" data-en="03　/　ASSEMBLY">03　/　裝配順序</div>
+<h2 data-en="Only the bridges bend">讓軟板只在兩鍵間彎曲</h2>
+<ol>
+<li><b data-en="Fit the components while flat">平放時先裝零件</b><p data-en="Place the 21 diodes per hand on the back. Check each cathode band. Mount J1 on both sides and the KB2040 on the right.">背面每手 21 顆二極體，色環對 K。兩側裝 J1，右側裝 KB2040。</p></li>
+<li><b data-en="Shape the board on its bed">沿著底托成形</b><p data-en="The amber polyimide bends between the green FR4 islands. The 8 mm radius is for installation. Avoid sharp creases or repeated flexing.">琥珀色的聚醯亞胺在綠色 FR-4 補強片之間彎曲。沿半徑 8 mm 的支撐面輕放，避免摺痕與反覆扳動。</p></li>
+<li><b data-en="Clip switches into the deck">扣入開關再焊接</b><p data-en="The tilted seats take the load. Inspect both pins through each window before soldering. One removable ten-way ribbon links the halves.">固定立體鍵架，從底下確認每顆的兩支接腳，再焊上去。兩手用一條十芯成品排線連接。</p></li>
+</ol></div></section>
+<section class="panel flip">
+<img loading="lazy" src="images/Grove42-Flex-foil.png" width="1512" height="1138" alt="Solder side, copper paths emphasized">
+<div><div class="micro" data-en="04　/　CHECK THE ROUTE">04　/　從按鍵到主控</div>
+<h2 data-en="Where did the wires go?">短線變成板上的銅箔</h2>
+<p data-en="Press F to connect C4 through SW17 and D17 to R1. The left board routes those signals to J1 pins 5 and 8. The controller on the right scans both halves.">按下 F，C4 就會透過 SW17、D17 連到 R1。這兩條訊號經過左板 J1 第 5 和第 8 腳，送到右手的主控板。</p>
+<p data-en="A switch once needed two wires and four soldered ends. The two contacts now go directly into matching plated holes. The diodes and headers still need assembly.">原來每鍵要剪兩條線、焊四個線端。現在兩支接腳直接進鍍通孔。二極體和排針仍需另外裝配。</p>
+<p class="note" data-en="Solder-side render with traces emphasized. Actual copper is covered except at openings.">此為焊接面渲染圖，為了看清走線加強了銅箔顏色。實體導線上方有覆蓋膜。</p></div></section>
+<figure><img src="images/Grove42-Flex-assembly.png" width="1512" height="899" loading="lazy" alt="Grove42 Flex keyboard"><figcaption data-en="Illustrated assembly on the 5° cradles. Printed caps are blank. Electronics and the cable are simplified.">裝上 5° 斜座的組裝示意。列印鍵帽為無刻版，電子元件和排線採簡化外形。</figcaption></figure>
+<section id="get"><div class="micro" data-en="05　/　BUILD FILES">05　/　製作檔案</div>
+<h2 data-en="Start with a paper fit">先試紙樣，再選製作檔</h2>
+<div class="files">
+<article><h3 data-en="Paper test">手邊只有印表機</h3><p data-en="Print both hands at 100% on A4. Compare contact points, holes and the 14 bridges on each side.">A4 原尺寸印出左右兩手，對照補強區和每側 14 條彎折帶。紙樣只能試形狀。</p><a href="downloads/Grove42-Flex-paper.pdf" data-en="Print template ↗">原尺寸試折紙樣 ↗</a></article>
+<article><h3 data-en="Read the build guide">要看完整組裝</h3><p data-en="Read the stack, polarity and wiring notes. The flex circuits and angle-specific frames must be made as a matched set.">核對材料、零件方向和裝配順序。軟板、上蓋及底托有對應尺寸，須使用同一套。</p><a href="downloads/Grove42-Flex-guide.pdf" data-en="Illustrated guide ↗">圖解手冊 ↗</a></article>
+<article><h3 data-en="Make both halves">製作整把鍵盤</h3><p data-en="Both flex projects, reinforcement layers, printable parts, firmware and checks. The kit has the standard radii.">左右 KiCad、光繪檔、補強圖層、可列印零件、韌體和檢查結果。內含標準曲率。</p><a href="downloads/Grove42-Flex-kit.zip" data-en="Complete ZIP ↓">凹面軟板套件 ↓</a></article>
+</div>
+<div class="links"><a href="downloads/Grove42-Flex-FPC.zip" data-en="Flex files ↓">軟板製造資料 ↓</a><a href="downloads/Grove42-Flex-print.zip" data-en="Printable parts ↓">列印件 ↓</a><a href="arc.html" data-en="Personal dimensions ↗">另選十指尺寸 ↗</a><a href="downloads/Grove42-Flex-builder.zip" data-en="Personal CAD generator ↓">客製製圖程式 ↓</a><a href="downloads/Grove42-Flex-Offline.html" download data-en="Offline viewer ↓">離線檢視器 ↓</a><a id="manual" href="https://github.com/bally65/cedar-keyboards/blob/rev-f/FLEX.zh-TW.md" data-en="Full instructions ↗">製作說明 ↗</a></div>
+<p class="alert" data-en="Unbuilt prototype. This viewer shows the standard shape. Changing finger radii requires matching FPCs and frames. Verify the stack, placement and tooling with a flex supplier. Do not mix with the flat PCBs or Arc decks.">尚未打樣。這裡預覽標準曲率。更改尺寸時，要同步重建軟板、定位架和底托。製作前需與軟板廠核對疊構、補強對位和裝配公差。請勿混用舊版硬板或 Arc 定位架。</p>
+</section>
+<footer><span>Grove42 Flex　/　Rev F</span><a href="https://github.com/bally65/cedar-keyboards/releases/tag/rev-f">GitHub ↗</a><a href="three-LICENSE.txt">Three.js</a></footer>
+</main>
+<script src="flex-data.js"></script>
+<script src="flex-core.js"></script>
+<script src="flex-view.js"></script>
+<script src="flex-ui.js"></script>
+</body></html>

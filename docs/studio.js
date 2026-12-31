@@ -3,11 +3,10 @@ const $ = (id) => document.getElementById(id)
 const models = CEDAR.models,
   clone = (x) => JSON.parse(JSON.stringify(x))
 const word = {
-  arcHint: [
-    '每根手指的曲率可分左右手調整，另有實體試按件。',
-    'Adjust both hands by finger. Print a three-key sample.',
-  ],
-  arcOpen: ['3D 凹面鍵區 ↗', '3D keywell ↗'],
+  arcHint: ['每手一片軟板，和凹面鍵區一起成形。', 'One shaped flexible circuit per hand.'],
+  arcOpen: ['自訂弧度 ↗', 'Fit ↗'],
+  flexOpen: ['看軟板成形 ↗', '3D flex ↗'],
+  oldArc: ['Arc 接線版', 'Wired Arc'],
   flatKit: ['平面版套件', 'Flat kit'],
   palmTitle: ['掌托凹槽', 'Palm contour'],
   palmDesc: [
@@ -18,8 +17,8 @@ const word = {
   palmDrawing: ['看剖面 PDF', 'Profile PDF'],
   palmKit: ['外殼升級包', 'Case upgrade'],
   palmNote: [
-    '兩種鍵區共用 Rev D 底殼和斜座。弧面版需要立體定位架和獨立接線。',
-    'Both options use the Rev D trays and cradles. Arc needs the contoured decks and individual wires.',
+    '三種鍵區共用 Rev D 底殼和斜座。Flex 和 Arc 的定位架、電路板不同。',
+    'All three use Rev D trays and cradles. Match each switch deck to its circuit.',
   ],
   palmZLabel: ['離底面高度', 'Height above base'],
   palmAngleLabel: ['局部坡角', 'Local slope'],
@@ -818,7 +817,7 @@ function guide() {
     (window.CEDAR_OFFLINE ? 'https://bally65.github.io/cedar-keyboards/' : '') +
     'images/' +
     model +
-    (f.halves ? '-Arc' : '') +
+    (f.halves ? '-Flex-assembly' : '') +
     '.png'
   $('assembly').hidden = !!window.CEDAR_OFFLINE
   if (!window.CEDAR_OFFLINE) {
@@ -831,7 +830,7 @@ function guide() {
   const switches = {
     MX: 'Cherry MX',
     Classic: tr('五腳 MX', '5-pin MX'),
-    Ergo: tr('五腳 MX 分體', 'split MX'),
+    Ergo: tr('MX 分體軟板', 'split MX flex'),
     Hall: 'Gateron Magnetic Jade Pro',
     Choc: 'Kailh Choc V1',
     Socket: 'MX + CPG151101S11',
@@ -847,7 +846,7 @@ function guide() {
     ' × ' +
     f.h +
     ' mm PCB · ' +
-    f.thickness +
+    (f.halves ? 0.12 : f.thickness) +
     ' mm'
   for (const [key, part] of [
     ['bundle', 'kit'],
@@ -873,24 +872,26 @@ function guide() {
       'Back up the existing layout and copy your exported keymap.json to the root of CIRCUITPY. The board reloads.',
     ],
   )
-  $('flat').hidden = !f.halves
-  $('groveSide').hidden = !f.halves || !!window.CEDAR_OFFLINE
+  $('flat').hidden = $('oldArc').hidden = !f.halves
+  $('groveSide').hidden = true
   $('palmCard').hidden = !f.halves
   $('palmDetail').hidden = !f.halves || !!window.CEDAR_OFFLINE
   if (f.halves) {
     $('manualLink').href =
-      'https://github.com/bally65/cedar-keyboards/blob/main/' + (english ? 'ARC.md' : 'ARC.zh-TW.md')
+      'https://github.com/bally65/cedar-keyboards/blob/main/' + (english ? 'FLEX.md' : 'FLEX.zh-TW.md')
     const root = window.CEDAR_OFFLINE ? 'https://bally65.github.io/cedar-keyboards/' : ''
     $('arcOpen').href = root + 'arc.html'
+    $('flexOpen').href = root + 'flex.html'
+    $('oldArc').href = root + 'downloads/Grove42-Arc-kit.zip'
     $('flat').href = root + 'downloads/Grove42-kit.zip'
-    $('bundle').download = 'Grove42-Arc-kit.zip'
+    $('bundle').download = 'Grove42-Flex-kit.zip'
     $('bundle').href = root + 'downloads/' + $('bundle').download
-    $('bundle').textContent = tr('↓ Arc 凹面版套件', '↓ Arc kit')
+    $('bundle').textContent = tr('↓ Flex 軟板套件', '↓ Flex kit')
     $('paper').href = root + 'downloads/Grove42-Arc-layout.pdf'
-    $('fit').href = root + 'downloads/Grove42-Arc-guide.pdf'
-    $('fit').download = 'Grove42-Arc-guide.pdf'
+    $('fit').href = root + 'downloads/Grove42-Flex-guide.pdf'
+    $('fit').download = 'Grove42-Flex-guide.pdf'
     $('fit').textContent = tr('↓ 弧度與接線 PDF', '↓ Fit and wiring PDF')
-    $('buildTitle').textContent = tr('製作 Grove42 Arc', 'Build Grove42 Arc')
+    $('buildTitle').textContent = tr('製作 Grove42 Flex', 'Build Grove42 Flex')
     $('palmDrawing').href = root + 'downloads/Grove42-profile.pdf'
     $('palmFile').href = root + 'downloads/Grove42-sample.stl'
     $('palmKit').href = root + 'downloads/Grove42-shells.zip'
@@ -898,11 +899,9 @@ function guide() {
       $('detailPhoto').src = 'images/Grove42-detail.png'
     $('detailPhoto').alt = tr('拇指區下方的平滑掌托凹槽', 'Sculpted front of the left half')
     GROVE.inspect(f, english)
-    if (!window.CEDAR_OFFLINE && !$('risePhoto').getAttribute('src'))
-      $('risePhoto').src = 'images/Grove42-Arc-tilt.png'
     list[0] = tr(
-      '先試三鍵樣件。Arc 凹面版用立體定位架，42 顆開關各以兩條線接回電路板。平面版請依平面套件內的手冊製作。',
-      'Try a three-key strip. Arc uses tilted seats and two wires per switch. For flat plates follow the guide in the flat kit.',
+      'Flex 每手一片軟板，弧度、底托和定位架要相符。依指南先裝二極體，成形後再焊開關。另有 Arc 手工接線及平面直焊版。',
+      'Flex uses one flexible circuit per hand. Match each to its deck and forming bed. Fit the diodes, shape it, then solder the switches. Wired Arc and flat options are separate.',
     )
     list.splice(
       1,

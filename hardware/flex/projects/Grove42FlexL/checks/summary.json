@@ -1,0 +1,384 @@
+{
+  "name": "Grove42FlexL",
+  "physical_sample": false,
+  "KiCad": "10.0.9",
+  "scan": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    39,
+    40,
+    41
+  ],
+  "copper": {
+    "nets": 31,
+    "drills": 138,
+    "minima": {
+      "hole_outline": [
+        1.15,
+        "H3.H0/H3.H0"
+      ],
+      "copper_outline": [
+        0.47,
+        "t83/R2"
+      ],
+      "npth_clearance": [
+        0.639985,
+        [
+          "SW38.H4/SW38.H4",
+          "t117/R3"
+        ]
+      ],
+      "pad_to_copper": [
+        0.425,
+        [
+          "D18.1/K18",
+          "t82/R1"
+        ]
+      ],
+      "pad_clearance": [
+        0.84,
+        [
+          "J1.9/R2",
+          "J1.10/R3"
+        ]
+      ],
+      "copper_clearance": [
+        0.27,
+        [
+          "v5/C5",
+          "t82/R1"
+        ]
+      ],
+      "drill_clearance": [
+        1.189903,
+        [
+          "SW39.2",
+          "SW39.H3"
+        ]
+      ]
+    },
+    "violations": []
+  },
+  "bend_check": {
+    "areas": 22,
+    "stiffener_holes": 119,
+    "stiffener_web_mm": 0.58,
+    "min_island_to_bend_mm": 3.83627,
+    "min_via_center_to_bend_mm": 5.81627,
+    "radius_mm": 8.0,
+    "thickness_mm": 0.12,
+    "bend_ratio": 66.67,
+    "zones": [
+      {
+        "switch": "SW1",
+        "nets": [
+          [
+            "B",
+            "R0",
+            0.2
+          ],
+          [
+            "F",
+            "C0",
+            0.2
+          ]
+        ],
+        "rise_mm": 3.47181,
+        "flat_pitch_mm": 26.598349,
+        "angle_deg": 20.657311,
+        "arc_length_mm": 2.884305
+      },
+      {
+        "switch": "SW2",
+        "nets": [
+          [
+            "B",
+            "R0",
+            0.2
+          ],
+          [
+            "F",
+            "C1",
+            0.2
+          ]
+        ],
+        "rise_mm": 3.47181,
+        "flat_pitch_mm": 26.598349,
+        "angle_deg": 20.657311,
+        "arc_length_mm": 2.884305
+      },
+      {
+        "switch": "SW3",
+        "nets": [
+          [
+            "B",
+            "R0",
+            0.2
+          ],
+          [
+            "F",
+            "C2",
+            0.2
+          ]
+        ],
+        "rise_mm": 2.90092,
+        "flat_pitch_mm": 25.278062,
+        "angle_deg": 17.316886,
+        "arc_length_mm": 2.417893
+      },
+      {
+        "switch": "SW4",
+        "nets": [
+          [
+            "B",
+            "R0",
+            0.2
+          ],
+          [
+            "F",
+            "C3",
+            0.2
+          ]
+        ],
+        "rise_mm": 2.49407,
+        "flat_pitch_mm": 24.355449,
+        "angle_deg": 14.917766,
+        "arc_length_mm": 2.082913
+      },
+      {
+        "switch": "SW5",
+        "nets": [
+          [
+            "B",
+            "R0",
+            0.2
+          ],
+          [
+            "F",
+            "C4",
+            0.2
+          ]
+        ],
+        "rise_mm": 2.80904,
+        "flat_pitch_mm": 25.068358,
+        "angle_deg": 16.776335,
+        "arc_length_mm": 2.342418
+      },
+      {
+        "switch": "SW6",
+        "nets": [
+          [
+            "B",
+            "R0",
+            0.2
+          ],
+          [
+            "F",
+            "C5",
+            0.2
+          ]
+        ],
+        "rise_mm": 2.80904,
+        "flat_pitch_mm": 25.068358,
+        "angle_deg": 16.776335,
+        "arc_length_mm": 2.342418
+      },
+      {
+        "switch": "SW25",
+        "nets": [
+          [
+            "B",
+            "R2",
+            0.2
+          ],
+          [
+            "F",
+            "C0",
+            0.2
+          ]
+        ],
+        "rise_mm": 3.47181,
+        "flat_pitch_mm": 26.598349,
+        "angle_deg": 20.657311,
+        "arc_length_mm": 2.884305
+      },
+      {
+        "switch": "SW26",
+        "nets": [
+          [
+            "B",
+            "R2",
+            0.2
+          ],
+          [
+            "F",
+            "C1",
+            0.2
+          ]
+        ],
+        "rise_mm": 3.47181,
+        "flat_pitch_mm": 26.598349,
+        "angle_deg": 20.657311,
+        "arc_length_mm": 2.884305
+      },
+      {
+        "switch": "SW27",
+        "nets": [
+          [
+            "B",
+            "R2",
+            0.2
+          ],
+          [
+            "F",
+            "C2",
+            0.2
+          ]
+        ],
+        "rise_mm": 2.90092,
+        "flat_pitch_mm": 25.278062,
+        "angle_deg": 17.316886,
+        "arc_length_mm": 2.417893
+      },
+      {
+        "switch": "SW28",
+        "nets": [
+          [
+            "B",
+            "R2",
+            0.2
+          ],
+          [
+            "F",
+            "C3",
+            0.2
+          ]
+        ],
+        "rise_mm": 2.49407,
+        "flat_pitch_mm": 24.355449,
+        "angle_deg": 14.917766,
+        "arc_length_mm": 2.082913
+      },
+      {
+        "switch": "SW29",
+        "nets": [
+          [
+            "B",
+            "R2",
+            0.2
+          ],
+          [
+            "F",
+            "C4",
+            0.2
+          ]
+        ],
+        "rise_mm": 2.80904,
+        "flat_pitch_mm": 25.068358,
+        "angle_deg": 16.776335,
+        "arc_length_mm": 2.342418
+      },
+      {
+        "switch": "SW30",
+        "nets": [
+          [
+            "B",
+            "R2",
+            0.2
+          ],
+          [
+            "F",
+            "C5",
+            0.2
+          ]
+        ],
+        "rise_mm": 2.80904,
+        "flat_pitch_mm": 25.068358,
+        "angle_deg": 16.776335,
+        "arc_length_mm": 2.342418
+      },
+      {
+        "switch": "SW37",
+        "nets": [
+          [
+            "B",
+            "R3",
+            0.2
+          ],
+          [
+            "F",
+            "C3",
+            0.2
+          ]
+        ],
+        "rise_mm": 1.56989,
+        "flat_pitch_mm": 25.224039,
+        "angle_deg": 8.0,
+        "arc_length_mm": 1.117011
+      },
+      {
+        "switch": "SW39",
+        "nets": [
+          [
+            "B",
+            "R3",
+            0.2
+          ],
+          [
+            "F",
+            "C5",
+            0.2
+          ]
+        ],
+        "rise_mm": 1.56989,
+        "flat_pitch_mm": 25.224096,
+        "angle_deg": 8.0,
+        "arc_length_mm": 1.117011
+      }
+    ]
+  },
+  "erc": "PASS",
+  "drc": "PASS",
+  "reread": "PASS",
+  "netlist_checked": 31,
+  "drill_hits": {
+    "PTH": 71,
+    "NPTH": 67
+  },
+  "plotted": {
+    "substrate": "PI",
+    "board_mm": 0.12,
+    "max_edge_delta_mm": 6.7e-06,
+    "stiffener_profiles": 22,
+    "stiffener_clearances": 119,
+    "F_Cu": {
+      "segments": 125,
+      "component_lands": 52,
+      "vias": 19,
+      "coverlay_windows": 119
+    },
+    "B_Cu": {
+      "segments": 325,
+      "component_lands": 94,
+      "vias": 19,
+      "coverlay_windows": 161
+    },
+    "paste_apertures": 42
+  }
+}
