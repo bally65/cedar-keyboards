@@ -1,6 +1,6 @@
 # Grove42 Flex • Concave split keyboard, Rev F
 
-[Inspect a key or fold the board](https://bally65.github.io/cedar-keyboards/flex.html) · [1:1 paper template](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Flex-paper.pdf) · [Illustrations](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Flex-guide.pdf) · [Complete kit](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Flex-kit.zip) · [繁體中文](https://github.com/bally65/cedar-keyboards/blob/rev-f/FLEX.zh-TW.md)
+[Inspect a key or fold the board](https://bally65.github.io/cedar-keyboards/flex.html) · [1:1 paper template](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Flex-paper.pdf) · [Illustrations](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Flex-guide.pdf) · [Complete kit](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Flex-kit.zip) · [繁體中文](https://github.com/bally65/cedar-keyboards/blob/rev-f.1/FLEX.zh-TW.md)
 
 **Unbuilt engineering prototype.** This design has digital checks, no supplier sign-off and no physical typing, fatigue or durability results. Check production artwork, adhesive thickness, registration and fit on a sample first.
 
@@ -23,7 +23,9 @@ The 19.05 mm spacing is the projection between fingertip contacts. A circuit far
 
 ## Fabrication and assembly
 
-1. Use Flex-BOM.csv for the whole board. The [FPC package](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Flex-FPC.zip) has distinct L and R projects. Submit the two **flat** fab ZIPs separately with the [fabricator notes](https://github.com/bally65/cedar-keyboards/blob/rev-f/hardware/flex/FAB-NOTES.md), fold maps and relief tables. The positive top stiffener file fr4t_1.2.gbr is essential. Verify the returned CAM overlay. Make one pair first.
+The 158 × 124 mm outline is the deck. Each standard FPC measures approximately 150.85 × 120.46 mm across its laser centerline bounds. Use the actual Edge_Cuts path at full scale. Measure again after changing the profile.
+
+1. Use Flex-BOM.csv for the whole board. The [FPC package](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Flex-FPC.zip) has distinct L and R projects. Submit the two **flat** fab ZIPs separately with the [fabricator notes](https://github.com/bally65/cedar-keyboards/blob/rev-f.1/hardware/flex/FAB-NOTES.md), fold maps and relief tables. The positive top stiffener file fr4t_1.2.gbr is essential. Verify the returned CAM overlay. Make one pair first.
 2. Use the [print package](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Flex-print.zip). Print a left and right upper, lower and tray plus two identical flex_shim pieces in mm, flat base down. Check overhangs, clean the windows and preserve the 14 mm openings and 1.5 mm retention shelves. Try arc_fit, then three caps. One, two and three witness holes identify cross slot widths of 1.17, 1.20, 1.25 mm. The 42 printed 1u caps are blank. Recheck other caps against the 17.6 mm assumed envelope.
 3. While supported flat, mount 21 bottom-side 1N4148W-7-F diodes per hand. Project pin 1 is anode, pin 2 is cathode. Band to K. Verify the orientation table and actual parts. Fit J1 on both top faces and the KB2040 on the right with USB-C at the rear, components up. Its two 13-pin rows are 15.24 mm apart. Verify the cable pinout, header lengths and switch posts.
 4. Place the 2 mm U-spacer between the reinforced connector tab and the upper deck with its opening toward the rear. Fit four M2 × 10 mm sets per hand, head diameter up to 4 mm. Do not overtighten. Gently shape the bridges over the bed. Dry fit this assembly off the tray, retaining access to the solder side.
@@ -43,4 +45,4 @@ python -m pip install -r requirements-design.txt
 python hardware/flex/build.py Grove42-Arc-fit.json --out my-flex
 ```
 
-Use a fresh output directory. Keep the matching projects, fold maps, decks and beds together. The supplied trays, caps, firmware and editor still apply. The fit JSON is for CAD. A new shape requires new parts. See [validation and limitations](https://github.com/bally65/cedar-keyboards/blob/rev-f/VALIDATION.md).
+Use a fresh output directory. Keep the matching projects, fold maps, decks and beds together. The supplied trays, caps, firmware and editor still apply. The fit JSON is for CAD. A new shape requires new parts. See [validation and limitations](https://github.com/bally65/cedar-keyboards/blob/rev-f.1/VALIDATION.md).

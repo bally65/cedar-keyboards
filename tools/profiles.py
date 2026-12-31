@@ -9,6 +9,41 @@ from variants import PROFILES, profile
 from engine import MODS, SIMPLE, SHIFTED, validate
 
 
+def flex_dimensions():
+    """Read laser path centerlines. KiCad job extents include the 0.05 mm plot stroke."""
+    from zipfile import ZipFile
+    import re
+
+    dest = ROOT / "hardware/flex"
+    parts = json.loads((dest / "CAD/verified.json").read_text())["parts"]
+    results = []
+    for s in "LR":
+        name = "Grove42Flex" + s
+        with ZipFile(dest / "projects" / name / (name + "-fab.zip")) as z:
+            layer = z.read(name + "-Edge_Cuts.gbr")
+            job = json.loads(z.read(name + "-job.gbrjob"))["GeneralSpecs"]
+        if b"%FSLAX46Y46*%" not in layer or b"%MOMM*%" not in layer:
+            raise ValueError("Use metric KiCad profile Gerbers with six decimal places")
+        coords = re.findall(rb"^X(-?[0-9]+)Y(-?[0-9]+)D0[12][*]", layer, re.M)
+        extent = [
+            round((max(vals) - min(vals)) / 1e6, 2)
+            for col in zip(*coords)
+            if (vals := list(map(int, col)))
+        ]
+        if len(extent) != 2:
+            raise ValueError("Missing profile coordinates")
+        results.append(
+            dict(
+                flat=extent,
+                thickness=job["BoardThickness"],
+                deck=parts["grove42" + s.lower() + "_upper"]["size_mm"][:2],
+            )
+        )
+    if results[0] != results[1]:
+        raise ValueError("Check each stock hand separately")
+    return results[0]
+
+
 def defaults(tag):
     nr, nc, fam = PROFILES[tag]
     count = nr * nc
@@ -183,6 +218,7 @@ def main():
 
             measured = json.loads((ROOT / "hardware/mechanical/checks/results.json").read_text())
             models[tag]["desk"] = measured["desk_bounds"]
+            models[tag]["flex"] = flex_dimensions()
 
             # Position and slope along the same design profile used by the solids.
             def sample(t):

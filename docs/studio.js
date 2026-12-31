@@ -837,17 +837,35 @@ function guide() {
     Split: 'MX',
     Touch: tr('電容電極', 'touch electrodes'),
   }
-  $('spec').textContent =
-    n +
-    ' × ' +
-    switches[f.family] +
-    (f.positions && !f.halves ? ' · Raspberry Pi Pico · ' : ' · KB2040 · ') +
-    (f.halves ? '2 × 158' : f.family === 'Split' ? '137 + 167.7' : f.w) +
-    ' × ' +
-    f.h +
-    ' mm PCB · ' +
-    (f.halves ? 0.12 : f.thickness) +
-    ' mm'
+  if (f.halves) {
+    const sizes = f.flex
+    $('spec').textContent =
+      n +
+      ' × ' +
+      switches[f.family] +
+      ' · KB2040 · ' +
+      tr('定位架 ', 'Deck ') +
+      sizes.deck.join(' × ') +
+      ' mm · ' +
+      tr('每手軟板攤平約 ', 'Flat FPC per hand ≈ ') +
+      sizes.flat.join(' × ') +
+      ' mm · ' +
+      tr('板厚 ', 'Thickness ') +
+      sizes.thickness +
+      ' mm'
+  } else {
+    $('spec').textContent =
+      n +
+      ' × ' +
+      switches[f.family] +
+      (f.positions ? ' · Raspberry Pi Pico · ' : ' · KB2040 · ') +
+      (f.family === 'Split' ? '137 + 167.7' : f.w) +
+      ' × ' +
+      f.h +
+      ' mm PCB · ' +
+      f.thickness +
+      ' mm'
+  }
   for (const [key, part] of [
     ['bundle', 'kit'],
     ['flash', 'firmware'],

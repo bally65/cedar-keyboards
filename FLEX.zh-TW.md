@@ -1,6 +1,6 @@
 # Grove42 Flex｜凹面軟板鍵盤
 
-[看 3D 彎折與逐鍵走線](https://bally65.github.io/cedar-keyboards/flex.html) · [原尺寸試折紙樣](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Flex-paper.pdf) · [五頁圖解](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Flex-guide.pdf) · [完整套件](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Flex-kit.zip) · [English](https://github.com/bally65/cedar-keyboards/blob/rev-f/FLEX.md)
+[看 3D 彎折與逐鍵走線](https://bally65.github.io/cedar-keyboards/flex.html) · [原尺寸試折紙樣](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Flex-paper.pdf) · [五頁圖解](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Flex-guide.pdf) · [完整套件](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Flex-kit.zip) · [English](https://github.com/bally65/cedar-keyboards/blob/rev-f.1/FLEX.md)
 
 一隻手用一片軟性印刷電路板，包含六個三鍵指列、三顆拇指鍵和接頭。前後排各有六條彎折帶，拇指左右各一條。每手共 14 處，組裝時固定成形。鍵架承受按鍵力，板上銅箔負責傳遞訊號。
 
@@ -38,6 +38,8 @@
 
 ## 檔案與板廠溝通
 
+標準版每手的定位架為 158 × 124 mm。單手軟板攤平後，依切割中心線量得約 150.85 × 120.46 mm，這個外接尺寸供估算用。送製時照 Edge_Cuts 原尺寸，不要放大到鍵架大小。
+
 - [只下載電路資料](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Flex-FPC.zip)或取完整套件的 electronics 目錄。左手 Grove42FlexL 和右手 Grove42FlexR 各自開案，不能直接鏡射。每份 `*-fab.zip` 含兩面銅箔與覆蓋膜開窗、背面錫膏與文字、外形、鍍孔及非鍍孔鑽檔和 `fr4t_1.2.gbr`。請使用平放光繪檔，成形 STEP 用於檢查裝配。
 - 詢價時附上 `FAB-NOTES.md`、`fold-map.csv` 和 `FR4-relief.csv`。指定雙層 PI 軟板、黃覆蓋膜、ENIG、成品未補強區約 0.12 mm。開關面每板有 22 個名義 1.2 mm FR-4 補強區，含 21 個鍵位和一個接頭區。獨立補強 Gerber 中深色代表材料，開口要留空。請廠商確認孔壁、膠層、套位、排版、貼片載板與分板方式。**覆核對方回傳的疊構和加工預覽後才能判斷能否製作。**
 - 背面二極體採 1N4148W-7-F，SOD123 封裝。本專案 PCB 焊盤 **1 為 A、2 為 K**，色環朝 K。K17 這種名稱指矩陣的獨立網路，接二極體 A 腳。請用 cathodes.csv 和背面 K 記號確認方向，不可單憑貼片機旋轉值。
@@ -66,4 +68,4 @@ python -m pip install -r requirements-design.txt
 python hardware/flex/build.py Grove42-Arc-fit.json --out my-flex
 ```
 
-同次輸出的 projects、CAD/STEP、CAD/STL、fold-map.csv 與檢查報告一起使用。底殼、鍵帽和韌體仍用完整套件。標準版紙樣、靜態總裝與網頁預覽只對應預設尺寸。不能靠反覆折彎一張成品板更換手型。詳細[驗證範圍](https://github.com/bally65/cedar-keyboards/blob/rev-f/VALIDATION.md)及[完整原始碼](https://github.com/bally65/cedar-keyboards/tree/rev-f/hardware/flex)已另列。
+同次輸出的 projects、CAD/STEP、CAD/STL、fold-map.csv 與檢查報告一起使用。底殼、鍵帽和韌體仍用完整套件。標準版紙樣、靜態總裝與網頁預覽只對應預設尺寸。不能靠反覆折彎一張成品板更換手型。詳細[驗證範圍](https://github.com/bally65/cedar-keyboards/blob/rev-f.1/VALIDATION.md)及[完整原始碼](https://github.com/bally65/cedar-keyboards/tree/rev-f.1/hardware/flex)已另列。

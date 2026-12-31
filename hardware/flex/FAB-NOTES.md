@@ -23,6 +23,12 @@ F.Adhes in KiCad shows local outlines and relief diameters. Use **fr4t_1.2.gbr**
 
 補強圖層深色部分保留材料，清除區是補強片避孔。每側 21 個 14.6 × 14.6 mm 圓角補強區，加一個接頭補強區。左片 119 個、右片 145 個補強避孔。補強孔比相應軟板鍍孔大 0.50 mm、比相應非鍍孔大 0.40 mm，均為直徑差。須控制流膠，禁止堵住鍍孔與定位孔。請確認能達成最窄約 0.58 mm 的補強孔間或孔邊餘料。
 
+### Flat size / 軟板展開外形
+
+For the **standard profile only**, the laser centerline bounding box of each FPC is approximately 150.85 × 120.46 mm. KiCad's plotted job extents include a 0.05 mm outline stroke and therefore read 150.90 × 120.51 mm. The 158 × 124 mm rectangle is the printed deck and reference coordinate envelope. Do not scale the flex to that size. For custom profiles, measure that job's actual Edge_Cuts centerline again.
+
+標準版單手軟板攤平後的切割中心線外接尺寸約 150.85 × 120.46 mm。158 × 124 mm 是立體鍵架的外接範圍。實際板形依 Edge_Cuts 中心線切割，不要縮放。自訂版請重新量自己的圖檔。
+
 ## Construction / 疊構
 
 - Target finished thickness 0.12 mm outside reinforcement, yellow PI coverlay, two sides, ENIG. Suggested 25 µm PI core, 18 µm starting copper, rolled annealed if available. In KiCad the nominal finished model uses 20 µm per copper side and 27.5 µm per coverlay, totaling 120 µm. Confirm actual copper after plating, adhesive, neutral axis and finished stack before fabrication.

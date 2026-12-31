@@ -27,6 +27,20 @@ def readcsv(file):
 
 
 class Flex(unittest.TestCase):
+    def test_studio_uses_flat_fpc_not_deck_dimensions(self):
+        from profiles import flex_dimensions
+
+        view = json.loads((ROOT / "docs/data.js").read_text().split("const CEDAR = ")[1].rstrip(";\n"))
+        sizes = view["models"]["Grove42"]["flex"]
+        self.assertEqual(sizes, flex_dimensions())
+        self.assertEqual(sizes, dict(deck=[158.0, 124.0], flat=[150.85, 120.46], thickness=0.12))
+        for s in "LR":
+            tag = "Grove42Flex" + s
+            with zipfile.ZipFile(board(s) / (tag + "-fab.zip")) as z:
+                ext = json.loads(z.read(tag + "-job.gbrjob"))["GeneralSpecs"]["Size"]
+                self.assertAlmostEqual(ext["X"] - 0.05, sizes["flat"][0], delta=0.005)
+                self.assertAlmostEqual(ext["Y"] - 0.05, sizes["flat"][1], delta=0.005)
+
     def test_contact_heights_and_curvature(self):
         prior = data(ROOT / "hardware/mechanical/Arc/switches.json")
         for hand in "LR":

@@ -101,7 +101,7 @@
     $('lang').textContent = en ? '繁中' : 'EN'
     document.documentElement.lang = en ? 'en' : 'zh-Hant'
     $('manual').href =
-      'https://github.com/bally65/cedar-keyboards/blob/rev-f/' + (en ? 'FLEX.md' : 'FLEX.zh-TW.md')
+      'https://github.com/bally65/cedar-keyboards/blob/rev-f.1/' + (en ? 'FLEX.md' : 'FLEX.zh-TW.md')
     document.title = 'Grove42 Flex · ' + trans('凹面鍵盤軟板設計', 'A flexible switch matrix')
     show()
   }
