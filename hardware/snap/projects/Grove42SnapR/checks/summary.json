@@ -1,0 +1,400 @@
+{
+  "name": "Grove42SnapR",
+  "physical_sample": false,
+  "KiCad": "10.0.9",
+  "scan": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    42,
+    43,
+    44
+  ],
+  "copper": {
+    "nets": 31,
+    "drills": 175,
+    "minima": {
+      "hole_outline": [
+        1.15,
+        "H3.H0/H3.H0"
+      ],
+      "copper_outline": [
+        0.432159,
+        "t108/R0"
+      ],
+      "npth_clearance": [
+        0.26302,
+        [
+          "SW41.H2/SW41.H2",
+          "t148/C7"
+        ]
+      ],
+      "pad_to_copper": [
+        0.425,
+        [
+          "D24.1/K24",
+          "t109/R1"
+        ]
+      ],
+      "pad_clearance": [
+        0.84,
+        [
+          "U1.25/U1.25",
+          "U1.26/U1.26"
+        ]
+      ],
+      "copper_clearance": [
+        0.27,
+        [
+          "v15/C10",
+          "t109/R1"
+        ]
+      ],
+      "drill_clearance": [
+        0.440027,
+        [
+          "SW41.H3",
+          "SW41.H5"
+        ]
+      ]
+    },
+    "violations": []
+  },
+  "bend_check": {
+    "areas": 22,
+    "stiffener_holes": 135,
+    "stiffener_web_mm": 0.44033,
+    "min_island_to_bend_mm": 3.30024,
+    "min_via_center_to_bend_mm": 5.85293,
+    "radius_mm": 8.0,
+    "thickness_mm": 0.12,
+    "bend_ratio": 66.67,
+    "zones": [
+      {
+        "switch": "SW7",
+        "nets": [
+          [
+            "B",
+            "R0",
+            0.2
+          ],
+          [
+            "F",
+            "C6",
+            0.2
+          ]
+        ],
+        "rise_mm": 2.80904,
+        "flat_pitch_mm": 25.150934,
+        "angle_deg": 16.776335,
+        "arc_length_mm": 2.342418
+      },
+      {
+        "switch": "SW8",
+        "nets": [
+          [
+            "B",
+            "R0",
+            0.2
+          ],
+          [
+            "F",
+            "C7",
+            0.2
+          ]
+        ],
+        "rise_mm": 2.80904,
+        "flat_pitch_mm": 25.150934,
+        "angle_deg": 16.776335,
+        "arc_length_mm": 2.342418
+      },
+      {
+        "switch": "SW9",
+        "nets": [
+          [
+            "B",
+            "R0",
+            0.2
+          ],
+          [
+            "F",
+            "C8",
+            0.2
+          ]
+        ],
+        "rise_mm": 2.49407,
+        "flat_pitch_mm": 24.428766,
+        "angle_deg": 14.917766,
+        "arc_length_mm": 2.082913
+      },
+      {
+        "switch": "SW10",
+        "nets": [
+          [
+            "B",
+            "R0",
+            0.2
+          ],
+          [
+            "F",
+            "C9",
+            0.2
+          ]
+        ],
+        "rise_mm": 2.90092,
+        "flat_pitch_mm": 25.363338,
+        "angle_deg": 17.316886,
+        "arc_length_mm": 2.417893
+      },
+      {
+        "switch": "SW11",
+        "nets": [
+          [
+            "B",
+            "R0",
+            0.2
+          ],
+          [
+            "F",
+            "C10",
+            0.2
+          ]
+        ],
+        "rise_mm": 3.47181,
+        "flat_pitch_mm": 26.700407,
+        "angle_deg": 20.657311,
+        "arc_length_mm": 2.884305
+      },
+      {
+        "switch": "SW12",
+        "nets": [
+          [
+            "B",
+            "R0",
+            0.2
+          ],
+          [
+            "F",
+            "C11",
+            0.2
+          ]
+        ],
+        "rise_mm": 3.47181,
+        "flat_pitch_mm": 26.700407,
+        "angle_deg": 20.657311,
+        "arc_length_mm": 2.884305
+      },
+      {
+        "switch": "SW31",
+        "nets": [
+          [
+            "B",
+            "R2",
+            0.2
+          ],
+          [
+            "F",
+            "C6",
+            0.2
+          ]
+        ],
+        "rise_mm": 2.80904,
+        "flat_pitch_mm": 25.150934,
+        "angle_deg": 16.776335,
+        "arc_length_mm": 2.342418
+      },
+      {
+        "switch": "SW32",
+        "nets": [
+          [
+            "B",
+            "R2",
+            0.2
+          ],
+          [
+            "F",
+            "C7",
+            0.2
+          ]
+        ],
+        "rise_mm": 2.80904,
+        "flat_pitch_mm": 25.150934,
+        "angle_deg": 16.776335,
+        "arc_length_mm": 2.342418
+      },
+      {
+        "switch": "SW33",
+        "nets": [
+          [
+            "B",
+            "R2",
+            0.2
+          ],
+          [
+            "F",
+            "C8",
+            0.2
+          ]
+        ],
+        "rise_mm": 2.49407,
+        "flat_pitch_mm": 24.428766,
+        "angle_deg": 14.917766,
+        "arc_length_mm": 2.082913
+      },
+      {
+        "switch": "SW34",
+        "nets": [
+          [
+            "B",
+            "R2",
+            0.2
+          ],
+          [
+            "F",
+            "C9",
+            0.2
+          ]
+        ],
+        "rise_mm": 2.90092,
+        "flat_pitch_mm": 25.363338,
+        "angle_deg": 17.316886,
+        "arc_length_mm": 2.417893
+      },
+      {
+        "switch": "SW35",
+        "nets": [
+          [
+            "B",
+            "R2",
+            0.2
+          ],
+          [
+            "F",
+            "C10",
+            0.2
+          ]
+        ],
+        "rise_mm": 3.47181,
+        "flat_pitch_mm": 26.700407,
+        "angle_deg": 20.657311,
+        "arc_length_mm": 2.884305
+      },
+      {
+        "switch": "SW36",
+        "nets": [
+          [
+            "B",
+            "R2",
+            0.2
+          ],
+          [
+            "F",
+            "C11",
+            0.2
+          ]
+        ],
+        "rise_mm": 3.47181,
+        "flat_pitch_mm": 26.700407,
+        "angle_deg": 20.657311,
+        "arc_length_mm": 2.884305
+      },
+      {
+        "switch": "SW40",
+        "nets": [
+          [
+            "B",
+            "R3",
+            0.2
+          ],
+          [
+            "F",
+            "C6",
+            0.2
+          ]
+        ],
+        "rise_mm": 1.56989,
+        "flat_pitch_mm": 25.263255,
+        "angle_deg": 8.0,
+        "arc_length_mm": 1.117011
+      },
+      {
+        "switch": "SW42",
+        "nets": [
+          [
+            "B",
+            "R3",
+            0.2
+          ],
+          [
+            "F",
+            "C8",
+            0.2
+          ]
+        ],
+        "rise_mm": 1.56989,
+        "flat_pitch_mm": 25.263198,
+        "angle_deg": 8.0,
+        "arc_length_mm": 1.117011
+      }
+    ]
+  },
+  "socket": {
+    "part": "CPG151101S11",
+    "count": 21,
+    "side": "B",
+    "socket_lands": 42,
+    "sleeve_NPTH": 42,
+    "peg_NPTH": 63,
+    "finished_target_mm": 1.6,
+    "stiffener_including_adhesive_mm": 1.48,
+    "copper_to_stiffener_edge_mm": 0.25,
+    "land_to_outline_mm": 0.62,
+    "land_to_bend_mm": 3.68035,
+    "measured_sample": false
+  },
+  "erc": "PASS",
+  "drc": "PASS",
+  "reread": "PASS",
+  "netlist_checked": 31,
+  "drill_hits": {
+    "PTH": 66,
+    "NPTH": 109
+  },
+  "plotted": {
+    "substrate": "PI",
+    "board_mm": 0.12,
+    "max_edge_delta_mm": 6.7e-06,
+    "stiffener_profiles": 22,
+    "stiffener_clearances": 135,
+    "F_Cu": {
+      "segments": 164,
+      "component_lands": 26,
+      "vias": 40,
+      "coverlay_windows": 135
+    },
+    "B_Cu": {
+      "segments": 388,
+      "component_lands": 110,
+      "vias": 40,
+      "coverlay_windows": 219
+    },
+    "paste_apertures": 84,
+    "stiffener_gerber": "fr4t_1.48.gbr",
+    "nominal_finished_pad_stack_mm": 1.6
+  }
+}

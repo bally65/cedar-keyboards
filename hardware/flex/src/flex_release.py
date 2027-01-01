@@ -34,10 +34,11 @@ def csvfile(path, rows):
         writer.writerows(rows)
 
 
-def release(hand, base, fit):
-    tag = "Grove42Flex" + hand
-    m = f.design(hand, fit)
-    b = circuit(m)
+def release(hand, base, fit, *, profile=None):
+    hot = profile is not None
+    tag = (profile.NAME if hot else "Grove42Flex") + hand
+    m = profile.design(hand, fit) if hot else f.design(hand, fit)
+    b = profile.circuit(m) if hot else circuit(m)
     folder = base / tag
     summary = dict(
         name=tag,
@@ -47,6 +48,8 @@ def release(hand, base, fit):
         copper=verify_copper(m, b),
         bend_check=survey(m, b),
     )
+    if hot:
+        summary["socket"] = profile.check_lands(m, b)
     emit(m, b, folder, tag)
     for fn, d in inspect(folder, tag):
         findings = (
@@ -114,10 +117,18 @@ def release(hand, base, fit):
     )
     with (folder / "placements.csv").open() as file:
         placements = list(csv.DictReader(file))
-    diode = {p["ref"]: p for p in b["parts"] if p.get("smd")}
-    require(len(placements) == len(diode) == 21, "placement count")
+    devices = {p["ref"]: p for p in b["parts"] if p.get("smd")}
+    diode = {n: p for n, p in devices.items() if p["kind"] == "D35"}
+    if hot:
+        profile.placement_notes(folder, m, b, placements)
+    require(
+        len(placements) == len(devices) == (42 if hot else 21)
+        and len(diode) == 21
+        and set(t["Ref"] for t in placements) == set(devices),
+        "placement count",
+    )
     for v in placements:
-        p = diode[v["Ref"]]
+        p = devices[v["Ref"]]
         require(
             v["Side"] == "bottom"
             and abs(float(v["PosX"]) - p["center"][0]) < 0.0001
@@ -141,8 +152,10 @@ def release(hand, base, fit):
             [
                 " ".join("SW" + str(k["sw"]) for k in m["keys"]),
                 21,
-                "MX 1u plate clip",
-                "F side. Solder two pins from the back after forming",
+                profile.PN if hot else "MX 1u plate clip",
+                "BOTTOM socket. Check shell and sleeve orientation against socket-map.csv before placement"
+                if hot
+                else "F side. Solder two pins from the back after forming",
             ],
             [
                 " ".join(diode),
@@ -150,13 +163,20 @@ def release(hand, base, fit):
                 "1N4148W-7-F SOD123",
                 "Bottom. Band to K on pad 2. Verify with cathodes.csv",
             ],
-            ["J1", 1, "Straight 1x10 2.54 mm", "Top. Square pad = pin 1"],
+            *([] if hot else [["J1", 1, "Straight 1x10 2.54 mm", "Top. Square pad = pin 1"]]),
             *(
                 [["U1", 1, "Adafruit KB2040 #5302", "Top. 2x 1x13 headers. USB to rear"]]
-                if hand == "R"
+                if hot or hand == "R"
                 else [["J1-J1", 1, "10-conductor female ribbon", "1:1 passive link"]]
             ),
-            ["H1-H4", 4, "M2x10 through sets", "Hold reinforced IO tab to upper plate"],
+            [
+                "H1-H4",
+                4,
+                "M2x10 + 0.40 insulating washer" if hot else "M2x10 through sets",
+                "Head under IO island. Engage blind tapped cover"
+                if hot
+                else "Hold reinforced IO tab to upper plate",
+            ],
         ],
     )
     csvfile(

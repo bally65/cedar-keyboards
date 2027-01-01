@@ -176,8 +176,24 @@ def decode(d, fmt):
     return arr
 
 
-data = json.loads((base / "docs/flex-data.js").read_text().split("=", 1)[1].strip().rstrip(";"))
+snap = "--snap" in sys.argv
+data = json.loads(
+    (base / ("docs/snap-data.js" if snap else "docs/flex-data.js"))
+    .read_text()
+    .split("=", 1)[1]
+    .strip()
+    .rstrip(";")
+)
+if snap:
+    from snap_render import book
+
+    book(globals())
 driver = ArcRender(globals())
+slide = mode in ("slide", "shoe", "grip")
+if slide:
+    from slide_render import add_slide
+
+    add_slide(globals())
 
 
 def flex(hand, copper=True):
@@ -219,7 +235,12 @@ def flex(hand, copper=True):
                 pad = disk(0, 0, 0, diam / 2, 0.16, gold, hole / 2)
                 pad.matrix_world = M
             else:
-                ob = box((0, 0, 0), (0.90, 0.95, 0.17), gold, 0.035)
+                ob = box(
+                    (0, 0, 0),
+                    (2.55, 2.50, 0.17) if ref.startswith("SW") else (0.90, 0.95, 0.17),
+                    gold,
+                    0.035,
+                )
                 ob.matrix_world = M @ Matrix.Rotation(-radians(spin), 4, "Z")
         for net, x, y, n in a["vias"]:
             disk(0, 0, 0, 0.30, 0.148, cu, 0.15).matrix_world = axis(x, y, n)
@@ -230,10 +251,13 @@ def flex(hand, copper=True):
             obj = box((0, 0, 0), dims, col, r)
             obj.matrix_world = M @ Matrix.Translation((x, y, z))
 
-        sm(0, -3.65, -7.03, (2.75, 1.55, 1.16), black, 0.14)
-        sm(0.83, -3.65, -7.60, (0.33, 1.4, 0.035), winter, 0.005)
+        if snap:
+            snapBase(M)
+        dz = 0.28 if snap else 0
+        sm(0, -3.65, -7.03 - dz, (2.75, 1.55, 1.16), black, 0.14)
+        sm(0.83, -3.65, -7.60 - dz, (0.33, 1.4, 0.035), winter, 0.005)
         for sg in [-1, 1]:
-            sm(sg * 1.55, -3.65, -6.58, (0.69, 0.63, 0.41), silver, 0.06)
+            sm(sg * 1.55, -3.65, -6.58 - dz, (0.69, 0.63, 0.41), silver, 0.06)
     return a
 
 
@@ -247,10 +271,21 @@ def build(hand, spread=False):
     a = data[hand]
 
     def internal(name, z, m, x=0, y=0):
+        if snap:
+            kind = {"_upper": "deck", "_lower": "bed", "_grid": "grid", "_lid": "lid"}
+            tag = (
+                "snap_shim"
+                if name == "flex_shim"
+                else "snap_" + hand.lower() + "_" + kind[name[len(stem) :]]
+            )
+            return mesh("../../snap/CAD/STL/" + tag, x, y, z, m)
         return mesh("../../flex/CAD/STL/" + name, x, y, z, m)
 
     if spread:
         frames[hand] = Matrix.Translation((-79, -62, -9.0))
+    elif slide:
+        frames[hand] = slideHand(hand)
+        old = set(scene.objects)
     else:
         alpha = radians(5)
         pos = (
@@ -268,41 +303,61 @@ def build(hand, spread=False):
         old = set(scene.objects)
         frames[hand] = frame
         mesh(stem + "_tray", 0, 0, 0, case)
+    if snap:
+        internal(stem + "_grid", 3 - (22 if spread else 0), feet)
     internal(stem + "_lower", 9, foam)
     previous = set(scene.objects)
     flex(hand, spread)
     if not spread:
-        if hand == "R":
-            box((23.8, 106.86, 18.75), (17.78, 33.02, 1.44), black, 0.34)
-            box((23.8, 120.72, 21.015), (8.96, 7.6, 3.14), silver, 0.56)
-            box((23.8, 108, 19.96), (6.7, 6.7, 1.0), harness, 0.15).rotation_euler.z = pi / 4
-            for x in (16.18, 31.42):
+        if snap or hand == "R":
+            ux = a["port"] if snap else 23.8
+            box((ux, 106.86, 18.75), (17.78, 33.02, 1.44), black, 0.34)
+            box((ux, 120.72, 21.015), (8.96, 7.6, 3.14), silver, 0.56)
+            box((ux, 108, 19.96), (6.7, 6.7, 1.0), harness, 0.15).rotation_euler.z = pi / 4
+            for x in (ux - 7.62, ux + 7.62):
                 for j in range(13):
                     disk(x, 122.1 - j * 2.54, 19.49, 0.83, 0.18, gold, 0.36)
                     box((x, 122.1 - j * 2.54, 19.65), (0.61, 0.61, 0.8), silver, 0.04)
             for x in (-3.05, 3.05):
-                box((23.8 + x, 97.3, 19.94), (4, 3, 1), silver, 0.28)
-                disk(23.8 + x, 97.3, 20.6, 1.15, 0.68, black)
+                box((ux + x, 97.3, 19.94), (4, 3, 1), silver, 0.28)
+                disk(ux + x, 97.3, 20.6, 1.15, 0.68, black)
             font("KB2040", 23.8, 92.5, 19.55, 1.24, bright)
-        box((a["port"], 106.57, 21.5), (3.70, 25.7, 11.80), black, 0.48)
+        if not snap:
+            box((a["port"], 106.57, 21.5), (3.70, 25.7, 11.80), black, 0.48)
     if spread:
         apply(previous, Matrix.Translation((0, 0, 36)))
     internal("flex_shim", 15.60 + (56 if spread else 0), winter, 19.6 if s < 0 else 138.4, 103.775)
     dz = 75 if spread else 0
-    internal(stem + "_upper", 17.6 + dz, dark)
+    internal(stem + "_upper", (15.72 if snap else 17.6) + dz, dark)
     if not spread:
-        for x, y in a["mounts"] + a["bolts"]:
+        if snap:
+            internal(stem + "_lid", 20.6, dark)
+        for x, y in a["mounts"] + ([] if snap else a["bolts"]):
             r = 2.55 if [x, y] in a["mounts"] else 1.78
             disk(x, 124 - y, 21.05, r, 0.9, silver, 0.22)
             for phi in [pi / 4, -pi / 4]:
                 box((x, 124 - y, 21.54), (r * 1.16, 0.32, 0.07), harness, 0.05).rotation_euler.z = phi
         for k in a["switches"]:
-            driver.add(k, k["code"])
-    font("G R O V E    /    F L E X", 78, 115.4, 20.66 + dz, 2.20, winter)
+            if snap and mode == "swap" and k["sw"] == 17:
+                driver.add(dict(k, sw=38), k["code"], lift=17.0, split=10.0)
+            else:
+                driver.add(k, k["code"])
+    font(
+        "G R O V E    /    S N A P" if snap else "G R O V E    /    F L E X",
+        78,
+        115.4,
+        20.66 + dz,
+        2.20,
+        winter,
+    )
     apply(old, frames[hand])
 
 
-if mode in ("foil", "front"):
+if mode == "shoe":
+    pass
+elif mode == "grip":
+    build("L")
+elif mode in ("foil", "front"):
     previous = set(scene.objects)
     hand = "R" if mode == "foil" else "L"
     flex(hand)
@@ -313,12 +368,39 @@ if mode in ("foil", "front"):
         @ Matrix.Translation((-79, -62, 0))
     )
     apply(previous, T)
+elif mode == "module":
+    snapModule()
+elif mode == "swap":
+    build("L")
 elif mode == "stack":
     build("L", True)
 else:
     build("L")
     build("R")
-    for j in range(10):
+    if snap:
+        for hand, sign in [("L", -1), ("R", 1)]:
+            mat = frames[hand]
+            pos = data[hand]["port"]
+            old = set(scene.objects)
+            # Factory-molded USB-C plugs. Both leads exit to ordinary data ports.
+            box((pos, 132.02, 21.04), (11.7, 15.0, 5.5), black, 1.18)
+            box((pos, 141.5, 21.04), (5.2, 4.0, 4.5), dark, 0.90)
+            box((pos, 125.7, 21.04), (9.0, 1.9, 5.44), silver, 0.36)
+            apply(old, mat)
+            point = mat @ Vector((pos, 143, 21.04))
+            path(
+                [
+                    point,
+                    point + Vector((sign * 3, 16, 0)),
+                    point + Vector((sign * 4, 44, -3)),
+                    point + Vector((-sign * 14, 115, -6)),
+                    point + Vector((-sign * 16, 280, -8)),
+                ],
+                black,
+                1.62,
+                True,
+            )
+    for j in range(0 if snap else 10):
         l = frames["L"] @ Vector((data["L"]["port"], 118 - 2.54 * j, 26.8))
         r = frames["R"] @ Vector((data["R"]["port"], 118 - 2.54 * j, 26.8))
         path(
@@ -335,7 +417,7 @@ else:
             0.65,
             True,
         )
-box((0, 0, -3.1), (2200, 2200, 6), table)
+box((0, 0, -33.1 if snap and mode == "stack" else -10.1 if slide else -3.1), (2200, 2200, 6), table)
 
 
 def look(obj, at):
@@ -343,7 +425,14 @@ def look(obj, at):
 
 
 camloc, focus, size, height = {
-    "stack": ((-375, -530, 332), (0, 0, 44), 258, 1440),
+    "slide": ((66, -610, 779), (0, -35, 28), 678, 915),
+    "shoe": ((-294, -426, 659), (-145, -17, 7), 264, 1114),
+    "grip": ((-236, -466, 346), (-171, -64, 33), 166, 1080),
+    "cover": ((21, -325, 395), (-60, 29, 46), 97, 1180),
+    "ports": ((-84, 445, 189), (-58, 38, 43), 117, 1030),
+    "stack": ((-375, -530, 302), (0, 0, 30 if snap else 44), 258, 1440),
+    "module": ((82, 161, 95), (0, 0, 32), 78, 1670),
+    "swap": ((-410, -345, 291), (-110, 10, 42), 157, 1092),
     "assembly": ((79, -397, 445), (0, -19, 22), 486, 899),
     "front": ((-327, -234, 205), (0, 0, 7), 217, 1022),
     "foil": ((-184, -355, 500), (0, 0, 11), 211, 1138),
@@ -367,5 +456,13 @@ for loc, energy, diam in [
     obj.data.shape = "DISK"
     obj.data.size = diam
     look(obj, (0, 0, 12))
-scene.render.filepath = str(base / "docs/images" / ("Grove42-Flex-" + mode + ".png"))
+scene.render.filepath = str(
+    base
+    / "docs/images"
+    / (
+        ("Grove42-Slide-" if slide else "Grove42-Snap-" if snap else "Grove42-Flex-")
+        + ("assembly" if mode == "slide" else mode)
+        + ".png"
+    )
+)
 bpy.ops.render.render(write_still=True)

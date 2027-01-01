@@ -1,0 +1,239 @@
+:root {
+  --ink: #162f40;
+  --green: #184558;
+  --muted: #516573;
+  --line: #d8dfdf;
+  --bg: #f6f5ef;
+  --paper: #fffefa;
+  --clay: #a14b1e;
+}
+.nav .brand {
+  color: #183f53;
+}
+.btn.fill:hover,
+button[aria-pressed='true']:hover {
+  background: #286480;
+}
+.work {
+  grid-template-columns: minmax(0, 1.92fr) minmax(336px, 1fr);
+}
+.frame {
+  background: radial-gradient(ellipse at 44% 37%, #fffdf6 0%, #eef2ef 57%, #dae5e5 100%);
+}
+.screen {
+  min-height: 396px;
+}
+#desc {
+  font-size: 0.87rem;
+  padding: 13px 14px 12px;
+  line-height: 1.62;
+  background: #edf3f3;
+  border-radius: 13px;
+  color: #214455;
+  min-height: 70px;
+}
+aside {
+  padding: 22px 23px;
+}
+.choose {
+  margin-top: 14px;
+}
+#play {
+  font-size: 0.84rem;
+  color: var(--clay);
+  background: #fff1de;
+  border-color: #f3ceb4;
+  padding: 7px 12px;
+}
+.modes {
+  grid-template-columns: 1fr 1fr 1fr;
+  margin: 12px 0 15px;
+}
+#travelLabel {
+  color: #294757;
+  font-size: 0.88rem;
+}
+#partsToggle {
+  display: block;
+  border-top: 1px solid var(--line);
+  margin-top: 11px;
+  padding-top: 10px;
+  font-size: 0.85rem;
+}
+#partsToggle input {
+  width: 17px;
+  height: 17px;
+  vertical-align: -4px;
+  cursor: pointer;
+}
+#instruction {
+  margin-top: 10px;
+  line-height: 1.65;
+  font-size: 0.91rem;
+  min-height: 3.2em;
+}
+.badge {
+  position: absolute;
+  left: 18px;
+  bottom: 5px;
+  font-size: 0.78rem;
+  font-weight: 650;
+  color: #23485c;
+  background: rgba(250, 254, 251, 0.9);
+  border: 1px solid #d3deda;
+  border-radius: 9px;
+  padding: 6px 10px;
+  pointer-events: none;
+}
+.notice {
+  display: flex;
+  gap: 15px;
+  margin: 16px auto 20px;
+  padding: 16px 22px;
+  border: 1px solid #d1e1e2;
+  background: #ebf2f3;
+  border-radius: 18px;
+  align-items: baseline;
+  font-size: 0.9rem;
+}
+.notice b {
+  white-space: nowrap;
+}
+.notice span {
+  color: #3b535d;
+}
+.panel p + p {
+  margin-top: 14px;
+}
+.panel img {
+  background: #d7d7d5;
+}
+.panel.guide {
+  grid-template-columns: 1fr 1fr;
+}
+.panel.guide img {
+  max-height: 635px;
+  object-fit: contain;
+}
+.guide li {
+  margin-bottom: 14px;
+}
+.guide li p {
+  font-size: 0.915rem !important;
+}
+@media (max-width: 965px) {
+  .work {
+    grid-template-columns: minmax(0, 1.35fr) minmax(320px, 1fr);
+  }
+  aside {
+    padding: 18px;
+  }
+  .toggles button {
+    padding: 7px 8px;
+  }
+  .frame .top {
+    gap: 8px;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  .panel.guide img {
+    max-height: none;
+  }
+}
+@media (max-width: 760px) {
+  .work,
+  .panel.guide {
+    grid-template-columns: 100%;
+  }
+  .frame .top {
+    flex-wrap: nowrap;
+  }
+  .screen {
+    min-height: clamp(294px, 88vw, 460px);
+  }
+  #instruction,
+  #desc {
+    min-height: unset;
+  }
+  .notice {
+    display: block;
+    padding: 15px 18px;
+  }
+  .notice b {
+    display: block;
+    margin-bottom: 5px;
+  }
+  .badge {
+    left: 10px;
+    bottom: 6px;
+    font-size: 0.72rem;
+    max-width: calc(100% - 96px);
+  }
+  .cameras button {
+    padding: 6px;
+  }
+  .toggles {
+    gap: 4px;
+  }
+  .toggles button {
+    padding: 7px 8px;
+  }
+}
+@media (max-width: 450px) {
+  .frame .top button {
+    font-size: 0.74rem;
+    padding: 7px 6px;
+  }
+  .frame .top {
+    padding: 11px 8px 0;
+  }
+  .lead h1 {
+    font-size: 2.43rem;
+  }
+  .toggles {
+    gap: 3px;
+  }
+  .choose select {
+    font-size: 0.87rem;
+  }
+  .frame .top {
+    gap: 4px;
+  }
+  .panel.guide img {
+    max-height: 400px;
+  }
+}
+@media (max-width: 366px) {
+  .cameras button:last-child {
+    display: none;
+  }
+  .frame .top button {
+    padding: 7px 6px;
+    font-size: 0.7rem;
+  }
+  .frame .bottom {
+    font-size: 0.7rem;
+  }
+  .micro {
+    font-size: 0.73rem;
+  }
+  .notice {
+    font-size: 0.83rem;
+  }
+}
+
+#callouts {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+#callouts text {
+  font-family: inherit;
+  font-weight: 660;
+  paint-order: stroke;
+  stroke: #f5f7f3;
+  stroke-width: 3px;
+}

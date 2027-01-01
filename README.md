@@ -1,10 +1,32 @@
 # Cedar Keys
 
-[17 款鍵盤圖鑑 · Gallery](https://bally65.github.io/cedar-keyboards/gallery.html)　·　[改鍵工坊 · Keymap Studio](https://bally65.github.io/cedar-keyboards/?model=Grove42)　·　[繁體中文組裝手冊](BUILD.zh-TW.md)　·　[English build guide](BUILD.md)　·　[Downloads](https://github.com/bally65/cedar-keyboards/releases/latest)
+[17 款鍵盤圖鑑 · Gallery](https://bally65.github.io/cedar-keyboards/gallery.html)　·　[改鍵工坊 · Keymap Studio](https://bally65.github.io/cedar-keyboards/?model=Grove42)　·　[USB-C 製作手冊](TYPEC.zh-TW.md)　·　[English build guide](TYPEC.md)　·　[Downloads](https://github.com/bally65/cedar-keyboards/releases/latest)
 
 **17 款有線鍵盤的開源設計。** 選一把鍵盤就能試排三層鍵位、下載韌體、列印原尺寸核對圖或取得整套硬體設計檔。Flux 系列可為每一顆磁軸單獨設定觸發、釋放和快速觸發。
 
-**Rev F · Engineering prototypes.** The collection includes three Hall-effect designs, three traditional ANSI MX sizes, ortholinear boards, hot-swap and low-profile versions, two split keyboards and a capacitive touch pad. Every kit includes editable KiCad files, a bill of materials, production plots, enclosure CAD, a 1:1 A4 fit sheet, CircuitPython firmware and an optional serial input test.
+**Rev G · Engineering prototypes.** The collection includes three Hall-effect designs, three traditional ANSI MX sizes, ortholinear boards, hot-swap and low-profile versions, two split keyboards and a capacitive touch pad. Every recommended keyboard build uses a native USB-C port. See [controller and cable choices](TYPEC.md).
+
+## Grove42 Snap + Slide · 凹面熱插拔，左右手分開調
+
+[調整間距和掌托 · Live fit](https://bally65.github.io/cedar-keyboards/slide.html)　·　[看換軸 · Switch removal](https://bally65.github.io/cedar-keyboards/snap.html)　·　[設定鍵位](https://bally65.github.io/cedar-keyboards/?model=Grove42)
+
+![Grove42 Slide on the slotted base, two concealed USB controllers and independent palm supports](docs/images/Grove42-Slide-assembly.png)
+
+**想拿到就能用，請委託整機預組。** 每側一顆隱藏式 KB2040，兩條 USB-C 資料線接電腦或集線器。左右手之間無外露排線。42 顆相容的 MX 機械軸可斷電抽換。先由製作者焊好插座、二極體及主控，寫入韌體，裝好支撐件並驗收。此處提供開源製作檔，目前沒有實體成品。
+
+| 要做的事 | 檔案 |
+| --- | --- |
+| 接線、打字、換軸 | [使用卡](docs/downloads/Grove42-Snap-quick.pdf) · [中文](SNAP.zh-TW.md) · [English](SNAP.md) · [雙手韌體](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Snap-firmware.zip) |
+| 完整鍵盤 | [Snap ZIP](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Snap-kit.zip) · [工廠預組包](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Snap-factory.zip) · [裝配圖](docs/downloads/Grove42-Snap-guide.pdf) · [電路與測試](hardware/snap/) |
+| 加裝能鎖定的底座 | [Slide ZIP](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Slide-kit.zip) · [鎖點與角度尺](docs/downloads/Grove42-Slide-guide.pdf) · [調整說明](SLIDE.md) · [機構原始碼](hardware/slide/) |
+| 製板前改手型 | [曲率設定](https://bally65.github.io/cedar-keyboards/arc.html) · [Snap builder](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Snap-builder.zip) · [原尺寸列印件](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Snap-print.zip) |
+| 其他 USB-C 鍵盤 | [17 款對照表](hardware/typec/series.csv) · [電路](hardware/typec/) · [接線與分體 Fn](TYPEC.zh-TW.md) |
+
+![USB-C plug and concealed computer board](docs/images/Grove42-Snap-cover.png)
+
+The Slide option locks spacing and yaw with two clamps per support. Use 0°, 5°, 10°, 15° or 20° shoes. Each curved saddle slides 22 mm with three lateral offsets. The keyboard lifts out of a locating rim. Finger pitch stays fixed. Curvature changes require new matched flex boards and supports. Both hands type without a companion application. Cross-hand Fn uses the optional two-bit relay. The interactive tool saves a local JSON profile and generates an A4 setup card.
+
+The supplied drawings are original project work released under MIT. Commercial switches, components and third-party references retain their own rights. No prototypes, production qualification, safety certification or vendor approval are claimed. Please read the [first-article gates](hardware/snap/ORDER.md) before fabrication. The following older options remain available for service and other builds.
 
 ## Grove42 Flex · 每隻手一片凹面軟板
 
@@ -18,7 +40,7 @@
 
 ![Solder-side render of the formed flex circuit with the traces emphasized](docs/images/Grove42-Flex-foil.png)
 
-**Which Grove42 kit fits your build?** Flex uses one shaped circuit per hand. Arc adapts a rigid board with two insulated wires per switch. The flat version mounts switches directly on rigid boards. They share one controller layout, firmware and keymap editor. Use a matching set of boards and switch decks. Changing finger curvature requires fresh Flex artwork, decks and forming beds.
+**Which Grove42 kit fits your build?** Flex uses one shaped circuit per hand. Arc adapts a rigid board with two insulated wires per switch. The flat version mounts switches directly on rigid boards. These three earlier builds share one controller layout and firmware. Snap uses two active hands and separate firmware. Use a matching set of boards and switch decks. Changing finger curvature requires fresh Flex artwork, decks and forming beds.
 
 All designs are unbuilt prototypes. Before fabrication, review the [top reinforcement, coverlay and diode notes](hardware/flex/FAB-NOTES.md) with a flex supplier. The pictures show CAD renders. Manufacturing tolerances, durability, comfort and switch retention still need samples.
 
@@ -66,13 +88,13 @@ Rev D keeps the existing PCB, switch plate and firmware. The 32 mm concave secti
 
 | Model | Layout | Input | Kit & scale drawing |
 | --- | --- | --- | --- |
-| [Grove42](https://bally65.github.io/cedar-keyboards/?model=Grove42) | 人體工學分體 · 21 + 21 | MX, 0° / 5° / 10° | [Flex](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Flex-kit.zip) · [Arc](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Arc-kit.zip) · [Flat](https://bally65.github.io/cedar-keyboards/downloads/Grove42-kit.zip) · [Arc A4](docs/downloads/Grove42-Arc-layout.pdf) |
+| [Grove42](https://bally65.github.io/cedar-keyboards/?model=Grove42) | 人體工學分體 · 21 + 21 | Hot-swap MX · USB-C × 2 | [Snap](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Snap-kit.zip) · [Slide](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Slide-kit.zip) · [Flex](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Flex-kit.zip) · [Arc](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Arc-kit.zip) · [Flat](https://bally65.github.io/cedar-keyboards/downloads/Grove42-kit.zip) · [Arc A4](docs/downloads/Grove42-Arc-layout.pdf) |
 | [Flux12](https://bally65.github.io/cedar-keyboards/?model=Flux12) | 磁軸試驗小板 · 3 × 4 | Analog Hall | [ZIP](https://bally65.github.io/cedar-keyboards/downloads/Flux12-kit.zip) · [A4](docs/downloads/Flux12-fit.pdf) |
 | [Flux48](https://bally65.github.io/cedar-keyboards/?model=Flux48) | 磁軸直列 · 4 × 12 | Analog Hall | [ZIP](https://bally65.github.io/cedar-keyboards/downloads/Flux48-kit.zip) · [A4](docs/downloads/Flux48-fit.pdf) |
-| [Flux61](https://bally65.github.io/cedar-keyboards/?model=Flux61) | 磁軸錯列 · ANSI 60% | Analog Hall | [ZIP](https://bally65.github.io/cedar-keyboards/downloads/Flux61-kit.zip) · [A4](docs/downloads/Flux61-fit.pdf) |
-| [Classic61](https://bally65.github.io/cedar-keyboards/?model=Classic61) | 精簡錯列 · ANSI 60% | Soldered MX | [ZIP](https://bally65.github.io/cedar-keyboards/downloads/Classic61-kit.zip) · [A4](docs/downloads/Classic61-fit.pdf) |
-| [Classic87](https://bally65.github.io/cedar-keyboards/?model=Classic87) | 無數字區 · ANSI TKL | Soldered MX | [ZIP](https://bally65.github.io/cedar-keyboards/downloads/Classic87-kit.zip) · [A4](docs/downloads/Classic87-fit.pdf) |
-| [Classic104](https://bally65.github.io/cedar-keyboards/?model=Classic104) | 全尺寸 · ANSI full size | Soldered MX | [ZIP](https://bally65.github.io/cedar-keyboards/downloads/Classic104-kit.zip) · [A4](docs/downloads/Classic104-fit.pdf) |
+| [Flux61](https://bally65.github.io/cedar-keyboards/?model=Flux61) | 磁軸錯列 · ANSI 60% | Analog Hall | [ZIP](https://bally65.github.io/cedar-keyboards/downloads/Flux61-TypeC-kit.zip) · [A4](docs/downloads/Flux61-TypeC-fit.pdf) |
+| [Classic61](https://bally65.github.io/cedar-keyboards/?model=Classic61) | 精簡錯列 · ANSI 60% | Soldered MX | [ZIP](https://bally65.github.io/cedar-keyboards/downloads/Classic61-TypeC-kit.zip) · [A4](docs/downloads/Classic61-TypeC-fit.pdf) |
+| [Classic87](https://bally65.github.io/cedar-keyboards/?model=Classic87) | 無數字區 · ANSI TKL | Soldered MX | [ZIP](https://bally65.github.io/cedar-keyboards/downloads/Classic87-TypeC-kit.zip) · [A4](docs/downloads/Classic87-TypeC-fit.pdf) |
+| [Classic104](https://bally65.github.io/cedar-keyboards/?model=Classic104) | 全尺寸 · ANSI full size | Soldered MX | [ZIP](https://bally65.github.io/cedar-keyboards/downloads/Classic104-TypeC-kit.zip) · [A4](docs/downloads/Classic104-TypeC-fit.pdf) |
 | [Cedar12](https://bally65.github.io/cedar-keyboards/?model=Cedar12) | 快捷鍵盤 · 3 × 4 | Soldered MX | [ZIP](https://bally65.github.io/cedar-keyboards/downloads/Cedar12-kit.zip) · [A4](docs/downloads/Cedar12-fit.pdf) |
 | [Cedar16](https://bally65.github.io/cedar-keyboards/?model=Cedar16) | 數字鍵盤 · 4 × 4 | Soldered MX | [ZIP](https://bally65.github.io/cedar-keyboards/downloads/Cedar16-kit.zip) · [A4](docs/downloads/Cedar16-fit.pdf) |
 | [Cedar48](https://bally65.github.io/cedar-keyboards/?model=Cedar48) | 精簡直列 · 4 × 12 | Soldered MX | [ZIP](https://bally65.github.io/cedar-keyboards/downloads/Cedar48-kit.zip) · [A4](docs/downloads/Cedar48-fit.pdf) |
@@ -81,26 +103,26 @@ Rev D keeps the existing PCB, switch plate and firmware. The 32 mm concave secti
 | [Swap12](https://bally65.github.io/cedar-keyboards/?model=Swap12) | 熱插拔試軸 · 3 × 4 | Hot-swap MX | [ZIP](https://bally65.github.io/cedar-keyboards/downloads/Swap12-kit.zip) · [A4](docs/downloads/Swap12-fit.pdf) |
 | [Swap48](https://bally65.github.io/cedar-keyboards/?model=Swap48) | 熱插拔直列 · 4 × 12 | Hot-swap MX | [ZIP](https://bally65.github.io/cedar-keyboards/downloads/Swap48-kit.zip) · [A4](docs/downloads/Swap48-fit.pdf) |
 | [Breeze48](https://bally65.github.io/cedar-keyboards/?model=Breeze48) | 矮軸 · Low profile | Choc V1 | [ZIP](https://bally65.github.io/cedar-keyboards/downloads/Breeze48-kit.zip) · [A4](docs/downloads/Breeze48-fit.pdf) |
-| [Duo48](https://bally65.github.io/cedar-keyboards/?model=Duo48) | 左右分體 · 24 + 24 | MX, passive ribbon | [ZIP](https://bally65.github.io/cedar-keyboards/downloads/Duo48-kit.zip) · [A4](docs/downloads/Duo48-fit.pdf) |
+| [Duo48](https://bally65.github.io/cedar-keyboards/?model=Duo48) | 左右分體 · 24 + 24 | MX, dual USB-C | [ZIP](https://bally65.github.io/cedar-keyboards/downloads/Duo48-TypeC-kit.zip) · [A4](docs/downloads/Duo48-TypeC-fit.pdf) |
 | [Touch12](https://bally65.github.io/cedar-keyboards/?model=Touch12) | 電容觸控 · 3 × 4 | Capacitive electrodes | [ZIP](https://bally65.github.io/cedar-keyboards/downloads/Touch12-kit.zip) · [A4](docs/downloads/Touch12-fit.pdf) |
 
-![Flux61 staggered magnetic keyboard assembly render](docs/images/Flux61.png)
+![Flux61 staggered magnetic keyboard assembly render](docs/images/Flux61-TypeC.png)
 
-![Classic104 full-size keyboard render](docs/images/Classic104.png)
+![Classic104 full-size keyboard render](docs/images/Classic104-TypeC.png)
 
 ## Try a layout
 
 1. Open [Keymap Studio](https://bally65.github.io/cedar-keyboards/) or the [standalone HTML editor](https://github.com/bally65/cedar-keyboards/releases/latest/download/Cedar-Keys-Offline.html). Select a model, then a physical position and its new action. Try typing in the preview. The editor works locally, without a keyboard or an account. The standalone file needs a network connection only for external links and downloads.
 2. On Flux boards, select **Tune only** to give one physical switch a separate trigger profile. Its thresholds stay with that switch across layers. The UI uses a percentage of calibrated sensor signal. It cannot infer travel in millimeters.
-3. Print the A4 sheet at 100% and measure both 100 mm scales. Check the real components. Classic boards and Flux61 take an original RP2040 Raspberry Pi Pico with Micro-USB. Other models take an Adafruit KB2040 with USB-C. The two controllers use different pinouts.
-4. Download the matching firmware or board kit. Install the matching CircuitPython build. Copy the five files inside the model's CIRCUITPY directory to the device. Back up the default keymap and replace it with your downloaded keymap.json. Flux requires serial calibration on first use. See the [installation guide](BUILD.md).
+3. Print the A4 sheet at 100% and measure both 100 mm scales. Check the real components. The recommended Classic and Flux61 USB-C builds use Waveshare RP2040-Plus 16MB. Others use KB2040. Confirm the actual board ID and pinout before provisioning.
+4. Download the matching firmware or board kit. Install the matching CircuitPython build. Copy the five single-device files, or the seven files from each matching L/R folder for split boards. Back up the default keymap and replace it with your downloaded keymap.json. Flux requires serial calibration on first use. See the [installation guide](TYPEC.md).
 
-![Duo48 split keyboard render](docs/images/Duo48.png)
+![Duo48 split keyboard render](docs/images/Duo48-TypeC.png)
 
 ## Source, checks and license
 
 - [Electronics](hardware/electrical) includes the parametric physical layouts, switch matrices, routing, local symbols and footprints, editable projects, schematic PDFs and Gerber/Excellon archives. Each board has a saved set of checks. The additional tscircuit model covers the Cedar48 baseline.
-- [Mechanical CAD](hardware/mechanical) includes generated STEP, STL, cut-layer DXF for flat plates, and [geometry checks](hardware/mechanical/checks/results.json). Wide trays have printable sections. Only Duo48 and Grove42 have separate left and right PCBs.
+- [Mechanical CAD](hardware/mechanical) includes generated STEP, STL, cut-layer DXF for flat plates, and [geometry checks](hardware/mechanical/checks/results.json). Wide trays have printable sections. Duo48 USB-C uses the same board twice. Grove42 Snap uses handed FPCs.
 - [Firmware](firmware) includes input scanners, per-key calibration, a USB HID engine and a serial-only bench check. [Tools](tools) generate the profiles, printable templates, visual previews and archives.
 - [Reproduce the checks](VALIDATION.md) or run the unit tests in a fresh checkout with Python 3.10 or later.
 
@@ -110,4 +132,4 @@ python3 -B -m unittest discover -s tests -v
 
 [MIT](LICENSE) covers this project's original designs, code, drawings and documentation. Component drawings, third-party tools and CircuitPython keep their own licenses. The kits contain no third-party firmware binaries. Product names identify intended interfaces. No manufacturer endorsement is implied.
 
-The Arc and Flex viewers bundle [Three.js](docs/three-LICENSE.txt) under its MIT license. Offline files include the license and use no remote scripts. Network access is needed for downloads and external links.
+The Arc, Flex, Snap and Slide viewers bundle [Three.js](docs/three-LICENSE.txt) under its MIT license. Offline files include the license and use no remote scripts. Network access is needed for downloads and external links.

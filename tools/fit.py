@@ -22,8 +22,8 @@ PALE = "#B7CDCA"
 PAPER = "#FFFFFF"
 
 
-def drill_data(board):
-    path = EC / "projects" / board
+def drill_data(board, source=EC):
+    path = source / "projects" / board
     with zipfile.ZipFile(path / (board + "-fab.zip")) as z:
         for suffix in ["PTH", "NPTH"]:
             code = {}
@@ -41,11 +41,11 @@ def drill_data(board):
                     yield float(hit[1]), -float(hit[2]), diameter, suffix
 
 
-def render(pdf, tag, board, part, pages):
-    d = generate(board, route=False)
+def render(pdf, tag, board, part, pages, *, design=None, source=EC):
+    d = generate(board, route=False) if design is None else design
     c = d["config"]
-    holes = list(drill_data(board))
-    folder = EC / "projects" / board
+    holes = list(drill_data(board, source))
+    folder = source / "projects" / board
     check = json.loads((folder / "checks/summary.json").read_text())
     if len(holes) != sum(check["verified_drill_hits"].values()):
         raise ValueError(board + " Excellon hit count")
@@ -79,7 +79,7 @@ def render(pdf, tag, board, part, pages):
 
     caption(14, 193.5, "CEDAR  /  KEYS", 10, "Helvetica-Bold", PINE)
     caption(55, 193, board, 15, "Helvetica-Bold")
-    rev = "C" if c.get("ergokeys") else "B" if c.get("keys") else "A"
+    rev = "G" if c.get("usb") else "C" if c.get("ergokeys") else "B" if c.get("keys") else "A"
     caption(
         99,
         193.5,
@@ -154,9 +154,15 @@ def render(pdf, tag, board, part, pages):
                 caption(x - 2, y, ref, 7, "Helvetica-Bold", PINE, "right")
             else:
                 caption(
-                    x, y + 1, "KB2040" if k == "Module" else "PICO", 6.7, "Helvetica-Bold", PINE, "mid"
+                    x,
+                    y + 1,
+                    "KB2040" if k == "Module" else "PLUS 16MB" if c.get("usb") else "PICO",
+                    6.7,
+                    "Helvetica-Bold",
+                    PINE,
+                    "mid",
                 )
-                caption(x, y - 2, "USB UP", 6, "Helvetica", DIM, "mid")
+                caption(x, y - 2, "USB-C UP" if c.get("usb") else "USB UP", 6, "Helvetica", DIM, "mid")
                 caption(x - a / 2 + 3.5, y + b / 2 - 2, "1", 6, "Helvetica-Bold", WARM, "mid")
         if k not in ("Choc", "MX", "Socket", "Magnetic", "Electrode"):
             continue

@@ -1,0 +1,31 @@
+{
+  "id": "Flux61C",
+  "KiCad": "10.0.9",
+  "geometry": {
+    "matrix": "PASS",
+    "sensor_count": 61,
+    "selects": 21,
+    "unused_scan_positions": [
+      41,
+      55
+    ],
+    "post_margin_mm": 1.095,
+    "physical_measurements": false
+  },
+  "board_mm": [
+    332.75,
+    127.725,
+    1.2
+  ],
+  "layers": 4,
+  "netlist_checked": 26,
+  "verified_drill_hits": {
+    "PTH": 293,
+    "NPTH": 151
+  },
+  "ERC": 0,
+  "DRC": 0,
+  "parity": 0,
+  "unconnected": 0,
+  "as_built": false
+}

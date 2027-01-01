@@ -1,0 +1,6 @@
+{
+  "model": "Grove42-Slide",
+  "version": 1,
+  "L": {"axis_mm": 143, "yaw_deg": 12, "tent_deg": 10, "reach_mm": 13, "inward_mm": -6},
+  "R": {"axis_mm": 135, "yaw_deg": 9, "tent_deg": 5, "reach_mm": 9, "inward_mm": 0}
+}

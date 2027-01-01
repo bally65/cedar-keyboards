@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Grove42 Slide 可調式分體鍵盤。調整兩手距離與外轉角，試不同斜座，移動掌托並匯出鎖定位置。">
+<title>Grove42 Slide · 調整掌托和鍵盤</title>
+<link rel="stylesheet" href="flex.css">
+<link rel="stylesheet" href="slide.css">
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="gallery.html"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#174556"/><path d="M17 4 8.5 15h4L6.5 23h9v6h3v-6h9l-6-8h4Z" fill="#fff7dc"/><circle cx="25.5" cy="8.5" r="3" fill="#ffa059"/></svg>Cedar Keys</a>
+<nav><a href="snap.html" data-en="Switches">熱插拔</a><a href="./?model=Grove42" data-en="Keymap">改鍵</a><a href="#parts" data-en="Files">下載</a><button id="lang">EN</button></nav>
+</div></header>
+<main class="wrap">
+<div class="intro"><div><div class="micro">GROVE42 SLIDE　/　DUAL USB-C</div>
+<h1 data-en="Make room for your hands">調到手放得舒服，再鎖緊</h1>
+<p data-en="Slide and turn each half, move the palm supports, then save a setup card.">左右手可以不同寬、不同角度。先試擺，再把數值存成一張調整卡。</p></div>
+<div class="toplinks"><button id="sheet" data-en="Setup PDF ↓">調整卡 PDF ↓</button><button id="save" class="solid" data-en="Save settings ↓">儲存設定 ↓</button></div></div>
+<div class="room"><section class="viewer">
+<div class="bar" id="views">
+<div class="tabs"><button data-mode="typing" data-en="Desk">整體</button><button data-mode="top" data-en="Top">上視</button><button data-mode="low" data-en="Angle">角度</button></div>
+<div class="tabs"><button data-mode="lock" data-en="Stand locks">看底座鎖點</button><button data-mode="palm" data-en="Palm locks">看掌托底面</button></div>
+</div>
+<div class="display">
+<canvas id="v" aria-label="Grove42 Slide 3D"></canvas>
+<svg id="flat" viewBox="-332 -144 664 350" hidden aria-label="Scaled top view"></svg>
+<div id="modeText"></div>
+<div class="cam" id="cam"><button data-cam="solo" data-en="Focus">單側</button><button data-cam="plus" aria-label="Zoom in">＋</button><button data-cam="minus" aria-label="Zoom out">−</button><button data-cam="reset" data-en="Reset">復位</button></div>
+</div>
+<div id="guideText"></div>
+<div class="metrics">
+<div><span data-en="Pivot spacing">兩轉軸中心距</span><strong id="gap"></strong></div>
+<div><span data-en="F to J on desk">F 到 J 水平距離</span><strong id="fingers"></strong></div>
+<div><span data-en="Clearance estimate">中間預留淨距</span><strong id="room"></strong></div>
+</div>
+</section>
+<aside id="controls">
+<div class="row"><div class="tabs"><button data-hand="L" data-en="Left">左手</button><button data-hand="R" data-en="Right">右手</button></div><label class="sync"><input id="both" type="checkbox"> <span data-en="Mirror settings">兩邊同步</span></label></div>
+<div class="range"><label for="center" data-en="Pivot to centerline">轉軸到中線</label><output for="center" id="cx"></output><input id="center" type="range" min="94" max="188"></div>
+<div class="range"><label for="yaw" data-en="Outward turn">外轉角</label><output for="yaw" id="ax"></output><input id="yaw" type="range" min="-4" max="20"></div>
+<div class="range"><label for="tilt" data-en="Inner lift · change shoe">內側抬高 · 換托架</label><output for="tilt" id="tx"></output><input id="tilt" type="range" min="0" max="20" step="5"></div>
+<div class="range"><label for="reach" data-en="Palm slide toward you">掌托移向自己</label><output for="reach" id="rx"></output><input id="reach" type="range" min="0" max="22"></div>
+<div><div class="row"><span data-en="Palm offset">掌托橫移</span><output id="ux"></output></div>
+<div class="tabs offset"><button data-shift="-6" data-en="Out 6">往外 6</button><button data-shift="0" data-en="Center">置中</button><button data-shift="6" data-en="In 6">往內 6</button></div></div>
+<div class="row secondary"><button id="clear" data-en="Start flat">平放起點</button><button id="load" data-en="Load JSON">載入設定</button><input type="file" accept=".json" hidden id="pick"><button id="reset" data-en="Example">左右示例</button></div>
+<div id="notice" role="status"></div>
+</aside>
+</div>
+<div class="readout"><div class="row"><h2 data-en="Your setup card">你的鎖定位置</h2><small data-en="Stock Snap · mm and degrees">標準 Snap 鍵區　/　mm、°</small></div>
+<div class="tablewrap"><table><thead><tr><th data-en="Hand">手別</th><th data-en="Pivot">軸心</th><th data-en="Outer screw">外螺絲</th><th data-en="Turn">外轉</th><th data-en="Shoe">托架</th><th data-en="Reach">掌托行程</th><th data-en="Offset">橫移</th><th data-en="To index">掌心到食指</th></tr></thead><tbody id="values"></tbody></table></div>
+<p id="datum"></p></div>
+<div class="instructions">
+<section><span>01　/　M5</span><h3 data-en="Lock the two supports">底座滑好再鎖</h3><p data-en="Disconnect both cables and lift off the keyboard bodies. Move the two screws along the straight track and turn the shoe around its pivot. Alternate tightening. Both screws stay 48 mm apart.">拔掉兩條線，向上取下兩半鍵盤。鬆開托架的兩顆螺絲，沿直槽移動，繞圓孔轉動。照表核對兩孔中心距 48 mm，交替鎖緊。</p></section>
+<section><span>02　/　M3</span><h3 data-en="Set the palm position">讓掌心對準凹槽</h3><p data-en="Slide the saddle from the key-side stop. For lateral changes, move both screws to matching holes in its underside. Keep the same hole offset on both feet of a pad. Reseat and test.">從最靠鍵盤一端量掌托行程。要橫移，請拆下掌托底面兩顆螺絲，一起換到對應孔位。兩個支腳要用相同偏移量，鎖好再放回。</p></section>
+<section><span>03　/　USB-C</span><h3 data-en="Check your result">接線試打</h3><p data-en="Use a different shoe to change tenting. Keep your wrists comfortable. Check every thumb key, press all four tray corners and leave slack in both cables. The assembly must not rock or slip.">抬高角度靠換托架。試按四角和拇指鍵，確認沒有滑動、翹起或拉扯線材。手腕保持自然，有壓迫感就退回平放重新調整。</p></section>
+</div>
+<section id="parts" class="files">
+<div class="micro">MIT　/　GROVE42 SLIDE</div>
+<h2 data-en="Build the adjustable base">製作可調底座</h2>
+<p data-en="Add-on for Grove42 Snap. Includes the two replacement shells, saddles, 10 shoes, clamping bars and 620 × 300 mm sheet drawing. A new finger radius still requires matched Snap parts. Key pitch is fixed.">沿用 Snap 凹面熱插拔鍵區，底殼換成 Slide 版。含掌托、十款左右托架、壓條和 620 × 300 mm 底板圖。鍵距固定，指列曲率需在製作前選定。</p>
+<div class="links"><a href="downloads/Grove42-Slide-guide.pdf" data-en="Locking guide ↗">鎖點圖解 ↗</a><a href="downloads/Grove42-Slide-kit.zip" data-en="Base kit ↓">底座製作包 ↓</a><a href="downloads/Grove42-Slide-Offline.html" download data-en="Offline studio ↓">離線調整頁 ↓</a><a href="downloads/Grove42-Snap-kit.zip" data-en="Snap keys and boards ↓">Snap 鍵區與電路 ↓</a><a href="arc.html" data-en="Set finger curves ↗">選手指曲率 ↗</a><a id="manual" href="https://github.com/bally65/cedar-keyboards/blob/main/SLIDE.md" data-en="Build guide ↗">安裝說明 ↗</a></div>
+<p class="warn" data-en="Unbuilt prototype. Settings model geometry only. Test clamp strength, flex, USB plugs, comfort and durability on hardware.">工程原型，尚未製作實物。設定只代表幾何關係。鎖緊力、承重、線材、手感及耐用度仍待打樣。</p>
+</section>
+<footer><span>Cedar Keys　/　Grove42 Slide</span><a href="https://github.com/bally65/cedar-keyboards/releases/tag/rev-g">GitHub ↗</a><a href="three-LICENSE.txt">Three.js</a></footer>
+</main>
+<script src="snap-data.js"></script>
+<script src="slide-data.js"></script>
+<script src="slide-core.js"></script>
+<script src="slide-view.js"></script>
+<script src="slide-ui.js"></script>
+</body>
+</html>

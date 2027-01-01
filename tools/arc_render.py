@@ -36,12 +36,12 @@ class ArcRender:
             )
         )
 
-    def add(self, k, legend, adapter=None):
+    def add(self, k, legend, adapter=None, lift=0, split=0):
         g = self.g
         pos = self.local(k)
         if adapter is not None:
             pos = adapter @ pos
-        frame = pos
+        frame = pos @ Matrix.Translation((0, 0, lift))
         code = k["code"]
         i = k["sw"]
         color = (
@@ -65,6 +65,9 @@ class ArcRender:
         ]:
             block = g["box"]((0, 0, 0), (w, w, d), g["black"], bevel)
             block.matrix_world = frame @ Matrix.Translation((0, 0, z))
+        if "snapMoving" in g:
+            g["snapMoving"](frame)
+        frame = frame @ Matrix.Translation((0, 0, split))
         if self.key_mesh is None:
             cap = g["mesh"]("../Arc/STL/arc_cap120", 0, 0, 0, color)
             self.key_mesh = cap.data

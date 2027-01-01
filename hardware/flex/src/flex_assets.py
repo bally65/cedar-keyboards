@@ -85,15 +85,17 @@ def sheet(m, regions, holes, lo, hi, indices, bridges=False):
     return pack(pts, faces, tags)
 
 
-def assets(hand):
-    m = f.design(hand)
-    model = circuit(m)
+def assets(hand, *, variant=None):
+    m = variant.design(hand) if variant else f.design(hand)
+    model = variant.circuit(m) if variant else circuit(m)
     flat = split(m)
     indices = {seg["id"]: i + 1 for i, seg in enumerate(f.segments(m))}
     phys = [(a["x"], a["y"], a["drill"]) for p in model["parts"] for a in p["pads"] if "drill" in a]
     hole = phys + [(a["x"], a["y"], a["drill"]) for a in model["vias"]]
     geom = sheet(m, flat, hole, -0.06, 0.06, indices, True)
-    hard = sheet(m, f.islands(m), list(stiff_holes(model)), 0.06, 1.26, indices)
+    hard = sheet(
+        m, f.islands(m), list(stiff_holes(model)), 0.06, 0.06 + m.get("stiff", f.STIFF), indices
+    )
     ms = f.ROOT / "hardware/mechanical"
     root = "grove42" + hand.lower()
     folds = f.segments(m)
@@ -152,9 +154,17 @@ def assets(hand):
     return dict(
         flex=geom,
         stiff=hard,
-        parts={
-            n: facet(BASE / "CAD/STL" / (root + "_" + n + ".stl"), 20500) for n in ("upper", "lower")
-        },
+        parts=(
+            {
+                n: facet(variant.BASE / "CAD/STL" / ("snap_" + hand.lower() + "_" + n + ".stl"), goal)
+                for n, goal in [("deck", 26100), ("bed", 11800), ("grid", 10700), ("lid", 5200)]
+            }
+            if variant
+            else {
+                n: facet(BASE / "CAD/STL" / (root + "_" + n + ".stl"), 20500)
+                for n in ("upper", "lower")
+            }
+        ),
         tray=facet(ms / "STL" / (root + "_tray.stl"), 9000),
         switches=keys,
         folds=[

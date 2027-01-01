@@ -1,0 +1,16 @@
+先讀 SLIDE.md 與 Grove42-Slide-guide.pdf。
+這包提供左右調整座與掌托。搭配 Grove42 Snap 的完整製作包使用。
+兩手請各選一個不同手別的托架，foot 後方是角度。
+替換原底殼及斜座。不要再加舊掌托增高件。
+底板用 DXF。壓條及掌托有待攻牙的導孔。先做試件。
+Grove42-Slide-fit.json 供離線調整頁載入，請勿複製到鍵盤。
+source 是擷取出的機構原始碼。重新產生請用下面的完整 Git 專案。
+
+Add-on only. Use with the Snap upper assembly and native USB-C electronics.
+Select one left and one right shoe by angle. Replace the two stock trays and
+stands. The nut bars and pads need tapping. Test before use. The fit file is
+for the browser. Rebuild the included sources in a complete checkout.
+
+https://bally65.github.io/cedar-keyboards/slide.html
+https://bally65.github.io/cedar-keyboards/downloads/Grove42-Snap-kit.zip
+https://github.com/bally65/cedar-keyboards/releases/tag/rev-g

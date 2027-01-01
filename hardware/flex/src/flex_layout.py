@@ -63,17 +63,20 @@ def formed(b, along, across=0, off=0, progress=1):
         run = t + radius * math.sin(angle) + straight * math.cos(angle)
         h = radius * (1 - math.cos(angle)) + straight * math.sin(angle)
     x, y = point(b["root"], b["d"], run - off * math.sin(angle), across)
-    return x, y, Z0 + h + off * math.cos(angle)
+    return x, y, Z0 - b.get("drop", 0) + h + off * math.cos(angle)
 
 
 def place(k, dx=0, dy=0, off=0, progress=1):
     p = xy(k["center"], dx, dy, k["angle"])
     b = k["bend"]
-    return formed(b, *(frame(b, p) if b else p), off, progress)
+    if b:
+        return formed(b, *frame(b, p), off, progress)
+    return p[0], p[1], Z0 - k.get("drop", 0) + off
 
 
 def position(k):
-    seat = place(k, off=DEPTH - CONTACT)
+    depth = DEPTH + k.get("drop", 0)
+    seat = place(k, off=depth - CONTACT)
     axes = []
     for args in [(1, 0, 0), (0, -1, 0), (0, 0, 1)]:
         v = [p - q for p, q in zip(place(k, *args), place(k))]
@@ -82,10 +85,10 @@ def position(k):
     def cad(z):
         return [z[0], H - z[1], z[2]]
 
-    return dict(seat=cad(seat), contact=cad(place(k, off=DEPTH)), axis=axes[2], u=axes[0], v=axes[1])
+    return dict(seat=cad(seat), contact=cad(place(k, off=depth)), axis=axes[2], u=axes[0], v=axes[1])
 
 
-def pose(c, fit):
+def pose(c, fit, drop=0):
     side = c["half"]
     sign = 1 if side == "L" else -1
     rs = radii(fit, side)
@@ -114,7 +117,7 @@ def pose(c, fit):
             d = tuple((x - y) / length for x, y in zip(target, root))
             theta = math.asin(PITCH / rs[j]) if r != 3 else math.radians(fit[side]["thumb"])
             # End center projected onto the unbent chord, measured at the neutral surface.
-            proj = length + DEPTH * math.sin(theta)
+            proj = length + (DEPTH + drop) * math.sin(theta)
             t = (proj - RB * math.sin(theta)) / (1 + math.cos(theta))
             arc = RB * theta
             blank = 2 * t + arc
@@ -134,24 +137,31 @@ def pose(c, fit):
                 half_width=HALF_NECK,
             )
         item = dict(k, sw=k["index"] + 1, center=center, bend=b, target=target)
+        if drop:
+            item["drop"] = drop
+            if b:
+                b["drop"] = drop
         item.update(position(item))
-        assert math.dist(place(item, off=DEPTH)[:2], target) < 1e-6
+        assert math.dist(place(item, off=DEPTH + drop)[:2], target) < 1e-6
         keys.append(item)
     return keys
 
 
-def design(side, fit=None):
+def design(side, fit=None, *, socket=False):
     if side not in ("L", "R"):
         raise ValueError(side)
     fit = validate(fit if fit is not None else factory())
     c = profile("Grove42" + side)
-    keys = pose(c, fit)
+    keys = pose(c, fit, 0.28 if socket else 0)
 
     def x(t):
         return t if side == "R" else W - t
 
     bolts = [(x(t), y) for t in BOLT_X for y in BOLT_Y]
-    return dict(side=side, fit=fit, base=c, keys=keys, bolts=bolts, port=x(PORT_X))
+    model = dict(side=side, fit=fit, base=c, keys=keys, bolts=bolts, port=x(PORT_X))
+    if socket:
+        model.update(socket=True, stiff=1.48)
+    return model
 
 
 def rect(center, w, h, angle=0):
@@ -216,13 +226,15 @@ def outline(m):
     ]
     for k in m["keys"]:
         b = k["bend"]
+        hot = m.get("socket", False)
+        center = xy(k["center"], -0.635, 0, k["angle"]) if hot else k["center"]
         if b:
-            parts.append(rect(k["center"], 16.35, 16.50, k["angle"]))
+            parts.append(rect(center, 17.24 if hot else 16.35, 16.50, k["angle"]))
             parts.append(bar(b, 3.6, b["blank"] - 3.6, 2 * HALF_NECK))
         elif k["r"] == 3:
-            parts.append(rect(k["center"], 16.50, 16.50, k["angle"]))
+            parts.append(rect(center, 17.24 if hot else 16.50, 16.50, k["angle"]))
         else:
-            parts.append(rect(k["center"], 17.0, 18.5))
+            parts.append(rect(center, 18.45 if hot else 17.0, 18.5))
     middle = [q["center"] for q in m["keys"] if q["r"] == 1]
     for a, b in zip(middle, middle[1:]):
         parts.append(
@@ -252,9 +264,11 @@ def outline(m):
     rough = union_all(parts)
     assert rough.geom_type == "Polygon" and not rough.interiors
     # Round the inside of the fingers before rounding the outside corners.
-    shape = rough.buffer(1.04, quad_segs=7, join_style="mitre").buffer(-1.04, quad_segs=7)
+    fillet = 0.40 if m.get("socket") else 1.04
+    shape = rough.buffer(fillet, quad_segs=7, join_style="mitre").buffer(-fillet, quad_segs=7)
     # Include actual tear relief at the re-entrant notches.
-    shape = shape.buffer(1.0, quad_segs=7).buffer(-1.0, quad_segs=7, join_style="mitre")
+    inside = 0.40 if m.get("socket") else 1.0
+    shape = shape.buffer(inside, quad_segs=7).buffer(-inside, quad_segs=7, join_style="mitre")
     shape = io_corner(m, shape).simplify(0.002, preserve_topology=True)
     assert shape.is_valid and shape.geom_type == "Polygon" and not shape.interiors, (
         "Unwanted bridge or inner cutout"
@@ -269,6 +283,22 @@ def islands(m):
         return region.buffer(-r, join_style="mitre").buffer(r, quad_segs=6)
 
     items = {f"SW{k['sw']}": rr(rect(k["center"], 14.60, 14.60, k["angle"]), 0.82) for k in m["keys"]}
+    if m.get("socket"):
+        # The left-side solder tab projects beyond the shell. Recess the opposite corner
+        # near the thumb's fan hinge, while supporting the entire land and both fixing pegs.
+        from shapely import Polygon
+
+        vertices = [
+            (-8.885, -7.4),
+            (7.615, -7.4),
+            (7.615, 7.4),
+            (-7.615, 7.4),
+            (-7.615, 1.25),
+            (-8.885, -0.02),
+        ]
+        for k in m["keys"]:
+            p = Polygon([xy(k["center"], x, y, k["angle"]) for x, y in vertices])
+            items[f"SW{k['sw']}"] = rr(p, 0.62)
     control = box(1.20, 0.30, 37.28, 40.0) if m["side"] == "R" else box(W - 37.28, 0.30, W - 1.20, 40.0)
     from shapely import Polygon
     from shapely.affinity import scale

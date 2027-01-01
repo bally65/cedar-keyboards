@@ -12,6 +12,7 @@ base = Path(__file__).resolve().parents[1]
 stl = base / "hardware/mechanical/STL"
 out = base / "docs/images"
 tag = sys.argv[sys.argv.index("--") + 1] if "--" in sys.argv else "Cedar48"
+native_c = "--typec" in sys.argv
 legend = json.loads((base / "firmware/profiles" / tag / "keymap.json").read_text())["layers"][0]
 scene = bpy.context.scene
 bpy.ops.object.select_all(action="SELECT")
@@ -25,7 +26,7 @@ scene.render.resolution_y = 860
 scene.render.resolution_percentage = 100
 scene.render.image_settings.file_format = "PNG"
 scene.render.image_settings.color_mode = "RGB"
-scene.render.filepath = str(out / (tag + ".png"))
+scene.render.filepath = str(out / (tag + ("-TypeC" if native_c else "") + ".png"))
 scene.view_settings.view_transform = "AgX"
 scene.view_settings.look = "AgX - Medium High Contrast"
 scene.world.use_nodes = True
@@ -278,7 +279,11 @@ def cap(x, y, z, k, u=1, v=1):
 def module(cx, top, z, analog):
     if classic:
         box((cx, top - 26.03, z), (21, 51, 1), case, 0.28)
-        box((cx, top - 2.6, z + 1.8), (7.65, 5.6, 2.6), steel, 0.48)
+        if native_c:
+            box((cx - 0.14, top - 2.55, z + 2.10), (8.95, 7.5, 3.2), steel, 0.44)
+            box((cx, top - 49, z + 1.5), (8.0, 3.8, 2.2), bright, 0.33)
+        else:
+            box((cx, top - 2.6, z + 1.8), (7.65, 5.6, 2.6), steel, 0.48)
         box((cx, top - 25, z + 1), (7, 7, 1), black, 0.25).rotation_euler.z = pi / 4
         box((cx, top - 12, z + 1), (4.3, 3.5, 1.0), steel, 0.08)
         cylinder(cx, top - 12, z + 1.9, 1.3, 0.95, black)
@@ -305,10 +310,10 @@ def module(cx, top, z, analog):
     font("KB2040", cx, top - 31.3, z + 1.06, 1.27, bright)
 
 
-def add_board(code, offset):
+def add_board(code, offset, first=False):
     p = json.loads((base / "hardware/electrical/projects" / code / "profile.json").read_text())
     w, h = p["width_mm"], p["height_mm"]
-    isleft = code.endswith("L")
+    isleft = first or code.endswith("L")
     split = code.startswith("Duo")
     x0 = offset
     y0 = -h / 2
@@ -341,16 +346,26 @@ def add_board(code, offset):
             )
     font(
         tag.upper()
-        + ("   L" if isleft else "   R" if split else "   /   REV B" if classic else "   /   REV A"),
+        + (
+            "   L"
+            if isleft
+            else "   R"
+            if split
+            else "   /   USB-C"
+            if native_c
+            else "   /   REV B"
+            if classic
+            else "   /   REV A"
+        ),
         x0 + (w * 0.20 if classic else w * 0.27 if w > 190 else w * 0.41),
         h / 2 - 6.3,
         top + 0.04,
         2.85,
         bright,
     )
-    if not isleft:
+    if not isleft or native_c:
         module(x0 + p["controller_center_x"], h / 2, 9 + p["pcb_mm"] + 2.8, p["analog"])
-    if split:
+    if split and not native_c:
         xx = x0 + (128 if isleft else 8)
         box((xx, h / 2 - 17.43, 14.9), (3, 25.5, 7), black, 0.24)
         for i in range(10):
@@ -376,10 +391,10 @@ if family == "Grove":
     if tilt == 10:
         scene.render.filepath = str(out / (tag + "-tilt.png"))
 elif family == "Duo":
-    w, h = 335, 100
-    add_board("Duo48L", -w / 2)
+    w, h = (363.4 if native_c else 335), 100
+    add_board("Duo48R" if native_c else "Duo48L", -w / 2, True)
     add_board("Duo48R", w / 2 - 167.7)
-    for n in range(10):
+    for n in range(0 if native_c else 10):
         x1, x2 = -w / 2 + 128, w / 2 - 167.7 + 8
         box(
             ((x1 + x2) / 2, 44 - 2.54 * n, 19.6),

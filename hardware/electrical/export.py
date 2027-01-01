@@ -202,21 +202,26 @@ def bom(b, folder):
         writer.writerows(rows)
 
 
-def build(tag):
-    b = generate(tag)
+def build(tag, *, board=None, projects=None, validator=None, prepare=None):
+    # A variant can supply its own routing, destination and independent checker.
+    b = generate(tag) if board is None else board
     conf = b["config"]
     he = conf["analog"]
     four = he or b.get("signal_inner", False)
-    folder = HERE / "projects" / tag
+    folder = (HERE / "projects" if projects is None else projects) / tag
     folder.mkdir(exist_ok=True, parents=True)
     make_board(b, folder, tag)
     schematic(b, folder, tag)
     bom(b, folder)
+    if prepare:
+        prepare(b, folder, tag)
     pcb = folder / (tag + ".kicad_pcb")
     sch = folder / (tag + ".kicad_sch")
     checks = folder / "checks"
     checks.mkdir(exist_ok=True)
-    if tag.startswith("Grove42"):
+    if validator:
+        a = validator(b)
+    elif tag.startswith("Grove42"):
         from grove_checks import verify
 
         a = verify(b)

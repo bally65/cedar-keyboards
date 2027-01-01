@@ -1,6 +1,6 @@
 # What was checked
 
-Release scope is **17 keymaps, 19 rigid PCB projects, 2 additional flexible PCB projects, no physical samples**. A passing design check only establishes the tested property. The bundled reports keep KiCad's ignored check list and all findings visible.
+Release scope is **17 keymaps, 24 rigid PCB projects, 4 flexible PCB projects, no physical samples**. A passing design check only establishes the tested property. The bundled reports keep KiCad's ignored check list and all findings visible.
 
 | Evidence | Test | Limitation |
 | --- | --- | --- |
@@ -15,6 +15,24 @@ Release scope is **17 keymaps, 19 rigid PCB projects, 2 additional flexible PCB 
 | Mechanical | Load STEP files, check single valid solids, STL volume and watertightness, compare volumes, count and locate DXF cutouts, check split seam and dimensions. | Process shrinkage, plate stiffness, USB plug fit and switch retention must be prototyped. |
 | Firmware | Replay every physical key across three layers. Check modifier handling, release order, repeated keys, six-key overflow, and rejected invalid model/configuration data. | Desktop Python and simulated I/O do not establish CircuitPython timing or real USB enumeration. |
 | Editor | Use browser input, export JSON, reimport it, check model rejection and feed a changed binding into the same firmware logic. | The browser sends no OS keyboard events. |
+
+## Rev G · Snap, Slide and native USB-C
+
+- The seven new KiCad projects have zero ERC findings, DRC findings, unconnected items and schematic parity discrepancies on save and read-back. The existing rule exclusions are preserved in the reports. For the Plus modules the independent TS reference covers all 40 U1 positions and nets. For Duo24C the full second model covers 199 component drills, six vias and 64 routed paths.
+- Each [Snap FPC](hardware/snap/) has 31 named nets, 26 controller contacts, 21 MX receptacles, 21 diodes, 84 paste apertures, 40 vias, 109 NPTHs, 22 stiffeners and 14 bend regions. A clean build matched 16 Gerber layers, 4 drill files, 8,201 graphical primitives and 20 drawings or reports. The secondary model checks every pin, pad center, drill, trace and via. It reports three rectangular overlaps at the left thumb. [Measured circular gaps](hardware/snap/reference/Grove42SnapL/geometry-notes.json) are positive, about 1.0291, 0.4398 and 0.4398 mm. The selected part, stack, copper and tooling require supplier review.
+- [CAD read-back](hardware/snap/CAD/verified.json) checks 76 interference groups per side, each lid, the 12 × 6 mm USB boot gauge, individual extraction envelopes, 4 mm of travel and probe points at each body support. The 442-solid STEP contains 42 cap centers. Check real clip geometry and tool access. The 39 fit pairs are sampled, not an exhaustive search over all hand shapes. Only the supplied settings have full reports in the standard project. Custom builders run checks again.
+- [Slide](hardware/slide/CAD/verified.json) checks 15 structural STEP parts, 14 meshes, sheet DXF, 113 solids in the mounting view, 250 per-hand angle cases and projected moving clearances. The UI tests 34,500 combinations at allowed spacing edges. The fixture depends on preload, material, friction, levelness and grip. No load, impact, slip, comfort, durability or fatigue tests have been performed.
+- Split firmware has a local layer gesture plus optional Fn-only data sharing. The two USB HID devices do not share a USB report. Host simulations exercise both maps, combinations, disconnects and wrong-device frames. The factory scan and dimension screens reject simulated faults. No real USB enumeration, NKRO, timing, analog or manufacturing acceptance is inferred.
+
+Use [Type-C build notes](hardware/typec/), [Snap source](hardware/snap/) and [Slide source](hardware/slide/) in addition to the archived build instructions below. Run the portable tests after rebuilding the archives.
+
+```sh
+python3 -B -m unittest discover -s tests -v
+node tools/verify_arc.mjs
+node tools/verify_flex.mjs
+node tools/verify_snap.mjs
+node tools/verify_slide.mjs
+```
 
 ## Rev F · Grove42 Flex
 

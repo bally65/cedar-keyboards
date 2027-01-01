@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Grove42 Snap 開源凹面熱插拔鍵盤。查看換軸順序、三腳和五腳機械軸，取得雙面軟板、列印件、工廠預組測試和韌體。">
+<title>Grove42 Snap · 凹面熱插拔鍵盤</title>
+<link rel="stylesheet" href="flex.css">
+<link rel="stylesheet" href="snap.css">
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="gallery.html"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#174556"/><path d="M17 4 8.5 15h4L6.5 23h9v6h3v-6h9l-6-8h4Z" fill="#fff7dc"/><circle cx="25.5" cy="8.5" r="3" fill="#ffa059"/></svg>Cedar Keys</a>
+<nav><a href="./?model=Grove42" data-en="Keymap">改鍵</a><a href="slide.html" data-en="Desk fit">調掌托</a><a href="#get" data-en="Files">下載</a><button id="lang">EN</button></nav>
+</div></header>
+<main class="wrap">
+<div class="lead"><div>
+<div class="micro">REV G　/　42 KEYS　/　MX HOT-SWAP</div>
+<h1>Grove42 Snap</h1>
+<p data-en="Curved columns with 42 replaceable switches. On a preassembled board, swap a switch without soldering.">指列順著手指彎，42 顆機械軸都能換。收到預組版，換軸免焊。</p>
+</div>
+<div class="toplinks"><a class="btn" href="downloads/Grove42-Snap-quick.pdf" data-en="Swap guide">換軸圖解</a><a class="btn fill" href="downloads/Grove42-Snap-kit.zip" data-en="Download kit ↓">完整套件 ↓</a></div>
+</div>
+<div class="work"><div class="frame">
+<div class="top">
+<div class="toggles" id="views"><button data-view="keys" data-en="Keys">鍵盤</button><button data-view="section" data-en="One key">單鍵分解</button><button data-view="back" data-en="Sockets">背面軸座</button></div>
+<div class="toggles cameras"><button data-cam="reset" data-en="Reset">正視</button><button data-cam="side" data-en="Side">側視</button></div></div>
+<div class="screen">
+<canvas id="view" aria-label="Grove42 Snap 3D"></canvas>
+<svg id="callouts" aria-hidden="true"></svg>
+<img id="backup" alt="Snap switch removal illustration" width="1512" height="1092" hidden src="images/Grove42-Snap-swap.png">
+<div class="badge" id="stageBadge"></div>
+<div class="zoom"><button data-cam="closer" aria-label="Zoom in">＋</button><button data-cam="far" aria-label="Zoom out">−</button></div>
+</div>
+<div class="bottom"><strong id="chosen"></strong><span id="hint"></span></div>
+</div>
+<aside>
+<div class="row"><div class="micro" data-en="01　/　CHOOSE A SWITCH">01　/　選一顆軸</div>
+<div class="toggles"><button data-hand="L" data-en="Left">左手</button><button data-hand="R" data-en="Right">右手</button></div></div>
+<div class="row choose"><select id="key" aria-label="Switch"></select><div class="toggles"><button data-pin="3" data-en="3-pin">三腳</button><button data-pin="5" data-en="5-pin">五腳</button></div></div>
+<div id="desc"></div>
+<div class="rule"></div>
+<div class="row"><div class="micro" data-en="02　/　SWAP A SWITCH">02　/　換軸練習</div><button id="play">播放示範</button></div>
+<div class="modes"><button data-t="0" data-en="Seated">裝好</button><button data-t="41" data-en="Cap off">拔鍵帽</button><button data-t="100" data-en="Switch out">拔開關</button></div>
+<label for="travel" id="travelLabel" data-en="Pull along the switch axis">沿軸心拔出</label>
+<input type="range" id="travel" min="0" max="100" step="1" value="100">
+<div class="row tiny"><span data-en="Installed">已裝入</span><span data-en="Removed">已取出</span></div>
+<p id="instruction"></p>
+<label id="partsToggle" hidden><input id="explode" type="checkbox" checked> <span data-en="Explode the fixed layers for inspection">拉開固定層查看構造</span></label>
+</aside></div>
+<div class="notice"><b data-en="What comes preassembled?">免焊的前提</b><span data-en="A builder fits the sockets, diodes, controller, firmware and supports before delivery. These are open design files for an unbuilt prototype, with no physical units for sale.">組裝者先裝好軸座、二極體、主控和支撐件，並寫入韌體。這裡提供開源設計檔，尚未打樣或販售實體鍵盤。</span></div>
+<section class="panel">
+<img alt="Grove42 Snap assembly render" loading="lazy" width="1512" height="899" src="images/Grove42-Snap-assembly.png">
+<div><div class="micro" data-en="03　/　FIRST USE">03　/　拿到預組版</div>
+<h2 data-en="A USB-C port on each side">左右各接一條 USB-C</h2>
+<p data-en="Each hand has its own keyboard controller. Use two USB data ports on the computer or a USB hub. Both leads run out the back. Do not connect the two halves directly to each other.">每手都能獨立工作。把兩條資料線接到電腦或同一個 USB 集線器的資料埠，讓線從背後走。請勿直接把左右手互接。</p>
+<p data-en="Hold the local Fn key for its printed layer. For the other layer, tap Fn and hold it again within 220 ms. Optional software shares Fn across hands.">按住本側 Fn 使用標示的層。先點一下，在 0.22 秒內再按住，就能用另一層。右手按住 Fn 2 配 H、J、K、L 是方向鍵。跨手同步 Fn 另有選用工具。</p></div>
+</section>
+<section class="panel">
+<img alt="Rounded controller cover and USB-C plug" loading="lazy" width="1512" height="1180" src="images/Grove42-Snap-cover.png">
+<div><div class="micro">USB-C　/　2 × KB2040</div>
+<h2 data-en="Nothing exposed on top">主控藏在圓角護蓋裡</h2>
+<p data-en="Four screws enter from below. The lid conceals the controller, both pin rows and the heads of its fasteners. For service, disconnect both USB leads and have the builder open the underside.">四顆螺絲從底面鎖進盲孔，打字時看不到電路板、兩排針腳或護蓋螺絲。換軸不必拆蓋。維修前拔掉兩條 USB 線，再由製作者打開底部。</p>
+<p data-en="The clearance check used a 12 × 6 mm boot. Confirm both plug orientations with the real cable before shipping.">插頭使用寬 12、高 6 mm 的外殼模型檢查。預組出貨前須再用實際資料線試插兩種方向。</p>
+<a class="btn" href="images/Grove42-Snap-ports.png" data-en="See the rear port ↗">從後面看接口 ↗</a></div>
+</section>
+<section class="panel flip guide">
+<img alt="Separated switch, hot swap socket and support" loading="lazy" width="1512" height="1670" src="images/Grove42-Snap-module.png">
+<div><div class="micro" data-en="04　/　REPLACEMENT">04　/　自行換軸</div>
+<h2 data-en="Follow the angle of the key">跟著那顆鍵的角度拔</h2>
+<ol>
+<li><b data-en="Unplug both USB-C leads">拔掉兩條 USB-C</b><p data-en="Stabilize the case. Pull the cap along the stem with a keycap puller.">扶穩底殼，用拔帽器沿著軸心取下鍵帽。</p></li>
+<li><b data-en="Release the two clips">夾住前後卡扣</b><p data-en="Use a switch puller. Lift straight along that switch axis. Remove neighboring caps first if room is tight.">用拔軸器夾住軸體前後兩側，沿該鍵的軸線直拔。夾爪放不下時先移開旁邊的鍵帽。</p></li>
+<li><b data-en="Align both metal contacts">對準兩支金屬腳</b><p data-en="Check the pins are straight. Align the center post, pins and any fixing pegs. Press gently until seated. Stop if it binds.">確認金屬腳筆直，對好中央柱、金屬腳及兩側定位柱，再輕壓到卡扣就位。遇阻就退出檢查。</p></li>
+<li><b data-en="Refit and test">裝回鍵帽、接電試按</b><p data-en="Keep the socket, circuit and supports in place throughout. Stop if the socket shifts or the board lifts.">全程保留底座、軟板和支撐件。若軸座鬆動或板子翹起，先停用並交由組裝者檢查。</p></li>
+</ol>
+<p class="note" data-en="Exploded illustration. Only the cap and switch are meant to be removed.">本圖為構造示意。換軸只取下最上面的鍵帽和開關。</p></div>
+</section>
+<section class="panel">
+<img alt="Kailh-style sockets and diodes under the flex circuit" loading="lazy" width="1512" height="1138" src="images/Grove42-Snap-foil.png">
+<div><div class="micro" data-en="05　/　COMPATIBILITY">05　/　相容性</div>
+<h2 data-en="A fixed seat for each switch">插座固定，軸體可換</h2>
+<p data-en="The CPG151101S11 socket takes an MX mechanical switch with matching contacts and clips. Three-pin and five-pin describe the locating posts and contacts together. Both have two electrical pins.">CPG151101S11 軸座搭配接腳和卡扣相符的 MX 機械軸。三腳和五腳都只有兩支金屬接腳，五腳另有兩支塑膠定位柱。</p>
+<p data-en="Magnetic, optical, low-profile and other contact layouts are outside this design. Each curved circuit requires a matching deck and bed.">本版不支援磁軸、光軸、矮軸或接腳配置不同的開關。改變弧度時，軟板和支撐件須成套重建。</p>
+<p class="note" data-en="Solder-side render. The copper paths are highlighted.">這是軟板背面的渲染圖，銅箔走線已加深顯示。</p></div>
+</section>
+<section id="get">
+<div class="micro" data-en="06　/　OPEN FILES">06　/　開源下載</div>
+<h2 data-en="Choose the files you need">依用途拿檔案</h2>
+<div class="files">
+<article><h3 data-en="Using a finished unit">收到鍵盤</h3><p data-en="First use, the two pullers, switch orientation and a short troubleshooting list.">第一次接線、兩種拔取工具、換軸方向與故障排查。</p><a href="downloads/Grove42-Snap-quick.pdf" data-en="Quick card PDF ↗">換軸圖解 PDF ↗</a></article>
+<article><h3 data-en="Commissioning a build">委託製作</h3><p data-en="Both KiCad projects, the print set, assembly drawings, remapper, firmware and factory acceptance pack.">含左右 KiCad、光繪、列印件、預組圖解、韌體、改鍵工具和出廠測試。需另找代工。</p><a href="downloads/Grove42-Snap-kit.zip" data-en="Full kit ↓">完整製作套件 ↓</a></article>
+<article><h3 data-en="Changing the fit">改手型</h3><p data-en="Use the radii and thumb angle from an Arc fit file to regenerate both boards, decks and supports with KiCad and Python.">用曲率工坊選擇半徑及拇指角度，下載設定後用 Python 和 KiCad 同步重建 G 版軟板及機構。</p><a href="downloads/Grove42-Snap-builder.zip" data-en="Personal builder ↓">客製製圖程式 ↓</a></article>
+</div>
+<div class="links">
+<a href="slide.html" data-en="Adjustable stand ↗">可調底座 ↗</a><a href="downloads/Grove42-Snap-firmware.zip" data-en="Both firmware folders ↓">左右韌體 ↓</a><a href="downloads/Grove42-Snap-factory.zip" data-en="Factory files ↓">工廠預組資料 ↓</a><a href="downloads/Grove42-Snap-print.zip" data-en="Print set ↓">列印件 ↓</a><a href="downloads/Grove42-Snap-guide.pdf" data-en="Assembly drawing ↗">裝配圖解 ↗</a><a href="downloads/Grove42-Snap-Offline.html" download data-en="Offline viewer ↓">離線換軸示範 ↓</a><a id="guide" href="https://github.com/bally65/cedar-keyboards/blob/main/SNAP.zh-TW.md" data-en="Build notes ↗">製作說明 ↗</a></div>
+<p class="alert" data-en="Physical tests are pending. Check the reinforced stack, socket orientation, placement accuracy, insertion forces and service cycles on samples with the supplier. Renders use approximate purchased parts.">尚未進行實物測試。須請供應商確認補強疊構、插座方向和貼裝公差，再打樣量測插拔力與耐用度。外購零件以簡化外形示意。</p>
+</section>
+<footer><span>Cedar Keys　/　Grove42 Snap　/　Rev G</span><a href="https://github.com/bally65/cedar-keyboards/releases/tag/rev-g">GitHub ↗</a><a href="flex.html" data-en="Soldered Flex">直焊 Flex</a><a href="three-LICENSE.txt">Three.js</a></footer>
+</main>
+<script src="snap-data.js"></script>
+<script src="flex-core.js"></script>
+<script src="snap-core.js"></script>
+<script src="snap-view.js"></script>
+<script src="snap-ui.js"></script>
+</body></html>

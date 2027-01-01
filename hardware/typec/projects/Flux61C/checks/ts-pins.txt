@@ -1,0 +1,86 @@
+Errors: 0
+Warnings: 0
+
+Readable Netlist:
+COMPONENTS:
+ - U1:
+
+NET: GND
+  - U1 GND23
+  - U1 GND28
+  - U1 GND38
+  - U1 GND18
+  - U1 GND13
+  - U1 GND8
+  - U1 GND3
+
+
+EMPTY NET PINS:
+  - U1 GP0
+  - U1 GP1
+  - U1 GP2
+  - U1 GP3
+  - U1 GP4
+  - U1 GP5
+  - U1 GP6
+  - U1 GP7
+  - U1 GP8
+  - U1 GP9
+  - U1 GP10
+  - U1 GP11
+  - U1 GP12
+  - U1 GP13
+  - U1 GP14
+  - U1 GP15
+  - U1 3V3
+  - U1 GP28
+  - U1 GP27
+  - U1 GP26
+  - U1 GP20
+  - U1 GP19
+  - U1 GP18
+  - U1 GP17
+  - U1 GP16
+
+COMPONENT_PINS:
+U1
+- pin1(GP0): NETS(E0)
+- pin2(GP1): NETS(E1)
+- pin3(GND3): NETS(GND)
+- pin4(GP2): NETS(E2)
+- pin5(GP3): NETS(E3)
+- pin6(GP4): NETS(E4)
+- pin7(GP5): NETS(E5)
+- pin8(GND8): NETS(GND)
+- pin9(GP6): NETS(E6)
+- pin10(GP7): NETS(E7)
+- pin11(GP8): NETS(E8)
+- pin12(GP9): NETS(E9)
+- pin13(GND13): NETS(GND)
+- pin14(GP10): NETS(E10)
+- pin15(GP11): NETS(E11)
+- pin16(GP12): NETS(E12)
+- pin17(GP13): NETS(E13)
+- pin18(GND18): NETS(GND)
+- pin19(GP14): NETS(E14)
+- pin20(GP15): NETS(E15)
+- pin21(GP16): NETS(E16)
+- pin22(GP17): NETS(E17)
+- pin23(GND23): NETS(GND)
+- pin24(GP18): NETS(E18)
+- pin25(GP19): NETS(E19)
+- pin26(GP20): NETS(E20)
+- pin27(GP21): NOT_CONNECTED
+- pin28(GND28): NETS(GND)
+- pin29(GP22): NOT_CONNECTED
+- pin30(RUN): NOT_CONNECTED
+- pin31(GP26): NETS(Y2)
+- pin32(GP27): NETS(Y1)
+- pin33(AGND): NOT_CONNECTED
+- pin34(GP28): NETS(Y0)
+- pin35(VREF): NOT_CONNECTED
+- pin36(3V3): NETS(VCC)
+- pin37(EN): NOT_CONNECTED
+- pin38(GND38): NETS(GND)
+- pin39(VSYS): NOT_CONNECTED
+- pin40(VBUS): NOT_CONNECTED

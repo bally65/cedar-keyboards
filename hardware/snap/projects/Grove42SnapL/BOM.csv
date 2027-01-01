@@ -1,0 +1,5 @@
+Refs,Quantity,Part,Installation
+SW1 SW2 SW3 SW4 SW5 SW6 SW13 SW14 SW15 SW16 SW17 SW18 SW25 SW26 SW27 SW28 SW29 SW30 SW37 SW38 SW39,21,CPG151101S11,BOTTOM socket. Check shell and sleeve orientation against socket-map.csv before placement
+D1 D2 D3 D4 D5 D6 D13 D14 D15 D16 D17 D18 D25 D26 D27 D28 D29 D30 D37 D38 D39,21,1N4148W-7-F SOD123,Bottom. Band to K on pad 2. Verify with cathodes.csv
+U1,1,Adafruit KB2040 #5302,Top. 2x 1x13 headers. USB to rear
+H1-H4,4,M2x10 + 0.40 insulating washer,Head under IO island. Engage blind tapped cover

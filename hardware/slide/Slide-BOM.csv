@@ -1,0 +1,11 @@
+name,qty,unit,specification,用途
+Grove42 Snap,1,pair,Full upper build with both native USB-C modules and cables,沿用上部機電件。下方零件取代舊底殼與斜座
+slide_base,1,plate,620 x 300 x 3 mm aluminium R15,用 slide_cut.dxf。切割後去毛邊
+slide_anchor,2,bar,Metal 72 x 19 x 5.5 mm with two M5 x 0.8 tapped holes,中心距 48。Ø4.2 導孔需加工螺紋
+slide_l_tray + slide_r_tray,2,tray,Left and right Slide palm trays,每手一個。不可混用舊底殼
+slide_saddle,2,part,Solid insulating palm saddle R68 with six M3 x 0.5 tapped pilots,每手一個。需攻牙
+slide_l_footXX,1,part,Select 00 05 10 15 or 20 degrees,左托架。需要多個角度時備用
+slide_r_footXX,1,part,Select 00 05 10 15 or 20 degrees,右托架。可與左手不同
+Base locks,4,set,M5 x 12 button head up to 2.75 mm high plus 1 mm washer OD 10,兩側各兩支。上鎖入壓條
+Palm locks,4,set,M3 x 12 button head up to 1.85 mm high plus 0.60 mm washer OD 6.9,兩側各兩支。由底面往上鎖
+Feet,4,strip,570 x 12 x 7 mm insulating non-slip strips,依安裝圖定位。受壓後確認仍有間隙

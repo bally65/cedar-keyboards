@@ -1,0 +1,26 @@
+Group,Ref,Qty,Unit,Specification,備註
+FPC,Grove42SnapL,1,piece,Left two-layer PI flex 0.12 mm plus 22 top reinforcements,左板。局部完成厚度 1.60 mm。含膠補強目標 1.48 mm
+FPC,Grove42SnapR,1,piece,Right two-layer PI flex 0.12 mm plus 22 top reinforcements,右板另製。不可鏡射左手或改用 F 版光繪
+SMT,SW1-SW42,42,piece,Kailh CPG151101S11 MX hot-swap receptacle,背面貼裝。先確認型號與實際包裝方向。不得替換其他座
+SMT,D1-D42,42,piece,Diodes Inc 1N4148W-7-F SOD123,背面預焊。色環朝 K。本案焊盤 1 為 A。焊盤 2 為 K
+Interface,PE1-PE42,42,piece,Insulating bearing patch 3.15 x 2.69 mm as fitted,名義 0.15 mm 含膠。依逐鍵間隙選不導電硬質墊膜。僅貼底托頂面
+Keys,MX,42,piece,Compatible 1u MX contact switch with 1.5 mm clips,三腳或五腳擇一。兩金屬腳距須匹配。請先以來料測試
+Controller,U1,2,piece,Adafruit KB2040 5302,左右各一顆。USB-C 朝後。蓋上護蓋前載入對應手別韌體
+Controller,U1 headers,4,strip,1x13 male 2.54 mm pitch,兩列中心距 15.24 mm。核對實際針長。主控底面距補強面約 2.43 mm
+Power,USB,2,cable,USB-C data cable with slim molded plug,每手一條。建議插頭本體不大於寬 12 高 6 mm。可用兩個電腦資料埠或標準集線器
+Option,USB data hub,1,piece,USB hub with two USB-C downstream data ports and USB-C upstream,可選。若電腦已有兩個資料埠可直連。不可用無源一分二線
+Print,snap_l_lid + snap_r_lid,2,part,Opaque insulating controller lids with blind M2 x 0.4 tapped pilots,左右各一。每蓋 4 孔。加工後全牙深至少 3.4 mm。不可穿透。需試鎖驗證
+Print,snap_l_deck + snap_r_deck,2,part,Rev G capture decks with four stops per position,左右立體定位架各一
+Print,snap_l_bed + snap_r_bed,2,part,Rev G forming beds with 21 load posts per side,左右底托各一
+Print,snap_l_grid + snap_r_grid,2,part,Rev G 5.95 mm insulating load grids,左右底殼內各放一片。禁止使用導電材質
+Print,snap_shim,2,part,2.00 mm IO spreader,左右各一片 U 形墊框。開口向後
+Print,grove42l_tray + grove42r_tray,2,part,Rev D insulated palm trays,沿用左右圓滑凹槽掌托底殼
+Print,arc_cap117 or arc_cap120 or arc_cap125,42,part,Arc R36 dished 1u caps,以 arc_fit 試配軸心尺寸。三種擇一。印件無刻字
+Hardware,H1-H4 per half,8,set,M2x10 screw plus 0.40 mm insulating washer,從板底鎖入護蓋 M2 盲孔。頭徑最多 4 mm、墊圈外徑最多 4.4 mm。鎖入量 3 mm
+Hardware,Tray mounts,12,set,M3x25 mm screw with nut and insulating washer,頭與墊片外徑至多 6.5 mm。下方突出至多 5 mm
+Feet,Flat feet,8,part,Insulated adhesive feet taller than underside protrusions,平放時使用。選用斜座時移除
+Tools,Keycap puller,1,tool,Wire keycap puller,交付時附拔帽器。需與實際鍵帽相符
+Tools,Switch puller,1,tool,Slim switch puller for MX clips,交付時附拔軸器。檢查尺寸為爪寬 3.0 厚 0.45 mm。需實物試用
+Option,Cradles,2,part,Rev D rise05 or rise10,5 或 10 度。同角度左右各一。也可平放
+Option,arc_lift,2,part,8 mm optional palm riser,掌托加高。先試不加高再決定
+Trial,arc_fit,1,part,MX cross test piece,識別孔一至三個分別為 1.17、1.20、1.25 mm

@@ -65,17 +65,20 @@ def upper(m):
         b = k["bend"]
         if b:
             a = b["rad"]
-            center = f.frame(b, f.place(k, off=f.DEPTH - f.CONTACT))[0]
+            center = f.frame(b, f.place(k, off=f.DEPTH + k.get("drop", 0) - f.CONTACT))[0]
             meet = center / (1 + math.cos(a))
 
             def z(u):
                 return f.SEAT + (u - meet) * math.tan(a)
 
             thumb = k["r"] == 3
-            width = 21.30 if thumb else 18.55
-            clear = 19.80 if thumb else 17.48
+            hot = m.get("socket", False)
+            width = 21.30 if thumb else 18.80 if hot else 18.55
+            clear = 19.80 if thumb else 17.90 if hot else 17.48
+            # The hot-swap solder tabs are offset toward local -X on both hands.
+            shift = bd.Pos(-0.635 if hot and not thumb else 0, 0, 0)
             top_end = center + (9.80 if thumb else 9.32)
-            pocket_end = center + (11.30 if thumb else 10.73)
+            pocket_end = center + ((11.95 if hot else 11.30) if thumb else 10.73)
             start = meet - 0.70
             hump = prism(
                 b,
@@ -90,7 +93,7 @@ def upper(m):
             # Small radii keep the exposed high edges smooth.
             at_max = max(hump.edges(), key=lambda e: e.center().Z)
             hump = bd.fillet([at_max], 0.62)
-            bumps.append(hump)
+            bumps.append(hump.moved(shift))
             drop = 2.90 / math.cos(a)
             cuts.append(
                 prism(
@@ -102,7 +105,7 @@ def upper(m):
                         (pocket_end, z(pocket_end) - drop),
                         (start, z(start) - drop),
                     ],
-                )
+                ).moved(shift)
             )
     block = check(block.fuse(*bumps), "raised beds")
     block = check(block.cut(*cuts), "underpasses")
@@ -115,7 +118,9 @@ def upper(m):
         seats.append(axial(k, bd.Box(16.10, 16.10, 7.5), -f.CLIP - 3.75))
     block = check(block.cut(*seats, *fast), "retainers")
     return label(
-        block.moved(bd.Pos(0, 0, -CARRIER)), "Grove42 Flex " + m["side"] + " upper deck", "#285247"
+        block.moved(bd.Pos(0, 0, -CARRIER)),
+        ("Grove42 Snap " if m.get("socket") else "Grove42 Flex ") + m["side"] + " upper deck",
+        "#285247",
     )
 
 

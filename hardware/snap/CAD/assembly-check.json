@@ -1,0 +1,11 @@
+{
+  "usb_devices": 2,
+  "solids": 442,
+  "caps_verified": 42,
+  "sphere_center_max_error_mm": 0.0,
+  "assembly_extents_mm": [
+    443.7548,
+    197.4552,
+    57.5404
+  ]
+}

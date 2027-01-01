@@ -1,0 +1,388 @@
+{
+  "physical_sample": false,
+  "keys": 42,
+  "travel_mm": 4,
+  "settings": {
+    "model": "Grove42-Arc",
+    "version": 1,
+    "L": {
+      "pinky": 54,
+      "ring": 64,
+      "middle": 74,
+      "index": 66,
+      "thumb": 8
+    },
+    "R": {
+      "pinky": 54,
+      "ring": 64,
+      "middle": 74,
+      "index": 66,
+      "thumb": 8
+    }
+  },
+  "parts": {
+    "snap_shim": {
+      "size_mm": [
+        35.5,
+        36.95,
+        2.0
+      ],
+      "watertight": true,
+      "solids": 1,
+      "mesh_volume_error": 1.08e-05,
+      "Euler": -6
+    },
+    "snap_l_deck": {
+      "size_mm": [
+        158.0,
+        124.0,
+        12.4122
+      ],
+      "watertight": true,
+      "solids": 1,
+      "mesh_volume_error": 4.8e-06,
+      "Euler": -88
+    },
+    "snap_l_bed": {
+      "size_mm": [
+        158.0,
+        124.0,
+        11.5897
+      ],
+      "watertight": true,
+      "solids": 1,
+      "mesh_volume_error": 1e-06,
+      "Euler": -10
+    },
+    "snap_l_grid": {
+      "size_mm": [
+        131.091,
+        109.0144,
+        5.95
+      ],
+      "watertight": true,
+      "solids": 1,
+      "mesh_volume_error": 1e-07,
+      "Euler": -28
+    },
+    "snap_l_lid": {
+      "size_mm": [
+        36.78,
+        43.58,
+        6.15
+      ],
+      "watertight": true,
+      "solids": 1,
+      "mesh_volume_error": 4.97e-05,
+      "Euler": 2
+    },
+    "snap_r_deck": {
+      "size_mm": [
+        158.0,
+        124.0,
+        12.4122
+      ],
+      "watertight": true,
+      "solids": 1,
+      "mesh_volume_error": 4.7e-06,
+      "Euler": -88
+    },
+    "snap_r_bed": {
+      "size_mm": [
+        158.0,
+        124.0,
+        11.5897
+      ],
+      "watertight": true,
+      "solids": 1,
+      "mesh_volume_error": 1e-06,
+      "Euler": -10
+    },
+    "snap_r_grid": {
+      "size_mm": [
+        130.9095,
+        109.6447,
+        5.95
+      ],
+      "watertight": true,
+      "solids": 1,
+      "mesh_volume_error": 2e-07,
+      "Euler": -28
+    },
+    "snap_r_lid": {
+      "size_mm": [
+        36.78,
+        43.58,
+        6.15
+      ],
+      "watertight": true,
+      "solids": 1,
+      "mesh_volume_error": 4.98e-05,
+      "Euler": 2
+    }
+  },
+  "fit": {
+    "L": {
+      "hand": "L",
+      "usb_boot_mm": [
+        12,
+        21,
+        6
+      ],
+      "native_type_c": 1,
+      "blind_holes": 4,
+      "nominal_thread_engagement_mm": 3.0,
+      "lip_checks": 84,
+      "capture_faces": 84,
+      "aligned_switch_holes": 105,
+      "header_contacts": 26,
+      "socket_bearing_probes": 105,
+      "pairs_checked": 76,
+      "tested_pairs": [
+        "lid / deck",
+        "lid / IO",
+        "lid / headers",
+        "lid / FPC",
+        "lid / bodies",
+        "lid / stroke",
+        "lid / screws",
+        "lid / puller",
+        "lid / withdraw",
+        "lid / tray",
+        "deck / bed",
+        "deck / FPC",
+        "deck / tray",
+        "deck / lift",
+        "deck / shim",
+        "deck / stroke",
+        "deck / bodies",
+        "deck / pins",
+        "deck / screws",
+        "deck / IO",
+        "deck / socket",
+        "deck / withdraw",
+        "deck / puller",
+        "bed / FPC",
+        "bed / tray",
+        "bed / lift",
+        "bed / shim",
+        "bed / pins",
+        "bed / diodes",
+        "bed / screws",
+        "bed / IO",
+        "bed / headers",
+        "bed / socket",
+        "bed / tabs",
+        "bed / seat_film",
+        "bed / grid",
+        "grid / FPC",
+        "grid / tray",
+        "grid / screws",
+        "grid / IO",
+        "grid / headers",
+        "FPC / tray",
+        "FPC / lift",
+        "FPC / shim",
+        "FPC / screws",
+        "FPC / socket",
+        "FPC / tabs",
+        "FPC / pins",
+        "tray / pins",
+        "tray / IO",
+        "tray / headers",
+        "tray / socket",
+        "shim / stroke",
+        "shim / screws",
+        "shim / IO",
+        "shim / headers",
+        "stroke / screws",
+        "stroke / lift",
+        "stroke / IO",
+        "pins / diodes",
+        "pins / screws",
+        "pins / socket",
+        "pins / seat_film",
+        "pins / tabs",
+        "screws / IO",
+        "screws / headers",
+        "screws / socket",
+        "screws / puller",
+        "screws / withdraw",
+        "socket / diodes",
+        "socket / tabs",
+        "socket / seat_film",
+        "seat_film / tabs",
+        "seat_film / diodes",
+        "IO / puller",
+        "IO / withdraw"
+      ],
+      "overlaps": 0,
+      "min_cap_gap_mm": 1.270343,
+      "min_cap_to_M3_head_mm": 2.799944,
+      "flex_volume_error_mm3": 0.0,
+      "flex_pieces": 1,
+      "stiffener_count": 22,
+      "removal": {
+        "margins": {
+          "switch": {
+            "gap_mm": 3.45,
+            "keys": [
+              30,
+              29
+            ]
+          },
+          "puller": {
+            "gap_mm": 5.300876,
+            "keys": [
+              4,
+              16
+            ]
+          },
+          "cap_box": {
+            "gap_mm": 1.270343,
+            "keys": [
+              28,
+              16
+            ]
+          }
+        },
+        "clear_adjacent_caps": {},
+        "lift_mm": 16.0,
+        "cap_lift_mm": 4.6,
+        "jaw_width_mm": 3.0,
+        "jaw_thickness_mm": 0.45
+      }
+    },
+    "R": {
+      "hand": "R",
+      "usb_boot_mm": [
+        12,
+        21,
+        6
+      ],
+      "native_type_c": 1,
+      "blind_holes": 4,
+      "nominal_thread_engagement_mm": 3.0,
+      "lip_checks": 84,
+      "capture_faces": 84,
+      "aligned_switch_holes": 105,
+      "header_contacts": 26,
+      "socket_bearing_probes": 105,
+      "pairs_checked": 76,
+      "tested_pairs": [
+        "lid / deck",
+        "lid / IO",
+        "lid / headers",
+        "lid / FPC",
+        "lid / bodies",
+        "lid / stroke",
+        "lid / screws",
+        "lid / puller",
+        "lid / withdraw",
+        "lid / tray",
+        "deck / bed",
+        "deck / FPC",
+        "deck / tray",
+        "deck / lift",
+        "deck / shim",
+        "deck / stroke",
+        "deck / bodies",
+        "deck / pins",
+        "deck / screws",
+        "deck / IO",
+        "deck / socket",
+        "deck / withdraw",
+        "deck / puller",
+        "bed / FPC",
+        "bed / tray",
+        "bed / lift",
+        "bed / shim",
+        "bed / pins",
+        "bed / diodes",
+        "bed / screws",
+        "bed / IO",
+        "bed / headers",
+        "bed / socket",
+        "bed / tabs",
+        "bed / seat_film",
+        "bed / grid",
+        "grid / FPC",
+        "grid / tray",
+        "grid / screws",
+        "grid / IO",
+        "grid / headers",
+        "FPC / tray",
+        "FPC / lift",
+        "FPC / shim",
+        "FPC / screws",
+        "FPC / socket",
+        "FPC / tabs",
+        "FPC / pins",
+        "tray / pins",
+        "tray / IO",
+        "tray / headers",
+        "tray / socket",
+        "shim / stroke",
+        "shim / screws",
+        "shim / IO",
+        "shim / headers",
+        "stroke / screws",
+        "stroke / lift",
+        "stroke / IO",
+        "pins / diodes",
+        "pins / screws",
+        "pins / socket",
+        "pins / seat_film",
+        "pins / tabs",
+        "screws / IO",
+        "screws / headers",
+        "screws / socket",
+        "screws / puller",
+        "screws / withdraw",
+        "socket / diodes",
+        "socket / tabs",
+        "socket / seat_film",
+        "seat_film / tabs",
+        "seat_film / diodes",
+        "IO / puller",
+        "IO / withdraw"
+      ],
+      "overlaps": 0,
+      "min_cap_gap_mm": 1.270343,
+      "min_cap_to_M3_head_mm": 2.799944,
+      "flex_volume_error_mm3": 0.0,
+      "flex_pieces": 1,
+      "stiffener_count": 22,
+      "removal": {
+        "margins": {
+          "switch": {
+            "gap_mm": 3.45,
+            "keys": [
+              36,
+              35
+            ]
+          },
+          "puller": {
+            "gap_mm": 5.300876,
+            "keys": [
+              9,
+              21
+            ]
+          },
+          "cap_box": {
+            "gap_mm": 1.270343,
+            "keys": [
+              33,
+              21
+            ]
+          }
+        },
+        "clear_adjacent_caps": {},
+        "lift_mm": 16.0,
+        "cap_lift_mm": 4.6,
+        "jaw_width_mm": 3.0,
+        "jaw_thickness_mm": 0.45
+      }
+    }
+  }
+}

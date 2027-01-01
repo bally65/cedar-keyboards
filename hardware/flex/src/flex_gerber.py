@@ -12,12 +12,18 @@ from export import require
 FR4 = "fr4t_1.2.gbr"
 
 
+def stiff_file(m):
+    return "fr4t_1.48.gbr" if m.get("socket") else FR4
+
+
 def make_stiffener(folder, m, b):
     # Same XY and tool datum as KiCad. Dark = 1.2 mm top stiffener, clear = relief.
     holes = list(stiff_holes(b))
     codes = {d: i + 11 for i, d in enumerate(sorted({q[2] for q in holes}))}
     out = [
-        "G04 Grove42 Flex top FR4 1.2 mm only. Dark material clear openings.*",
+        "G04 Grove42 Snap FR4 plus bond 1.48 mm. Dark material clear openings.*"
+        if m.get("socket")
+        else "G04 Grove42 Flex top FR4 1.2 mm only. Dark material clear openings.*",
         "%FSLAX46Y46*%",
         "%MOMM*%",
         "%LPD*%",
@@ -40,12 +46,14 @@ def make_stiffener(folder, m, b):
         out.append(f"D{i}*")
         out.extend(pt(x, y) + "D03*" for x, y, z in holes if z == d)
     out += ["%LPD*%", "M02*"]
-    (folder / FR4).write_text("\n".join(out) + "\n")
+    (folder / stiff_file(m)).write_text("\n".join(out) + "\n")
 
 
 def verify(folder, tag, m, b):
     def ger(s):
-        return GerberFile.open(folder / (FR4 if s == "FR4" else tag + "-" + s + ".gbr")).objects
+        return GerberFile.open(
+            folder / (stiff_file(m) if s == "FR4" else tag + "-" + s + ".gbr")
+        ).objects
 
     d = json.loads((folder / (tag + "-job.gbrjob")).read_text())
     mat = d["MaterialStackup"]
@@ -73,7 +81,7 @@ def verify(folder, tag, m, b):
     pads = {(p["ref"], a["pin"]): a for p in b["parts"] for a in p["pads"] if a["pin"]}
     paste = ger("B_Paste")
     need = [a for a in pads.values() if "w" in a]
-    require(len(paste) == len(need) == 42, "B paste pads")
+    require(len(paste) == len(need) == (84 if m.get("socket") else 42), "B paste pads")
     for p in paste:
         found = [a for a in need if math.dist((p.x, -p.y), (a["x"], a["y"])) < 0.00009]
         require(len(found) == 1, "back placement")
@@ -142,4 +150,7 @@ def verify(folder, tag, m, b):
             coverlay_windows=len(windows),
         )
     report["paste_apertures"] = len(paste)
+    if m.get("socket"):
+        report["stiffener_gerber"] = stiff_file(m)
+        report["nominal_finished_pad_stack_mm"] = round(m["stiff"] + f.THICK, 3)
     return report

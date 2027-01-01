@@ -1,0 +1,24 @@
+Grove42 Snap  /  Rev G  /  Custom geometry
+
+先讀 SNAP.zh-TW.md。本套用來重建配對的機電圖檔。
+在弧度工坊調整十個參數，只替換解壓根目錄的 Grove42-Arc-fit.json。
+指定新的輸出資料夾。請使用該次輸出的左右板、補強、列印件、
+折彎表、裝配座標和原尺寸核對圖。PCB 在裝配時一次成形。
+共用底殼、鍵帽、韌體與測試工具可從完整版取得。
+請勿交叉搭配 F 版的軟板、定位架、底托或其他手型的零件。
+
+Read SNAP.md. Use the fit JSON from the Arc editor, not a keymap. The sample
+uses the stock radii. Create a NEW output directory on each run. Keep both
+circuits, decks, beds, load grids, bend tables and the 1:1 proof together.
+The shared flex source directory is required. Order only Grove42SnapL/R.
+Download the full kit for trays, caps, firmware and factory procedures.
+Python 3.12, KiCad CLI 10.0.9. Set KICAD_CLI to the binary path if necessary.
+
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements-design.txt
+python hardware/snap/build.py Grove42-Arc-fit.json --out my-snap
+
+https://bally65.github.io/cedar-keyboards/arc.html
+https://bally65.github.io/cedar-keyboards/snap.html
+https://github.com/bally65/cedar-keyboards/releases/tag/rev-g

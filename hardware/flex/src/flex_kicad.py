@@ -19,23 +19,41 @@ def stiff_holes(b):
         for a in p["pads"]:
             if "drill" in a:
                 # Oversize machined stiffener relief. Holes in the FPC remain at pin dimensions.
-                yield (a["x"], a["y"], round(a["drill"] + (0.50 if a["pin"] else 0.40), 3))
+                # The hot-swap island NPTHs are finished through the bonded stack in registration.
+                extra = 0 if p.get("fp") == "MX_CPG151101S11" else 0.50 if a["pin"] else 0.40
+                yield (a["x"], a["y"], round(a["drill"] + extra, 3))
 
 
 def emit(m, b, folder, tag):
     folder.mkdir(parents=True, exist_ok=True)
     schematic(b, folder, tag)
+    hot = m.get("socket", False)
+    series, revision = ("Snap", "G") if hot else ("Flex", "F")
     for dest in (folder / (tag + ".kicad_sch"), folder / "Cedar.kicad_sym"):
         content = (
             dest.read_text()
-            .replace("Grove42   /   Rev C", "Flex   /   Rev F")
-            .replace('(rev "C")', '(rev "F")')
+            .replace("Grove42   /   Rev C", f"{series}   /   Rev {revision}")
+            .replace('(rev "C")', f'(rev "{revision}")')
         )
         content = (
             content.replace("Cedar:D35", "Cedar:SmallSignal")
             .replace('(symbol "D35"', '(symbol "SmallSignal"')
             .replace('(symbol "D35_', '(symbol "SmallSignal_')
         )
+        if hot:
+            content = (
+                content.replace(
+                    "Passive left half. J1 connects to J1 on the right, pin for pin.",
+                    "USB-C on each hand. Use separate USB data ports or a USB hub.",
+                )
+                .replace(
+                    "USB at top. The KB2040 supplies power. See hardware notes for assembly and tests.",
+                    "USB-C on each hand. Use separate USB data ports or a USB hub.",
+                )
+                .replace(
+                    "J1.1-6 = C0-5, J1.7-10 = R0-3", "USB device - independent 4 x 6 scan per side"
+                )
+            )
         dest.write_text(content)
 
     def signal(p, a):
@@ -84,7 +102,7 @@ def emit(m, b, folder, tag):
         lines.append(polygon(f.region(seg), "Dwgs.User", 0.10))
     lines += [
         text(
-            "Grove42 Flex / " + m["side"] + " / Rev F",
+            f"Grove42 {series} / " + m["side"] + f" / Rev {revision}",
             137 if m["side"] == "L" else 21.0,
             42.4,
             "B.SilkS",
@@ -92,7 +110,11 @@ def emit(m, b, folder, tag):
             0.16,
         ),
         text(
-            "F.Adhes = FR4 1.2 mm (switch side)    |    Dwgs.User = static bends    |    B.Cu = diode side",
+            (
+                "F.Adhes = FR4 + bond 1.48 mm   |   1.60 mm finished lands   |   Dwgs.User = static bends   |   B.Cu = sockets + diodes"
+                if hot
+                else "F.Adhes = FR4 1.2 mm (switch side)    |    Dwgs.User = static bends    |    B.Cu = diode side"
+            ),
             79,
             129,
             "Cmts.User",
@@ -140,7 +162,26 @@ def emit(m, b, folder, tag):
 
         header = f'(footprint {q(lib)} (layer "{side}.Cu") (uuid {uid(tag + "/pcb/" + ref)}) (at {coords([x, y])}{spin})'
         bits = [prop("Value", p["value"], 1.5), "(attr " + attrs + ")"]
-        if kind == "MX":
+        if kind == "MX" and hot:
+            # Local origin is the assembly pick point, 0.635 mm left of the switch center.
+            bits.append(rect((-6.365, -3.19), (7.635, 10.81), "F.Fab", 0.10))
+            sleeve = [
+                (-5.45, -0.95),
+                (-5.15, -2.05),
+                (-4.40, -2.73),
+                (-3.45, -2.95),
+                (5.45, -2.95),
+                (5.45, 1.05),
+                (0.635, 1.05),
+                (-0.55, 1.36),
+                (-1.44, 2.06),
+                (-1.98, 2.94),
+                (-5.45, 2.94),
+            ]
+            bits.extend(line(q1, q2, "B.Fab", 0.10) for q1, q2 in zip(sleeve, sleeve[1:] + sleeve[:1]))
+            lines.append(label(ref, 0.635, 10.06))
+            lines.append(label("1", 7.12, 1.62, 0.84))
+        elif kind == "MX":
             bits.append(rect((-7, -7), (7, 7), "F.Fab", 0.1))
             lines.append(label(ref, 0, 6.25))
         elif kind == "D35":
@@ -167,7 +208,7 @@ def emit(m, b, folder, tag):
                 pos = coords(p["local"][i])
             else:
                 pos = coords((a["x"] - x, a["y"] - y))
-            if smd:
+            if smd and "w" in a:
                 detail = f'smd rect (at {pos}{spin}) (size {a["w"]} {a["h"]}) (layers "B.Cu" "B.Paste" "B.Mask")'
             else:
                 hole = "thru_hole" if a["pin"] else "np_thru_hole"

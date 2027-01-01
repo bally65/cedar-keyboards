@@ -1,0 +1,47 @@
+[
+  {
+    "message": "pcb_hole [pcb_hole_100] overlaps with pcb_hole [pcb_hole_101]",
+    "hole_centers_mm": [
+      [
+        108.8856,
+        96.1408
+      ],
+      [
+        111.9084,
+        99.5804
+      ]
+    ],
+    "circle_gap_mm": 1.029101,
+    "projected_boxes_intersect": true
+  },
+  {
+    "message": "pcb_hole [pcb_hole_100] overlaps with pcb_hole [pcb_hole_102]",
+    "hole_centers_mm": [
+      [
+        108.8856,
+        96.1408
+      ],
+      [
+        107.0015,
+        98.2656
+      ]
+    ],
+    "circle_gap_mm": 0.439825,
+    "projected_boxes_intersect": true
+  },
+  {
+    "message": "pcb_hole [pcb_hole_105] overlaps with pcb_hole [pcb_hole_107]",
+    "hole_centers_mm": [
+      [
+        133.2191,
+        105.1435
+      ],
+      [
+        130.8492,
+        106.7082
+      ]
+    ],
+    "circle_gap_mm": 0.439844,
+    "projected_boxes_intersect": true
+  }
+]

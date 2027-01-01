@@ -98,7 +98,8 @@ def core(m, b):
     arcs = f.segments(m)
     holes = [(a["x"], a["y"], a["drill"]) for p in b["parts"] for a in p["pads"] if "drill" in a]
     holes += [(v["x"], v["y"], v["drill"]) for v in b["vias"]]
-    g = skin(flat["root"], None, holes, -f.THICK / 2, f.THICK / 2)
+    shift = f.STIFF - m.get("stiff", f.STIFF)
+    g = skin(flat["root"], None, holes, -f.THICK / 2 + shift, f.THICK / 2 + shift)
     extras = []
     for seg in arcs:
         extras += [hinge(seg), skin(flat[seg["id"]], seg, holes, -f.THICK / 2, f.THICK / 2)]
@@ -115,7 +116,9 @@ def backed(m, b):
     parts = []
     lookup = {q["id"]: q for q in f.segments(m)}
     for name, r in st.items():
-        patch = skin(r, lookup.get(name), holes, f.THICK / 2, f.THICK / 2 + f.STIFF)
+        height = m.get("stiff", f.STIFF)
+        start = f.THICK / 2 + (f.STIFF - height if name not in lookup else 0.0)
+        patch = skin(r, lookup.get(name), holes, start, start + height)
         parts.append(label(patch, "Backer " + name, "#4C8371"))
     return parts
 

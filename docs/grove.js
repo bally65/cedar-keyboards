@@ -71,8 +71,7 @@ const GROVE = (() => {
       const [x, y] = project(sign, k.x, k.y)
       return { ...k, x: x - 3, y: y - 3, turn: k.angle + sign * yaw }
     })
-    let back = '',
-      ends = []
+    let back = ''
     for (const sign of [1, -1]) {
       const side = sign === 1 ? 'L' : 'R',
         p = m.halves[side]
@@ -151,40 +150,10 @@ const GROVE = (() => {
         '<text x="' +
         (sign > 0 ? 91 : 66) +
         '" y="8.4" font-family="Arial,sans-serif" font-size="3.2" fill="#fffce7" text-anchor="middle" font-weight="700" letter-spacing=".6">GROVE 42</text>'
-      if (sign < 0) {
-        back +=
-          '<rect x="19.1" y=".6" width="17.8" height="33" rx="1.6" fill="#223139"/><rect x="23.5" y="-.4" width="9" height="7.4" rx="1" fill="#d9e0db"/><path d="M28 11l5 5-5 5-5-5z" fill="#545b5d"/><circle cx="28" cy="27.5" r="1.8" fill="#989b93"/>'
-        for (const x of [20.38, 35.62])
-          for (let j = 0; j < 13; j++)
-            back += '<circle cx="' + x + '" cy="' + (1.9 + j * 2.54) + '" r=".66" fill="#cfb072"/>'
-      }
-      back += '<rect x="' + (p.link - 2.5) + '" y="4" width="5" height="27" rx=".9" fill="#252c2d"/></g>'
-      ends.push(project(sign, p.link, 17.43))
+      const ux = sign > 0 ? 134.2 : 23.8
+      const left = sign > 0 ? 120.57 : 0.65
+      back += `<rect x="${left}" y="0" width="36.78" height="40.08" rx="3.1" fill="var(--plate)" stroke="#9fbab7" stroke-width=".44"/><rect x="${ux - 5}" y="-1.9" width="10" height="2.2" rx="1.1" fill="#273e43"/></g>`
     }
-    const [[xl, yl], [xr, yr]] = ends
-    const cable =
-      'M' +
-      xl +
-      ' ' +
-      yl +
-      ' C' +
-      (xl + 10) +
-      ' ' +
-      (yl - 12) +
-      ' ' +
-      (xr - 10) +
-      ' ' +
-      (yr - 12) +
-      ' ' +
-      xr +
-      ' ' +
-      yr
-    back +=
-      '<path d="' +
-      cable +
-      '" stroke="#343f3e" stroke-width="7" fill="none"/><path d="' +
-      cable +
-      '" stroke="#d4845e" stroke-width=".7" fill="none"/>'
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
     svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h)
     svg.setAttribute('aria-hidden', 'true')

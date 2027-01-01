@@ -1,0 +1,18 @@
+keyboard,circuit,controller,usb_c_data_cables,key_count,full_kit,firmware,stock_adjustment
+Cedar12,Cedar12,Adafruit KB2040,1,12,Cedar12-kit.zip,Cedar12-firmware.zip,fixed key pitch
+Cedar16,Cedar16,Adafruit KB2040,1,16,Cedar16-kit.zip,Cedar16-firmware.zip,fixed key pitch
+Cedar48,Cedar48,Adafruit KB2040,1,48,Cedar48-kit.zip,Cedar48-firmware.zip,fixed key pitch
+Cedar60,Cedar60,Adafruit KB2040,1,60,Cedar60-kit.zip,Cedar60-firmware.zip,fixed key pitch
+Cedar72,Cedar72,Adafruit KB2040,1,72,Cedar72-kit.zip,Cedar72-firmware.zip,fixed key pitch
+Breeze48,Breeze48,Adafruit KB2040,1,48,Breeze48-kit.zip,Breeze48-firmware.zip,fixed key pitch
+Flux12,Flux12,Adafruit KB2040,1,12,Flux12-kit.zip,Flux12-firmware.zip,fixed key pitch
+Flux48,Flux48,Adafruit KB2040,1,48,Flux48-kit.zip,Flux48-firmware.zip,fixed key pitch
+Flux61,Flux61C,Waveshare RP2040-Plus 16MB,1,61,Flux61-TypeC-kit.zip,Flux61-TypeC-firmware.zip,fixed key pitch
+Swap12,Swap12,Adafruit KB2040,1,12,Swap12-kit.zip,Swap12-firmware.zip,fixed key pitch
+Swap48,Swap48,Adafruit KB2040,1,48,Swap48-kit.zip,Swap48-firmware.zip,fixed key pitch
+Touch12,Touch12,Adafruit KB2040,1,12,Touch12-kit.zip,Touch12-firmware.zip,fixed key pitch
+Duo48,2 x Duo24C,Adafruit KB2040,2,48,Duo48-TypeC-kit.zip,Duo48-TypeC-firmware.zip,independent placement
+Grove42,Grove42SnapL + Grove42SnapR,Adafruit KB2040,2,42,Grove42-Snap-kit.zip,Grove42-Snap-firmware.zip,independent placement
+Classic61,Classic61C,Waveshare RP2040-Plus 16MB,1,61,Classic61-TypeC-kit.zip,Classic61-TypeC-firmware.zip,fixed key pitch
+Classic87,Classic87C,Waveshare RP2040-Plus 16MB,1,87,Classic87-TypeC-kit.zip,Classic87-TypeC-firmware.zip,fixed key pitch
+Classic104,Classic104C,Waveshare RP2040-Plus 16MB,1,104,Classic104-TypeC-kit.zip,Classic104-TypeC-firmware.zip,fixed key pitch

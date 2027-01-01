@@ -1,0 +1,402 @@
+Errors: 0
+Warnings: 0
+
+Readable Netlist:
+COMPONENTS:
+ - SW1: SW1, source_component
+ - D1: D1, source_component
+ - SW2: SW2, source_component
+ - D2: D2, source_component
+ - SW3: SW3, source_component
+ - D3: D3, source_component
+ - SW4: SW4, source_component
+ - D4: D4, source_component
+ - SW5: SW5, source_component
+ - D5: D5, source_component
+ - SW6: SW6, source_component
+ - D6: D6, source_component
+ - SW13: SW13, source_component
+ - D13: D13, source_component
+ - SW14: SW14, source_component
+ - D14: D14, source_component
+ - SW15: SW15, source_component
+ - D15: D15, source_component
+ - SW16: SW16, source_component
+ - D16: D16, source_component
+ - SW17: SW17, source_component
+ - D17: D17, source_component
+ - SW18: SW18, source_component
+ - D18: D18, source_component
+ - SW25: SW25, source_component
+ - D25: D25, source_component
+ - SW26: SW26, source_component
+ - D26: D26, source_component
+ - SW27: SW27, source_component
+ - D27: D27, source_component
+ - SW28: SW28, source_component
+ - D28: D28, source_component
+ - SW29: SW29, source_component
+ - D29: D29, source_component
+ - SW30: SW30, source_component
+ - D30: D30, source_component
+ - SW37: SW37, source_component
+ - D37: D37, source_component
+ - SW38: SW38, source_component
+ - D38: D38, source_component
+ - SW39: SW39, source_component
+ - D39: D39, source_component
+ - U1:
+
+NET: K01
+  - D1 pin1 (+)
+  - SW1 pin2
+
+NET: K02
+  - D2 pin1 (+)
+  - SW2 pin2
+
+NET: K03
+  - D3 pin1 (+)
+  - SW3 pin2
+
+NET: K04
+  - D4 pin1 (+)
+  - SW4 pin2
+
+NET: K05
+  - D5 pin1 (+)
+  - SW5 pin2
+
+NET: K06
+  - D6 pin1 (+)
+  - SW6 pin2
+
+NET: K13
+  - D13 pin1 (+)
+  - SW13 pin2
+
+NET: K14
+  - D14 pin1 (+)
+  - SW14 pin2
+
+NET: K15
+  - D15 pin1 (+)
+  - SW15 pin2
+
+NET: K16
+  - D16 pin1 (+)
+  - SW16 pin2
+
+NET: K17
+  - D17 pin1 (+)
+  - SW17 pin2
+
+NET: K18
+  - D18 pin1 (+)
+  - SW18 pin2
+
+NET: K25
+  - D25 pin1 (+)
+  - SW25 pin2
+
+NET: K26
+  - D26 pin1 (+)
+  - SW26 pin2
+
+NET: K27
+  - D27 pin1 (+)
+  - SW27 pin2
+
+NET: K28
+  - D28 pin1 (+)
+  - SW28 pin2
+
+NET: K29
+  - D29 pin1 (+)
+  - SW29 pin2
+
+NET: K30
+  - D30 pin1 (+)
+  - SW30 pin2
+
+NET: K37
+  - D37 pin1 (+)
+  - SW37 pin2
+
+NET: K38
+  - D38 pin1 (+)
+  - SW38 pin2
+
+NET: K39
+  - D39 pin1 (+)
+  - SW39 pin2
+
+NET: C0
+  - U1 D2
+  - SW25 pin1
+  - SW13 pin1
+  - SW1 pin1
+
+NET: C1
+  - U1 D3
+  - SW26 pin1
+  - SW14 pin1
+  - SW2 pin1
+
+NET: C2
+  - U1 D4
+  - SW27 pin1
+  - SW15 pin1
+  - SW3 pin1
+
+NET: C3
+  - U1 D5
+  - SW37 pin1
+  - SW28 pin1
+  - SW16 pin1
+  - SW4 pin1
+
+NET: C4
+  - U1 D6
+  - SW38 pin1
+  - SW29 pin1
+  - SW17 pin1
+  - SW5 pin1
+
+NET: C5
+  - U1 D7
+  - SW39 pin1
+  - SW30 pin1
+  - SW18 pin1
+  - SW6 pin1
+
+NET: R0
+  - U1 SCK
+  - D6 pin2 (-)
+  - D5 pin2 (-)
+  - D4 pin2 (-)
+  - D3 pin2 (-)
+  - D2 pin2 (-)
+  - D1 pin2 (-)
+
+NET: R1
+  - U1 MISO
+  - D18 pin2 (-)
+  - D17 pin2 (-)
+  - D16 pin2 (-)
+  - D15 pin2 (-)
+  - D14 pin2 (-)
+  - D13 pin2 (-)
+
+NET: R2
+  - U1 MOSI
+  - D30 pin2 (-)
+  - D29 pin2 (-)
+  - D28 pin2 (-)
+  - D27 pin2 (-)
+  - D26 pin2 (-)
+  - D25 pin2 (-)
+
+NET: R3
+  - U1 D10
+  - D39 pin2 (-)
+  - D38 pin2 (-)
+  - D37 pin2 (-)
+
+
+COMPONENT_PINS:
+SW1
+- pin1: NETS(C0)
+- pin2: NETS(K01)
+
+D1 (1N4148W-7-F)
+- pin1(pos, anode, left): NETS(K01)
+- pin2(neg, cathode, right): NETS(R0)
+
+SW2
+- pin1: NETS(C1)
+- pin2: NETS(K02)
+
+D2 (1N4148W-7-F)
+- pin1(pos, anode, left): NETS(K02)
+- pin2(neg, cathode, right): NETS(R0)
+
+SW3
+- pin1: NETS(C2)
+- pin2: NETS(K03)
+
+D3 (1N4148W-7-F)
+- pin1(pos, anode, left): NETS(K03)
+- pin2(neg, cathode, right): NETS(R0)
+
+SW4
+- pin1: NETS(C3)
+- pin2: NETS(K04)
+
+D4 (1N4148W-7-F)
+- pin1(pos, anode, left): NETS(K04)
+- pin2(neg, cathode, right): NETS(R0)
+
+SW5
+- pin1: NETS(C4)
+- pin2: NETS(K05)
+
+D5 (1N4148W-7-F)
+- pin1(pos, anode, left): NETS(K05)
+- pin2(neg, cathode, right): NETS(R0)
+
+SW6
+- pin1: NETS(C5)
+- pin2: NETS(K06)
+
+D6 (1N4148W-7-F)
+- pin1(pos, anode, left): NETS(K06)
+- pin2(neg, cathode, right): NETS(R0)
+
+SW13
+- pin1: NETS(C0)
+- pin2: NETS(K13)
+
+D13 (1N4148W-7-F)
+- pin1(pos, anode, left): NETS(K13)
+- pin2(neg, cathode, right): NETS(R1)
+
+SW14
+- pin1: NETS(C1)
+- pin2: NETS(K14)
+
+D14 (1N4148W-7-F)
+- pin1(pos, anode, left): NETS(K14)
+- pin2(neg, cathode, right): NETS(R1)
+
+SW15
+- pin1: NETS(C2)
+- pin2: NETS(K15)
+
+D15 (1N4148W-7-F)
+- pin1(pos, anode, left): NETS(K15)
+- pin2(neg, cathode, right): NETS(R1)
+
+SW16
+- pin1: NETS(C3)
+- pin2: NETS(K16)
+
+D16 (1N4148W-7-F)
+- pin1(pos, anode, left): NETS(K16)
+- pin2(neg, cathode, right): NETS(R1)
+
+SW17
+- pin1: NETS(C4)
+- pin2: NETS(K17)
+
+D17 (1N4148W-7-F)
+- pin1(pos, anode, left): NETS(K17)
+- pin2(neg, cathode, right): NETS(R1)
+
+SW18
+- pin1: NETS(C5)
+- pin2: NETS(K18)
+
+D18 (1N4148W-7-F)
+- pin1(pos, anode, left): NETS(K18)
+- pin2(neg, cathode, right): NETS(R1)
+
+SW25
+- pin1: NETS(C0)
+- pin2: NETS(K25)
+
+D25 (1N4148W-7-F)
+- pin1(pos, anode, left): NETS(K25)
+- pin2(neg, cathode, right): NETS(R2)
+
+SW26
+- pin1: NETS(C1)
+- pin2: NETS(K26)
+
+D26 (1N4148W-7-F)
+- pin1(pos, anode, left): NETS(K26)
+- pin2(neg, cathode, right): NETS(R2)
+
+SW27
+- pin1: NETS(C2)
+- pin2: NETS(K27)
+
+D27 (1N4148W-7-F)
+- pin1(pos, anode, left): NETS(K27)
+- pin2(neg, cathode, right): NETS(R2)
+
+SW28
+- pin1: NETS(C3)
+- pin2: NETS(K28)
+
+D28 (1N4148W-7-F)
+- pin1(pos, anode, left): NETS(K28)
+- pin2(neg, cathode, right): NETS(R2)
+
+SW29
+- pin1: NETS(C4)
+- pin2: NETS(K29)
+
+D29 (1N4148W-7-F)
+- pin1(pos, anode, left): NETS(K29)
+- pin2(neg, cathode, right): NETS(R2)
+
+SW30
+- pin1: NETS(C5)
+- pin2: NETS(K30)
+
+D30 (1N4148W-7-F)
+- pin1(pos, anode, left): NETS(K30)
+- pin2(neg, cathode, right): NETS(R2)
+
+SW37
+- pin1: NETS(C3)
+- pin2: NETS(K37)
+
+D37 (1N4148W-7-F)
+- pin1(pos, anode, left): NETS(K37)
+- pin2(neg, cathode, right): NETS(R3)
+
+SW38
+- pin1: NETS(C4)
+- pin2: NETS(K38)
+
+D38 (1N4148W-7-F)
+- pin1(pos, anode, left): NETS(K38)
+- pin2(neg, cathode, right): NETS(R3)
+
+SW39
+- pin1: NETS(C5)
+- pin2: NETS(K39)
+
+D39 (1N4148W-7-F)
+- pin1(pos, anode, left): NETS(K39)
+- pin2(neg, cathode, right): NETS(R3)
+
+U1
+- pin1(D_PLUS): NOT_CONNECTED
+- pin2(D0): NOT_CONNECTED
+- pin3(D1): NOT_CONNECTED
+- pin4(GND1): NOT_CONNECTED
+- pin5(GND2): NOT_CONNECTED
+- pin6(D2): NETS(C0)
+- pin7(D3): NETS(C1)
+- pin8(D4): NETS(C2)
+- pin9(D5): NETS(C3)
+- pin10(D6): NETS(C4)
+- pin11(D7): NETS(C5)
+- pin12(D8): NOT_CONNECTED
+- pin13(D9): NOT_CONNECTED
+- pin14(D_MINUS): NOT_CONNECTED
+- pin15(RAW): NOT_CONNECTED
+- pin16(GND3): NOT_CONNECTED
+- pin17(RESET): NOT_CONNECTED
+- pin18(3V3): NOT_CONNECTED
+- pin19(A3): NOT_CONNECTED
+- pin20(A2): NOT_CONNECTED
+- pin21(A1): NOT_CONNECTED
+- pin22(A0): NOT_CONNECTED
+- pin23(SCK): NETS(R0)
+- pin24(MISO): NETS(R1)
+- pin25(MOSI): NETS(R2)
+- pin26(D10): NETS(R3)

@@ -143,19 +143,22 @@ def main():
             expected.append(fn)
         print(tag, "verified", len(files), "kit entries")
     h = (web / "index.html").read_text()
+    for path in ("arc.html", "flex.html", "slide.html", "snap.html", "downloads/"):
+        h = h.replace('href="' + path, 'href="https://bally65.github.io/cedar-keyboards/' + path)
     h = h.replace(
         '<link rel="stylesheet" href="studio.css">',
         "<style>" + (web / "studio.css").read_text() + "</style>",
     )
     h = h.replace(
-        '<script src="data.js"></script>',
+        '<script src="data.js?rev=g"></script>',
         "<script>window.CEDAR_OFFLINE=true;\n" + (web / "data.js").read_text() + "</script>",
     )
     h = h.replace(
-        '<script src="grove.js"></script>', "<script>\n" + (web / "grove.js").read_text() + "</script>"
+        '<script src="grove.js?rev=g"></script>',
+        "<script>\n" + (web / "grove.js").read_text() + "</script>",
     )
     h = h.replace(
-        '<script src="studio.js"></script>',
+        '<script src="studio.js?rev=g"></script>',
         "<script>\n" + (web / "studio.js").read_text() + "</script>",
     )
     h = h.replace(
@@ -170,6 +173,15 @@ def main():
 
     expected.extend(build_arc(package, kit, payload))
     expected.extend(build_flex(package, payload))
+    from snap_pack import build_snap
+
+    from typec_pack import build_typec
+
+    expected.extend(build_typec(package))
+    expected.extend(build_snap(package))
+    from slide_pack import build_slide
+
+    expected.extend(build_slide(package))
     (target / "SHA256SUMS").write_text(
         "".join(
             hashlib.sha256(n.read_bytes()).hexdigest() + "  " + n.name + "\n" for n in sorted(expected)

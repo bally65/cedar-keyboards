@@ -36,7 +36,7 @@
     <div class="row"><button type="button" id="zoom" aria-pressed="false">放大</button><div class="swatches" id="themes"></div></div>
   </div>
   <div id="desk" hidden>
-    <div class="arc-switch"><b>Grove42 Flex</b><span data-t="arcHint">按鍵向手指彎曲，可左右分開試調。</span><a class="button dark" id="flexOpen" href="flex.html" data-t="flexOpen">看軟板成形 ↗</a><a class="button" id="arcOpen" href="arc.html" data-t="arcOpen">自訂弧度 ↗</a></div>
+    <div class="arc-switch"><b>Grove42 Snap</b><span data-t="arcHint">凹面軟板，預組版可免焊換軸。</span><a class="button dark" id="snapOpen" href="snap.html" data-t="snapOpen">3D 換軸 ↗</a><a class="button" id="slideOpen" href="slide.html" data-t="slideOpen">調掌托 ↗</a><a class="button" id="flexOpen" href="flex.html" data-t="flexOpen">Flex 直焊 ↗</a><a class="button" id="arcOpen" href="arc.html" data-t="arcOpen">自訂弧度 ↗</a></div>
     <div class="desk-controls">
       <label for="desk-gap"><span id="gapLabel" data-t="deskGap">左右預留間距</span><output for="desk-gap" id="gapOut"></output>
         <input type="range" min="10" max="270" step="5" id="desk-gap" aria-labelledby="gapLabel" value="60"></label>
@@ -139,15 +139,15 @@
 <section id="guide" class="guide">
  <div><div class="eyebrow" data-t="buildHead">從螢幕到桌面</div><h2 id="buildTitle"></h2>
  <p id="spec"></p><p class="warn" data-t="limits">工程原型，尚未打樣。下單前請核對實體軸腳、校正、外殼與製造廠規則。</p>
- <div class="actions"><a class="button dark" id="bundle" href="#" download data-t="bundle">↓ 硬體＋韌體套件</a><a class="button" id="oldArc" href="downloads/Grove42-Arc-kit.zip" download data-t="oldArc" hidden>Arc 接線版</a><a class="button" id="flat" href="downloads/Grove42-kit.zip" download data-t="flatKit" hidden>平面版套件</a><a class="button" id="flash" href="#" download data-t="flash">↓ 韌體</a><a class="button" id="fit" href="#" download data-t="fit">↓ 原尺寸 A4 圖</a></div>
+ <div class="actions"><a class="button dark" id="bundle" href="#" download data-t="bundle">↓ 硬體＋韌體套件</a><a class="button" id="oldFlex" href="downloads/Grove42-Flex-kit.zip" download data-t="oldFlex" hidden>Flex 直焊版</a><a class="button" id="oldArc" href="downloads/Grove42-Arc-kit.zip" download data-t="oldArc" hidden>Arc 接線版</a><a class="button" id="flat" href="downloads/Grove42-kit.zip" download data-t="flatKit" hidden>平面版套件</a><a class="button" id="flash" href="#" download data-t="flash">↓ 韌體</a><a class="button" id="fit" href="#" download data-t="fit">↓ 原尺寸 A4 圖</a></div>
  </div>
  <ol id="instructions"></ol>
 </section>
-<footer><span>Cedar Keys · Rev F · <a href="https://github.com/bally65/cedar-keyboards/blob/main/LICENSE">MIT</a></span>
-<a href="https://github.com/bally65/cedar-keyboards/blob/main/BUILD.zh-TW.md" id="manualLink" data-t="manual">硬體與校正手冊 ↗</a>
+<footer><span>Cedar Keys · Rev G · <a href="https://github.com/bally65/cedar-keyboards/blob/main/LICENSE">MIT</a></span>
+<a href="https://github.com/bally65/cedar-keyboards/blob/main/TYPEC.zh-TW.md" id="manualLink" data-t="manual">硬體與校正手冊 ↗</a>
 <span data-t="privacy">不連接鍵盤，不上傳輸入內容。</span></footer>
 </main>
-<script src="data.js"></script>
-<script src="grove.js"></script>
-<script src="studio.js"></script>
+<script src="data.js?rev=g"></script>
+<script src="grove.js?rev=g"></script>
+<script src="studio.js?rev=g"></script>
 </body></html>

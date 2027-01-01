@@ -23,19 +23,43 @@ def net_checks(m, b):
     def nets(name):
         return [v["net"] for v in p[name]["pads"] if v["pin"]]
 
-    expect = [f"C{i}" for i in range(6)] + [f"R{i}" for i in range(4)]
-    need(nets("J1") == expect, "link")
-    need(("U1" in p) == (side == "R"), "controller count")
-    if side == "R":
-        expected = {pin: f"C{n}" for n, pin in enumerate((2, 3, 6, 7, 8, 9, 24, 23, 22, 21, 20, 19))}
-        expected.update({10 + n: f"R{n}" for n in range(4)})
-        need({int(x["pin"]): x["net"] for x in p["U1"]["pads"] if x["net"]} == expected, "CPU")
-        for i, a in enumerate(p["U1"]["pads"]):
+    if m.get("socket"):
+        need("U1" in p and "J1" not in p, "one USB module and no raw interconnect")
+        if side == "L":
+            expected = {6 + i: f"C{i}" for i in range(6)}
+            expected.update({23 + i: f"R{i}" for i in range(4)})
+            x0 = 134.2
+        else:
+            expected = {24 - i: f"C{6 + i}" for i in range(6)}
+            expected.update({10 + i: f"R{i}" for i in range(4)})
+            x0 = 23.8
+        pins = p["U1"]["pads"]
+        need(
+            len(pins) == 26 and {int(a["pin"]): a["net"] for a in pins if a["net"]} == expected,
+            "local matrix",
+        )
+        for i, a in enumerate(pins):
             need(
-                math.dist((a["x"], a["y"]), (16.18 if i < 13 else 31.42, 1.90 + 2.54 * (i % 13)))
+                math.dist((a["x"], a["y"]), (x0 + (-7.62 if i < 13 else 7.62), 1.90 + 2.54 * (i % 13)))
                 < 0.0001,
-                "KB2040 pitch",
+                "USB-C module centers",
             )
+    else:
+        expect = [f"C{i}" for i in range(6)] + [f"R{i}" for i in range(4)]
+        need(nets("J1") == expect, "link")
+        need(("U1" in p) == (side == "R"), "controller count")
+        if side == "R":
+            expected = {
+                pin: f"C{n}" for n, pin in enumerate((2, 3, 6, 7, 8, 9, 24, 23, 22, 21, 20, 19))
+            }
+            expected.update({10 + n: f"R{n}" for n in range(4)})
+            need({int(x["pin"]): x["net"] for x in p["U1"]["pads"] if x["net"]} == expected, "CPU")
+            for i, a in enumerate(p["U1"]["pads"]):
+                need(
+                    math.dist((a["x"], a["y"]), (16.18 if i < 13 else 31.42, 1.90 + 2.54 * (i % 13)))
+                    < 0.0001,
+                    "KB2040 pitch",
+                )
     slots = set()
     for k in m["keys"]:
         sw = k["sw"]

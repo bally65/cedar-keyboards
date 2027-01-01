@@ -9,16 +9,16 @@ from variants import PROFILES, profile
 from engine import MODS, SIMPLE, SHIFTED, validate
 
 
-def flex_dimensions():
+def flex_dimensions(snap=False):
     """Read laser path centerlines. KiCad job extents include the 0.05 mm plot stroke."""
     from zipfile import ZipFile
     import re
 
-    dest = ROOT / "hardware/flex"
+    dest = ROOT / ("hardware/snap" if snap else "hardware/flex")
     parts = json.loads((dest / "CAD/verified.json").read_text())["parts"]
     results = []
     for s in "LR":
-        name = "Grove42Flex" + s
+        name = ("Grove42Snap" if snap else "Grove42Flex") + s
         with ZipFile(dest / "projects" / name / (name + "-fab.zip")) as z:
             layer = z.read(name + "-Edge_Cuts.gbr")
             job = json.loads(z.read(name + "-job.gbrjob"))["GeneralSpecs"]
@@ -36,9 +36,13 @@ def flex_dimensions():
             dict(
                 flat=extent,
                 thickness=job["BoardThickness"],
-                deck=parts["grove42" + s.lower() + "_upper"]["size_mm"][:2],
+                deck=parts["snap_" + s.lower() + "_deck" if snap else "grove42" + s.lower() + "_upper"][
+                    "size_mm"
+                ][:2],
             )
         )
+    if snap:
+        return dict(zip("LR", results))
     if results[0] != results[1]:
         raise ValueError("Check each stock hand separately")
     return results[0]
@@ -219,6 +223,7 @@ def main():
             measured = json.loads((ROOT / "hardware/mechanical/checks/results.json").read_text())
             models[tag]["desk"] = measured["desk_bounds"]
             models[tag]["flex"] = flex_dimensions()
+            models[tag]["snap"] = flex_dimensions(snap=True)
 
             # Position and slope along the same design profile used by the solids.
             def sample(t):

@@ -3,9 +3,12 @@ const $ = (id) => document.getElementById(id)
 const models = CEDAR.models,
   clone = (x) => JSON.parse(JSON.stringify(x))
 const word = {
-  arcHint: ['每手一片軟板，和凹面鍵區一起成形。', 'One shaped flexible circuit per hand.'],
+  arcHint: ['凹面軟板，預組版可免焊換軸。', 'Swap MX switches on a preassembled keywell.'],
   arcOpen: ['自訂弧度 ↗', 'Fit ↗'],
-  flexOpen: ['看軟板成形 ↗', '3D flex ↗'],
+  slideOpen: ['調掌托 ↗','Desk fit ↗'],
+  snapOpen: ['3D 換軸 ↗', '3D swap ↗'],
+  flexOpen: ['Flex 直焊 ↗', 'Flex ↗'],
+  oldFlex: ['Flex 直焊版', 'Soldered Flex'],
   oldArc: ['Arc 接線版', 'Wired Arc'],
   flatKit: ['平面版套件', 'Flat kit'],
   palmTitle: ['掌托凹槽', 'Palm contour'],
@@ -17,8 +20,8 @@ const word = {
   palmDrawing: ['看剖面 PDF', 'Profile PDF'],
   palmKit: ['外殼升級包', 'Case upgrade'],
   palmNote: [
-    '三種鍵區共用 Rev D 底殼和斜座。Flex 和 Arc 的定位架、電路板不同。',
-    'All three use Rev D trays and cradles. Match each switch deck to its circuit.',
+    '四種鍵區共用 Rev D 底殼和斜座。Snap 需用自己的軟板、定位架、底托和格架。',
+    'All four use Rev D trays and cradles. Match each switch deck to its circuit.',
   ],
   palmZLabel: ['離底面高度', 'Height above base'],
   palmAngleLabel: ['局部坡角', 'Local slope'],
@@ -271,6 +274,15 @@ function checkConfig(raw, tag) {
           'Keep both Fn keys. Assign the new position before changing the original.',
         ),
       )
+  if (m.family === 'Ergo' || m.family === 'Split') {
+    const left = (i) => (m.family === 'Ergo' ? m.positions[i].side === 'L' : i % 12 < 6)
+    if (
+      ![true, false].every((side) =>
+        raw.layers[0].some((k, i) => left(i) === side && ['FN1', 'FN2'].includes(k)),
+      )
+    )
+      throw Error(tr('雙 USB-C 版左右手各需保留一個 Fn。', 'Keep an Fn key on each USB-C half.'))
+  }
   const thresholds = (h) => {
     if (
       !h ||
@@ -437,7 +449,7 @@ function boardUI() {
     ergo = m.family === 'Ergo',
     classic = !!m.positions && !ergo,
     pose = ergo ? GROVE.plan(m, english) : null,
-    w = ergo ? pose.w : split ? 335 : m.w + 6,
+    w = ergo ? pose.w : split ? 369.4 : m.w + 6,
     h = ergo ? pose.h : m.h + 6,
     b = $('board')
   b.classList.toggle('ergo-board', ergo)
@@ -460,15 +472,13 @@ function boardUI() {
     b.append(deck)
     if (split) {
       deck.style.left = '0'
-      deck.style.width = (143 / w) * 100 + '%'
+      deck.style.width = (173.7 / w) * 100 + '%'
       deck.style.top = '0'
       deck.style.bottom = '0'
       const second = deck.cloneNode()
       second.style.left = ((w - 173.7) / w) * 100 + '%'
       second.style.width = (173.7 / w) * 100 + '%'
-      const bridge = document.createElement('span')
-      bridge.className = 'bridge'
-      b.append(second, bridge)
+      b.append(second)
     }
     const marker = document.createElement('div')
     marker.className = 'boardlabel'
@@ -476,18 +486,15 @@ function boardUI() {
     Object.assign(marker.style, { left: toX(12), top: toY(7.6), fontSize: (100 * 2.95) / w + 'cqw' })
     b.append(marker)
     for (const [x, y] of split
-      ? [
-          [5, 4.5],
-          [114, 4.5],
-          [5, 95.5],
-          [114, 95.5],
-          [132, 95.5],
-          [182.3, 4.5],
-          [298.5, 4.5],
-          [166.3, 95.5],
-          [298.5, 95.5],
-          [323, 95.5],
-        ]
+      ? [0, 195.7].flatMap((dx) =>
+          [
+            [21, 4.5],
+            [137.2, 4.5],
+            [5, 95.5],
+            [137.2, 95.5],
+            [161.7, 95.5],
+          ].map(([x, y]) => [x + dx, y]),
+        )
       : m.mounts) {
       let p = document.createElement('i')
       p.className = 'screw'
@@ -501,10 +508,15 @@ function boardUI() {
       width: (100 * (classic ? 21 : 17.78)) / w + '%',
       height: (100 * (classic ? 51 : 33.02)) / h + '%',
       top: toY(classic ? 0.53 : 0.63),
-      left: toX((split ? 316 : m.ctrl) - (classic ? 10.5 : 8.89)),
+      left: toX((split ? 350.4 : m.ctrl) - (classic ? 10.5 : 8.89)),
     })
     ctrl.innerHTML = '<span class="usb"></span><span class="chip"></span><i></i><i></i>'
     b.append(ctrl)
+    if (split) {
+      const first = ctrl.cloneNode(true)
+      first.style.left = toX(154.7 - 8.89)
+      b.append(first)
+    }
   }
   const side = 17.93
   for (let i = 0; i < m.hw.key_count; i++) {
@@ -513,7 +525,7 @@ function boardUI() {
       c = pos?.c ?? i % m.columns,
       keyW = side + m.pitch * ((pos?.u ?? 1) - 1),
       keyH = side + m.pitch * ((pos?.v ?? 1) - 1),
-      cx = pos?.x ?? (split && c >= 6 ? 193.5 + (c - 6) * m.pitch : m.xy[0] + c * m.pitch),
+      cx = pos?.x ?? (split ? 32.2 + (c >= 6 ? 195.7 : 0) + (c % 6) * m.pitch : m.xy[0] + c * m.pitch),
       cy = pos?.y ?? m.xy[1] + r * m.pitch,
       top = cfg.layers[0][i],
       fn = top === 'FN1' || top === 'FN2'
@@ -578,7 +590,7 @@ function boardUI() {
       Touch: tr('電容感應', 'Capacitive'),
       Split: tr('分體 MX', 'Split MX'),
     }[m.family] +
-    (classic ? '  /  Micro-USB' : '  /  USB-C')
+    (ergo || split ? '  /  2 × USB-C' : '  /  USB-C')
   for (const btn of $('layers').children) press(btn, layer === Number(btn.dataset.layer))
   $('zoom').hidden = m.columns <= 6
   $('modeHint').textContent = testing
@@ -813,11 +825,12 @@ function hallPanel() {
 function guide() {
   const f = models[model],
     n = f.hw.key_count
+  const native = !f.halves && (!!f.positions || f.family === 'Split')
   const renderURL =
     (window.CEDAR_OFFLINE ? 'https://bally65.github.io/cedar-keyboards/' : '') +
     'images/' +
     model +
-    (f.halves ? '-Flex-assembly' : '') +
+    (f.halves ? '-Snap-assembly' : native ? '-TypeC' : '') +
     '.png'
   $('assembly').hidden = !!window.CEDAR_OFFLINE
   if (!window.CEDAR_OFFLINE) {
@@ -830,7 +843,7 @@ function guide() {
   const switches = {
     MX: 'Cherry MX',
     Classic: tr('五腳 MX', '5-pin MX'),
-    Ergo: tr('MX 分體軟板', 'split MX flex'),
+    Ergo: tr('MX 熱插拔', 'hot-swap MX'),
     Hall: 'Gateron Magnetic Jade Pro',
     Choc: 'Kailh Choc V1',
     Socket: 'MX + CPG151101S11',
@@ -838,28 +851,34 @@ function guide() {
     Touch: tr('電容電極', 'touch electrodes'),
   }
   if (f.halves) {
-    const sizes = f.flex
+    const sizes = f.snap
     $('spec').textContent =
       n +
       ' × ' +
       switches[f.family] +
-      ' · KB2040 · ' +
+      ' · 2 × KB2040 · ' +
       tr('定位架 ', 'Deck ') +
-      sizes.deck.join(' × ') +
+      sizes.L.deck.join(' × ') +
       ' mm · ' +
-      tr('每手軟板攤平約 ', 'Flat FPC per hand ≈ ') +
-      sizes.flat.join(' × ') +
+      tr('軟板展開約 左 ', 'Flat FPC ≈ L ') +
+      sizes.L.flat.join(' × ') +
+      tr(' mm，右 ', ' mm, R ') +
+      sizes.R.flat.join(' × ') +
       ' mm · ' +
-      tr('板厚 ', 'Thickness ') +
-      sizes.thickness +
+      tr('可彎區 ', 'Flex ') +
+      sizes.L.thickness +
       ' mm'
   } else {
     $('spec').textContent =
       n +
       ' × ' +
       switches[f.family] +
-      (f.positions ? ' · Raspberry Pi Pico · ' : ' · KB2040 · ') +
-      (f.family === 'Split' ? '137 + 167.7' : f.w) +
+      (f.positions
+        ? ' · RP2040-Plus 16MB · '
+        : f.family === 'Split'
+          ? ' · 2 × KB2040 · '
+          : ' · KB2040 · ') +
+      (f.family === 'Split' ? '167.7 + 167.7' : f.w) +
       ' × ' +
       f.h +
       ' mm PCB · ' +
@@ -872,7 +891,12 @@ function guide() {
     ['fit', 'fit'],
   ]) {
     const link = $(key),
-      file = model + '-' + part + (part === 'fit' ? '.pdf' : '.zip')
+      file =
+        model +
+        (f.halves ? '-Snap' : native ? '-TypeC' : '') +
+        '-' +
+        part +
+        (part === 'fit' ? '.pdf' : '.zip')
     link.href =
       (window.CEDAR_OFFLINE ? 'https://bally65.github.io/cedar-keyboards/downloads/' : 'downloads/') +
       file
@@ -890,26 +914,31 @@ function guide() {
       'Back up the existing layout and copy your exported keymap.json to the root of CIRCUITPY. The board reloads.',
     ],
   )
-  $('flat').hidden = $('oldArc').hidden = !f.halves
+  $('flat').hidden = $('oldFlex').hidden = $('oldArc').hidden = !f.halves
   $('groveSide').hidden = true
+  $('manualLink').href =
+    'https://github.com/bally65/cedar-keyboards/blob/main/' + (english ? 'TYPEC.md' : 'TYPEC.zh-TW.md')
   $('palmCard').hidden = !f.halves
   $('palmDetail').hidden = !f.halves || !!window.CEDAR_OFFLINE
   if (f.halves) {
     $('manualLink').href =
-      'https://github.com/bally65/cedar-keyboards/blob/main/' + (english ? 'FLEX.md' : 'FLEX.zh-TW.md')
+      'https://github.com/bally65/cedar-keyboards/blob/main/' + (english ? 'SNAP.md' : 'SNAP.zh-TW.md')
     const root = window.CEDAR_OFFLINE ? 'https://bally65.github.io/cedar-keyboards/' : ''
+    $('slideOpen').href=root+'slide.html'
+    $('snapOpen').href = root + 'snap.html'
     $('arcOpen').href = root + 'arc.html'
     $('flexOpen').href = root + 'flex.html'
     $('oldArc').href = root + 'downloads/Grove42-Arc-kit.zip'
     $('flat').href = root + 'downloads/Grove42-kit.zip'
-    $('bundle').download = 'Grove42-Flex-kit.zip'
+    $('oldFlex').href = root + 'downloads/Grove42-Flex-kit.zip'
+    $('bundle').download = 'Grove42-Snap-kit.zip'
     $('bundle').href = root + 'downloads/' + $('bundle').download
-    $('bundle').textContent = tr('↓ Flex 軟板套件', '↓ Flex kit')
+    $('bundle').textContent = tr('↓ Snap 熱插拔套件', '↓ Snap kit')
     $('paper').href = root + 'downloads/Grove42-Arc-layout.pdf'
-    $('fit').href = root + 'downloads/Grove42-Flex-guide.pdf'
-    $('fit').download = 'Grove42-Flex-guide.pdf'
-    $('fit').textContent = tr('↓ 弧度與接線 PDF', '↓ Fit and wiring PDF')
-    $('buildTitle').textContent = tr('製作 Grove42 Flex', 'Build Grove42 Flex')
+    $('fit').href = root + 'downloads/Grove42-Snap-guide.pdf'
+    $('fit').download = 'Grove42-Snap-guide.pdf'
+    $('fit').textContent = tr('↓ 預組圖解 PDF', '↓ Assembly PDF')
+    $('buildTitle').textContent = tr('製作 Grove42 Snap', 'Build Grove42 Snap')
     $('palmDrawing').href = root + 'downloads/Grove42-profile.pdf'
     $('palmFile').href = root + 'downloads/Grove42-sample.stl'
     $('palmKit').href = root + 'downloads/Grove42-shells.zip'
@@ -918,21 +947,25 @@ function guide() {
     $('detailPhoto').alt = tr('拇指區下方的平滑掌托凹槽', 'Sculpted front of the left half')
     GROVE.inspect(f, english)
     list[0] = tr(
-      'Flex 每手一片軟板，弧度、底托和定位架要相符。依指南先裝二極體，成形後再焊開關。另有 Arc 手工接線及平面直焊版。',
-      'Flex uses one flexible circuit per hand. Match each to its deck and forming bed. Fit the diodes, shape it, then solder the switches. Wired Arc and flat options are separate.',
+      'Snap 使用熱插拔軸座。委託預組時，請製作者預焊軸座、二極體、接頭和主控，裝好支撐件、軸體和鍵帽，並寫入韌體試鍵。',
+      'Order a full Snap build with the sockets, diodes, headers and controller soldered, supports, switches and caps fitted, and firmware loaded and tested.',
+    )
+    list[1] = tr(
+      '預組版已裝好韌體。要換軸先斷電，使用拔帽器和拔軸器，順著該鍵的角度拔出。只裝腳位相符的 MX 機械軸。',
+      'On a preassembled unit, unplug the cable and use cap and switch pullers along that key’s own axis. Fit only matching MX contact switches.',
     )
     list.splice(
       1,
       0,
       tr(
-        '先斷電，再把左右 J1 的第 1 腳對接。右側 KB2040 接 USB-C。平放或選同一角度的左右斜座。',
-        'Unplug power before connecting both J1 headers pin to pin. USB-C goes to the right KB2040. Use flat feet or a matching pair of cradles.',
+        '左右各一條 USB-C 資料線，接電腦兩個資料埠或同一個集線器。兩側不要直接互接。',
+        'Plug both USB-C leads into the computer or a data hub. Keep the two hands on separate ports.',
       ),
     )
     list.push(
       tr(
-        '按住左側 Fn 1 輸入數字和符號。按住右側 Fn 2 加 H、J、K、L 操作方向鍵。Mac 配置在套件 optional 資料夾。',
-        'Hold left Fn 1 for numbers and symbols, right Fn 2 with H, J, K or L for arrows. The Mac keymap is in the optional folder.',
+        '本側按住 Fn 使用標示層。先短按再按住可換另一層。跨手 Fn 另有選配的同步工具。',
+        'Hold local Fn for the marked layer, or tap then hold for the other layer. Fn sync across hands is optional.',
       ),
     )
   }
@@ -947,8 +980,8 @@ function guide() {
         'Dry-fit PCB stabilizers for 1.2 mm boards, a 6.25u spacebar and a nonmagnetic plate.',
       )
     list[1] = tr(
-      '使用第一代 Raspberry Pi Pico（RP2040）。燒錄對應的 CircuitPython，再把韌體包裡的五個檔案放進 CIRCUITPY。',
-      'Use the original Raspberry Pi Pico (RP2040). Install its CircuitPython build and copy the five firmware files into CIRCUITPY.',
+      'USB-C 版使用 Waveshare RP2040-Plus 16MB。裝對應的 CircuitPython，將五份韌體檔放進 CIRCUITPY。',
+      'Use a Waveshare RP2040-Plus 16MB. Install the matching CircuitPython build and copy the five files to CIRCUITPY.',
     )
     list.push(
       tr(
@@ -962,12 +995,26 @@ function guide() {
       '檢查 12 個感應電極和 1 MΩ 下拉電阻。通電時手指先離開感應面。',
       'Check the 12 electrodes and 1 MΩ resistors. Keep fingers off the surface at startup.',
     )
-  if (f.family === 'Split')
+  if (f.family === 'Split') {
+    list[0] = tr(
+      '兩邊各用一片 Duo24C 和一顆 KB2040，均用右版底殼與定位板。',
+      'Build two matching Duo24C boards, each with a KB2040, right-pattern tray and plate.',
+    )
+    list[1] = tr(
+      '分別載入左 L、右 R 兩份韌體。各用一條 USB-C 資料線接電腦或同一個集線器。',
+      'Load the L and R folders separately. Use one data cable per hand to a computer or USB hub.',
+    )
     list.push(
       tr(
-        '拔掉 USB 後，將左右 J1 依 1 對 1 順序接妥，USB 只接右半部。',
-        'Unplug USB before wiring J1 pin to pin. Use the right side for USB.',
+        '按住本側 Fn 使用標示層。點按後再按住可換另一層。',
+        'Hold local Fn or tap and hold to reach the other layer.',
       ),
+    )
+  }
+  if (f.halves || f.family === 'Split')
+    list[f.halves ? 3 : 2] = tr(
+      '先備份，再將同一份 keymap.json 分別放入兩側 CIRCUITPY。左右的 hardware.py 不可互換。',
+      'Back up first. Copy the same keymap.json to both drives. Keep each side’s own hardware.py.',
     )
   if (f.family === 'Socket')
     list.push(

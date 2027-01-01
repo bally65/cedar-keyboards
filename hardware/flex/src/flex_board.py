@@ -16,9 +16,13 @@ VIA = 0.60
 TRACK = 0.20
 
 
-def circuit(m):
+def circuit(m, socket=None):
+    if bool(m.get("socket")) != bool(socket):
+        raise ValueError("Choose matching board and routing profile")
     side = m["side"]
     s = 1 if side == "L" else -1
+
+    shared = side == "L" and not socket
 
     def X(x):
         return x if s == 1 else f.W - x
@@ -114,20 +118,26 @@ def circuit(m):
                 pads=dp,
             )
         )
-        wire(kn, "B", at(*loc[1]), at(-3.40, -2.13), at(-3.40, D_Y - 1.825), at(-D_X, D_Y))
+        if socket:
+            socket.connect(k, parts[-2], wire, via, cn, kn)
+        else:
+            wire(kn, "B", at(*loc[1]), at(-3.40, -2.13), at(-3.40, D_Y - 1.825), at(-D_X, D_Y))
         if k["r"] == 1:
             j = k["c"] if s == 1 else 11 - k["c"]
             centers[j] = (X(x), y)
-            wire(
-                cn,
-                "F",
-                at(RAIL, -7.8),
-                at(RAIL, -5.69),
-                at(*loc[0]),
-                at(RAIL, -4.47),
-                at(RAIL, 5.32),
-                at(RAIL, 7.8),
-            )
+            if socket:
+                socket.column(k, wire, cn, 0)
+            else:
+                wire(
+                    cn,
+                    "F",
+                    at(RAIL, -7.8),
+                    at(RAIL, -5.69),
+                    at(*loc[0]),
+                    at(RAIL, -4.47),
+                    at(RAIL, 5.32),
+                    at(RAIL, 7.8),
+                )
             jump(cn, X(x) + s * RAIL, y + 5.32)
             wire("R1", "B", at(D_X, D_Y), at(D_X, 4.65))
     # Interconnect each finger satellite with a straight pair in the neutral strip.
@@ -140,19 +150,30 @@ def circuit(m):
         cn = "C" + str(k["c"])
         r = sig(k["r"])
         wire(cn, "F", (x + RAIL, b["root"][1] - sign * 7.8), (x + RAIL, y + sign * 7.8))
-        wire(r, "B", (x, b["root"][1] - sign * (7.38 if sign == 1 else 8.68)), (x, y + sign * 7.8))
+        wire(
+            r,
+            "B",
+            (x, b["root"][1] - sign * ((7.86 if socket else 7.38) if sign == 1 else 8.68)),
+            (x, y + sign * 7.8),
+        )
 
         def branch(n, l, *pts):
             wire(n, l, *[(x + a, y + z) for a, z in pts])
 
         if sign == 1:
-            branch(cn, "F", (2.54, -5.08), (RAIL, -4.47), (RAIL, 7.8))
+            if socket:
+                socket.column(k, wire, cn, 1)
+            else:
+                branch(cn, "F", (2.54, -5.08), (RAIL, -4.47), (RAIL, 7.8))
             branch(r, "B", (D_X, D_Y), (D_X, 5.0), (0, 6.575), (0, 7.8))
         else:
-            branch(cn, "F", (2.54, -5.08), (RAIL, -5.69), (RAIL, -7.8))
+            if socket:
+                socket.column(k, wire, cn, -1)
+            else:
+                branch(cn, "F", (2.54, -5.08), (RAIL, -5.69), (RAIL, -7.8))
             branch(r, "B", (D_X, D_Y), (3.22, 2.005), (3.22, -1.20), (0, -4.42), (0, -7.8))
     # The six vertical source tracks cross nine back-side buses. Every via is under FR4.
-    row_h = [-7.38, 4.65, 8.68]
+    row_h = [-7.86 if socket else -7.38, 4.65, 8.68]
 
     def transit(off, j, shift):
         (x0, h), (x1, g) = centers[j], centers[j + 1]
@@ -187,11 +208,11 @@ def circuit(m):
         xa = 116.15 + 0.29 * (5 - j)
         end = 58.7 - j
         pts.extend([(xa, last + h), (xa + (last + h - end), end)])
-        lane = 127.3 + 1.42 * j if s == 1 else 134.60 - 1.32 * j
+        lane = 127.3 + 1.42 * j if shared else 134.60 - 1.32 * j
         line(n, "B", *pts, (lane, end), bevel=0.27)
         jump(n, lane, end)
         dest = (
-            (f.W - f.PORT_X, 6 + j * 2.54) if s == 1 else (f.W - f.USB_X - 7.62, 1.90 + (5 + j) * 2.54)
+            (f.W - f.PORT_X, 6 + j * 2.54) if shared else (f.W - f.USB_X - 7.62, 1.90 + (5 + j) * 2.54)
         )
         line(n, "F", (lane, end), (lane, dest[1]), dest, bevel=0.64)
         if j >= 3:
@@ -203,7 +224,7 @@ def circuit(m):
     for j, x in enumerate([136.25, 137.65, 139.05]):
         target = (
             (f.W - f.PORT_X, 6 + (6 + j) * 2.54)
-            if s == 1
+            if shared
             else (f.W - f.USB_X + 7.62, 1.90 + (9 + j) * 2.54)
         )
         line(
@@ -214,27 +235,32 @@ def circuit(m):
             target,
             bevel=0.64,
         )
-    # One ribbon. Pin for pin with the original controller pin map.
-    j1 = [plated(i + 1, m["port"], 6 + 2.54 * i, n, n, rect=i == 0) for i, n in enumerate(BRIDGE)]
-    parts.append(dict(ref="J1", kind="Link", value="LINK", center=[m["port"], 17.43], pads=j1))
-    if side == "R":
-        pads = []
-        for i, n in enumerate(left + right):
-            net = (
-                "C" + str(COLUMNS.index(n))
-                if n in COLUMNS
-                else "R" + str(ROWS.index(n))
-                if n in ROWS
-                else ""
+    if socket:
+        socket.controller(m, parts)
+    else:
+        # One ribbon. Pin for pin with the original controller pin map.
+        j1 = [plated(i + 1, m["port"], 6 + 2.54 * i, n, n, rect=i == 0) for i, n in enumerate(BRIDGE)]
+        parts.append(dict(ref="J1", kind="Link", value="LINK", center=[m["port"], 17.43], pads=j1))
+        if side == "R":
+            pads = []
+            for i, n in enumerate(left + right):
+                net = (
+                    "C" + str(COLUMNS.index(n))
+                    if n in COLUMNS
+                    else "R" + str(ROWS.index(n))
+                    if n in ROWS
+                    else ""
+                )
+                px = f.USB_X + (-7.62 if i < 13 else 7.62)
+                py = 1.90 + 2.54 * (i % 13)
+                pads.append(plated(i + 1, px, py, n, net, rect=i == 0))
+                if net in BRIDGE:
+                    q = j1[BRIDGE.index(net)]
+                    wire(net, "B", (q["x"], q["y"]), (q["x"] + 1.25, q["y"]), (px - 1.25, py), (px, py))
+            parts.append(
+                dict(ref="U1", kind="Module", value="KB2040", center=[f.USB_X, 17.14], pads=pads)
             )
-            px = f.USB_X + (-7.62 if i < 13 else 7.62)
-            py = 1.90 + 2.54 * (i % 13)
-            pads.append(plated(i + 1, px, py, n, net, rect=i == 0))
-            if net in BRIDGE:
-                q = j1[BRIDGE.index(net)]
-                wire(net, "B", (q["x"], q["y"]), (q["x"] + 1.25, q["y"]), (px - 1.25, py), (px, py))
-        parts.append(dict(ref="U1", kind="Module", value="KB2040", center=[f.USB_X, 17.14], pads=pads))
-    p = (f.W - f.PORT_X, 6 + 9 * 2.54) if s == 1 else (f.W - f.USB_X + 7.62, 1.9 + 12 * 2.54)
+    p = (f.W - f.PORT_X, 6 + 9 * 2.54) if shared else (f.W - f.USB_X + 7.62, 1.9 + 12 * 2.54)
     line("R3", "F", p, (p[0], 39.2), (144.75, 42.13), (144.75, 47))
     jump("R3", 144.75, 47)
     line("R3", "B", (144.75, 47), (144.75, 64), (128.75, 80), (128.75, 89.4), bevel=0.7)
@@ -268,22 +294,33 @@ def circuit(m):
         n = col(j)
         wire(n, "F", near(-OFFSET), far(-OFFSET))
         wire("R3", "B", near(OFFSET), far(OFFSET))
-        wire(n, "F", tip(2.54, -5.08), tip(-sg * 4.9, -5.08), far(-OFFSET))
+        if socket:
+            socket.thumb_end(k, wire, n, sg, far(-OFFSET))
+        else:
+            wire(n, "F", tip(2.54, -5.08), tip(-sg * 4.9, -5.08), far(-OFFSET))
         wire("R3", "B", tip(D_X, D_Y), tip(D_X, 5.36), tip(-sg * 5.52, 5.36), far(OFFSET), bevel=0.27)
-        wire(n, "F", near(-OFFSET), center(sn * 6.3, -5.45))
+        if socket:
+            socket.thumb_fan(middle, wire, n, sn * s, near(-OFFSET))
+        else:
+            wire(n, "F", near(-OFFSET), center(sn * 6.3, -5.45))
         wire("R3", "B", near(OFFSET), center(sn * 5.22, 5.44), center(s * D_X, 5.44), bevel=0.23)
     wire("R3", "B", center(s * D_X, D_Y), center(s * D_X, 5.44))
-    wire(
-        "R3",
-        "B",
-        u((128.75, 89.4)),
-        center(6.72, -6.45),
-        center(6.72, 2.35),
-        center(5.22, 5.44),
-        bevel=0.22,
-    )
+    if socket:
+        socket.row3(middle, wire, u((128.75, 89.4)))
+    else:
+        wire(
+            "R3",
+            "B",
+            u((128.75, 89.4)),
+            center(6.72, -6.45),
+            center(6.72, 2.35),
+            center(5.22, 5.44),
+            bevel=0.22,
+        )
     for j, x in enumerate([123.45, 125.1, 126.75]):
         end = [(-6.3, -5.45), (s * 2.54, -5.08), (6.3, -5.45)][j]
+        if socket and j == 1:
+            end = (0, -5.08)
         target = center(*end)
         ctl = [
             [(123.45, 87.6), (116.55, 91.36), (112.8, 92.12), (108.2, 92.12)],
@@ -291,12 +328,14 @@ def circuit(m):
             [(126.75, 88.7), (119.48, 93.92)],
         ][j]
         wire(col(j + 3), "F", u((x, 83.5)), *map(u, ctl), target, bevel=0.32)
+    if socket:
+        socket.thumb_middle(middle, wire, col(4))
     conf = dict(
         m["base"],
-        id="Grove42Flex" + side,
+        id=("Grove42Snap" if socket else "Grove42Flex") + side,
         pcb_mm=f.THICK,
-        controller_center_x=f.USB_X,
-        link_x=m["port"],
+        controller_center_x=m["usb_x"] if socket else f.USB_X,
+        link_x=None if socket else m["port"],
         mounts=m["bolts"],
     )
     return dict(config=conf, parts=parts, vias=via, traces=paths)

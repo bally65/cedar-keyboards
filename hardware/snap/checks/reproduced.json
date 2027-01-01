@@ -1,0 +1,27 @@
+{
+  "plots": 16,
+  "drills": 4,
+  "primitives": 8201,
+  "matched": [
+    "projects/Grove42SnapL/BOM.csv",
+    "projects/Grove42SnapL/placements.csv",
+    "projects/Grove42SnapL/cathodes.csv",
+    "projects/Grove42SnapL/FR4-relief.csv",
+    "projects/Grove42SnapL/fold-map.csv",
+    "projects/Grove42SnapL/socket-map.csv",
+    "projects/Grove42SnapL/formed-poses.json",
+    "projects/Grove42SnapL/checks/summary.json",
+    "projects/Grove42SnapL/Grove42SnapL.kicad_sch",
+    "projects/Grove42SnapR/BOM.csv",
+    "projects/Grove42SnapR/placements.csv",
+    "projects/Grove42SnapR/cathodes.csv",
+    "projects/Grove42SnapR/FR4-relief.csv",
+    "projects/Grove42SnapR/fold-map.csv",
+    "projects/Grove42SnapR/socket-map.csv",
+    "projects/Grove42SnapR/formed-poses.json",
+    "projects/Grove42SnapR/checks/summary.json",
+    "projects/Grove42SnapR/Grove42SnapR.kicad_sch",
+    "CAD/verified.json",
+    "CAD/assembly-check.json"
+  ]
+}
