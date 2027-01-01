@@ -1,0 +1,19 @@
+{
+  "hand_map_count": 4,
+  "pad_routes": 24,
+  "PCB_changes": 0,
+  "physical_measurements": false,
+  "pin_constraint": "The U1 pad is not assigned to a net on any of the four host PCBs.",
+  "lens_mm": [
+    37.32,
+    46.8,
+    1.0
+  ],
+  "aperture_mm": [
+    23.84,
+    12.9
+  ],
+  "electrode_gap_mm": 0.52,
+  "electrode_center_s_mm": 41.1,
+  "oled_center_s_mm": 15.749
+}

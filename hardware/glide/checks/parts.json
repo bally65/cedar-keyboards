@@ -1,0 +1,72 @@
+{
+  "glide_lens": {
+    "size_mm": [
+      37.32,
+      46.8,
+      1.0
+    ],
+    "material_cm3": 1.733552,
+    "mesh_error": 7.3e-06,
+    "closed": true
+  },
+  "glide_l_18": {
+    "size_mm": [
+      41.93,
+      49.07452,
+      24.87801
+    ],
+    "material_cm3": 16.486572,
+    "mesh_error": 9.4e-06,
+    "closed": true
+  },
+  "glide_r_18": {
+    "size_mm": [
+      41.93,
+      49.07452,
+      24.87801
+    ],
+    "material_cm3": 16.486572,
+    "mesh_error": 9.5e-06,
+    "closed": true
+  },
+  "glide_l_12": {
+    "size_mm": [
+      41.93,
+      50.47242,
+      19.89301
+    ],
+    "material_cm3": 14.205525,
+    "mesh_error": 3.37e-05,
+    "closed": true
+  },
+  "glide_r_12": {
+    "size_mm": [
+      41.93,
+      50.47242,
+      19.89301
+    ],
+    "material_cm3": 14.205525,
+    "mesh_error": 3.37e-05,
+    "closed": true
+  },
+  "glide_l_24": {
+    "size_mm": [
+      41.93,
+      47.13895,
+      29.65223
+    ],
+    "material_cm3": 17.869453,
+    "mesh_error": 5.7e-05,
+    "closed": true
+  },
+  "glide_r_24": {
+    "size_mm": [
+      41.93,
+      47.13895,
+      29.65223
+    ],
+    "material_cm3": 17.869453,
+    "mesh_error": 5.7e-05,
+    "closed": true
+  }
+}

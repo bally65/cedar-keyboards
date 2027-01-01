@@ -1,0 +1,5 @@
+net,KB2040_QT_pin,OLED_326_QT_JP2_pin,type
+GND,1,8,QT pigtail to JP2
+3V3,2,7,QT pigtail to JP2
+SDA,3,1,QT pigtail to JP2
+SCL,4,2,QT pigtail to JP2

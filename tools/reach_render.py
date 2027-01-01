@@ -11,6 +11,10 @@ from oled import image
 
 def oled_face(g, hand, shift=(0, 0, 0), layer=None, pressed=None):
     """A 128 x 64 panel rendered as lit pixel quads, not a pasted screenshot."""
+    if g.get("is_glide"):
+        from glide_render import face
+
+        return face(g, hand, shift, layer, pressed)
     origin = (0 if hand == "R" else 158, 124, 20.60)
     x, y, z = [p + d for p, d in zip(origin, shift)]
     cx = x + (20.5 if hand == "R" else -20.5)

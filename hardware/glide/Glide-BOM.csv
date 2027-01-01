@@ -1,0 +1,14 @@
+Item,Quantity_per_pair,Specification,Notes
+Host,1,Complete Reach or standard Snap electronics and key structure,Keep the two KB2040 modules and original matrices. Remove old covers. Do not count previous display hardware twice
+OLED,2,Adafruit 326 QT SSD1306 128 x 64,Use the two original modules when adapting a Reach pair. Confirm pin 1 of JP2. No pin strip on display
+QT lead,2,Four-wire keyed 1 mm SH pigtails between KB2040 QT and JP2,Assembler to terminate insulate and strain-relieve to measured free length. Confirm plug polarity
+Glide shells,2,Choose one L and one R of 12 or 18 or 24 deg,Insulating material and 4 blind M2 taps per hand. Stock pair uses 18 deg
+Glide lenses,2,37.32 x 46.80 x 1.00 mm hard-coated dielectric PMMA R3.28,Common form both hands. Replace old clear inserts. No metal film or metallic ink
+Mask,2,Reverse printed dielectric ink target 0.04 mm,Keep aperture open. Target through-black appearance. Check contrast and touch before purchase
+Electrodes,12,6 independent pads per hand 4.48 x 7.70 mm nominal 35 um copper,Aperture patterns are face-up. Preterminate on a carrier before bonding
+Dielectric bond,2 sets,Nominal 0.06 mm under electrode and 0.12 mm perimeter window adhesive,Stable pressure without an air gap. Validate chemistry and adhesion
+Drain resistors,12,1 Mohm per sensing GPIO to KB2040 ground,One electrically separate resistor per electrode. Sleeve assumptions up to diameter 2 x 3.80 mm body
+Sense loom,2 sets,6 individual insulated sense leads with a common local ground bus per hand,Preassembled. Confirm path and length after dry fitting. Separate from OLED bus and USB power
+Foam rings,8,OD 4.14 ID 2.64 compressed 2.31 mm,Four rings per screen. Check tolerances without applying pressure on active glass
+Mounting screws,8,Reuse original four underside screws and spacers per hand,Retain original Reach M2 x 25 or original Snap M2 x 10 per variant. Verify thread depth
+Snap deck only,2,oled_l_deck and oled_r_deck,For standard Rev G unless already installed. Omit on Reach

@@ -185,6 +185,9 @@ def main():
     from reach_pack import build_reach
 
     expected.extend(build_reach(package))
+    from glide_pack import build_glide
+
+    expected.extend(build_glide(package))
     (target / "SHA256SUMS").write_text(
         "".join(
             hashlib.sha256(n.read_bytes()).hexdigest() + "  " + n.name + "\n" for n in sorted(expected)

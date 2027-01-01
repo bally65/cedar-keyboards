@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Grove42 Glide 開源分體鍵盤。斜面上的隱藏觸控，雙手獨立、滑動調音量，按住滑動調螢幕亮度。">
+<link rel="icon" href="data:,">
+<title>Grove42 Glide　隱藏觸控面板</title>
+<link rel="stylesheet" href="glide.css">
+</head>
+<body>
+<header><a class="brand" href="gallery.html"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect x="0" y="0" width="32" height="32" rx="9" fill="#163d4d"/><path d="M16 4L9 14h4l-6 8h7v6h4v-6h7l-6-8h4Z" fill="#f9f8ef"/><circle cx="26" cy="7" r="2.4" fill="#edaa74"/></svg>Cedar Keys</a>
+<nav><a href="#demo" data-en="Try it">試滑</a><a href="#build" data-en="Build files">製作檔</a><button id="lang">EN</button></nav></header>
+<main>
+<div class="intro"><div><div class="meta">GROVE42　/　REV I</div><h1>Glide</h1></div><p data-en="One smooth cover. Slide to change volume, or hold and slide to dim the display.">滑過螢幕下緣調音量，停一下再滑動調亮度。<br>整片護蓋摸起來是平的。</p></div>
+<div class="bench" id="demo">
+<figure class="photo"><img width="1512" height="1180" id="hero" alt="Grove42 Glide 18°" src="images/Grove42-Glide-ink.png">
+<div class="photos"><button data-finish="ink" data-en="Ink" aria-pressed="true">墨黑</button><button data-finish="mist" data-en="Mist">霧藍</button><button data-finish="side" data-en="Side 24°">側看 24°</button><button data-finish="keys" data-en="Hand">單手</button><button data-finish="pair" data-en="Both">整把</button></div>
+<figcaption id="caption"></figcaption></figure>
+<section class="sim">
+<div class="tabs"><div class="toggle"><button data-view="front" aria-pressed="true" data-en="Face">正面</button><button data-view="side" data-en="Side">側面</button><button data-view="inside" data-en="Inside">拆解</button></div>
+<div class="toggle"><button aria-pressed="true" data-hand="L" data-en="Left">左手</button><button data-hand="R" data-en="Right">右手</button></div></div>
+<div class="canvas"><canvas id="preview" tabindex="0" aria-label="Glide touch simulation"></canvas><div id="flat" hidden><canvas width="128" height="64" id="screen"></canvas><span></span></div><div id="marker" hidden></div></div>
+<div class="four"><span id="status" role="status" aria-live="polite"></span><button class="text" id="lightGuide" aria-pressed="false" data-en="Reveal strip">顯示感應區</button></div>
+<div class="tabs base"><div class="toggle angle"><button data-angle="12">12°</button><button data-angle="18" aria-pressed="true">18°</button><button data-angle="24">24°</button></div>
+<div class="toggle"><button data-layer="0" aria-pressed="true">BASE</button><button data-layer="1">FN1</button><button data-layer="2">FN2</button></div></div>
+</section></div>
+<noscript>請開啟 JavaScript 使用模擬器。製作檔可直接下載。</noscript>
+<div class="reference"><p id="size"></p><p data-en="The simulation stays in this page and never changes your device volume.">試滑只在網頁內模擬，不會改變電腦音量。</p></div>
+<div class="gestures">
+<div><svg viewBox="0 0 76 25"><path d="M6 12h62m-8-8 8 8-8 8M14 4l-8 8 8 8"/><circle cx="37" cy="12" r="6"/></svg><h2 data-en="Swipe">左右滑</h2><p data-en="Slide across the bottom strip of the live model. Right increases volume, left decreases it.">在互動模型的面板下緣滑動。向右加音量、向左降低。滑動時 OLED 顯示方向。</p></div>
+<div><svg viewBox="0 0 76 25"><circle cx="14" cy="12" r="10" style="fill:none"/><circle cx="14" cy="12" r="4"/><path d="M30 12h38m-8-8 8 8-8 8"/></svg><h2 data-en="Hold, then slide">停住再滑</h2><p data-en="Hold for 0.65 s until LIGHT appears. Slide to change local OLED brightness. Lift to leave this mode.">按住 0.65 秒，等 LIGHT 出現後再滑動，可調本側 16 段亮度。放開回到音量模式。</p></div>
+<div><svg viewBox="0 0 76 25"><circle cx="17" cy="12" r="6"/><circle cx="40" cy="12" r="6"/></svg><h2 data-en="Double tap">點兩下</h2><p data-en="Two taps in one position send a mute toggle. One tap wakes the display. Typing takes priority.">在同一位置連點兩下切換靜音。輕點一下只喚醒螢幕。按著實體鍵時暫停手勢。</p></div>
+</div>
+<details><summary data-en="Controls, angles and what the simulation means">模擬方式與斜座選擇</summary>
+<p data-en="The image is an appearance reference. In the model, a highlighted area is a teaching aid only. Only the narrow band below the OLED senses touch. The graphics are actual 128 × 64 firmware frames. The keyboard sends relative USB commands and cannot read the operating system's volume.">鍵盤圖片是外觀參考。模型裡的橘色提示只用來教學，實物沒有色塊。只有 OLED 下方的窄帶能感應手指。畫面取自 128 × 64 韌體。實機只送相對 USB 指令，不會讀取電腦音量。</p>
+<p data-en="The three choices are different printed cradles. Pick one per hand before assembly. Changing the angle requires swapping the cradle. The two finishes are visual proposals and require optical tests.">三種角度是不同的斜座，左右手各選一件。裝好後要換斜座才能改角度。兩種顏色是外觀提案，透光及遮光效果仍需打樣。</p>
+<p data-en="The keyboard shortcuts inside the focused model run only this demonstration. Use Left and Right for volume, Up and Down for brightness and M for mute.">操作鍵盤預覽時先點模型。方向左、右模擬音量，上、下模擬亮度，M 模擬靜音。這些快捷鍵只供網頁示範。</p></details>
+<section id="build"><div class="meta">OPEN HARDWARE　/　MIT</div><h2 data-en="Build or retrofit">製作或升級</h2>
+<p data-en="Reach has independent three-key groups. The Snap upgrade keeps fixed columns. Both use two concealed USB-C controllers. Assemble the touch leads and the display before closing each cover.">Reach 可以調每一列。Snap 加裝版保留固定的指列。兩版各有兩個隱藏式 USB-C 主控。觸控內線和顯示器由組裝者預先接好。</p>
+<nav class="files"><a href="downloads/Grove42-Glide-kit.zip" data-en="Full Reach + Glide ↓">Reach 觸控整機包 ↓</a><a href="downloads/Grove42-Glide-Snap.zip" data-en="Snap upgrade ↓">Snap 觸控加裝包 ↓</a><a href="downloads/Grove42-Glide-guide.pdf" data-en="Illustrated guide ↗">裝配與電極圖 ↗</a><a href="downloads/Grove42-Glide-Tools.zip" data-en="Offline tools ↓">離線工具 ↓</a></nav>
+<p class="warn" data-en="Unbuilt prototype. Verify sensitivity, adhesive, cable clearance, fit, mistouches, typing latency and the optical mask on a sample.">尚未製作實物。請先驗證感應靈敏度、貼合、走線、配合公差、誤觸、打字延遲與透光效果。</p></section>
+</main>
+<footer><b>Grove42 Glide</b><a href="reach.html" data-en="Adjust columns">調指列</a><a href="reach-map.html" data-en="Remap">改鍵</a><a href="https://github.com/bally65/cedar-keyboards/releases/tag/rev-i">GitHub ↗</a><a href="three-LICENSE.txt">Three.js</a></footer>
+<script src="glide-data.js"></script><script src="glide-view.js"></script><script src="glide-ui.js"></script>
+</body></html>

@@ -16,6 +16,18 @@ Release scope is **17 keymaps, 26 rigid PCB projects, 5 flexible PCB projects, n
 | Firmware | Replay every physical key across three layers. Check modifier handling, release order, repeated keys, six-key overflow, and rejected invalid model/configuration data. | Desktop Python and simulated I/O do not establish CircuitPython timing or real USB enumeration. |
 | Editor | Use browser input, export JSON, reimport it, check model rejection and feed a changed binding into the same firmware logic. | The browser sends no OS keyboard events. |
 
+## Rev I · Glide optical cover and touch controls
+
+- [Geometry](hardware/glide/checks/fit.json) checks both hands at 12°, 18° and 24° against the existing Reach and standard Snap structures. It evaluates 1,826 pairs, including 288 solid intersections after bounding-box filtering. No nominal overlap was found in those checks. All 42 cap centers in the 293-solid reference assembly matched the existing placement. The seven separate meshes were read back for volume and closure. The adjustable columns and the interchangeable display housings have separate settings.
+- [Wiring](hardware/glide/checks/pins.json) checks 24 pad assignments across four board profiles against unused U1 pins. Each half needs six separate 1 MΩ drain paths. Individual wire, bond and solder shapes require a physical sample. The existing Reach artwork still needs approval for the nonstandard local reinforcement.
+- [Synthetic contacts](hardware/glide/checks/gestures.json) cover 192 directional swipes with modeled noise and 10,000 idle frames. Browser checks compare 126 OLED frames with native byte arrays. The host tests use synthetic USB and touch devices. They exercise double-tap, hold, input gating, fault recovery and the packaged keyboard scanners. These are not measurements of real touch sensitivity, latency, optical quality or fatigue.
+- See the [fabrication notes](GLIDE.md) and [first-article plan](hardware/glide/factory/first-article.csv). The alternative smoke colors require real samples.
+
+```sh
+python3 -B -m unittest discover -s tests -v
+node tools/verify_glide.mjs
+```
+
 ## Rev H · Reach and the Snap OLED retrofit
 
 - The [universal strip](hardware/reach/projects/Reach3/checks/summary.json), [left hub](hardware/reach/projects/ReachHubL/checks/summary.json) and [right hub](hardware/reach/projects/ReachHubR/checks/summary.json) passed KiCad 10.0.9 ERC, DRC, parity, connection and saved-board read-back checks. Independent checks cover pin order, drill locations, paste apertures, actual copper and separation from the flex bands. The secondary tscircuit model checks 15/37/37 component holes, 19/49/49 surface pads, 9/30/30 vias and 26/43/43 trace paths respectively. Its exports are for reference only. [Rebuilding](hardware/reach/checks/reproduced.json) matched 25 plotted layers, 2,486 graphical primitives, 6 drill files and 17 source or check artifacts across the three jobs.

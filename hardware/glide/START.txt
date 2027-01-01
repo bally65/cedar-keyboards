@@ -1,0 +1,13 @@
+Grove42 Glide   /   Rev I   /   工程原型
+
+請先看 Grove42-Glide-guide.pdf 的紙樣、接腳表，以及 GLIDE.zh-TW.md。
+開啟 Grove42-Glide-Offline.html 試滑。調整指列與改鍵另有獨立工具。
+整機包使用 3 × 7 掃描的 Reach 板。Snap 加裝包使用 4 × 6 板。請勿混刷。
+每手用自己 firmware/L/CIRCUITPY 或 firmware/R/CIRCUITPY 中的 11 個檔案。
+電極方向以使用者正面看為準。先確認貼合、接線及基準值，再封裝。
+請勿把工廠檢測程式留作正式的 code.py。兩手各接電腦或 USB 資料集線器。
+
+Read GLIDE.md and the first article checklist first. Choose one left and one right cradle.
+Use 18° as the starting example. This is a physical part selection. The electronics
+do not move the cover. Do not mix Reach and Snap firmware or the two hardware.py files.
+These are unbuilt prototypes. No vendor, safety or ergonomic approval has been obtained.

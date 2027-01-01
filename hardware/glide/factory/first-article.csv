@@ -1,0 +1,13 @@
+id,check,method,measured,decision
+01,Stack,Confirm the exact PCB assembly and mask drawings. Measure the total stiffened key area at all switch sites and test assembly force.,,Pending
+02,Insulating window,Measure hard coat and print thickness and aperture location. Verify mask resistance. Test readability at user eye positions and under glare.,,Pending
+03,Electrodes,Inspect six independent pads and the five gaps. Confirm E1 is left from above. Insulate backs. No air or conductive ink bridges.,,Pending
+04,Pull-downs,Power off and measure one nominal 1 Mohm path to local ground per channel. Check shorts to USB and 3V3. Confirm versions.,,Pending
+05,Header,Verify pin 1 and JP2 continuity to the keyed QT end. No duplicate bus power. Support and insulate each tail. No stress on glass or connectors.,,Pending
+06,Firmware,Use the matching eleven files per side. Run check_touch.py as code.py temporarily on a sample. Save the six idle margins and test each pad in sequence.,,Pending
+07,Touch signals,Check both directions with different fingers and speeds. Confirm no missed segments or false presses near the switches. Repeat after lamination and after grounding changes.,,Pending
+08,USB,Verify keyboard and consumer control enumeration and report releases on direct data ports and shared hub. Test brightness without sending volume and double tap for one mute command.,,Pending
+09,Mechanical,Check both boot orientations and key stroke and extraction. Inspect prism rocking. Confirm repeated pull and release and real load on adhesive and shell.,,Pending
+10,Matrix,Run accept.py temporarily. Test all 21 keys and chords per hand. Check switch failure recovery and both Fn layers.,,Pending
+11,Faults,Test at power up with the panel removed. Measure typing latency and power. Check ESD and environmental behavior and recheck optical readability after aging.,,Pending
+12,Restore,Restore the correct shipping code.py. Run verify_ready.py on the host against the mounted drive. Do not ship temporary test programs as code.py.,,Pending

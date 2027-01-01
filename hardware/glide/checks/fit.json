@@ -1,0 +1,77 @@
+{
+  "sample": false,
+  "poses": [
+    {
+      "hand": "L",
+      "angle": 12,
+      "shell_height_mm": 19.893,
+      "deck_height_mm": 40.503
+    },
+    {
+      "hand": "L",
+      "angle": 18,
+      "shell_height_mm": 24.878,
+      "deck_height_mm": 45.488
+    },
+    {
+      "hand": "L",
+      "angle": 24,
+      "shell_height_mm": 29.6522,
+      "deck_height_mm": 50.2622
+    },
+    {
+      "hand": "R",
+      "angle": 12,
+      "shell_height_mm": 19.893,
+      "deck_height_mm": 40.503
+    },
+    {
+      "hand": "R",
+      "angle": 18,
+      "shell_height_mm": 24.878,
+      "deck_height_mm": 45.488
+    },
+    {
+      "hand": "R",
+      "angle": 24,
+      "shell_height_mm": 29.6522,
+      "deck_height_mm": 50.2622
+    }
+  ],
+  "comparisons": 1826,
+  "solid_intersections": 288,
+  "overlaps": 0,
+  "usb_boot_mm": [
+    12,
+    6
+  ],
+  "hinge": false,
+  "pilot_depth_mm": 4.55,
+  "electrode_mm": [
+    4.48,
+    7.7
+  ],
+  "pitch_mm": 5.0,
+  "strip_mm": 29.48,
+  "assembly": {
+    "keys": 42,
+    "solids": 293,
+    "sphere_max_error_mm": 0.0,
+    "extent_mm": [
+      620.0,
+      300.0,
+      83.0353
+    ]
+  },
+  "board_sha256": {
+    "Reach3-fab.zip": "9793c633a2982504a6464b10da23e4170dbdcffee881acaef276bf5369d8fb69",
+    "ReachHubL-fab.zip": "43b9fdd7029095943c1fc94addb9b189a9b82ec198890efe458eeea9d9ac6c05",
+    "ReachHubR-fab.zip": "2c47848af47aa144063e78e93abd5ab9e16daca115350789cd83c6323c169230"
+  },
+  "excludes": [
+    "individual lead and solder geometry",
+    "film strain and tack",
+    "optical transmission",
+    "electrical performance"
+  ]
+}

@@ -4,7 +4,26 @@
 
 **17 款有線鍵盤的開源設計。** 選一把鍵盤就能試排三層鍵位、下載韌體、列印原尺寸核對圖或取得整套硬體設計檔。Flux 系列可為每一顆磁軸單獨設定觸發、釋放和快速觸發。
 
-**Rev H · Engineering prototypes.** The collection includes three Hall-effect designs, three traditional ANSI MX sizes, ortholinear boards, hot-swap and low-profile versions, two split keyboards and a capacitive touch pad. Every recommended keyboard build uses a native USB-C port. See [controller and cable choices](TYPEC.md).
+**Rev I · Engineering prototypes.** The collection includes three Hall-effect designs, three traditional ANSI MX sizes, ortholinear boards, hot-swap and low-profile versions, two split keyboards and a capacitive touch pad. Every recommended keyboard build uses a native USB-C port. See [controller and cable choices](TYPEC.md).
+
+## Grove42 Glide · 滑過護蓋，直接調整音量
+
+[試滑與看內部 · Interactive model](https://bally65.github.io/cedar-keyboards/glide.html)　·　[四頁裝配圖解](docs/downloads/Grove42-Glide-guide.pdf)　·　[中文說明](GLIDE.zh-TW.md)　·　[English](GLIDE.md)
+
+![Dark sloping lens hiding the electrodes on the standard Snap retrofit](docs/images/Grove42-Glide-ink.png)
+
+在螢幕下緣左右滑可以調音量，停住 0.65 秒再滑會調這一手的顯示亮度，原地輕點兩下可切換靜音。護蓋下方的六片電極接到主控空腳。兩手各選 12°、18° 或 24° 斜座，換角度需更換斜座。保留原本的鍵盤電路板，由製作者接線與貼合。
+
+| 下載 | 用途 |
+| --- | --- |
+| [Glide 整機製作包](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Glide-kit.zip) | 含 Reach 可鎖定的指列、電路、底座、斜面觸控與 3 × 7 韌體 |
+| [標準 Snap 加裝包](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Glide-Snap.zip) | 保留 Rev G 軟板，含新上架、觸控護蓋與 4 × 6 韌體，指列固定 |
+| [離線工具 ZIP](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Glide-Tools.zip) | 解壓後即可試滑、調指列與改鍵，不連接實體鍵盤 |
+| [設計與測試原始檔](hardware/glide/) | 含遮光層及電極圖、接腳、CAD、測試記錄與[韌體](firmware/glide/) |
+
+![Complete adjustable Reach pair fitted with Glide covers](docs/images/Grove42-Glide-pair.png)
+
+A single smooth face covers the OLED and a 29.48 × 7.70 mm capacitive strip on each side. Use one USB-C data port per hand. The six electrodes on each cover tap unused KB2040 pins with individual 1 MΩ pull-downs. Use the correct eleven-file firmware for every hand. These are **unbuilt prototypes**. The pictures are CAD renders. Optical samples, wire routing, signal margins, USB latency, durability and actual typing still need physical checks.
 
 ## Grove42 Reach · 手指的位置能改，電路板留著用
 
@@ -108,7 +127,7 @@ Rev D keeps the existing PCB, switch plate and firmware. The 32 mm concave secti
 
 | Model | Layout | Input | Kit & scale drawing |
 | --- | --- | --- | --- |
-| [Grove42](https://bally65.github.io/cedar-keyboards/?model=Grove42) | 人體工學分體 · 21 + 21 | Hot-swap MX · USB-C × 2 | [Reach](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Reach-kit.zip) · [Snap](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Snap-kit.zip) · [Slide](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Slide-kit.zip) · [Flex](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Flex-kit.zip) · [Arc](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Arc-kit.zip) · [Flat](https://bally65.github.io/cedar-keyboards/downloads/Grove42-kit.zip) · [Arc A4](docs/downloads/Grove42-Arc-layout.pdf) |
+| [Grove42](https://bally65.github.io/cedar-keyboards/?model=Grove42) | 人體工學分體 · 21 + 21 | Hot-swap MX · USB-C × 2 | [Glide](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Glide-kit.zip) · [Reach](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Reach-kit.zip) · [Snap](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Snap-kit.zip) · [Slide](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Slide-kit.zip) · [Flex](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Flex-kit.zip) · [Arc](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Arc-kit.zip) · [Flat](https://bally65.github.io/cedar-keyboards/downloads/Grove42-kit.zip) · [Arc A4](docs/downloads/Grove42-Arc-layout.pdf) |
 | [Flux12](https://bally65.github.io/cedar-keyboards/?model=Flux12) | 磁軸試驗小板 · 3 × 4 | Analog Hall | [ZIP](https://bally65.github.io/cedar-keyboards/downloads/Flux12-kit.zip) · [A4](docs/downloads/Flux12-fit.pdf) |
 | [Flux48](https://bally65.github.io/cedar-keyboards/?model=Flux48) | 磁軸直列 · 4 × 12 | Analog Hall | [ZIP](https://bally65.github.io/cedar-keyboards/downloads/Flux48-kit.zip) · [A4](docs/downloads/Flux48-fit.pdf) |
 | [Flux61](https://bally65.github.io/cedar-keyboards/?model=Flux61) | 磁軸錯列 · ANSI 60% | Analog Hall | [ZIP](https://bally65.github.io/cedar-keyboards/downloads/Flux61-TypeC-kit.zip) · [A4](docs/downloads/Flux61-TypeC-fit.pdf) |

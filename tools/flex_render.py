@@ -176,8 +176,9 @@ def decode(d, fmt):
     return arr
 
 
-optical = mode in ("oled", "screens")
-reach = mode in ("reach", "cassette", "keys", "reach-side")
+is_glide = mode.startswith("glide-")
+optical = mode in ("oled", "screens","glide-ink","glide-mist","glide-side")
+reach = mode in ("reach", "cassette", "keys", "reach-side","glide-pair","glide-keys")
 snap = "--snap" in sys.argv or optical or reach
 data = json.loads(
     (base / ("docs/snap-data.js" if snap else "docs/flex-data.js"))
@@ -441,6 +442,11 @@ camloc, focus, size, height = {
     "slide": ((66, -610, 779), (0, -35, 28), 678, 915),
     "shoe": ((-294, -426, 659), (-145, -17, 7), 264, 1114),
     "grip": ((-236, -466, 346), (-171, -64, 33), 166, 1080),
+    "glide-ink": ((26,-317,355),(-60,29,46),95,1180),
+    "glide-mist": ((26,-317,355),(-60,29,46),95,1180),
+    "glide-side": ((238,-292,225),(-60,29,46),104,1116),
+    "glide-pair": ((62,-642,728),(0,-42,32),686,950),
+    "glide-keys": ((-85,-464,426),(-156,-28,42),287,1098),
     "oled": ((21, -325, 395), (-60, 29, 46), 91, 1180),
     "screens": ((79, -397, 445), (0, -19, 22), 486, 899),
     "reach": ((83, -572, 824), (0, -37, 29), 695, 945),
@@ -480,7 +486,7 @@ scene.render.filepath = str(
     / "docs/images"
     / (
         (
-            "Grove42-Reach-"
+            "Grove42-Glide-" if is_glide else "Grove42-Reach-"
             if optical or reach
             else "Grove42-Slide-"
             if slide
@@ -488,7 +494,7 @@ scene.render.filepath = str(
             if snap
             else "Grove42-Flex-"
         )
-        + ("assembly" if mode in ("slide","reach") else mode)
+        + ("assembly" if mode in ("slide","reach") else mode.removeprefix("glide-"))
         + ".png"
     )
 )
