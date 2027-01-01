@@ -1,0 +1,11 @@
+Item,Qty_per_pair,Specification,用途
+Display,2,Adafruit 326 0.96 inch 128 x 64 SSD1306 STEMMA QT revision,左右各一。使用固定耳外接 29.21 × 31.75 mm 的版本
+I2C lead,2,4-position straight QT cable JST SH 1.0 mm factory crimp,每手一條。量測兩端線口之間的自由長度約 50.25 mm。線束實際外徑需核實
+Housing,2,oled_carrier R and oled_l_mount L,絕緣座體各一。底面四個 Ø1.60 導孔攻 M2 × 0.4 盲牙
+Mask,2,oled_bezel R and oled_l_trim L,遮光框各一。朝上開口 23.74 × 12.86 mm
+Window,2,oled_lens 29.00 x 19.26 x 0.85 mm lightly smoked optical sheet,共用尺寸。實測透光後選材。鏡片四角 R1.8
+Top standoffs,8,Insulating annuli OD 4.20 ID 2.64 installed height 2.00 mm,模組耳與遮光框間的柔性墊圈。實際厚度依來料選配且不可壓到玻璃
+Lens adhesive,2,0.15 mm perimeter bond,貼在鏡片外緣且不可進入可視區
+Bezel attachment,2,Thin serviceable perimeter adhesive on frame shoulder,裝配模型採薄膠線名義零間隙。實測後修正上框或墊圈高度
+Snap retrofit only,2,oled_l_deck + oled_r_deck,僅限標準 Rev G Snap 改裝。換掉舊上架及護蓋。沿用原 M2 × 10 和絕緣墊片
+Controller,2,Adafruit KB2040 #5302,舊版沿用。Reach 整機數量已包含於 Reach-BOM

@@ -1,0 +1,4 @@
+Refs,Quantity,Part,Installation
+SW1 SW2 SW3,3,CPG151101S11,Bottom. MX hot-swap
+D1 D2 D3,3,Diodes Inc 1N4148W-7-F SOD123,Bottom. Anode pin 1 and band toward pin 2
+J1,1,BM05B-SRSS-TB,Bottom. Check pin 1 and both mounting tabs

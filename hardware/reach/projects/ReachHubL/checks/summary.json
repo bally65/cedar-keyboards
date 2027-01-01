@@ -1,0 +1,72 @@
+{
+  "name": "ReachHubL",
+  "physical_sample": false,
+  "KiCad": "10.0.9",
+  "copper": {
+    "nets": 10,
+    "drills": 67,
+    "minima": {
+      "copper_outline": [
+        0.65,
+        "J7.7/J7.7"
+      ],
+      "pad_clearance": [
+        0.4,
+        [
+          "J7.4/R1",
+          "J7.5/R0"
+        ]
+      ],
+      "hole_outline": [
+        1.8,
+        "H8.H0/H8.H0"
+      ],
+      "pad_to_copper": [
+        0.5,
+        [
+          "J7.5/R0",
+          "t39/R1"
+        ]
+      ],
+      "copper_clearance": [
+        0.35,
+        [
+          "t37/R2",
+          "t39/R1"
+        ]
+      ],
+      "drill_clearance": [
+        1.54,
+        [
+          "U1.24",
+          "U1.25"
+        ]
+      ]
+    },
+    "violations": []
+  },
+  "erc": 0,
+  "drc": 0,
+  "reread": 0,
+  "nets": 10,
+  "drills": {
+    "PTH": 56,
+    "NPTH": 11
+  },
+  "artwork": {
+    "board_mm": 1.6,
+    "F_Cu": {
+      "segments": 55,
+      "component_lands": 75,
+      "vias": 30,
+      "coverlay_windows": 86
+    },
+    "B_Cu": {
+      "segments": 48,
+      "component_lands": 26,
+      "vias": 30,
+      "coverlay_windows": 37
+    },
+    "paste_apertures": 49
+  }
+}

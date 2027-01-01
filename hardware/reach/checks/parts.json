@@ -1,0 +1,319 @@
+{
+  "printed": {
+    "oled_bezel": {
+      "size_mm": [
+        41.93,
+        47.6,
+        2.1
+      ],
+      "volume_mm3": 3192.991141,
+      "solids": 1,
+      "delta": 5.5e-05,
+      "watertight": true
+    },
+    "oled_l_trim": {
+      "size_mm": [
+        41.93,
+        47.6,
+        2.1
+      ],
+      "volume_mm3": 3192.991141,
+      "solids": 1,
+      "delta": 5.5e-05,
+      "watertight": true
+    },
+    "oled_lens": {
+      "size_mm": [
+        29.0,
+        19.26,
+        0.85
+      ],
+      "volume_mm3": 472.394946,
+      "solids": 1,
+      "delta": 7.4e-06,
+      "watertight": true
+    },
+    "oled_carrier": {
+      "size_mm": [
+        41.93,
+        47.6,
+        12.9
+      ],
+      "volume_mm3": 11962.914426,
+      "solids": 1,
+      "delta": 1.45e-05,
+      "watertight": true
+    },
+    "oled_l_mount": {
+      "size_mm": [
+        41.93,
+        47.6,
+        12.9
+      ],
+      "volume_mm3": 11962.914426,
+      "solids": 1,
+      "delta": 1.45e-05,
+      "watertight": true
+    },
+    "oled_l_deck": {
+      "size_mm": [
+        158.0,
+        124.0,
+        12.41221
+      ],
+      "volume_mm3": 35686.220911,
+      "solids": 1,
+      "delta": 3.4e-06,
+      "watertight": true
+    },
+    "oled_r_deck": {
+      "size_mm": [
+        158.0,
+        124.0,
+        12.41221
+      ],
+      "volume_mm3": 35686.220914,
+      "solids": 1,
+      "delta": 3.3e-06,
+      "watertight": true
+    },
+    "reach_plate": {
+      "size_mm": [
+        19.2,
+        20.8,
+        4.88
+      ],
+      "volume_mm3": 417.480133,
+      "solids": 1,
+      "delta": 1.85e-05,
+      "watertight": true
+    },
+    "reach_wing": {
+      "size_mm": [
+        19.2,
+        20.8,
+        19.51
+      ],
+      "volume_mm3": 2628.196962,
+      "solids": 1,
+      "delta": 3.4e-06,
+      "watertight": true
+    },
+    "reach_rail": {
+      "size_mm": [
+        19.2,
+        79.7,
+        25.66
+      ],
+      "volume_mm3": 9191.936058,
+      "solids": 1,
+      "delta": 3.4e-05,
+      "watertight": true
+    },
+    "reach_l_pod": {
+      "size_mm": [
+        37.37,
+        107.1,
+        13.61
+      ],
+      "volume_mm3": 25193.97286,
+      "solids": 1,
+      "delta": 5.9e-06,
+      "watertight": true
+    },
+    "reach_l_tray": {
+      "size_mm": [
+        194.0,
+        210.0,
+        23.0
+      ],
+      "volume_mm3": 264882.09502,
+      "solids": 1,
+      "delta": 1.02e-05,
+      "watertight": true
+    },
+    "reach_l_rim": {
+      "size_mm": [
+        193.6,
+        146.5,
+        1.8
+      ],
+      "volume_mm3": 19064.141818,
+      "solids": 1,
+      "delta": 7.9e-06,
+      "watertight": true
+    },
+    "reach_l_shoe00": {
+      "size_mm": [
+        200.8,
+        216.8,
+        12.2
+      ],
+      "volume_mm3": 76367.534017,
+      "solids": 1,
+      "delta": 2.47e-05,
+      "watertight": true
+    },
+    "reach_l_shoe05": {
+      "size_mm": [
+        202.56907,
+        216.8,
+        28.9543
+      ],
+      "volume_mm3": 118800.141903,
+      "solids": 1,
+      "delta": 1.73e-05,
+      "watertight": true
+    },
+    "reach_l_shoe10": {
+      "size_mm": [
+        205.78147,
+        216.8,
+        45.55218
+      ],
+      "volume_mm3": 162416.287782,
+      "solids": 1,
+      "delta": 1.95e-05,
+      "watertight": true
+    },
+    "reach_l_shoe15": {
+      "size_mm": [
+        210.5352,
+        216.8,
+        61.8673
+      ],
+      "volume_mm3": 207938.503683,
+      "solids": 1,
+      "delta": 2.1e-05,
+      "watertight": true
+    },
+    "reach_l_shoe20": {
+      "size_mm": [
+        216.99825,
+        216.8,
+        77.77551
+      ],
+      "volume_mm3": 256200.606506,
+      "solids": 1,
+      "delta": 2.2e-05,
+      "watertight": true
+    },
+    "reach_r_pod": {
+      "size_mm": [
+        37.37,
+        107.1,
+        13.61
+      ],
+      "volume_mm3": 25193.97286,
+      "solids": 1,
+      "delta": 5.9e-06,
+      "watertight": true
+    },
+    "reach_r_tray": {
+      "size_mm": [
+        194.0,
+        210.0,
+        23.0
+      ],
+      "volume_mm3": 264882.097242,
+      "solids": 1,
+      "delta": 1.02e-05,
+      "watertight": true
+    },
+    "reach_r_rim": {
+      "size_mm": [
+        193.6,
+        146.5,
+        1.8
+      ],
+      "volume_mm3": 19064.141818,
+      "solids": 1,
+      "delta": 7.9e-06,
+      "watertight": true
+    },
+    "reach_r_shoe00": {
+      "size_mm": [
+        200.8,
+        216.8,
+        12.2
+      ],
+      "volume_mm3": 76367.534017,
+      "solids": 1,
+      "delta": 2.47e-05,
+      "watertight": true
+    },
+    "reach_r_shoe05": {
+      "size_mm": [
+        202.56907,
+        216.8,
+        28.9543
+      ],
+      "volume_mm3": 118800.141895,
+      "solids": 1,
+      "delta": 1.72e-05,
+      "watertight": true
+    },
+    "reach_r_shoe10": {
+      "size_mm": [
+        205.78147,
+        216.8,
+        45.55218
+      ],
+      "volume_mm3": 162416.287766,
+      "solids": 1,
+      "delta": 1.96e-05,
+      "watertight": true
+    },
+    "reach_r_shoe15": {
+      "size_mm": [
+        210.5352,
+        216.8,
+        61.8673
+      ],
+      "volume_mm3": 207938.503658,
+      "solids": 1,
+      "delta": 2.12e-05,
+      "watertight": true
+    },
+    "reach_r_shoe20": {
+      "size_mm": [
+        216.99825,
+        216.8,
+        77.77551
+      ],
+      "volume_mm3": 256200.606472,
+      "solids": 1,
+      "delta": 2.22e-05,
+      "watertight": true
+    }
+  },
+  "board_references": {
+    "reach_flex": {
+      "size_mm": [
+        18.48,
+        67.63862,
+        6.68494
+      ],
+      "volume_mm3": 1302.875686,
+      "solids": 4
+    },
+    "reach_l_hub": {
+      "size_mm": [
+        184.0,
+        114.0,
+        1.6
+      ],
+      "volume_mm3": 13134.147126,
+      "solids": 1
+    },
+    "reach_r_hub": {
+      "size_mm": [
+        184.0,
+        114.0,
+        1.6
+      ],
+      "volume_mm3": 13134.147126,
+      "solids": 1
+    }
+  }
+}

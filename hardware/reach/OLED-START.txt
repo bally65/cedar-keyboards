@@ -1,0 +1,12 @@
+Grove42 Snap  /  Rev G + OLED
+
+只適用標準 Grove42 Snap 雙 KB2040 版本。此包不改電路板，也不增加可移動指列。
+先讀 REACH.zh-TW.md 的舊版加裝說明和 OLED-BOM.csv。
+更換左右上架、螢幕座與上框。兩側各加一顆 Adafruit 326 QT 和一條四芯 QT 內線。
+兩條 USB-C 線都拔掉才可拆裝。由製作者接好並試用，再交付預組成品。
+請分別使用 firmware/L、firmware/R 內的八個檔案，兩側不可混裝。
+Cedar-Keys-Offline.html 沿用同一組 42 個鍵號。畫面顯示 Reach 的指列，Snap 上的實際間距固定。
+
+For the standard dual-controller Snap Rev G only. Preserve the old copper and replace
+the two upper plates and controller covers. The supplied firmware retains the 4 × 6
+scan on each side. Do not load it on a Reach module keyboard. See REACH.md.

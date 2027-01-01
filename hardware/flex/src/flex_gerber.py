@@ -21,7 +21,9 @@ def make_stiffener(folder, m, b):
     holes = list(stiff_holes(b))
     codes = {d: i + 11 for i, d in enumerate(sorted({q[2] for q in holes}))}
     out = [
-        "G04 Grove42 Snap FR4 plus bond 1.48 mm. Dark material clear openings.*"
+        "G04 Reach3 top support 1.48 mm with bond. Drill 15 registered holes.*"
+        if m.get("reach")
+        else "G04 Grove42 Snap FR4 plus bond 1.48 mm. Dark material clear openings.*"
         if m.get("socket")
         else "G04 Grove42 Flex top FR4 1.2 mm only. Dark material clear openings.*",
         "%FSLAX46Y46*%",
@@ -35,7 +37,7 @@ def make_stiffener(folder, m, b):
         return f"X{round(x * 1000000)}Y{round(-y * 1000000)}"
 
     out += ["G01*", "D10*"]
-    for name, zone in f.islands(m).items():
+    for name, zone in (m["islands"] if m.get("reach") else f.islands(m)).items():
         assert not zone.interiors
         coords = list(zone.exterior.coords)
         out += [f"G04 {name}*", "G36*", pt(*coords[0]) + "D02*"]
@@ -63,13 +65,16 @@ def verify(folder, tag, m, b):
     edges = ger("Edge_Cuts")
     boundary = list(polygonize([LineString([(v.x1, -v.y1), (v.x2, -v.y2)]) for v in edges]))
     require(len(boundary) == 1 and boundary[0].is_valid, "open board profile")
-    error = f.outline(m).hausdorff_distance(boundary[0])
+    error = (m["outline"] if m.get("reach") else f.outline(m)).hausdorff_distance(boundary[0])
     require(error < 0.00002, ("outline shift", error))
     report["max_edge_delta_mm"] = round(error, 7)
     patches = ger("FR4")
     ordered = [Polygon([(x, -y) for x, y in obj.outline]) for obj in patches if obj.polarity_dark]
-    require(len(ordered) == 22 and all(p.is_valid for p in ordered), "stiffener areas")
-    for p, q in zip(ordered, f.islands(m).values()):
+    require(
+        len(ordered) == (3 if m.get("reach") else 22) and all(p.is_valid for p in ordered),
+        "stiffener areas",
+    )
+    for p, q in zip(ordered, (m["islands"] if m.get("reach") else f.islands(m)).values()):
         require(p.hausdorff_distance(q) < 0.000002, "stiffener contour")
     relief = Counter(
         (round(obj.x, 4), round(-obj.y, 4), obj.aperture.diameter)
@@ -81,10 +86,17 @@ def verify(folder, tag, m, b):
     pads = {(p["ref"], a["pin"]): a for p in b["parts"] for a in p["pads"] if a["pin"]}
     paste = ger("B_Paste")
     need = [a for a in pads.values() if "w" in a]
-    require(len(paste) == len(need) == (84 if m.get("socket") else 42), "B paste pads")
+    require(
+        len(paste) == len(need) == (19 if m.get("reach") else 84 if m.get("socket") else 42),
+        "B paste pads",
+    )
     for p in paste:
         found = [a for a in need if math.dist((p.x, -p.y), (a["x"], a["y"])) < 0.00009]
         require(len(found) == 1, "back placement")
+    return compare_layers(folder, tag, m, b, report, pads, paste, ger, "B")
+
+
+def compare_layers(folder, tag, m, b, report, pads, paste, ger, component_side):
     for layer in "FB":
         name = layer + "_Cu"
 
@@ -130,7 +142,7 @@ def verify(folder, tag, m, b):
             ),
         )
         require(
-            seen == {p for p, a in pads.items() if layer == "B" or "w" not in a},
+            seen == {p for p, a in pads.items() if layer == component_side or "w" not in a},
             ("pin set", layer, len(seen)),
         )
         require(
@@ -140,7 +152,7 @@ def verify(folder, tag, m, b):
         windows = ger(layer + "_Mask")
         require(
             len(windows)
-            == sum(1 for p in b["parts"] for a in p["pads"] if layer == "B" or "w" not in a),
+            == sum(1 for p in b["parts"] for a in p["pads"] if layer == component_side or "w" not in a),
             "coverlay windows",
         )
         report[name] = dict(

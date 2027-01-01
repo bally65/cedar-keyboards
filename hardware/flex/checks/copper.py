@@ -9,8 +9,8 @@ from shapely.ops import nearest_points
 from flex_board import circuit, f
 
 
-def validate(m, b, debug=False):
-    o = f.outline(m)
+def validate(m, b, debug=False, *, outline=None, pad_rule=0.50):
+    o = f.outline(m) if outline is None else outline
     defects = []
     items = []
     holes = []
@@ -36,7 +36,7 @@ def validate(m, b, debug=False):
                 holes.append((name, Point(x, y).buffer(pad["drill"] / 2, quad_segs=40)))
             else:
                 geom = f.rect((x, y), pad["w"], pad["h"], p.get("angle", 0))
-                add(name, pad["net"], "B", geom, "S")
+                add(name, pad["net"], "B" if p.get("back", True) else "F", geom, "S")
     for j, v in enumerate(b["vias"]):
         pt = Point(v["x"], v["y"])
         add("v" + str(j), v["net"], "FB", pt.buffer(v["od"] / 2, quad_segs=48), "V")
@@ -89,7 +89,7 @@ def validate(m, b, debug=False):
             if "H" in (kind, ty):
                 metric = "npth_clearance"
             elif kind in "PS" and ty in "PS":
-                rule = 0.50
+                rule = pad_rule
                 metric = "pad_clearance"
             elif kind in "PS" or ty in "PS":
                 rule = 0.25

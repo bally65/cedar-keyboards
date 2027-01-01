@@ -1,0 +1,51 @@
+{
+  "sample": false,
+  "module": "Adafruit 326 QT",
+  "pixel_grid": [
+    128,
+    64
+  ],
+  "carrier_mm": [
+    41.93,
+    47.6,
+    15
+  ],
+  "active_mm": [
+    21.744,
+    10.864
+  ],
+  "window_mm": [
+    23.74,
+    12.86
+  ],
+  "lens_mm": [
+    29,
+    19.26,
+    0.85
+  ],
+  "connector_gauge_mm": [
+    12,
+    6
+  ],
+  "lead_design_length_mm": 50.2468,
+  "lead_bundle_diameter_mm": 2.5,
+  "pairs": 78,
+  "conflicts": 0,
+  "section_solids": 20,
+  "snap_compatibility": {
+    "L": {
+      "keys": 21,
+      "blind_pilots": 4,
+      "deck_cut_depth_mm": 2.1,
+      "original_deck_local_mm": 3.0,
+      "deck_web_mm": 0.9
+    },
+    "R": {
+      "keys": 21,
+      "blind_pilots": 4,
+      "deck_cut_depth_mm": 2.1,
+      "original_deck_local_mm": 3.0,
+      "deck_web_mm": 0.9
+    }
+  }
+}

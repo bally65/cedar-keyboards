@@ -176,7 +176,9 @@ def decode(d, fmt):
     return arr
 
 
-snap = "--snap" in sys.argv
+optical = mode in ("oled", "screens")
+reach = mode in ("reach", "cassette", "keys", "reach-side")
+snap = "--snap" in sys.argv or optical or reach
 data = json.loads(
     (base / ("docs/snap-data.js" if snap else "docs/flex-data.js"))
     .read_text()
@@ -328,9 +330,16 @@ def build(hand, spread=False):
         apply(previous, Matrix.Translation((0, 0, 36)))
     internal("flex_shim", 15.60 + (56 if spread else 0), winter, 19.6 if s < 0 else 138.4, 103.775)
     dz = 75 if spread else 0
-    internal(stem + "_upper", (15.72 if snap else 17.6) + dz, dark)
+    if optical:
+        mesh("../../reach/CAD/STL/oled_" + hand.lower() + "_deck", 0, 0, 15.72, dark)
+    else:
+        internal(stem + "_upper", (15.72 if snap else 17.6) + dz, dark)
     if not spread:
-        if snap:
+        if optical:
+            from reach_render import oled_face
+
+            oled_face(globals(), hand)
+        elif snap:
             internal(stem + "_lid", 20.6, dark)
         for x, y in a["mounts"] + ([] if snap else a["bolts"]):
             r = 2.55 if [x, y] in a["mounts"] else 1.78
@@ -353,7 +362,11 @@ def build(hand, spread=False):
     apply(old, frames[hand])
 
 
-if mode == "shoe":
+if reach:
+    from reach_scene import run
+
+    run(globals(), mode)
+elif mode == "shoe":
     pass
 elif mode == "grip":
     build("L")
@@ -428,6 +441,12 @@ camloc, focus, size, height = {
     "slide": ((66, -610, 779), (0, -35, 28), 678, 915),
     "shoe": ((-294, -426, 659), (-145, -17, 7), 264, 1114),
     "grip": ((-236, -466, 346), (-171, -64, 33), 166, 1080),
+    "oled": ((21, -325, 395), (-60, 29, 46), 91, 1180),
+    "screens": ((79, -397, 445), (0, -19, 22), 486, 899),
+    "reach": ((83, -572, 824), (0, -37, 29), 695, 945),
+    "reach-side": ((173, -615, 361), (0, -47, 35), 712, 802),
+    "cassette": ((247, -151, 110), (0, 0, 21), 105, 1165),
+    "keys": ((-286, -455, 360), (-155, -20, 43), 286, 1118),
     "cover": ((21, -325, 395), (-60, 29, 46), 97, 1180),
     "ports": ((-84, 445, 189), (-58, 38, 43), 117, 1030),
     "stack": ((-375, -530, 302), (0, 0, 30 if snap else 44), 258, 1440),
@@ -460,8 +479,16 @@ scene.render.filepath = str(
     base
     / "docs/images"
     / (
-        ("Grove42-Slide-" if slide else "Grove42-Snap-" if snap else "Grove42-Flex-")
-        + ("assembly" if mode == "slide" else mode)
+        (
+            "Grove42-Reach-"
+            if optical or reach
+            else "Grove42-Slide-"
+            if slide
+            else "Grove42-Snap-"
+            if snap
+            else "Grove42-Flex-"
+        )
+        + ("assembly" if mode in ("slide","reach") else mode)
         + ".png"
     )
 )

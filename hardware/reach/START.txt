@@ -1,0 +1,14 @@
+Grove42 Reach  /  Rev H
+
+先讀 REACH.zh-TW.md 及 Grove42-Reach-guide.pdf。
+離線調整手型用 Grove42-Reach-Offline.html。要改鍵位用 Cedar-Keys-Offline.html。
+完整機電檔位於 hardware/reach。製造用三份 -fab.zip，Reach3 生產 14 片，主板各一。
+控制軟體位於 firmware/L 和 firmware/R。每側各八份檔案。不可使用 Snap 版 hardware.py。
+舊 Snap 沒有可移動指列。若只想加裝螢幕，請取獨立的 Grove42-Snap-OLED.zip。
+本包的 CAD 定位工具只輸出裝配位置，不做電路重繪。安裝依賴後可執行
+python hardware/reach/arrange.py Grove42-Reach-fit.json --out personal
+
+Start with REACH.md and ORDER.md. The keyboard uses fourteen equal Reach3 strips and
+one of each hub. Keep the right and left hardware profiles distinct. Use HELD key
+indicators and Fn layers with the included firmware. The starting layout is an
+example, not an ergonomic recommendation. Prototype only. No production approval.

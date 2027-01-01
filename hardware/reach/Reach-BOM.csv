@@ -1,0 +1,35 @@
+Group,Item,Qty_per_pair,Unit,Specification,備註
+Circuit,Reach3,14,board,Universal hot-swap flex 0.12 mm plus three 1.48 mm local stiffeners,同一種軟板。每半 7 片。全數印同一面
+Circuit,ReachHubL + ReachHubR,2,board,Left and right 1.60 mm two-layer rigid boards,左右各一。不可直接鏡射
+SMT,SW1-SW3,42,socket,Kailh CPG151101S11 on B.Cu,由製作者預焊。量測開關導腳與焊接支撐
+SMT,D1-D3,42,piece,Diodes Inc 1N4148W-7-F SOD123,背面貼裝。1 為 A，2 為 K。色環朝焊盤 2
+SMT,SH5 connectors,28,piece,JST BM05B-SRSS-TB vertical 1.0 mm,14 個在軟板背面，14 個在主板正面。獨立兩個固定焊片
+Link,Finger harnesses,12,assembly,JST SHR-05V-S-B both ends 1:1 contacts 1 3 4 5,一般列。每手 6 條。自由段設計 25.60 mm
+Link,Thumb harnesses,2,assembly,JST SHR-05V-S-B both ends 1:1 contacts 1 3 4 5,拇指列。每手 1 條。自由段設計 30.00 mm
+Link,Terminated wires,1,lot,Factory crimp with SH-compatible contacts sized for selected wire,接頭 2 號留空。套件需由製作者完成插裝
+Controller,U1,2,piece,Adafruit KB2040 #5302,每手一顆。USB-C 朝後。主控另接四芯螢幕線
+Controller,Board stack,4,strip,1 x 13 headers 2.54 mm pitch row separation 15.24 mm,名義板面間隙 11.04 mm。依來料核對高度
+Controller,USB-C,2,cable,Factory-molded slim USB data lead,兩側接到電腦資料埠或合格集線器。插頭本體寬 12 高 6 mm 檢查
+Display,OLED-BOM.csv,1,set,Two full display stacks,不重複計算 U1。Reach 不用 G 版讓線上架
+Keys,Switches,42,piece,Plate-latching matching MX three or five pin contact switches,兩支金屬腳。需先試插。非磁軸
+Keys,Caps,42,piece,arc_cap117 or arc_cap120 or arc_cap125 17.60 mm envelope,以 arc_fit 選軸心。字樣僅供示意
+Structure,reach_rail,14,part,Insulating center carrier with two sliding clamp stations,含兩端承力壁
+Structure,reach_wing,28,part,Reversible end saddle with two holes,兩端同一零件
+Structure,reach_plate,42,part,14 mm square aperture 1.50 mm lip,四個角部接合面由製作者固定。避免膠流入彎區
+Structure,Socket bearing film,42,piece,Nominal 3.15 x 2.69 x 0.15 mm per socket,只墊塑膠橋。依逐鍵實測調整，不頂高軸座
+Fastening,Angle bolts,56,set,M2 x 16 slim head and washers with low M2 nut,每端兩支。沉槽直徑 5.70 mm。整束外徑不超過 4.7 mm
+Fastening,Position locks,28,set,M3 x 10 button with OD 6.9 x 0.6 washer and 5.5 x 5.5 x 1.8 square nut,每組兩支。從底面穿入。方螺帽預置於防轉槽
+Shell,reach_l_tray + reach_r_tray,2,part,Insulating base with slide slots,一左一右
+Shell,reach_l_pod + reach_r_pod,2,part,Standoff and shield for controls,一左一右。背面盲孔需攻牙
+Shell,reach_l_rim + reach_r_rim,2,part,1.8 mm removable top trim,一左一右。使用薄型可拆固定膠帶並核對間隙
+Fastening,Display mounts,8,set,M2 x 25 underside fastener with 1.4 mm insulating spacer,每側四支。有效咬合 2.99 mm。安裝前核對
+Fastening,Pod mounts,4,set,M2 x 12 low head with 0.6 mm insulating washer,每側另兩支從底面鎖入 pod Ø1.60 導孔。咬合約 4.4 mm
+Fastening,Hub mounts,10,set,M2 x 10 insulated fasteners and nuts,每側 H7–H11。核對與電路及可動件的距離
+Palm,slide_saddle,2,part,R68 palm support with M3 blind taps,沿用 Slide。左右各一
+Palm,Palm adjustment,4,set,M3 x 12 low head with 0.60 mm insulating washer,每手兩支。每手行程 20 mm
+Support,reach_l_shoeXX + reach_r_shoeXX,2,part,Choose 00 05 10 15 or 20 degrees for each side,可各選一個角度。需用 Reach 托架
+Support,slide_base,1,part,620 x 300 x 3 mm deburred plate,沿用 Slide。以 slide_cut.dxf 切割
+Support,slide_anchor,2,part,Metal 72 x 19 x 5.5 mm tap 2 M5 through at 48 mm centers,壓條必須攻牙。STL 僅供檢視
+Support,Base clamps,4,set,M5 x 12 button head with 10 mm OD x 1.0 mm washer,每手兩支。最大頭高 2.75 mm
+Support,Feet,4,strip,570 x 12 x 7 mm non-slip runners,受壓後需保有桌下淨空
+Tools,Service,1,set,MX switch and keycap pullers hex drivers small spanner angle gauge,預組版應附必要工具與說明書

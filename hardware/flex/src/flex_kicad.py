@@ -20,7 +20,13 @@ def stiff_holes(b):
             if "drill" in a:
                 # Oversize machined stiffener relief. Holes in the FPC remain at pin dimensions.
                 # The hot-swap island NPTHs are finished through the bonded stack in registration.
-                extra = 0 if p.get("fp") == "MX_CPG151101S11" else 0.50 if a["pin"] else 0.40
+                extra = (
+                    0
+                    if p.get("fp") in ("MX_CPG151101S11", "CPG151101S11")
+                    else 0.50
+                    if a["pin"]
+                    else 0.40
+                )
                 yield (a["x"], a["y"], round(a["drill"] + extra, 3))
 
 
@@ -28,6 +34,8 @@ def emit(m, b, folder, tag):
     folder.mkdir(parents=True, exist_ok=True)
     schematic(b, folder, tag)
     hot = m.get("socket", False)
+    reach = b["config"].get("family") == "Reach"
+    rigid = reach and not hot
     series, revision = ("Snap", "G") if hot else ("Flex", "F")
     for dest in (folder / (tag + ".kicad_sch"), folder / "Cedar.kicad_sym"):
         content = (
@@ -88,48 +96,85 @@ def emit(m, b, folder, tag):
 (copper_finish "ENIG") (dielectric_constraints no))
 (pad_to_mask_clearance 0.10) (solder_mask_min_width 0.10))"""
     ]
+    if rigid:
+        lines[0] = (
+            lines[0].split("(setup (stackup")[0].replace("(thickness 0.12)", "(thickness 1.6)")
+            + "(setup (pad_to_mask_clearance 0.04) (solder_mask_min_width 0.10))"
+        )
     lines.extend(f"(net {idx} {q(n)})" for n, idx in nets.items())
-    outline = list(f.outline(m).exterior.coords)
+    outline = list((m["outline"] if reach else f.outline(m)).exterior.coords)
     for a, d in zip(outline, outline[1:]):
         lines.append(line(a, d, "Edge.Cuts", 0.05, "gr_line"))
-    for part in f.islands(m).values():
-        lines.append(polygon(part, "F.Adhes", 0.08))
-    for x, y, d in stiff_holes(b):
-        lines.append(
-            f'(gr_circle (center {coords((x, y))}) (end {coords((x + d / 2, y))}) (stroke (width 0.08) (type default)) (fill none) (layer "F.Adhes"))'
-        )
-    for seg in f.segments(m):
-        lines.append(polygon(f.region(seg), "Dwgs.User", 0.10))
-    lines += [
-        text(
-            f"Grove42 {series} / " + m["side"] + f" / Rev {revision}",
-            137 if m["side"] == "L" else 21.0,
-            42.4,
-            "B.SilkS",
-            0.95,
-            0.16,
-        ),
-        text(
-            (
-                "F.Adhes = FR4 + bond 1.48 mm   |   1.60 mm finished lands   |   Dwgs.User = static bends   |   B.Cu = sockets + diodes"
-                if hot
-                else "F.Adhes = FR4 1.2 mm (switch side)    |    Dwgs.User = static bends    |    B.Cu = diode side"
+    if reach:
+        if hot:
+            for patch in m["islands"].values():
+                lines.append(polygon(patch, "F.Adhes", 0.08))
+            for zone in m["bridges"]:
+                lines.append(polygon(zone, "Dwgs.User", 0.08))
+            lines.append(text("REACH3 H", 12.25, 66.2, "B.SilkS", 0.83, 0.14))
+            lines.append(
+                text(
+                    "Rear key SW1  /  Do not crease  /  JST SH-5 only",
+                    9.55,
+                    -4.5,
+                    "Cmts.User",
+                    1.15,
+                    0.15,
+                )
+            )
+        else:
+            lines.append(
+                text(tag + "  REV H", 20 if tag.endswith("R") else 164, 43.2, "F.SilkS", 1.15, 0.20)
+            )
+            lines.append(
+                text(
+                    "7 x 3   /   SIGNAL ONLY",
+                    111 if tag.endswith("R") else 73,
+                    65.3,
+                    "F.SilkS",
+                    1.25,
+                    0.21,
+                )
+            )
+    else:
+        for part in f.islands(m).values():
+            lines.append(polygon(part, "F.Adhes", 0.08))
+        for x, y, d in stiff_holes(b):
+            lines.append(
+                f'(gr_circle (center {coords((x, y))}) (end {coords((x + d / 2, y))}) (stroke (width 0.08) (type default)) (fill none) (layer "F.Adhes"))'
+            )
+        for seg in f.segments(m):
+            lines.append(polygon(f.region(seg), "Dwgs.User", 0.10))
+        lines += [
+            text(
+                f"Grove42 {series} / " + m["side"] + f" / Rev {revision}",
+                137 if m["side"] == "L" else 21.0,
+                42.4,
+                "B.SilkS",
+                0.95,
+                0.16,
             ),
-            79,
-            129,
-            "Cmts.User",
-            1.3,
-            0.2,
-        ),
-        text(
-            "DO NOT CREASE   /   see manufacturing notes and separate stiffener Gerber",
-            79,
-            133,
-            "Cmts.User",
-            1.3,
-            0.2,
-        ),
-    ]
+            text(
+                (
+                    "F.Adhes = FR4 + bond 1.48 mm   |   1.60 mm finished lands   |   Dwgs.User = static bends   |   B.Cu = sockets + diodes"
+                    if hot
+                    else "F.Adhes = FR4 1.2 mm (switch side)    |    Dwgs.User = static bends    |    B.Cu = diode side"
+                ),
+                79,
+                129,
+                "Cmts.User",
+                1.3,
+                0.2,
+            ),
+            text(
+                "DO NOT CREASE   /   see manufacturing notes and separate stiffener Gerber",
+                79,
+                133,
+                "Cmts.User",
+                1.3,
+                0.2,
+            ),
+        ]
     library = folder / "Cedar.pretty"
     library.mkdir(exist_ok=True)
     emitted = set()
@@ -162,7 +207,14 @@ def emit(m, b, folder, tag):
 
         header = f'(footprint {q(lib)} (layer "{side}.Cu") (uuid {uid(tag + "/pcb/" + ref)}) (at {coords([x, y])}{spin})'
         bits = [prop("Value", p["value"], 1.5), "(attr " + attrs + ")"]
-        if kind == "MX" and hot:
+        if reach and kind == "Link":
+            bits.append(rect((-3.5, -1.75), (3.5, 1.15), side + ".Fab", 0.10))
+            if back:
+                lines.append(label("1", 4.15, 1.25, 0.85))
+            else:
+                lines.append(text(ref, x, y - 3.85, "F.SilkS", 0.93, 0.16))
+                lines.append(text("1", x - 4.8, y + 1.3, "F.SilkS", 0.83, 0.14))
+        elif kind == "MX" and hot:
             # Local origin is the assembly pick point, 0.635 mm left of the switch center.
             bits.append(rect((-6.365, -3.19), (7.635, 10.81), "F.Fab", 0.10))
             sleeve = [
@@ -179,7 +231,8 @@ def emit(m, b, folder, tag):
                 (-5.45, 2.94),
             ]
             bits.extend(line(q1, q2, "B.Fab", 0.10) for q1, q2 in zip(sleeve, sleeve[1:] + sleeve[:1]))
-            lines.append(label(ref, 0.635, 10.06))
+            if not reach:
+                lines.append(label(ref, 0.635, 10.06))
             lines.append(label("1", 7.12, 1.62, 0.84))
         elif kind == "MX":
             bits.append(rect((-7, -7), (7, 7), "F.Fab", 0.1))
@@ -188,8 +241,11 @@ def emit(m, b, folder, tag):
             bits.append(rect((-1.43, -0.85), (1.43, 0.85), "B.Fab", 0.1))
             bits.append(line((2.62, -0.93), (2.62, 0.93), "B.SilkS", 0.32))
             bits.append(line((-0.72, -0.86), (-0.72, 0.86), "B.Fab", 0.10))
-            lines.append(label("K", 3.80, 0, 0.82))
-            lines.append(label(ref, -4.68, 0, 0.85))
+            if reach:
+                lines.append(label(ref, -0.1, 2.04, 0.82))
+            else:
+                lines.append(label("K", 3.80, 0, 0.82))
+                lines.append(label(ref, -4.68, 0, 0.85))
         elif kind == "Module":
             bits.append(rect((-8.89, -16.51), (8.89, 16.51), "F.Fab", 0.1))
             lines += [
@@ -209,7 +265,7 @@ def emit(m, b, folder, tag):
             else:
                 pos = coords((a["x"] - x, a["y"] - y))
             if smd and "w" in a:
-                detail = f'smd rect (at {pos}{spin}) (size {a["w"]} {a["h"]}) (layers "B.Cu" "B.Paste" "B.Mask")'
+                detail = f'smd rect (at {pos}{spin}) (size {a["w"]} {a["h"]}) (layers "{side}.Cu" "{side}.Paste" "{side}.Mask")'
             else:
                 hole = "thru_hole" if a["pin"] else "np_thru_hole"
                 detail = f'{hole} {a["shape"]} (at {pos}{spin}) (size {a["od"]} {a["od"]}) (drill {a["drill"]}) (layers "*.Cu" "*.Mask")'

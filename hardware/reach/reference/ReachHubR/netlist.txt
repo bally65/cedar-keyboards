@@ -1,0 +1,164 @@
+Errors: 0
+Warnings: 0
+
+Readable Netlist:
+COMPONENTS:
+ - U1:
+ - J1:
+ - J2:
+ - J3:
+ - J4:
+ - J5:
+ - J6:
+ - J7:
+
+NET: C0
+  - J1 COL
+  - U1 D7
+
+NET: C1
+  - J2 COL
+  - U1 D6
+
+NET: C2
+  - J3 COL
+  - U1 D5
+
+NET: C3
+  - J4 COL
+  - U1 D4
+
+NET: C4
+  - J5 COL
+  - U1 D3
+
+NET: C5
+  - J6 COL
+  - U1 D2
+
+NET: C6
+  - J7 COL
+  - U1 D8
+
+NET: R2
+  - J7 NEAR
+  - J6 NEAR
+  - J5 NEAR
+  - J4 NEAR
+  - J3 NEAR
+  - J2 NEAR
+  - J1 NEAR
+  - U1 MOSI
+
+NET: R1
+  - J7 HOME
+  - J6 HOME
+  - J5 HOME
+  - J4 HOME
+  - J3 HOME
+  - J2 HOME
+  - J1 HOME
+  - U1 MISO
+
+NET: R0
+  - J7 FAR
+  - J6 FAR
+  - J5 FAR
+  - J4 FAR
+  - J3 FAR
+  - J2 FAR
+  - J1 FAR
+  - U1 SCK
+
+
+COMPONENT_PINS:
+U1
+- pin1(D_PLUS): NOT_CONNECTED
+- pin2(D0): NOT_CONNECTED
+- pin3(D1): NOT_CONNECTED
+- pin4(GND1): NOT_CONNECTED
+- pin5(GND2): NOT_CONNECTED
+- pin6(D2): NETS(C5)
+- pin7(D3): NETS(C4)
+- pin8(D4): NETS(C3)
+- pin9(D5): NETS(C2)
+- pin10(D6): NETS(C1)
+- pin11(D7): NETS(C0)
+- pin12(D8): NETS(C6)
+- pin13(D9): NOT_CONNECTED
+- pin14(D_MINUS): NOT_CONNECTED
+- pin15(RAW): NOT_CONNECTED
+- pin16(GND3): NOT_CONNECTED
+- pin17(RESET): NOT_CONNECTED
+- pin18(3V3): NOT_CONNECTED
+- pin19(A3): NOT_CONNECTED
+- pin20(A2): NOT_CONNECTED
+- pin21(A1): NOT_CONNECTED
+- pin22(A0): NOT_CONNECTED
+- pin23(SCK): NETS(R0)
+- pin24(MISO): NETS(R1)
+- pin25(MOSI): NETS(R2)
+- pin26(D10): NOT_CONNECTED
+
+J1
+- pin1(COL): NETS(C0)
+- pin2(NC): NOT_CONNECTED
+- pin3(NEAR): NETS(R2)
+- pin4(HOME): NETS(R1)
+- pin5(FAR): NETS(R0)
+- pin6(MP1): NOT_CONNECTED
+- pin7(MP2): NOT_CONNECTED
+
+J2
+- pin1(COL): NETS(C1)
+- pin2(NC): NOT_CONNECTED
+- pin3(NEAR): NETS(R2)
+- pin4(HOME): NETS(R1)
+- pin5(FAR): NETS(R0)
+- pin6(MP1): NOT_CONNECTED
+- pin7(MP2): NOT_CONNECTED
+
+J3
+- pin1(COL): NETS(C2)
+- pin2(NC): NOT_CONNECTED
+- pin3(NEAR): NETS(R2)
+- pin4(HOME): NETS(R1)
+- pin5(FAR): NETS(R0)
+- pin6(MP1): NOT_CONNECTED
+- pin7(MP2): NOT_CONNECTED
+
+J4
+- pin1(COL): NETS(C3)
+- pin2(NC): NOT_CONNECTED
+- pin3(NEAR): NETS(R2)
+- pin4(HOME): NETS(R1)
+- pin5(FAR): NETS(R0)
+- pin6(MP1): NOT_CONNECTED
+- pin7(MP2): NOT_CONNECTED
+
+J5
+- pin1(COL): NETS(C4)
+- pin2(NC): NOT_CONNECTED
+- pin3(NEAR): NETS(R2)
+- pin4(HOME): NETS(R1)
+- pin5(FAR): NETS(R0)
+- pin6(MP1): NOT_CONNECTED
+- pin7(MP2): NOT_CONNECTED
+
+J6
+- pin1(COL): NETS(C5)
+- pin2(NC): NOT_CONNECTED
+- pin3(NEAR): NETS(R2)
+- pin4(HOME): NETS(R1)
+- pin5(FAR): NETS(R0)
+- pin6(MP1): NOT_CONNECTED
+- pin7(MP2): NOT_CONNECTED
+
+J7
+- pin1(COL): NETS(C6)
+- pin2(NC): NOT_CONNECTED
+- pin3(NEAR): NETS(R2)
+- pin4(HOME): NETS(R1)
+- pin5(FAR): NETS(R0)
+- pin6(MP1): NOT_CONNECTED
+- pin7(MP2): NOT_CONNECTED

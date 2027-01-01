@@ -1,6 +1,6 @@
 # What was checked
 
-Release scope is **17 keymaps, 24 rigid PCB projects, 4 flexible PCB projects, no physical samples**. A passing design check only establishes the tested property. The bundled reports keep KiCad's ignored check list and all findings visible.
+Release scope is **17 keymaps, 26 rigid PCB projects, 5 flexible PCB projects, no physical samples**. A passing design check only establishes the tested property. The bundled reports keep KiCad's ignored check list and all findings visible.
 
 | Evidence | Test | Limitation |
 | --- | --- | --- |
@@ -15,6 +15,20 @@ Release scope is **17 keymaps, 24 rigid PCB projects, 4 flexible PCB projects, n
 | Mechanical | Load STEP files, check single valid solids, STL volume and watertightness, compare volumes, count and locate DXF cutouts, check split seam and dimensions. | Process shrinkage, plate stiffness, USB plug fit and switch retention must be prototyped. |
 | Firmware | Replay every physical key across three layers. Check modifier handling, release order, repeated keys, six-key overflow, and rejected invalid model/configuration data. | Desktop Python and simulated I/O do not establish CircuitPython timing or real USB enumeration. |
 | Editor | Use browser input, export JSON, reimport it, check model rejection and feed a changed binding into the same firmware logic. | The browser sends no OS keyboard events. |
+
+## Rev H · Reach and the Snap OLED retrofit
+
+- The [universal strip](hardware/reach/projects/Reach3/checks/summary.json), [left hub](hardware/reach/projects/ReachHubL/checks/summary.json) and [right hub](hardware/reach/projects/ReachHubR/checks/summary.json) passed KiCad 10.0.9 ERC, DRC, parity, connection and saved-board read-back checks. Independent checks cover pin order, drill locations, paste apertures, actual copper and separation from the flex bands. The secondary tscircuit model checks 15/37/37 component holes, 19/49/49 surface pads, 9/30/30 vias and 26/43/43 trace paths respectively. Its exports are for reference only. [Rebuilding](hardware/reach/checks/reproduced.json) matched 25 plotted layers, 2,486 graphical primitives, 6 drill files and 17 source or check artifacts across the three jobs.
+- [Saved CAD](hardware/reach/checks/parts.json) includes 26 individually closed meshes. The 239-solid [assembly](hardware/reach/checks/assembly.json) has 42 measured cap centers. The [hand check](hardware/reach/checks/hands.json) exercised 422 interference pairs per side including plugs, height supports, lock heads and supports. [Motion checks](hardware/reach/checks/motion.json) include 197 solid comparisons, 2,402 guide and cap-envelope samples, 1,914 sampled cable lengths and five flex-volume comparisons. The nominal minimum cap stroke gap in that sweep was 1.33 mm. These are specified tests of ideal geometry. Full tolerances, moving all parts simultaneously and manufacturing variation have not been qualified.
+- [Harness field](hardware/reach/checks/cable-field.json) computes XY bounds of the modeled three-arc wires including 1 mm bundle radius for each of 163,014 individual placements on the 0.1 mm editor grid. The 42 same-hand pairs of independent wire envelopes have a minimum projected separation of at least 4.42 mm. These envelopes exclude plug bodies. Neither bundle stiffness nor contact retention or cable life is inferred. Use a physical routing fixture.
+- [OLED assembly](hardware/reach/checks/display.json) covers the active area, 78 component comparisons, mirrored housings, the lead and relief, the stock G retrofit decks, extraction envelope and both former trays. Firmware replay checks initial screen clears, 42 single-key images, addressing, short transfer sizes, dim, sleep, wake and bus disconnects. [Archived boot tests](tests/test_reach_boot.py) run both hands of both variants with responding, missing and interrupted simulated displays. No timing, brightness, power or USB hardware result is claimed.
+- [Browser checks](tools/verify_reach.mjs) compare 42 native cap placements, 42 framebuffer hashes, 3,388 end poses and 250 base limits against the Python model. Both the standard and asymmetric settings have been used to check coordinate export and unchanged hashes of all three board archives. The fitter and the editor exchange no USB reports and collect no keystroke history. See the [build steps](hardware/reach/) and [physical acceptance plan](hardware/reach/ORDER.md).
+
+```sh
+python3 -B -m unittest discover -s tests -v
+python3 -IB tests/test_reach_boot.py
+node tools/verify_reach.mjs
+```
 
 ## Rev G · Snap, Slide and native USB-C
 

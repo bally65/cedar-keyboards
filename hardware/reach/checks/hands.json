@@ -1,0 +1,18 @@
+{
+  "L": {
+    "pairs": 422,
+    "overlaps": 0,
+    "angle_shoes": 5,
+    "yaw_steps": 25,
+    "postures": 20,
+    "insert_positions": 9
+  },
+  "R": {
+    "pairs": 422,
+    "overlaps": 0,
+    "angle_shoes": 5,
+    "yaw_steps": 25,
+    "postures": 20,
+    "insert_positions": 9
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "name": "Reach3",
+  "physical_sample": false,
+  "KiCad": "10.0.9",
+  "copper": {
+    "nets": 7,
+    "drills": 24,
+    "minima": {
+      "copper_outline": [
+        0.75,
+        "t22/C"
+      ],
+      "npth_clearance": [
+        0.43996,
+        [
+          "SW1.H3/SW1.H3",
+          "SW1.H5/SW1.H5"
+        ]
+      ],
+      "hole_outline": [
+        2.125,
+        "SW1.H2/SW1.H2"
+      ],
+      "pad_clearance": [
+        0.4,
+        [
+          "J1.4/R1",
+          "J1.5/R0"
+        ]
+      ],
+      "pad_to_copper": [
+        0.41,
+        [
+          "J1.6/J1.6",
+          "t8/C"
+        ]
+      ],
+      "copper_clearance": [
+        0.8,
+        [
+          "t11/R0",
+          "t14/R1"
+        ]
+      ],
+      "drill_clearance": [
+        0.440063,
+        [
+          "SW3.H3",
+          "SW3.H5"
+        ]
+      ]
+    },
+    "violations": []
+  },
+  "erc": 0,
+  "drc": 0,
+  "reread": 0,
+  "nets": 7,
+  "drills": {
+    "PTH": 9,
+    "NPTH": 15
+  },
+  "artwork": {
+    "substrate": "PI",
+    "board_mm": 0.12,
+    "max_edge_delta_mm": 3.4e-06,
+    "stiffener_profiles": 3,
+    "stiffener_clearances": 15,
+    "F_Cu": {
+      "segments": 27,
+      "component_lands": 0,
+      "vias": 9,
+      "coverlay_windows": 15
+    },
+    "B_Cu": {
+      "segments": 34,
+      "component_lands": 19,
+      "vias": 9,
+      "coverlay_windows": 34
+    },
+    "paste_apertures": 19,
+    "stiffener_gerber": "fr4t_1.48.gbr",
+    "nominal_finished_pad_stack_mm": 1.6
+  }
+}

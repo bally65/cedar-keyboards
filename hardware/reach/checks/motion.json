@@ -1,0 +1,45 @@
+{
+  "sample": false,
+  "motion": {
+    "actual_solid_checks": 197,
+    "wing_cases": 26,
+    "angular_samples": 2402,
+    "min_guide_radial_reserve_mm": 0.18132593771006605,
+    "cap_stroke_gap_mm": 1.3308857378247743,
+    "cap_release_mm": 1.314500325913886,
+    "fin_to_nut_vertical_gap_mm": 1.3707707464058494,
+    "tray_to_arm_vertical_gap_mm": 0.8250423293816382
+  },
+  "core": [
+    {
+      "far": 6,
+      "near": 6,
+      "PI_volume_mm3": 119.4973697
+    },
+    {
+      "far": 6,
+      "near": 18,
+      "PI_volume_mm3": 119.4973697
+    },
+    {
+      "far": 18,
+      "near": 6,
+      "PI_volume_mm3": 119.4973697
+    },
+    {
+      "far": 14,
+      "near": 12,
+      "PI_volume_mm3": 119.4973697
+    },
+    {
+      "far": 18,
+      "near": 18,
+      "PI_volume_mm3": 119.4973697
+    }
+  ],
+  "looms": {
+    "samples": 1914,
+    "min_radius_mm": 2.65,
+    "least_length_over_chord_mm": 5.30701
+  }
+}

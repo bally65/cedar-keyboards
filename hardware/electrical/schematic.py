@@ -116,7 +116,7 @@ def schematic(b, folder, title):
     classic = bool(conf.get("keys"))
     paper = "A1" if classic and conf["columns"] > 18 else "A2" if classic else "A4" if small else "A3"
     ergo = conf["family"] == "Ergo"
-    rev = "C" if ergo else "B" if classic else "A"
+    rev = "H" if conf.get("family") == "Reach" else "C" if ergo else "B" if classic else "A"
 
     def txt(x, y, s, sz):
         buf.append(
@@ -139,34 +139,43 @@ def schematic(b, folder, title):
         ),
         2.54,
     )
-    txt(
-        16,
-        28,
-        "Passive left half. J1 connects to J1 on the right, pin for pin."
-        if conf.get("half") == "L"
-        else "USB at top. Pico RP2040. GP0 to GP20 select sensors. Y0 to Y2 connect to GP28 to GP26 in that order."
-        if classic and analog
-        else "USB at top. Original RP2040 Pico, GP0 to GP10 = C0 to C10. Two electrical rows per physical row."
-        if classic
-        else "USB at top. The KB2040 supplies power. See hardware notes for assembly and tests.",
-        1.27,
-    )
-    txt(
-        16,
-        35,
-        "Grove42   /   Rev C     |     18 staggered keys and 3 thumb keys     |     J1.1-6 = C0-5, J1.7-10 = R0-3"
-        if ergo
-        else "Cedar  /  Rev B     |     61 sensors     |     21 enables and 3 ADC lines     |     leave unused addresses 41 and 55 out of calibration"
-        if classic and analog
-        else f"Cedar  /  Rev B     •     {conf['key_count']} keys, {len(conf['row_pins'])} rows x 11 columns     •     research prototype"
-        if classic
-        else "Cedar  /  Rev A     •     "
-        + str(conf["rows"])
-        + " rows x "
-        + str(conf["columns"])
-        + " columns     •     research prototype",
-        1.27,
-    )
+    if conf["family"] == "Reach":
+        txt(16, 28, conf["description"], 1.45)
+        txt(
+            16,
+            35,
+            "5-pin SH:  1 column    2 NC    3 near    4 home    5 far    |    6/7 isolated mounting lands    |    No power on SH5",
+            1.25,
+        )
+    else:
+        txt(
+            16,
+            28,
+            "Passive left half. J1 connects to J1 on the right, pin for pin."
+            if conf.get("half") == "L"
+            else "USB at top. Pico RP2040. GP0 to GP20 select sensors. Y0 to Y2 connect to GP28 to GP26 in that order."
+            if classic and analog
+            else "USB at top. Original RP2040 Pico, GP0 to GP10 = C0 to C10. Two electrical rows per physical row."
+            if classic
+            else "USB at top. The KB2040 supplies power. See hardware notes for assembly and tests.",
+            1.27,
+        )
+        txt(
+            16,
+            35,
+            "Grove42   /   Rev C     |     18 staggered keys and 3 thumb keys     |     J1.1-6 = C0-5, J1.7-10 = R0-3"
+            if ergo
+            else "Cedar  /  Rev B     |     61 sensors     |     21 enables and 3 ADC lines     |     leave unused addresses 41 and 55 out of calibration"
+            if classic and analog
+            else f"Cedar  /  Rev B     •     {conf['key_count']} keys, {len(conf['row_pins'])} rows x 11 columns     •     research prototype"
+            if classic
+            else "Cedar  /  Rev A     •     "
+            + str(conf["rows"])
+            + " rows x "
+            + str(conf["columns"])
+            + " columns     •     research prototype",
+            1.27,
+        )
     for p in b["parts"]:
         ref = p["ref"]
         kind = p["kind"]
@@ -228,6 +237,20 @@ def schematic(b, folder, title):
         elif kind == "PullADC":
             y = 236.22
             x += 5.08
+        if conf["family"] == "Reach":
+            if kind == "Link":
+                x, y = (
+                    (43.18, 86.36)
+                    if conf["id"] == "Reach3"
+                    else (101.60 + (n % 4) * 43.18, 68.58 + (n // 4) * 49.53)
+                )
+            elif kind in ("MX", "D35"):
+                x, y = (
+                    116.84 + (12.7 if kind == "D35" else 0),
+                    60.96 + 31.75 * (n if kind != "Hall" else n // 2),
+                )
+            elif kind == "Module":
+                x, y = 48.26, 90.17
         sf = uid(title + "/" + ref)
         buf += [
             f'(symbol (lib_id "{symbol_name(p)}") (at {coords((x, y))} 0) (unit 1) (exclude_from_sim no) (in_bom {"no" if kind == "Electrode" else "yes"}) (on_board yes) (dnp no) (uuid {sf})',

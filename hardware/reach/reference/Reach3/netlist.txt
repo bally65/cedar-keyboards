@@ -1,0 +1,77 @@
+Errors: 0
+Warnings: 0
+
+Readable Netlist:
+COMPONENTS:
+ - SW1: SW1, source_component
+ - D1: D1, source_component
+ - SW2: SW2, source_component
+ - D2: D2, source_component
+ - J1:
+ - SW3: SW3, source_component
+ - D3: D3, source_component
+
+NET: K1
+  - D1 pin1 (+)
+  - SW1 pin2
+
+NET: K2
+  - D2 pin1 (+)
+  - SW2 pin2
+
+NET: R1
+  - J1 HOME
+  - D2 pin2 (-)
+
+NET: R0
+  - J1 FAR
+  - D1 pin2 (-)
+
+NET: C
+  - SW3 pin1
+  - J1 COL
+  - SW2 pin1
+  - SW1 pin1
+
+NET: K3
+  - D3 pin1 (+)
+  - SW3 pin2
+
+NET: R2
+  - D3 pin2 (-)
+  - J1 NEAR
+
+
+COMPONENT_PINS:
+SW1
+- pin1: NETS(C)
+- pin2: NETS(K1)
+
+D1 (1N4148W-7-F)
+- pin1(pos, anode, left): NETS(K1)
+- pin2(neg, cathode, right): NETS(R0)
+
+SW2
+- pin1: NETS(C)
+- pin2: NETS(K2)
+
+D2 (1N4148W-7-F)
+- pin1(pos, anode, left): NETS(K2)
+- pin2(neg, cathode, right): NETS(R1)
+
+J1
+- pin1(COL): NETS(C)
+- pin2(NC): NOT_CONNECTED
+- pin3(NEAR): NETS(R2)
+- pin4(HOME): NETS(R1)
+- pin5(FAR): NETS(R0)
+- pin6(MP1): NOT_CONNECTED
+- pin7(MP2): NOT_CONNECTED
+
+SW3
+- pin1: NETS(C)
+- pin2: NETS(K3)
+
+D3 (1N4148W-7-F)
+- pin1(pos, anode, left): NETS(K3)
+- pin2(neg, cathode, right): NETS(R2)

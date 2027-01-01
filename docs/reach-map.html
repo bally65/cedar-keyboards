@@ -1,0 +1,2929 @@
+<!doctype html>
+<!--
+MIT License
+
+Copyright (c) 2026 bally65
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="開源實體鍵盤與離線改鍵工具。Open keyboard hardware and a local keymap editor for MX, hot-swap, Choc, magnetic, touch, split and ANSI layouts.">
+<title>Cedar Keys　/　鍵盤工坊</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f6f5ef;
+  --ink: #182f29;
+  --green: #194938;
+  --small: #50655d;
+  --border: #d7ddd5;
+  --white: #fffefa;
+  --em: #b44117;
+  --focus: #bc4313;
+  --key: #f4eddc;
+  --key2: #b3c7b1;
+  --fn: #245242;
+  --hot: #ef804c;
+  --kbd: #31554b;
+  --plate: #658978;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 16px;
+}
+body {
+  margin: 0;
+  font:
+    16px/1.6 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    'PingFang TC',
+    'Microsoft JhengHei',
+    sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h2 {
+  font-size: 1.48rem;
+  line-height: 1.3;
+}
+h3 {
+  font-size: 1.1rem;
+}
+button,
+a,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+a {
+  color: var(--green);
+  text-underline-offset: 4px;
+}
+button,
+.button,
+select,
+input[type='search'] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 0.91rem;
+  font-weight: 550;
+  padding: 8px 15px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  text-decoration: none;
+  min-height: 42px;
+}
+button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+button:hover:not(:disabled),
+.button:hover {
+  border-color: var(--fn);
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+button.dark,
+.button.dark {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+button.dark:hover,
+.button.dark:hover {
+  background: #27674e;
+}
+input[type='range'],
+input[type='checkbox'] {
+  accent-color: var(--green);
+}
+.wrap {
+  max-width: 1192px;
+  width: calc(100% - 68px);
+  margin: auto;
+}
+.mast {
+  border-bottom: 1px solid var(--border);
+}
+.mast .wrap {
+  padding: 16px 0;
+}
+.logo {
+  display: inline-flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 1.3rem;
+  font-weight: 740;
+  letter-spacing: -0.045em;
+  text-decoration: none;
+}
+.row,
+nav,
+.actions,
+.intro,
+.toolset,
+.swatches,
+.chord,
+.guide,
+footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.row,
+.intro,
+.guide,
+footer {
+  justify-content: space-between;
+}
+nav {
+  gap: 24px;
+}
+nav a {
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 520;
+  font-size: 0.91rem;
+}
+nav button {
+  border-radius: 999px;
+  background: transparent;
+  min-height: 34px;
+  padding: 4px 13px;
+}
+.intro {
+  padding: 32px 0 24px;
+  align-items: end;
+}
+.intro h1 {
+  font-size: clamp(2.1rem, 4.3vw, 3.3rem);
+  line-height: 1.21;
+  letter-spacing: -0.048em;
+  margin: 7px 0 6px;
+}
+.eyebrow {
+  font:
+    650 0.75rem/1.55 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  color: var(--small);
+  letter-spacing: 0.08em;
+}
+.lede {
+  font-size: 1rem;
+  color: var(--small);
+}
+.models {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 7px;
+  padding-bottom: 12px;
+}
+.models button {
+  padding: 11px 10px;
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 1px;
+  color: var(--small);
+  background: transparent;
+  line-height: 1.4;
+  min-width: 0;
+}
+.models button strong {
+  font-size: 0.98rem;
+  color: var(--ink);
+}
+.models button small {
+  font-size: 0.75rem;
+}
+.models button[aria-pressed='true'] {
+  background: var(--green);
+  border-color: var(--green);
+  color: #ecf6ec;
+}
+.models button[aria-pressed='true'] strong {
+  color: white;
+}
+.stage {
+  padding: 23px 28px 18px;
+  border: 1px solid #cfdbce;
+  border-radius: 22px;
+  background: radial-gradient(ellipse at top left, #fafbf4, transparent 69%), #e0e6dd;
+  overflow: hidden;
+}
+.board-head {
+  position: relative;
+  z-index: 1;
+}
+.muted,
+#modeHint,
+#notice {
+  font-size: 0.86rem;
+  color: var(--small);
+}
+.swatches {
+  gap: 12px;
+}
+.swatch {
+  min-height: 0;
+  width: 33px;
+  height: 33px;
+  padding: 0;
+  border-radius: 50%;
+  border: 3px solid white;
+  box-shadow: 0 0 0 1px #16302627;
+}
+.swatch[aria-pressed='true'] {
+  box-shadow: 0 0 0 2px var(--green);
+}
+.keyboard-view {
+  display: flex;
+  justify-content: center;
+  padding: 28px 0 40px;
+  align-items: center;
+}
+#board {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 900px);
+  aspect-ratio: var(--ratio);
+  container-type: inline-size;
+  box-shadow:
+    0 1px 0 1px #ffffff66 inset,
+    0 7px 0 -1px color-mix(in srgb, var(--kbd), black 26%),
+    0 12px 10px -4px #23352c47,
+    0 24px 22px -6px #1c36282d;
+  border-radius: 2.3% / 5%;
+  background: linear-gradient(177deg, color-mix(in srgb, var(--kbd), white 11%), var(--kbd) 92%);
+  user-select: none;
+  touch-action: manipulation;
+}
+#board .deck {
+  position: absolute;
+  background: var(--plate);
+  inset: 3% 1.1%;
+  z-index: -1;
+  border-radius: 1.1% / 2.5%;
+  box-shadow: inset 0 3px 4px #0004;
+}
+.key {
+  --cap: var(--key);
+  position: absolute;
+  padding: 0;
+  min-height: 0;
+  border: 0;
+  background: linear-gradient(
+    115deg,
+    color-mix(in srgb, var(--cap), #000 9%),
+    var(--cap) 32%,
+    color-mix(in srgb, var(--cap), black 26%)
+  );
+  border-radius: 15%;
+  box-shadow:
+    0 2px 2px #08171691,
+    0 0 0 0.5px #20252188;
+  transition:
+    box-shadow 0.1s,
+    transform 0.1s;
+  line-height: 1;
+  font-weight: 700;
+  touch-action: manipulation;
+}
+.key.mod {
+  --cap: var(--key2);
+}
+.key.fn {
+  --cap: var(--fn);
+  color: #fff;
+}
+.key.hot {
+  --cap: var(--hot);
+}
+.key > span {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  inset: 5% 9% 14%;
+  border-radius: 15%;
+  background: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--cap), white 11%),
+    var(--cap) 48%,
+    color-mix(in srgb, var(--cap), black 4%)
+  );
+  box-shadow:
+    inset 0 1.2px 0 #fffeee8a,
+    0 1px 1px #29190e36;
+  font-size: var(--fs);
+  white-space: pre-line;
+  text-align: center;
+  line-height: 1.13;
+  letter-spacing: -0.025em;
+  font-family: Arial, 'PingFang TC', sans-serif;
+}
+.key.inherit > span {
+  opacity: 0.8;
+}
+.key.picked {
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 4px #c54e18;
+  z-index: 2;
+}
+.key.picked:after {
+  content: '';
+  display: block;
+  position: absolute;
+  width: 10%;
+  height: 10%;
+  border-radius: 100%;
+  background: #bd491c;
+  bottom: 20%;
+  left: 45%;
+}
+.key:hover:not(:disabled) {
+  filter: brightness(1.06);
+  transform: translateY(-2px);
+}
+.key.held,
+.key:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 2px #ffc870;
+  filter: brightness(0.9);
+}
+.key.held > span {
+  transform: translateY(5%);
+}
+.screw {
+  position: absolute;
+  display: block;
+  background: linear-gradient(145deg, #fffcdf, #afab96 65%, #716c5c);
+  box-shadow: 0 1px 2px #142b22ab;
+  border-radius: 50%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+}
+.screw:after {
+  content: '';
+  position: absolute;
+  width: 50%;
+  height: 16%;
+  inset: 42% 25%;
+  transform: rotate(-34deg);
+  background: #504e40;
+  opacity: 0.85;
+}
+.boardlabel {
+  position: absolute;
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  font-family: ui-monospace, Menlo, monospace;
+  letter-spacing: 0.14em;
+  font-size: var(--small-label);
+  line-height: 1;
+  color: #fff;
+  opacity: 0.95;
+  font-weight: 700;
+  pointer-events: none;
+}
+.cpu {
+  position: absolute;
+  background: linear-gradient(126deg, #202c30, #112524);
+  border-radius: 8%;
+  box-shadow: 0 1px 2px 2px #0004;
+  z-index: 1;
+}
+.cpu:before,
+.cpu:after {
+  position: absolute;
+  content: '';
+  width: 9%;
+  top: 2%;
+  height: 96%;
+  border-radius: 4%;
+  background: radial-gradient(
+      circle at center,
+      #514329 16%,
+      #dfcb82 19% 41%,
+      #776d3b 46% 55%,
+      transparent 57%
+    )
+    top center/100% calc(100% / 13) repeat-y;
+}
+.cpu:after {
+  right: 0;
+}
+.chip {
+  width: 43%;
+  aspect-ratio: 1;
+  position: absolute;
+  background: #33413e;
+  transform: rotate(45deg);
+  box-shadow: 0 1px 2px #0004;
+  top: 42%;
+  left: 28%;
+}
+.usb {
+  position: absolute;
+  top: -4%;
+  left: 26%;
+  width: 48%;
+  height: 23%;
+  border-radius: 18% 18% 10% 10%;
+  background: linear-gradient(90deg, #8d9290, #d7dcd7 15%, #b3bdb8 45%, #f2f5ed 80%, #949792);
+}
+.cpu i {
+  position: absolute;
+  background: #e8ba65;
+  border-radius: 20%;
+  width: 12%;
+  height: 9%;
+  top: 80%;
+  left: 23%;
+}
+.cpu i:last-child {
+  left: 64%;
+  background: #5acb9b;
+}
+.stageFoot {
+  border-top: 1px solid #c2cfc4;
+  padding-top: 14px;
+}
+.tabs {
+  display: flex;
+  align-items: center;
+  border: 1px solid #b9c7bc;
+  background: #e7ede6;
+  border-radius: 11px;
+  padding: 3px;
+}
+.tabs button {
+  border: 0;
+  background: transparent;
+  min-height: 33px;
+  font-weight: 650;
+  padding: 4px 13px;
+  border-radius: 8px;
+  color: #3f584d;
+}
+.tabs button[aria-pressed='true'] {
+  color: #153e30;
+  background: white;
+  box-shadow: 0 1px 4px #20392722;
+}
+.toolbar {
+  padding: 10px 0 15px;
+}
+.toolset {
+  gap: 4px;
+}
+.toolset button {
+  background: transparent;
+  border: 0;
+  min-height: 34px;
+  padding: 3px 7px;
+  color: var(--green);
+}
+#notice[data-bad='true'] {
+  color: #aa361a;
+}
+.editor,
+.panel {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+}
+.editor {
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr);
+}
+.selection,
+.pick,
+.panel {
+  padding: 24px;
+}
+.selection {
+  background: #eef0e8;
+  border-radius: 18px 0 0 18px;
+  border-right: 1px solid var(--border);
+}
+.selectedKey {
+  display: grid;
+  place-items: center;
+  max-width: 150px;
+  min-height: 82px;
+  width: fit-content;
+  min-width: 90px;
+  padding: 15px;
+  margin: 16px 0 20px;
+  background: #fdf6e4;
+  box-shadow:
+    0 5px #ccc1a9,
+    0 6px 6px #34291a33;
+  border: 1px solid #d4c7ae;
+  border-radius: 15px;
+  font-size: 1.36rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+#action {
+  overflow-wrap: anywhere;
+}
+#matrix {
+  margin-top: 8px;
+}
+#search {
+  min-height: 38px;
+  font-weight: 400;
+  background: #f7f7f3;
+  width: 210px;
+  cursor: text;
+}
+.palette-tabs,
+.palette,
+#mods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.palette-tabs {
+  margin: 14px 0;
+}
+.palette-tabs button,
+.small,
+#mods button {
+  padding: 5px 10px;
+  min-height: 32px;
+  border-radius: 7px;
+  font-size: 0.84rem;
+}
+.palette-tabs button {
+  border-color: transparent;
+  background: #eff1eb;
+}
+.palette-tabs button[aria-pressed='true'],
+#mods button[aria-pressed='true'] {
+  color: white;
+  background: var(--green);
+}
+.palette button {
+  font-family: Arial, sans-serif;
+  background: #f7f6ef;
+  font-weight: 600;
+  min-width: 42px;
+  min-height: 36px;
+  padding: 5px 12px;
+  font-size: 0.9rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 0 #d4d5c9;
+}
+.palette button.active {
+  border-color: #b44920;
+  background: #fee4cb;
+}
+.chord {
+  margin: 22px 0 9px;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  font-size: 0.9rem;
+}
+.chord select {
+  min-height: 34px;
+  padding: 4px 9px;
+}
+.chord button {
+  min-height: 35px;
+}
+.chord strong {
+  font-weight: 600;
+}
+.panel {
+  margin-top: 16px;
+}
+.hall {
+  display: grid;
+  grid-template-columns: 1fr 0.85fr;
+  gap: 32px;
+}
+.sliders label {
+  display: grid;
+  grid-template-columns: 118px minmax(60px, 1fr) 46px;
+  align-items: center;
+  gap: 6px;
+  padding-top: 12px;
+  font-size: 0.85rem;
+}
+.sliders output {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.switch {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.switch input {
+  width: 18px;
+  height: 18px;
+}
+.tryHall {
+  border-radius: 13px;
+  padding: 14px 18px;
+  background: #edf2eb;
+}
+.he-demo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.he-demo svg {
+  width: 39%;
+  min-width: 84px;
+}
+.he-demo label {
+  flex: 1;
+  min-width: 0;
+}
+.he-demo input {
+  display: block;
+  width: 100%;
+  margin: 9px 0;
+}
+#led {
+  color: #365b4c;
+  border-radius: 15px;
+  padding: 2px 12px;
+  background: #d6e1d8;
+  font-size: 0.83rem;
+}
+#led[data-on='true'] {
+  color: white;
+  background: #187451;
+}
+#pad {
+  resize: vertical;
+  display: block;
+  width: 100%;
+  padding: 15px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font:
+    1.3rem/1.6 ui-monospace,
+    monospace;
+  color: var(--ink);
+  min-height: 130px;
+  margin: 12px 0;
+}
+#typed {
+  color: var(--green);
+  font-family: ui-monospace, monospace;
+}
+.guide {
+  align-items: flex-start;
+  gap: 30px;
+  border-top: 1px solid var(--border);
+  margin-top: 38px;
+  padding: 28px 0;
+}
+.guide > div,
+.guide ol {
+  flex: 1 0 290px;
+  min-width: 0;
+}
+.guide h2 {
+  margin: 6px 0;
+}
+.guide ol {
+  margin: 0;
+  padding-left: 24px;
+  font-size: 0.96rem;
+}
+.guide li + li {
+  margin-top: 12px;
+}
+.warn {
+  font-size: 0.88rem;
+  color: #9b4218;
+  margin: 13px 0;
+}
+.guide .button {
+  font-size: 0.88rem;
+}
+footer {
+  padding: 22px 0 35px;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+  color: var(--small);
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 1000px) {
+  .models {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .models button {
+    padding: 8px 11px;
+    gap: 0;
+  }
+  .editor {
+    grid-template-columns: 190px minmax(0, 1fr);
+  }
+  .selection,
+  .pick,
+  .panel {
+    padding: 17px;
+  }
+  .wrap {
+    width: calc(100% - 42px);
+  }
+  .intro {
+    gap: 15px;
+  }
+  .stage {
+    padding: 19px 20px;
+  }
+  .hall {
+    gap: 18px;
+  }
+  .tabs button {
+    padding: 4px 10px;
+  }
+}
+@media (max-width: 760px) {
+  .wrap {
+    width: calc(100% - 28px);
+  }
+  .stage {
+    padding: 15px;
+  }
+  .editor,
+  .hall {
+    grid-template-columns: 1fr;
+  }
+  .selection {
+    border-radius: 18px 18px 0 0;
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    align-items: center;
+    gap: 2px 10px;
+  }
+  .selectedKey {
+    grid-row: 1/5;
+    grid-column: 1;
+    margin: 0;
+    min-width: 72px;
+    width: 100%;
+    font-size: 1.1rem;
+    min-height: 66px;
+  }
+  #matrix {
+    margin-top: 0;
+  }
+  #modeHint {
+    display: none;
+  }
+  .keyboard-view {
+    padding: 19px 0 27px;
+  }
+  .stageFoot {
+    gap: 9px;
+  }
+  nav {
+    gap: 14px;
+  }
+  .toolset {
+    margin-left: auto;
+  }
+  .guide > div,
+  .guide ol {
+    flex-basis: 100%;
+  }
+  .intro {
+    padding: 21px 0 17px;
+  }
+  .intro h1 {
+    font-size: 2.1rem;
+  }
+  .models button {
+    padding: 8px 7px;
+  }
+  .models button strong {
+    font-size: 0.87rem;
+  }
+  .models button small {
+    font-size: 0.68rem;
+  }
+}
+@media (max-width: 535px) {
+  .logo {
+    font-size: 1.06rem;
+    gap: 7px;
+  }
+  .logo svg {
+    width: 29px;
+    height: 29px;
+  }
+  nav {
+    gap: 12px;
+  }
+  nav a {
+    font-size: 0.8rem;
+  }
+  nav button {
+    font-size: 0.8rem;
+    min-height: 29px;
+    padding: 3px 8px;
+  }
+  .mast .wrap {
+    padding: 13px 0;
+  }
+  .intro h1 {
+    font-size: 1.95rem;
+  }
+  .lede {
+    font-size: 0.91rem;
+  }
+  .models {
+    gap: 5px;
+  }
+  .models button {
+    border-radius: 8px;
+    padding: 6px 4px;
+  }
+  .models button small {
+    font-size: 0.64rem;
+  }
+  .models button strong {
+    font-size: 0.78rem;
+  }
+  .stage {
+    padding: 12px 9px;
+    border-radius: 14px;
+  }
+  .board-head {
+    padding: 0 3px;
+  }
+  .board-head h2 {
+    font-size: 1.2rem;
+  }
+  .board-head .muted {
+    font-size: 0.72rem;
+  }
+  .swatch {
+    width: 24px;
+    height: 24px;
+    border-width: 2px;
+  }
+  .swatches {
+    gap: 8px;
+  }
+  .tabs {
+    border-radius: 8px;
+    padding: 2px;
+  }
+  .tabs button {
+    font-size: 0.78rem;
+    min-height: 31px;
+    padding: 2px 8px;
+  }
+  .key.picked {
+    box-shadow:
+      0 0 0 1px white,
+      0 0 0 2px #be511e;
+  }
+  #board {
+    box-shadow:
+      0 4px 0 -1px var(--kbd),
+      0 9px 11px #1a322e4d;
+  }
+  .keyboard-view {
+    padding: 16px 0 22px;
+  }
+  .toolset button {
+    font-size: 0.8rem;
+  }
+  .actions button {
+    padding: 8px 11px;
+    font-size: 0.84rem;
+  }
+  .palette button {
+    min-width: 39px;
+  }
+  .panel,
+  .selection,
+  .pick {
+    padding: 14px;
+  }
+  .chord {
+    gap: 8px;
+  }
+  .pick .row {
+    flex-wrap: nowrap;
+  }
+  #search {
+    max-width: 48%;
+    padding: 6px 9px;
+  }
+  .sliders label {
+    grid-template-columns: 107px minmax(35px, 1fr) 40px;
+  }
+  .guide {
+    margin-top: 23px;
+  }
+  .guide > div {
+    flex-basis: 100%;
+  }
+  .guide ol {
+    font-size: 0.91rem;
+  }
+  .intro .actions {
+    gap: 6px;
+  }
+  .palette,
+  .palette-tabs {
+    gap: 8px;
+  }
+  .palette-tabs button {
+    padding: 5px 8px;
+  }
+  .guide .button {
+    padding: 7px 10px;
+  }
+  .selectedKey {
+    padding: 7px;
+  }
+}
+@media (max-width: 370px) {
+  .mast nav a:first-child {
+    display: none;
+  }
+  .wrap {
+    width: calc(100% - 18px);
+  }
+  .swatches {
+    gap: 5px;
+  }
+  .swatch {
+    width: 21px;
+    height: 21px;
+  }
+  .board-head .muted {
+    font-size: 0.65rem;
+  }
+  .models button strong {
+    font-size: 0.71rem;
+  }
+  .models button small {
+    font-size: 0.59rem;
+  }
+  .stageFoot {
+    gap: 5px;
+  }
+  .stageFoot button {
+    padding: 2px 6px;
+  }
+  .intro h1 {
+    font-size: 1.78rem;
+  }
+  .actions button {
+    font-size: 0.75rem;
+    padding: 7px 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+  }
+}
+#board.split-board {
+  background: none;
+  box-shadow: none;
+}
+#board.split-board .deck {
+  border-radius: 5%;
+  background: var(--plate);
+  border: 4px solid var(--kbd);
+  box-shadow:
+    0 5px 0 var(--kbd),
+    0 10px 12px #1533243b;
+}
+.bridge {
+  position: absolute;
+  z-index: -2;
+  left: 37%;
+  top: 12%;
+  width: 18%;
+  height: 9%;
+  background: repeating-linear-gradient(to bottom, #656c68 0 9%, #b7c2bc 9% 13%);
+  border-top: 2px solid #df6940;
+}
+.touch-board .key {
+  box-shadow: none;
+  border: 1px solid color-mix(in srgb, var(--cap), black 17%);
+  background: var(--cap);
+  border-radius: 20%;
+}
+.touch-board .key > span {
+  box-shadow: none;
+  inset: 7%;
+  background: transparent;
+}
+.touch-board .key.picked {
+  box-shadow: 0 0 0 3px #bd491c;
+}
+.models {
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+}
+#zoom {
+  display: none;
+  min-height: 30px;
+  padding: 3px 9px;
+  font-size: 0.76rem;
+}
+#board.classic-board .key {
+  border-radius: 0.63cqw;
+}
+#board.classic-board .key > span {
+  border-radius: 0.5cqw;
+  inset: 0.23cqw 0.35cqw 0.52cqw;
+}
+@media (max-width: 830px) {
+  .models {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  #zoom:not([hidden]) {
+    display: inline-flex;
+  }
+  .keyboard-view.zoomed {
+    justify-content: start;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+  .keyboard-view.zoomed #board {
+    min-width: 690px;
+    touch-action: pan-x pan-y;
+  }
+  .keyboard-view.zoomed #board.classic-board {
+    min-width: var(--enlarged);
+  }
+  .keyboard-view.zoomed #board.split-board {
+    min-width: 850px;
+  }
+  .keyboard-view.zoomed .key {
+    touch-action: pan-x pan-y;
+  }
+}
+@media (max-width: 470px) {
+  .board-head .row {
+    gap: 7px;
+  }
+  .swatches {
+    gap: 7px;
+  }
+  .board-head .swatch {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+.visual {
+  margin: 30px 0 8px;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: var(--white);
+}
+.visual .meta,
+.visual figcaption {
+  padding: 14px 21px;
+}
+.visual .meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.visual a,
+.visual figcaption {
+  font-size: 0.85rem;
+  color: var(--small);
+}
+.visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  background: #e0dfdc;
+  max-height: 590px;
+}
+@media (max-width: 420px) {
+  .visual .meta,
+  .visual figcaption {
+    padding: 12px;
+  }
+  .visual .meta {
+    font-size: 0.92rem;
+  }
+  .visual a {
+    font-size: 0.75rem;
+  }
+}
+.key.tuned > span::after {
+  content: '';
+  width: 0.95cqw;
+  height: 0.32cqw;
+  position: absolute;
+  top: 9%;
+  border-radius: 1cqw;
+  background: #087d74;
+  box-shadow: 0 0 0 0.55px white;
+}
+.hall-scope {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 15px 0 0;
+  font-size: 0.88rem;
+}
+.hall-scope .switch {
+  font-weight: 700;
+}
+#tuneCount {
+  color: var(--small);
+  font-size: 0.76rem;
+}
+.scope-copy {
+  font-size: 0.8rem;
+  margin: 6px 0;
+}
+.guide .actions {
+  flex-wrap: wrap;
+}
+@media (min-width: 831px) and (max-width: 1080px) {
+  .models {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 400px) {
+  .models button {
+    padding: 7px 1px;
+  }
+  .models button strong {
+    font-size: 0.7rem;
+    letter-spacing: -0.025em;
+  }
+  .models button small {
+    font-size: 0.61rem;
+  }
+}
+/* Grove42 desk preview and navigable collection */
+#board.ergo-board {
+  background: none;
+  box-shadow: none;
+}
+#board.ergo-board .key {
+  border-radius: 0.65cqw;
+}
+#board.ergo-board .key > span {
+  border-radius: 0.58cqw;
+}
+#board.ergo-board .key.ridge > span::before {
+  content: '';
+  position: absolute;
+  top: 8%;
+  height: 5%;
+  width: 25%;
+  background: currentColor;
+  opacity: 0.35;
+  border-radius: 30px;
+}
+.desk-plan {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 0 #17362a) drop-shadow(0 9px 6px #17251b36);
+}
+.models {
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+}
+.models .gallery-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.2;
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--green);
+  font-size: 0.85rem;
+  font-weight: 700;
+  border: 1px dashed #8a9e96;
+  background: #fff8;
+  padding: 6px;
+}
+.models .gallery-link:hover {
+  background: #e7ece2;
+}
+.models button small {
+  line-height: 1.4;
+}
+#desk {
+  background: #ffffff9e;
+  border: 1px solid #c7d6ce;
+  border-radius: 14px;
+  margin-top: 16px;
+  padding: 14px 19px 9px;
+}
+.desk-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr minmax(155px, 0.95fr) minmax(245px, 1.37fr);
+  gap: 24px;
+  align-items: center;
+}
+.desk-controls > * {
+  min-width: 0;
+}
+.desk-controls label,
+.desk-controls > div {
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+.desk-controls input {
+  display: block;
+  width: 100%;
+  margin: 10px 0 0;
+}
+.desk-controls output {
+  float: right;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--green);
+}
+#tenting {
+  margin-top: 5px;
+  display: flex;
+  width: 100%;
+}
+#tenting button {
+  font-weight: 600;
+  min-height: 30px;
+  padding: 3px 4px;
+  flex: 1;
+  font-size: 0.82rem;
+}
+.desk-elevation svg {
+  display: block;
+  width: 100%;
+  max-height: 47px;
+  margin: 0 auto;
+}
+.desk-elevation div {
+  display: flex;
+  gap: 6px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-top: 3px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--small);
+}
+.desk-meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  border-top: 1px solid #dce4db;
+  margin-top: 10px;
+  padding-top: 7px;
+  color: var(--small);
+  font-size: 0.79rem;
+}
+.desk-meta span {
+  margin-right: auto;
+}
+.desk-meta button,
+.desk-meta a {
+  font-size: inherit;
+  color: var(--green);
+  font-weight: 600;
+}
+.desk-meta button {
+  background: transparent;
+  border: none;
+  padding: 2px 3px;
+  min-height: 26px;
+}
+#desk + .keyboard-view {
+  padding-top: 23px;
+  padding-bottom: 31px;
+}
+@media (max-width: 1130px) and (min-width: 831px) {
+  .models {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+@media (max-width: 940px) {
+  .desk-controls {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 23px;
+  }
+}
+@media (max-width: 830px) {
+  .models {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .models button[data-tag='Grove42'],
+  .models .gallery-link {
+    grid-column: span 2;
+  }
+  .models button[data-tag='Grove42'] {
+    grid-row: 1;
+  }
+  .keyboard-view.zoomed #board.ergo-board {
+    min-width: var(--enlarged);
+  }
+}
+@media (max-width: 600px) {
+  #desk {
+    padding: 10px 11px 6px;
+    border-radius: 10px;
+  }
+  .desk-controls {
+    gap: 10px 14px;
+  }
+  .desk-controls label,
+  .desk-controls > div {
+    font-size: 0.74rem;
+  }
+  .desk-meta {
+    font-size: 0.73rem;
+    gap: 2px 9px;
+  }
+  .desk-meta span {
+    width: 100%;
+  }
+  .desk-meta button {
+    padding-left: 0;
+  }
+  .desk-elevation div {
+    display: block;
+    font-size: 0.67rem;
+  }
+  .desk-elevation span {
+    display: block;
+    white-space: nowrap;
+  }
+  .desk-meta a {
+    margin-left: auto;
+  }
+  #tenting button {
+    font-size: 0.68rem;
+  }
+  .desk-plan {
+    filter: drop-shadow(0 3px 0 #17362a) drop-shadow(0 5px 3px #17251b26);
+  }
+  .models .gallery-link {
+    font-size: 0.75rem;
+  }
+}
+
+/* A live section cut from the Grove42 build dimensions. */
+.palm-card {
+  margin: 28px 0 14px;
+  padding: 25px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: 34px;
+  background: #fffefa;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+}
+.palm-info h2 {
+  margin: 3px 0 10px;
+  font-size: 1.7rem;
+}
+.palm-info p {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  margin: 0 0 18px;
+}
+.palm-info .palm-note {
+  font-size: 0.8rem;
+  margin: 12px 0 0;
+  color: var(--small);
+}
+.palm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.palm-actions a.button {
+  padding: 8px 12px;
+  font-size: 0.84rem;
+}
+.palm-meter {
+  padding: 20px 22px;
+  background: #edf3ec;
+  border-radius: 14px;
+}
+.palm-numbers,
+.palm-endpoints {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.palm-numbers > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.palm-numbers > div:last-child {
+  text-align: right;
+}
+.palm-numbers span,
+.palm-endpoints,
+.palm-meter label {
+  font-size: 0.8rem;
+  color: var(--small);
+}
+.palm-numbers strong {
+  font-size: 1.45rem;
+  font-weight: 650;
+  color: #174b3d;
+}
+#palmLine {
+  width: 100%;
+  display: block;
+  margin: 5px 0 2px;
+}
+#palmCursor {
+  display: block;
+  width: calc(100% - 13% + 15px);
+  margin: 4px auto 8px;
+  accent-color: #ba541e;
+}
+.palm-meter label {
+  display: block;
+  text-align: center;
+}
+#palmStation {
+  font-weight: 700;
+  color: var(--green);
+}
+@media (max-width: 825px) {
+  .palm-card {
+    grid-template-columns: 1fr;
+    padding: 20px;
+    gap: 16px;
+  }
+}
+@media (max-width: 480px) {
+  .palm-card {
+    padding: 14px;
+  }
+  .palm-numbers strong {
+    font-size: 1.2rem;
+  }
+  .palm-info p {
+    font-size: 0.85rem;
+  }
+  .palm-meter {
+    padding: 12px;
+  }
+  .palm-meter label,
+  .palm-numbers span,
+  .palm-endpoints {
+    font-size: 0.71rem;
+  }
+  .palm-actions a.button {
+    font-size: 0.77rem;
+    padding: 7px 10px;
+  }
+}
+
+.arc-switch {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  padding: 0 0 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid #cddecf;
+  font-size: 0.87rem;
+}
+.arc-switch span {
+  color: #496555;
+  flex: 1 1 218px;
+}
+.arc-switch a {
+  padding: 7px 12px;
+  font-size: 0.86rem;
+}
+#flat[hidden] {
+  display: none;
+}
+@media (max-width: 570px) {
+  .arc-switch span {
+    order: 3;
+    flex: 1 1 100%;
+  }
+  .arc-switch a {
+    margin-left: auto;
+    padding: 6px 9px;
+    font-size: 0.8rem;
+  }
+}
+
+#desk{display:none!important}.stage{margin-top:22px}#board{isolation:isolate}</style>
+</head>
+<body>
+<header class="mast">
+  <div class="wrap row">
+    <a class="logo" href="#top" aria-label="Cedar Keys">
+      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#193f35"/><path d="M18 4 9 16h5L7 25h9v6h4v-6h9l-7-9h5Z" fill="#f1e7ce"/><circle cx="27" cy="9" r="3" fill="#f3874b"/></svg>
+      <span>Cedar Keys</span>
+    </a>
+    <nav><a href="https://bally65.github.io/cedar-keyboards/reach.html" data-t="mapFit">組裝指南</a><a href="https://github.com/bally65/cedar-keyboards" target="_blank" rel="noopener noreferrer">GitHub ↗</a><button id="lang">EN</button></nav>
+  </div>
+</header>
+<main class="wrap" id="top">
+<noscript>開啟 JavaScript 即可在本機排鍵，或到 GitHub 下載原始碼。Enable JavaScript to edit keymaps locally.</noscript>
+<section class="intro">
+ <div><p class="eyebrow">GROVE42　REACH　 /　SNAP OLED &nbsp; / &nbsp; KEYMAP STUDIO</p>
+ <h1 data-t="title">兩手共用一份鍵位表</h1>
+ <p class="lede" data-t="summary">下載後，把同一份 keymap.json 分別放進左右手。</p></div>
+ <div class="actions">
+ <button id="load"><span aria-hidden="true">↑</span> <span data-t="load">匯入設定</span></button><input id="importFile" type="file" accept=".json,application/json" hidden>
+ <button id="save" class="dark">↓ <span data-t="save">下載 keymap.json</span></button>
+ </div>
+</section>
+<section class="stage">
+  <div class="row board-head">
+    <div><h2 id="name"></h2><span id="desc" class="muted"></span></div>
+    <div class="row"><button type="button" id="zoom" aria-pressed="false">放大</button><div class="swatches" id="themes"></div></div>
+  </div>
+<div id="desk" hidden></div>
+  <div class="keyboard-view" id="view">
+   <div id="board" aria-label="Keyboard"></div>
+  </div>
+  <div class="row stageFoot">
+    <div class="tabs" id="layers">
+      <button data-layer="0" data-t="mainLayer">主層</button><button data-layer="1">Fn 1</button><button data-layer="2">Fn 2</button>
+    </div>
+    <p id="modeHint"></p>
+    <div class="tabs"><button id="mapMode" data-t="mapMode">改鍵</button><button id="testMode" data-t="testMode">試打</button></div>
+  </div>
+</section>
+<div class="row toolbar">
+ <span id="notice" role="status" aria-live="polite"></span>
+ <div class="toolset"><button id="undo" data-t="undo">↶ 復原</button><button id="redo" data-t="redo">↷ 重做</button><button id="reset" data-t="reset">還原此款預設</button></div>
+</div>
+<section id="editPanel" class="editor">
+ <div class="selection">
+   <p class="eyebrow" id="which"></p>
+   <div class="selectedKey" id="selectedKey"></div>
+   <h3 id="action"></h3>
+   <p id="matrix" class="muted"></p>
+   <p class="muted" id="posInfo"></p>
+ </div>
+ <div class="pick">
+  <div class="row"><h3 data-t="assign">指定功能</h3><input type="search" id="search" placeholder="搜尋按鍵" aria-label="Search keys"></div>
+  <div class="palette-tabs" id="categories"></div>
+  <div class="palette" id="codes"></div>
+  <div class="chord"><strong data-t="shortcut">組合鍵</strong><div id="mods"></div><select id="chordKey" aria-label="Key"></select><button id="assignChord" class="small dark" data-t="apply">套用</button></div>
+  <div id="fnHint" class="muted"></div>
+ </div>
+</section>
+<section class="panel" id="testPanel" hidden>
+ <div class="row"><h3 data-t="sandbox">鍵位試打區</h3><button id="clear" data-t="clear">清除</button></div>
+ <p class="muted" data-t="sandboxHint">用上方鍵盤試打。點一下 Fn 或修飾鍵會鎖住，再點一下解除。僅模擬美式鍵位，不會向系統發送快捷鍵。</p>
+ <textarea id="pad" spellcheck="false" readonly aria-label="Local typing preview"></textarea>
+ <div class="row"><output id="typed"></output><span id="held" class="muted"></span></div>
+</section>
+<section class="panel hall" id="hall" hidden>
+ <div><div class="row"><h3 data-t="hallTitle">磁軸觸發</h3><label class="switch"><input type="checkbox" id="rapid"> <span data-t="rapid">快速觸發</span></label></div>
+ <p class="muted" data-t="hallDesc">百分比對應每顆感測器的校正訊號範圍，不代表毫米。快速觸發依轉向後的訊號差距判定。</p>
+ <div class="hall-scope"><label class="switch"><input type="checkbox" id="specific"><span id="focusHall"></span></label><span id="tuneCount"></span></div>
+ <p class="muted scope-copy" id="scopeHall"></p>
+ <div class="sliders" id="sliders"></div></div>
+ <div class="tryHall">
+ <div class="row"><h3 data-t="sim">試按一顆磁軸</h3><div id="led"></div></div>
+ <div class="he-demo">
+ <svg viewBox="0 0 150 121" aria-hidden="true"><rect x="10" y="90" width="130" height="10" rx="3" fill="#25775e"/><path d="M33 90V51H117V90" fill="#d6e6dd" stroke="#608575" stroke-width="3"/><path d="M42 57V81H108V57" fill="#fbfcfa"/><g id="stem"><path d="M34 6H116L125 26H25Z" fill="#f8ebcb" stroke="#927857" stroke-width="2"/><rect x="63" y="27" width="24" height="22" rx="4" fill="#528674"/><rect x="63" y="45" width="24" height="10" rx="2" fill="#ea693b"/></g><rect x="66" y="100" width="18" height="8" rx="1" fill="#142d29"/><path d="M60 98h30" stroke="#c8af67" stroke-width="3"/></svg>
+ <label><span id="depthText"></span><input type="range" id="depth" min="0" max="100" value="0" step="1"><span class="muted" data-t="depthHint">來回拖曳，觀察觸發和釋放。</span></label>
+ </div></div>
+</section>
+<p class="muted"><b id="mapPose"></b> · <span id="mapNote"></span></p>
+<footer><span>Cedar Keys · Rev H · <a href="https://github.com/bally65/cedar-keyboards/blob/main/LICENSE">MIT</a></span>
+<a href="https://github.com/bally65/cedar-keyboards/blob/main/TYPEC.zh-TW.md" id="manualLink" data-t="manual">硬體與校正手冊 ↗</a>
+<span data-t="privacy">不連接鍵盤，不上傳輸入內容。</span></footer>
+</main>
+<script>
+window.CEDAR_OFFLINE=true;
+const CEDAR = {"models":{"Grove42":{"hw":{"model":"Grove42","board_id":"adafruit_kb2040","row_pins":["D6","D7","D8","D9"],"column_pins":["D0","D1","D2","D3","D4","D5","MISO","SCK","A0","A1","A2","A3"],"analog":false,"key_count":42,"scan_map":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,-1,-1,-1,36,37,38,39,40,41,-1,-1,-1]},"keymap":{"schema":1,"model":"Grove42","layers":[["TAB","Q","W","E","R","T","Y","U","I","O","P","GUI","ESC","A","S","D","F","G","H","J","K","L","SEMI","QUOTE","SHIFT","Z","X","C","V","B","N","M","COMMA","DOT","SLASH","ALT","CTRL","SPACE","FN1","FN2","BSP","ENTER"],["GRAVE","1","2","3","4","5","6","7","8","9","0","TRNS","CAPS","EXCL","AT","HASH","DOLLAR","PERCENT","CARET","AMP","STAR","LP","RP","BSL","TRNS","LB","RB","MINUS","EQUAL","PIPE","LC","RC","UNDER","PLUS","TILDE","TRNS","TRNS","TAB","TRNS","TRNS","DEL","TRNS"],["F1","F2","F3","F4","F5","F6","F7","F8","F9","F10","F11","F12","TRNS","HOME","LEFT","DOWN","UP","RIGHT","LEFT","DOWN","UP","RIGHT","END","PRT","TRNS","CTRL+Z","CTRL+X","CTRL+C","CTRL+V","PGDN","PGUP","INS","LT","GT","QMARK","TRNS","TRNS","TRNS","TRNS","TRNS","DEL","TRNS"]],"hall":{"press":48,"release":31,"rapid":false,"delta":12}},"rows":4,"columns":12,"family":"Ergo","w":158.0,"h":124.0,"xy":[14.8,37.0],"pitch":19.05,"mounts":[[6,17],[72,5.2],[112,5.2],[20,91.5],[65,102.2],[152,118]],"ctrl":28,"thickness":1.6,"desk":{"0":[[-84.4,84.4],[-85.31,85.36],[-86.21,86.31],[-87.08,87.23],[-87.94,88.13],[-88.78,89.0],[-89.6,89.85],[-90.39,90.68],[-91.17,91.48],[-91.93,92.26],[-92.66,93.01],[-93.38,93.74],[-94.07,94.45],[-94.75,95.13],[-95.4,95.78],[-96.03,96.41],[-96.63,97.01],[-97.22,97.58],[-97.78,98.13],[-98.32,98.65],[-98.84,99.15],[-99.34,99.62],[-99.81,100.06],[-100.26,100.48],[-100.69,100.87]],"5":[[-87.61,89.34],[-88.52,90.3],[-89.41,91.25],[-90.29,92.16],[-91.15,93.06],[-91.98,93.93],[-92.8,94.78],[-93.6,95.61],[-94.38,96.4],[-95.13,97.18],[-95.87,97.93],[-96.59,98.65],[-97.28,99.35],[-97.95,100.02],[-98.61,100.67],[-99.24,101.29],[-99.85,101.88],[-100.43,102.44],[-101.0,102.99],[-101.54,103.5],[-102.05,103.98],[-102.55,104.44],[-103.03,104.88],[-103.48,105.28],[-103.9,105.65]],"10":[[-86.86,92.88],[-87.77,93.85],[-88.66,94.79],[-89.55,95.7],[-90.41,96.6],[-91.24,97.46],[-92.06,98.3],[-92.86,99.12],[-93.64,99.91],[-94.39,100.67],[-95.14,101.41],[-95.86,102.13],[-96.56,102.81],[-97.23,103.47],[-97.89,104.1],[-98.53,104.7],[-99.14,105.28],[-99.73,105.83],[-100.3,106.35],[-100.85,106.84],[-101.37,107.3],[-101.88,107.74],[-102.36,108.15],[-102.81,108.53],[-103.24,108.88]]},"flex":{"flat":[150.85,120.46],"thickness":0.12,"deck":[158.0,124.0]},"snap":{"L":{"flat":[152.21,120.38],"thickness":0.12,"deck":[158.0,124.0]},"R":{"flat":[150.94,121.02],"thickness":0.12,"deck":[158.0,124.0]}},"contour":[[16.8,-0.0],[16.79999,-0.013],[16.79992,-0.052],[16.79974,-0.116],[16.7994,-0.204],[16.79884,-0.315],[16.79801,-0.448],[16.79687,-0.602],[16.79537,-0.776],[16.79347,-0.969],[16.79113,-1.18],[16.78831,-1.409],[16.78497,-1.654],[16.78107,-1.915],[16.7766,-2.191],[16.7715,-2.48],[16.76576,-2.782],[16.75934,-3.097],[16.75223,-3.423],[16.74438,-3.759],[16.73579,-4.105],[16.72643,-4.46],[16.71628,-4.824],[16.70533,-5.194],[16.69355,-5.571],[16.68094,-5.954],[16.66748,-6.341],[16.65315,-6.733],[16.63796,-7.129],[16.62189,-7.527],[16.60492,-7.928],[16.58707,-8.33],[16.56832,-8.732],[16.54867,-9.135],[16.52812,-9.538],[16.50666,-9.939],[16.48431,-10.339],[16.46105,-10.737],[16.43691,-11.132],[16.41186,-11.523],[16.38594,-11.911],[16.35913,-12.295],[16.33146,-12.673],[16.30292,-13.047],[16.27353,-13.415],[16.2433,-13.776],[16.21224,-14.131],[16.18036,-14.48],[16.14768,-14.821],[16.11421,-15.154],[16.07998,-15.48],[16.04498,-15.797],[16.00925,-16.106],[15.9728,-16.406],[15.93565,-16.697],[15.89782,-16.979],[15.85932,-17.252],[15.82019,-17.514],[15.78044,-17.767],[15.74009,-18.009],[15.69917,-18.242],[15.6577,-18.464],[15.61571,-18.675],[15.57321,-18.875],[15.53024,-19.065],[15.48682,-19.244],[15.44297,-19.412],[15.39873,-19.568],[15.35412,-19.713],[15.30916,-19.847],[15.26389,-19.97],[15.21833,-20.081],[15.17251,-20.18],[15.12645,-20.268],[15.0802,-20.344],[15.03377,-20.409],[14.98719,-20.462],[14.94049,-20.503],[14.89371,-20.533],[14.84687,-20.55],[14.8,-20.556],[14.75313,-20.55],[14.70629,-20.533],[14.65951,-20.503],[14.61281,-20.462],[14.56623,-20.409],[14.5198,-20.344],[14.47355,-20.268],[14.42749,-20.18],[14.38167,-20.081],[14.33611,-19.97],[14.29084,-19.847],[14.24588,-19.713],[14.20127,-19.568],[14.15703,-19.412],[14.11318,-19.244],[14.06976,-19.065],[14.02679,-18.875],[13.98429,-18.675],[13.9423,-18.464],[13.90083,-18.242],[13.85991,-18.009],[13.81956,-17.767],[13.77981,-17.514],[13.74068,-17.252],[13.70218,-16.979],[13.66435,-16.697],[13.6272,-16.406],[13.59075,-16.106],[13.55502,-15.797],[13.52002,-15.48],[13.48579,-15.154],[13.45232,-14.821],[13.41964,-14.48],[13.38776,-14.131],[13.3567,-13.776],[13.32647,-13.415],[13.29708,-13.047],[13.26854,-12.673],[13.24087,-12.295],[13.21406,-11.911],[13.18814,-11.523],[13.16309,-11.132],[13.13895,-10.737],[13.11569,-10.339],[13.09334,-9.939],[13.07188,-9.538],[13.05133,-9.135],[13.03168,-8.732],[13.01293,-8.33],[12.99508,-7.928],[12.97811,-7.527],[12.96204,-7.129],[12.94685,-6.733],[12.93252,-6.341],[12.91906,-5.954],[12.90645,-5.571],[12.89467,-5.194],[12.88372,-4.824],[12.87357,-4.46],[12.86421,-4.105],[12.85562,-3.759],[12.84777,-3.423],[12.84066,-3.097],[12.83424,-2.782],[12.8285,-2.48],[12.8234,-2.191],[12.81893,-1.915],[12.81503,-1.654],[12.81169,-1.409],[12.80887,-1.18],[12.80653,-0.969],[12.80463,-0.776],[12.80313,-0.602],[12.80199,-0.448],[12.80116,-0.315],[12.8006,-0.204],[12.80026,-0.116],[12.80008,-0.052],[12.80001,-0.013],[12.8,0.0],[12.80002,0.023],[12.80013,0.089],[12.80044,0.197],[12.80102,0.343],[12.80196,0.524],[12.80333,0.738],[12.8052,0.982],[12.80763,1.254],[12.81069,1.551],[12.81442,1.87],[12.81887,2.21],[12.82408,2.569],[12.83009,2.943],[12.83694,3.33],[12.84465,3.729],[12.85324,4.137],[12.86274,4.553],[12.87315,4.974],[12.8845,5.398],[12.89678,5.824],[12.91,6.25],[12.92416,6.674],[12.93925,7.095],[12.95527,7.51],[12.97221,7.919],[12.99004,8.32],[13.00876,8.712],[13.02835,9.094],[13.04877,9.463],[13.07001,9.82],[13.09203,10.163],[13.11481,10.491],[13.13832,10.804],[13.16251,11.1],[13.18735,11.379],[13.21281,11.64],[13.23884,11.882],[13.2654,12.105],[13.29244,12.308],[13.31993,12.491],[13.34781,12.654],[13.37604,12.795],[13.40457,12.916],[13.43335,13.014],[13.46234,13.091],[13.49147,13.146],[13.52071,13.18],[13.55,13.191],[13.57929,13.18],[13.60853,13.146],[13.63766,13.091],[13.66665,13.014],[13.69543,12.916],[13.72396,12.795],[13.75219,12.654],[13.78007,12.491],[13.80756,12.308],[13.8346,12.105],[13.86116,11.882],[13.88719,11.64],[13.91265,11.379],[13.93749,11.1],[13.96168,10.804],[13.98519,10.491],[14.00797,10.163],[14.02999,9.82],[14.05123,9.463],[14.07165,9.094],[14.09124,8.712],[14.10996,8.32],[14.12779,7.919],[14.14473,7.51],[14.16075,7.095],[14.17584,6.674],[14.19,6.25],[14.20322,5.824],[14.2155,5.398],[14.22685,4.974],[14.23726,4.553],[14.24676,4.137],[14.25535,3.729],[14.26306,3.33],[14.26991,2.943],[14.27592,2.569],[14.28113,2.21],[14.28558,1.87],[14.28931,1.551],[14.29237,1.254],[14.2948,0.982],[14.29667,0.738],[14.29804,0.524],[14.29898,0.343],[14.29956,0.197],[14.29987,0.089],[14.29998,0.023],[14.3,0.0]],"positions":[{"index":0,"code":"TAB","side":"L","r":0,"c":0,"scan":0,"x":14.8,"y":35.2,"angle":0,"u":1,"v":1},{"index":1,"code":"Q","side":"L","r":0,"c":1,"scan":1,"x":33.85,"y":35.0,"angle":0,"u":1,"v":1},{"index":2,"code":"W","side":"L","r":0,"c":2,"scan":2,"x":52.9,"y":29.0,"angle":0,"u":1,"v":1},{"index":3,"code":"E","side":"L","r":0,"c":3,"scan":3,"x":71.95,"y":26.0,"angle":0,"u":1,"v":1},{"index":4,"code":"R","side":"L","r":0,"c":4,"scan":4,"x":91.0,"y":29.0,"angle":0,"u":1,"v":1},{"index":5,"code":"T","side":"L","r":0,"c":5,"scan":5,"x":110.05,"y":33.0,"angle":0,"u":1,"v":1},{"index":6,"code":"Y","side":"R","r":0,"c":6,"scan":6,"x":47.95,"y":33.0,"angle":0,"u":1,"v":1},{"index":7,"code":"U","side":"R","r":0,"c":7,"scan":7,"x":67.0,"y":29.0,"angle":0,"u":1,"v":1},{"index":8,"code":"I","side":"R","r":0,"c":8,"scan":8,"x":86.05,"y":26.0,"angle":0,"u":1,"v":1},{"index":9,"code":"O","side":"R","r":0,"c":9,"scan":9,"x":105.1,"y":29.0,"angle":0,"u":1,"v":1},{"index":10,"code":"P","side":"R","r":0,"c":10,"scan":10,"x":124.15,"y":35.0,"angle":0,"u":1,"v":1},{"index":11,"code":"GUI","side":"R","r":0,"c":11,"scan":11,"x":143.2,"y":35.2,"angle":0,"u":1,"v":1},{"index":12,"code":"ESC","side":"L","r":1,"c":0,"scan":12,"x":14.8,"y":54.25,"angle":0,"u":1,"v":1},{"index":13,"code":"A","side":"L","r":1,"c":1,"scan":13,"x":33.85,"y":54.05,"angle":0,"u":1,"v":1},{"index":14,"code":"S","side":"L","r":1,"c":2,"scan":14,"x":52.9,"y":48.05,"angle":0,"u":1,"v":1},{"index":15,"code":"D","side":"L","r":1,"c":3,"scan":15,"x":71.95,"y":45.05,"angle":0,"u":1,"v":1},{"index":16,"code":"F","side":"L","r":1,"c":4,"scan":16,"x":91.0,"y":48.05,"angle":0,"u":1,"v":1},{"index":17,"code":"G","side":"L","r":1,"c":5,"scan":17,"x":110.05,"y":52.05,"angle":0,"u":1,"v":1},{"index":18,"code":"H","side":"R","r":1,"c":6,"scan":18,"x":47.95,"y":52.05,"angle":0,"u":1,"v":1},{"index":19,"code":"J","side":"R","r":1,"c":7,"scan":19,"x":67.0,"y":48.05,"angle":0,"u":1,"v":1},{"index":20,"code":"K","side":"R","r":1,"c":8,"scan":20,"x":86.05,"y":45.05,"angle":0,"u":1,"v":1},{"index":21,"code":"L","side":"R","r":1,"c":9,"scan":21,"x":105.1,"y":48.05,"angle":0,"u":1,"v":1},{"index":22,"code":"SEMI","side":"R","r":1,"c":10,"scan":22,"x":124.15,"y":54.05,"angle":0,"u":1,"v":1},{"index":23,"code":"QUOTE","side":"R","r":1,"c":11,"scan":23,"x":143.2,"y":54.25,"angle":0,"u":1,"v":1},{"index":24,"code":"SHIFT","side":"L","r":2,"c":0,"scan":24,"x":14.8,"y":73.3,"angle":0,"u":1,"v":1},{"index":25,"code":"Z","side":"L","r":2,"c":1,"scan":25,"x":33.85,"y":73.1,"angle":0,"u":1,"v":1},{"index":26,"code":"X","side":"L","r":2,"c":2,"scan":26,"x":52.9,"y":67.1,"angle":0,"u":1,"v":1},{"index":27,"code":"C","side":"L","r":2,"c":3,"scan":27,"x":71.95,"y":64.1,"angle":0,"u":1,"v":1},{"index":28,"code":"V","side":"L","r":2,"c":4,"scan":28,"x":91.0,"y":67.1,"angle":0,"u":1,"v":1},{"index":29,"code":"B","side":"L","r":2,"c":5,"scan":29,"x":110.05,"y":71.1,"angle":0,"u":1,"v":1},{"index":30,"code":"N","side":"R","r":2,"c":6,"scan":30,"x":47.95,"y":71.1,"angle":0,"u":1,"v":1},{"index":31,"code":"M","side":"R","r":2,"c":7,"scan":31,"x":67.0,"y":67.1,"angle":0,"u":1,"v":1},{"index":32,"code":"COMMA","side":"R","r":2,"c":8,"scan":32,"x":86.05,"y":64.1,"angle":0,"u":1,"v":1},{"index":33,"code":"DOT","side":"R","r":2,"c":9,"scan":33,"x":105.1,"y":67.1,"angle":0,"u":1,"v":1},{"index":34,"code":"SLASH","side":"R","r":2,"c":10,"scan":34,"x":124.15,"y":73.1,"angle":0,"u":1,"v":1},{"index":35,"code":"ALT","side":"R","r":2,"c":11,"scan":35,"x":143.2,"y":73.3,"angle":0,"u":1,"v":1},{"index":36,"code":"CTRL","side":"L","r":3,"c":3,"scan":39,"x":89.65,"y":96.65,"angle":0,"u":1,"v":1},{"index":37,"code":"SPACE","side":"L","r":3,"c":4,"scan":40,"x":111.9084,"y":99.5804,"angle":15,"u":1,"v":1},{"index":38,"code":"FN1","side":"L","r":3,"c":5,"scan":41,"x":132.65,"y":108.1718,"angle":30,"u":1,"v":1},{"index":39,"code":"FN2","side":"R","r":3,"c":6,"scan":42,"x":25.35,"y":108.1718,"angle":-30,"u":1,"v":1},{"index":40,"code":"BSP","side":"R","r":3,"c":7,"scan":43,"x":46.0916,"y":99.5804,"angle":-15,"u":1,"v":1},{"index":41,"code":"ENTER","side":"R","r":3,"c":8,"scan":44,"x":68.35,"y":96.65,"angle":0,"u":1,"v":1}],"halves":{"L":{"outline":[[[0.0,16.832059],[1.326992,13.068684],[4.720998,10.969964]],[[54.367933,0.137905],[55.003728,0.034576],[55.646936,0.0]],[[152.0,0.0],[156.242641,1.757359],[158.0,6.0]],[[158.0,118.0],[156.242641,122.242641],[152.0,124.0]],[[114.82614,124.0],[114.007722,123.943921],[113.204602,123.77673]],[[4.378462,93.229042],[1.218304,91.076589],[0.0,87.452312]]],"palm":[[-5.4,16.8321],[-5.3965,16.551],[-5.3861,16.2702],[-5.3688,15.9897],[-5.3446,15.7096],[-5.3135,15.4303],[-5.2755,15.1519],[-5.2307,14.8744],[-5.179,14.5981],[-5.1205,14.3232],[-5.0553,14.0499],[-4.9833,13.7782],[-4.9047,13.5084],[-4.8195,13.2405],[-4.7276,12.9749],[-4.6293,12.7116],[-4.5245,12.4509],[-4.4133,12.1927],[-4.2958,11.9374],[-4.172,11.6851],[-4.042,11.4359],[-3.9059,11.19],[-3.7638,10.9475],[-3.6158,10.7086],[-3.4619,10.4734],[-3.3023,10.2421],[-3.137,10.0148],[-2.9662,9.7916],[-2.7899,9.5727],[-2.6083,9.3583],[-2.4214,9.1483],[-2.2294,8.9431],[-2.0325,8.7426],[-1.8306,8.547],[-1.624,8.3565],[-1.4127,8.1711],[-1.197,7.991],[-0.9768,7.8163],[-0.7525,7.6471],[-0.524,7.4834],[-0.2915,7.3254],[-0.0553,7.1732],[0.1847,7.0269],[0.4282,6.8865],[0.675,6.7521],[0.9251,6.6239],[1.1783,6.5019],[1.4344,6.3862],[1.6933,6.2768],[1.9548,6.1739],[2.2188,6.0774],[2.4851,5.9875],[2.7535,5.9041],[3.0239,5.8274],[3.2961,5.7574],[3.5699,5.6941],[53.2168,-5.138],[53.4833,-5.1928],[53.7511,-5.2413],[54.0199,-5.2833],[54.2897,-5.3189],[54.5602,-5.3481],[54.8313,-5.3708],[55.1029,-5.387],[55.3749,-5.3968],[55.6469,-5.4],[152.0,-5.4],[152.2842,-5.3965],[152.5682,-5.3858],[152.8519,-5.3681],[153.1351,-5.3434],[153.4175,-5.3115],[153.6991,-5.2727],[153.9796,-5.2268],[154.2589,-5.174],[154.5367,-5.1142],[154.813,-5.0475],[155.0876,-4.9739],[155.3602,-4.8935],[155.6307,-4.8064],[155.899,-4.7125],[156.1649,-4.612],[156.4282,-4.5048],[156.6887,-4.3912],[156.9463,-4.271],[157.2008,-4.1445],[157.4521,-4.0117],[157.7,-3.8727],[157.9444,-3.7275],[158.185,-3.5763],[158.4218,-3.4191],[158.6547,-3.2561],[158.8834,-3.0873],[159.1078,-2.9129],[159.3278,-2.7329],[159.5432,-2.5475],[159.754,-2.3568],[159.9599,-2.1609],[160.1609,-1.9599],[160.3568,-1.754],[160.5475,-1.5432],[160.7329,-1.3278],[160.9129,-1.1078],[161.0873,-0.8834],[161.2561,-0.6547],[161.4191,-0.4218],[161.5763,-0.185],[161.7275,0.0556],[161.8727,0.3],[162.0117,0.5479],[162.1445,0.7992],[162.271,1.0537],[162.3912,1.3113],[162.5048,1.5718],[162.612,1.8351],[162.7125,2.101],[162.8064,2.3693],[162.8935,2.6398],[162.9739,2.9124],[163.0475,3.187],[163.1142,3.4633],[163.174,3.7411],[163.2268,4.0204],[163.2727,4.3009],[163.3115,4.5825],[163.3434,4.8649],[163.3681,5.1481],[163.3858,5.4318],[163.3965,5.7158],[163.4,6.0],[163.4,148.7869],[163.3925,149.385],[163.3702,149.9828],[163.3329,150.5798],[163.2808,151.1757],[163.2139,151.7701],[163.1321,152.3627],[163.0356,152.9531],[162.9245,153.5408],[162.7987,154.1256],[162.6583,154.7071],[162.5036,155.285],[162.3344,155.8587],[162.1511,156.4281],[161.9536,156.9928],[161.742,157.5523],[161.5167,158.1064],[161.2775,158.6547],[161.0248,159.1969],[160.7586,159.7326],[160.4792,160.2615],[160.1867,160.7833],[159.8812,161.2976],[159.5631,161.8042],[159.2324,162.3027],[158.8894,162.7927],[158.5343,163.2741],[158.1673,163.7465],[157.7886,164.2096],[157.3985,164.6631],[156.9973,165.1067],[156.5851,165.5402],[156.1622,165.9633],[155.7289,166.3757],[155.2855,166.7772],[154.8322,167.1675],[154.3693,167.5464],[153.8971,167.9137],[153.4159,168.269],[152.926,168.6123],[152.4277,168.9432],[151.9213,169.2616],[151.4072,169.5673],[150.8855,169.8601],[150.3568,170.1398],[149.8212,170.4063],[149.2791,170.6593],[148.731,170.8987],[148.177,171.1244],[147.6175,171.3362],[147.053,171.534],[146.4837,171.7177],[145.91,171.8871],[145.3323,172.0422],[144.7509,172.1828],[144.1661,172.3089],[143.5784,172.4203],[142.9881,172.5171],[142.3956,172.5992],[141.8012,172.6665],[141.2053,172.7189],[140.6083,172.7564],[140.0105,172.7791],[139.4124,172.7869],[138.8143,172.7797],[138.2165,172.7577],[137.6194,172.7207],[137.0235,172.6689],[136.429,172.6023],[135.8364,172.5208],[135.246,172.4246],[134.6582,172.3138],[134.0733,172.1883],[133.4917,172.0483],[132.9138,171.8938],[12.1138,137.985],[11.5395,137.8161],[10.9696,137.6328],[10.4044,137.4354],[9.8443,137.224],[9.2897,136.9986],[8.7409,136.7595],[8.1981,136.5068],[7.6619,136.2406],[7.1325,135.9612],[6.6102,135.6686],[6.0954,135.3631],[5.5883,135.0448],[5.0893,134.714],[4.5988,134.3708],[4.117,134.0155],[3.6441,133.6483],[3.1806,133.2695],[2.7267,132.8791],[2.2826,132.4776],[1.8487,132.0652],[1.4253,131.642],[1.0125,131.2084],[0.6106,130.7646],[0.22,130.311],[-0.1592,129.8478],[-0.5268,129.3752],[-0.8824,128.8936],[-1.2259,128.4033],[-1.5571,127.9046],[-1.8758,127.3978],[-2.1817,126.8832],[-2.4746,126.3611],[-2.7545,125.8319],[-3.0211,125.2959],[-3.2742,124.7533],[-3.5137,124.2047],[-3.7394,123.6502],[-3.9513,123.0903],[-4.1491,122.5252],[-4.3328,121.9554],[-4.5021,121.3812],[-4.6572,120.803],[-4.7977,120.2211],[-4.9237,119.6358],[-5.035,119.0476],[-5.1317,118.4568],[-5.2136,117.8637],[-5.2806,117.2688],[-5.3328,116.6725],[-5.3701,116.075],[-5.3925,115.4767],[-5.4,114.8781]],"mounts":[[6,17],[72,5.2],[112,5.2],[20,91.5],[65,102.2],[152,118]],"link":150},"R":{"outline":[[[158.0,16.832059],[156.673008,13.068684],[153.279002,10.969964]],[[103.632067,0.137905],[102.996272,0.034576],[102.353064,0.0]],[[6.0,0.0],[1.757359,1.757359],[0.0,6.0]],[[0.0,118.0],[1.757359,122.242641],[6.0,124.0]],[[43.17386,124.0],[43.992278,123.943921],[44.795398,123.77673]],[[153.621538,93.229042],[156.781696,91.076589],[158.0,87.452312]]],"palm":[[163.4,16.8321],[163.3965,16.551],[163.3861,16.2702],[163.3688,15.9897],[163.3446,15.7096],[163.3135,15.4303],[163.2755,15.1519],[163.2307,14.8744],[163.179,14.5981],[163.1205,14.3232],[163.0553,14.0499],[162.9833,13.7782],[162.9047,13.5084],[162.8195,13.2405],[162.7276,12.9749],[162.6293,12.7116],[162.5245,12.4509],[162.4133,12.1927],[162.2958,11.9374],[162.172,11.6851],[162.042,11.4359],[161.9059,11.19],[161.7638,10.9475],[161.6158,10.7086],[161.4619,10.4734],[161.3023,10.2421],[161.137,10.0148],[160.9662,9.7916],[160.7899,9.5727],[160.6083,9.3583],[160.4214,9.1483],[160.2294,8.9431],[160.0325,8.7426],[159.8306,8.547],[159.624,8.3565],[159.4127,8.1711],[159.197,7.991],[158.9768,7.8163],[158.7525,7.6471],[158.524,7.4834],[158.2915,7.3254],[158.0553,7.1732],[157.8153,7.0269],[157.5718,6.8865],[157.325,6.7521],[157.0749,6.6239],[156.8217,6.5019],[156.5656,6.3862],[156.3067,6.2768],[156.0452,6.1739],[155.7812,6.0774],[155.5149,5.9875],[155.2465,5.9041],[154.9761,5.8274],[154.7039,5.7574],[154.4301,5.6941],[104.7832,-5.138],[104.5167,-5.1928],[104.2489,-5.2413],[103.9801,-5.2833],[103.7103,-5.3189],[103.4398,-5.3481],[103.1687,-5.3708],[102.8971,-5.387],[102.6251,-5.3968],[102.3531,-5.4],[6.0,-5.4],[5.7158,-5.3965],[5.4318,-5.3858],[5.1481,-5.3681],[4.8649,-5.3434],[4.5825,-5.3115],[4.3009,-5.2727],[4.0204,-5.2268],[3.7411,-5.174],[3.4633,-5.1142],[3.187,-5.0475],[2.9124,-4.9739],[2.6398,-4.8935],[2.3693,-4.8064],[2.101,-4.7125],[1.8351,-4.612],[1.5718,-4.5048],[1.3113,-4.3912],[1.0537,-4.271],[0.7992,-4.1445],[0.5479,-4.0117],[0.3,-3.8727],[0.0556,-3.7275],[-0.185,-3.5763],[-0.4218,-3.4191],[-0.6547,-3.2561],[-0.8834,-3.0873],[-1.1078,-2.9129],[-1.3278,-2.7329],[-1.5432,-2.5475],[-1.754,-2.3568],[-1.9599,-2.1609],[-2.1609,-1.9599],[-2.3568,-1.754],[-2.5475,-1.5432],[-2.7329,-1.3278],[-2.9129,-1.1078],[-3.0873,-0.8834],[-3.2561,-0.6547],[-3.4191,-0.4218],[-3.5763,-0.185],[-3.7275,0.0556],[-3.8727,0.3],[-4.0117,0.5479],[-4.1445,0.7992],[-4.271,1.0537],[-4.3912,1.3113],[-4.5048,1.5718],[-4.612,1.8351],[-4.7125,2.101],[-4.8064,2.3693],[-4.8935,2.6398],[-4.9739,2.9124],[-5.0475,3.187],[-5.1142,3.4633],[-5.174,3.7411],[-5.2268,4.0204],[-5.2727,4.3009],[-5.3115,4.5825],[-5.3434,4.8649],[-5.3681,5.1481],[-5.3858,5.4318],[-5.3965,5.7158],[-5.4,6.0],[-5.4,148.7869],[-5.3925,149.385],[-5.3702,149.9828],[-5.3329,150.5798],[-5.2808,151.1757],[-5.2139,151.7701],[-5.1321,152.3627],[-5.0356,152.9531],[-4.9245,153.5408],[-4.7987,154.1256],[-4.6583,154.7071],[-4.5036,155.285],[-4.3344,155.8587],[-4.1511,156.4281],[-3.9536,156.9928],[-3.742,157.5523],[-3.5167,158.1064],[-3.2775,158.6547],[-3.0248,159.1969],[-2.7586,159.7326],[-2.4792,160.2615],[-2.1867,160.7833],[-1.8812,161.2976],[-1.5631,161.8042],[-1.2324,162.3027],[-0.8894,162.7927],[-0.5343,163.2741],[-0.1673,163.7465],[0.2114,164.2096],[0.6015,164.6631],[1.0027,165.1067],[1.4149,165.5402],[1.8378,165.9633],[2.2711,166.3757],[2.7145,166.7772],[3.1678,167.1675],[3.6307,167.5464],[4.1029,167.9137],[4.5841,168.269],[5.074,168.6123],[5.5723,168.9432],[6.0787,169.2616],[6.5928,169.5673],[7.1145,169.8601],[7.6432,170.1398],[8.1788,170.4063],[8.7209,170.6593],[9.269,170.8987],[9.823,171.1244],[10.3825,171.3362],[10.947,171.534],[11.5163,171.7177],[12.09,171.8871],[12.6677,172.0422],[13.2491,172.1828],[13.8339,172.3089],[14.4216,172.4203],[15.0119,172.5171],[15.6044,172.5992],[16.1988,172.6665],[16.7947,172.7189],[17.3917,172.7564],[17.9895,172.7791],[18.5876,172.7869],[19.1857,172.7797],[19.7835,172.7577],[20.3806,172.7207],[20.9765,172.6689],[21.571,172.6023],[22.1636,172.5208],[22.754,172.4246],[23.3418,172.3138],[23.9267,172.1883],[24.5083,172.0483],[25.0862,171.8938],[145.8862,137.985],[146.4605,137.8161],[147.0304,137.6328],[147.5956,137.4354],[148.1557,137.224],[148.7103,136.9986],[149.2591,136.7595],[149.8019,136.5068],[150.3381,136.2406],[150.8675,135.9612],[151.3898,135.6686],[151.9046,135.3631],[152.4117,135.0448],[152.9107,134.714],[153.4012,134.3708],[153.883,134.0155],[154.3559,133.6483],[154.8194,133.2695],[155.2733,132.8791],[155.7174,132.4776],[156.1513,132.0652],[156.5747,131.642],[156.9875,131.2084],[157.3894,130.7646],[157.78,130.311],[158.1592,129.8478],[158.5268,129.3752],[158.8824,128.8936],[159.2259,128.4033],[159.5571,127.9046],[159.8758,127.3978],[160.1817,126.8832],[160.4746,126.3611],[160.7545,125.8319],[161.0211,125.2959],[161.2742,124.7533],[161.5137,124.2047],[161.7394,123.6502],[161.9513,123.0903],[162.1491,122.5252],[162.3328,121.9554],[162.5021,121.3812],[162.6572,120.803],[162.7977,120.2211],[162.9237,119.6358],[163.035,119.0476],[163.1317,118.4568],[163.2136,117.8637],[163.2806,117.2688],[163.3328,116.6725],[163.3701,116.075],[163.3925,115.4767],[163.4,114.8781]],"mounts":[[152.0,17],[86.0,5.2],[46.0,5.2],[138.0,91.5],[93.0,102.2],[6.0,118]],"link":8.0}}}},"simple":{"A":4,"B":5,"C":6,"D":7,"E":8,"F":9,"G":10,"H":11,"I":12,"J":13,"K":14,"L":15,"M":16,"N":17,"O":18,"P":19,"Q":20,"R":21,"S":22,"T":23,"U":24,"V":25,"W":26,"X":27,"Y":28,"Z":29,"1":30,"2":31,"3":32,"4":33,"5":34,"6":35,"7":36,"8":37,"9":38,"0":39,"ENTER":40,"ESC":41,"BSP":42,"TAB":43,"SPACE":44,"MINUS":45,"EQUAL":46,"LB":47,"RB":48,"BSL":49,"SEMI":51,"QUOTE":52,"GRAVE":53,"COMMA":54,"DOT":55,"SLASH":56,"CAPS":57,"PRT":70,"SCROLL":71,"PAUSE":72,"INS":73,"HOME":74,"PGUP":75,"DEL":76,"END":77,"PGDN":78,"RIGHT":79,"LEFT":80,"DOWN":81,"UP":82,"NUM":83,"NDIV":84,"NMUL":85,"NSUB":86,"NADD":87,"NENTER":88,"N0":98,"NDOT":99,"APP":101,"F1":58,"F2":59,"F3":60,"F4":61,"F5":62,"F6":63,"F7":64,"F8":65,"F9":66,"F10":67,"F11":68,"F12":69,"N1":89,"N2":90,"N3":91,"N4":92,"N5":93,"N6":94,"N7":95,"N8":96,"N9":97},"mods":{"CTRL":1,"SHIFT":2,"ALT":4,"GUI":8,"RCTRL":16,"RSHIFT":32,"RALT":64,"RGUI":128},"shifted":{"EXCL":"1","AT":"2","HASH":"3","DOLLAR":"4","PERCENT":"5","CARET":"6","AMP":"7","STAR":"8","LP":"9","RP":"0","UNDER":"MINUS","PLUS":"EQUAL","LC":"LB","RC":"RB","PIPE":"BSL","COLON":"SEMI","DQUOTE":"QUOTE","TILDE":"GRAVE","LT":"COMMA","GT":"DOT","QMARK":"SLASH"}};
+const REACH={"profile":{"model":"Grove42-Reach","version":1,"mount":{"L":[150,10,5,10,0],"R":[150,10,5,10,0]},"L":[[0,0,14,12],[0,2,15,13],[0,5,12,10],[0,3,14,12],[0,-3,17,15],[0,-5,18,16],[0,0,10,10]],"R":[[0,0,14,12],[0,2,15,13],[0,5,12,10],[0,3,14,12],[0,-3,17,15],[0,-5,18,16],[0,0,10,10]]},"limits":{"0":[[113,188,109.4673,-103.8867,-154.002,87.2761],[111,188,107.2441,-103.0572,-152.6662,85.996],[109,188,104.9883,-102.1963,-151.2839,84.6897],[107,188,102.7059,-101.3097,-149.8608,83.3575],[104,188,100.4,-100.4,-148.4,82.0],[105,188,101.3097,-102.7059,-149.8608,80.984],[106,188,102.1963,-104.9883,-151.2839,79.9433],[107,188,103.0572,-107.2441,-152.6662,78.8783],[108,188,103.8867,-109.4673,-154.002,77.7893],[109,188,104.6949,-111.6674,-155.3012,76.6765],[109,188,105.474,-113.8363,-156.556,76.9942],[110,188,106.2211,-115.9706,-157.7631,78.3594],[111,188,106.9485,-118.0824,-158.9349,79.7135],[112,187,107.6438,-120.1586,-160.0587,81.0437],[112,185,108.3083,-122.2002,-161.1359,82.3512],[113,183,108.951,-124.2158,-162.175,83.6449],[114,181,109.5605,-126.1935,-163.1648,84.913],[114,179,110.1412,-128.1373,-164.1094,86.1598],[115,177,110.697,-130.0507,-165.0127,87.389],[115,175,111.219,-131.9246,-165.8657,88.5916],[116,173,111.7142,-133.7652,-166.6752,89.7742],[116,171,112.1816,-135.5713,-167.4401,90.9357],[117,170,112.6147,-137.3361,-168.154,92.0695],[117,168,113.0231,-139.0685,-168.8262,93.1847],[117,166,113.4007,-140.7623,-169.4506,94.2752]],"5":[[115,188,111.2854,-105.4507,-154.0024,87.158],[113,188,109.0613,-104.4262,-152.6665,85.9074],[111,188,106.8085,-103.3698,-151.2841,84.6306],[109,188,104.5269,-102.282,-149.861,83.328],[106,188,102.2199,-101.163,-148.4,82.0],[107,188,103.1307,-103.6782,-149.8927,81.0289],[108,188,104.0166,-106.1618,-151.3469,80.0331],[109,188,104.8745,-108.6131,-152.7581,79.0129],[110,188,105.7049,-111.0312,-154.128,77.9687],[111,188,106.5079,-113.4156,-155.4553,76.9007],[111,188,107.2835,-115.7654,-156.7408,76.9945],[112,188,108.0312,-118.08,-157.9827,78.3596],[113,187,108.7505,-120.3586,-159.1816,79.7133],[113,184,109.4413,-122.6005,-160.3364,81.0435],[114,182,110.1034,-124.8051,-161.4471,82.3506],[115,180,110.7366,-126.9716,-162.5133,83.6442],[115,178,111.3406,-129.0995,-163.5346,84.9122],[116,176,111.9154,-131.1881,-164.511,86.1583],[116,174,112.4607,-133.2367,-165.4416,87.5428],[117,172,112.9764,-135.2447,-166.3269,88.9681],[117,170,113.4629,-137.2115,-167.1663,90.3663],[118,168,113.9193,-139.1365,-167.9599,91.737],[118,166,114.3457,-141.0192,-168.7066,93.0798],[119,164,114.7419,-142.8589,-169.4069,94.3942],[119,162,115.1078,-144.655,-170.06,95.6798]],"10":[[119,188,115.3021,-108.8355,-153.9572,86.9991],[117,188,113.0827,-107.8146,-152.6326,85.7882],[115,188,110.8329,-106.7608,-151.2615,84.5511],[113,188,108.5538,-105.6745,-149.8498,83.2882],[110,188,106.2469,-104.5561,-148.4,82.0],[111,188,107.1576,-107.0707,-149.96,81.0811],[112,188,108.0409,-109.5528,-151.4814,80.1374],[113,188,108.8958,-112.0015,-152.9601,79.1694],[114,188,109.7215,-114.4161,-154.3974,78.1772],[115,188,110.5196,-116.7958,-155.792,77.1613],[115,188,111.2866,-119.1399,-157.1449,76.9258],[116,186,112.027,-121.4478,-158.4543,78.2797],[117,183,112.7358,-123.7186,-159.7205,79.6208],[117,181,113.4166,-125.9518,-160.9427,80.9395],[118,179,114.0663,-128.1466,-162.1208,82.2337],[119,177,114.6863,-130.3024,-163.2542,83.756],[119,175,115.276,-132.4185,-164.3427,85.318],[120,173,115.8345,-134.4942,-165.3859,86.854],[120,170,116.3634,-136.529,-166.3834,88.3636],[121,168,116.8597,-138.5222,-167.3352,89.8463],[121,167,117.3276,-140.4731,-168.2406,91.3016],[122,165,117.7625,-142.3814,-169.1001,92.729],[122,163,118.1676,-144.2462,-169.9129,94.1283],[123,161,118.5403,-146.0671,-170.6787,95.4988],[123,159,118.8818,-147.8435,-171.3973,96.8403]],"15":[[126,188,121.6121,-111.4265,-153.8668,86.8007],[123,188,119.3984,-110.4084,-152.5648,85.6393],[121,188,117.1548,-109.3566,-151.2162,84.4518],[119,188,114.8768,-108.2715,-149.8275,83.2386],[117,188,112.5727,-107.1534,-148.4,82.0],[117,188,113.4806,-109.6677,-150.0652,81.1402],[118,188,114.3628,-112.1485,-151.6919,80.2556],[119,188,115.2115,-114.5953,-153.2761,79.3466],[120,188,116.0316,-117.0071,-154.8189,78.4134],[121,188,116.8199,-119.3832,-156.3193,77.4563],[122,185,117.5765,-121.723,-157.7773,76.7889],[122,183,118.3036,-124.0257,-159.1925,78.12],[123,181,118.9958,-126.2907,-160.5642,79.4365],[124,178,119.661,-128.5172,-161.8921,80.9622],[124,176,120.2905,-130.7045,-163.1755,82.6195],[125,174,120.8905,-132.852,-164.4143,84.2516],[125,172,121.4567,-134.959,-165.6079,85.858],[126,170,121.9904,-137.025,-166.756,87.4383],[126,168,122.4929,-139.0492,-167.8584,88.992],[127,166,122.9594,-141.031,-168.9145,90.5185],[127,164,123.3976,-142.9699,-169.9243,92.0175],[128,162,123.7984,-144.8652,-170.8869,93.4884],[128,160,124.1699,-146.7164,-171.803,94.9309],[129,158,124.5056,-148.5229,-172.671,96.3444],[129,157,124.8089,-150.2842,-173.4926,97.7286]],"20":[[134,188,130.3695,-113.204,-153.7319,86.5642],[132,188,128.1675,-112.1878,-152.4636,85.4618],[130,188,125.9297,-111.1373,-151.1488,84.3335],[128,188,123.6575,-110.053,-149.7941,83.1794],[125,188,121.3534,-108.9352,-148.4,82.0],[126,188,122.2613,-111.4492,-150.2109,81.2057],[127,188,123.1377,-113.9293,-151.9834,80.3866],[128,188,123.9807,-116.3747,-153.7138,79.5431],[129,188,124.789,-118.7846,-155.4027,78.6753],[130,186,125.5658,-121.1583,-157.0496,77.7836],[130,184,126.3077,-123.4951,-158.6538,76.8682],[131,181,127.0159,-125.7943,-160.2153,77.882],[132,179,127.6895,-128.0552,-161.7328,79.5283],[132,177,128.3283,-130.2771,-163.2072,81.241],[133,175,128.9326,-132.4592,-164.6365,82.9289],[134,172,129.5023,-134.6011,-166.0217,84.5916],[134,170,130.0374,-136.7019,-167.3607,86.2285],[135,168,130.537,-138.7611,-168.6547,87.8391],[135,166,131.0011,-140.7781,-169.902,89.423],[135,164,131.4296,-142.7521,-171.1033,90.9797],[136,162,131.8225,-144.6827,-172.2573,92.5086],[136,160,132.1799,-146.5692,-173.3641,94.0094],[137,159,132.5021,-148.411,-174.4236,95.4815],[137,157,132.7879,-150.2077,-175.4345,96.9245],[137,155,133.0378,-151.9586,-176.3982,98.3381]]},"panels":{"L":["AAD4+P7+/v4eHv7+/v7+/v7+/v7+/vj4AAAAAAAAAAAAAPz8/BwcHBwcHBwcHODg4AAAAODg4BwcHBwcHBwcHODg4AAAAODg4BwcHBwcHBwcHBwcHAAAAPz8/BwcHBwcHBwcHBwcHAAAAAAAAAAA4ODg4AAAAAAAAAAAAAAAAAAAAP///////wAA//////////////////8AAAAAAAAAAAAA////ODg4ODg4ODg4x8fHAAAA////ODg4ODg4ODg4////AAAABwcHODg4ODg4ODg4wMDAAAAA////ODg4ODg4ODg4AAAAAAAAAAAAAAD/////AAD+/v7+AAD+/v7+AAAAHx9/f39/eHh5eXl5eXl5eX9/f38fHwAAAAAAAAAAAAB/f39wcHBwcHBwcHAPDw8AAAB/f38AAAAAAAAAAAB/f38AAABwcHBwcHBwcHBwcHAPDw8AAAB/f39wcHBwcHBwcHBwcHAAAAAAAAAAAA8PDw8AAAAAAAAAAAAAAAAAAADERERERERERERERERERERERETEBATERERERERERERERERERERERETEBATERERERERERERERERERERERETEBATERERERERERERERERERERERETEBATERERERERERERERERERERERETEBATERERERERERERERERERERERETEAAAAAI+IiIiIiIiIiIiIiIiIiIiIiI8AAI+IiIiIiIiIiIiIiIiIiIiIiI8AAI+IiIiIiIiIiIiIiIiIiIiIiI8AAI+IiIiIiIiIiIiIiIiIiIiIiI8AAI+IiIiIiIiIiIiIiIiIiIiIiI8AAI+IiIiIiIiIiIiIiIiIiIiIiI8AAAAAHxAQEBAQEBAQEBAQEBAQEBAQHwAAHxAQEBAQEBAQEBAQEBAQEBAQHwAAHxAQEBAQEBAQEBAQEBAQEBAQHwAAHxAQEBAQEBAQEBAQEBAQEBAQHwAAHxAQEBAQEBAQEBAQEBAQEBAQHwAAHxAQEBAQEBAQEBAQEBAQEBAQHwAAAAA/ISEhISEhISEhISEhISEhISE/AAA/ISEhISEhISEhISEhISEhISE/AAA/ISEhISEhISEhISEhISEhISE/AAA/ISEhISEhISEhISEhISEhISE/AAA/ISEhISEhISEhISEhISEhISE/AAA/ISEhISEhISEhISEhISEhISE/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH5CQkJCQkJCQkJCQkJCQkJCQn4AAH5CQkJCQkJCQkJCQkJCQkJCQn4AAH5CQkJCQkJCQkJCQkJCQkJCQn4AAA==","AAD4+P7+/v4eHv7+/v7+/v7+/v7+/vj4AAAAAAAAAAAAAPz8/BwcHBwcHBwcHBwcHAAAAPz8/ODg4AAAAAAAAPz8/AAAAAAAAODg4Pz8/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4ODg4AAAAAAAAAAAAP///////wAA//////////////////8AAAAAAAAAAAAA////ODg4ODg4ODg4AAAAAAAA////BwcHODg4wMDA////AAAAAAAAAAAA////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD+/v7+AAD/////AAD+/v7+AAAAHx9/f39/eHh5eXl5eXl5eX9/f38fHwAAAAAAAAAAAAB/f38AAAAAAAAAAAAAAAAAAAB/f38AAAAAAAAPDw9/f38AAAAAAABwcHB/f39wcHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8PDw8AAAAAAAAAAADERERERERERERERERERERERETEBATERERERERERERERERERERERETEBATERERERERERERERERERERERETEBATERERERERERERERERERERERETEBATERERERERERERERERERERERETEBATERERERERERERERERERERERETEAAAAAI+IiIiIiIiIiIiIiIiIiIiIiI8AAI+IiIiIiIiIiIiIiIiIiIiIiI8AAI+IiIiIiIiIiIiIiIiIiIiIiI8AAI+IiIiIiIiIiIiIiIiIiIiIiI8AAI+IiIiIiIiIiIiIiIiIiIiIiI8AAI+IiIiIiIiIiIiIiIiIiIiIiI8AAAAAHxAQEBAQEBAQEBAQEBAQEBAQHwAAHxAQEBAQEBAQEBAQEBAQEBAQHwAAHxAQEBAQEBAQEBAQEBAQEBAQHwAAHxAQEBAQEBAQEBAQEBAQEBAQHwAAHxAQEBAQEBAQEBAQEBAQEBAQHwAAHxAQEBAQEBAQEBAQEBAQEBAQHwAAAAA/ISEhISEhISEhISEhISEhISE/AAA/ISEhISEhISEhISEhISEhISE/AAA/ISEhISEhISEhISEhISEhISE/AAA/ISEhISEhISEhISEhISEhISE/AAA/ISEhISEhISEhISEhISEhISE/AAA/ISEhISEhISEhISEhISEhISE/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH5CQkJCQkJCQkJCQkJCQkJCQn4AAH5CQkJCQkJCQkJCQkJCQkJCQn4AAH5CQkJCQkJCQkJCQkJCQkJCQn4AAA==","AAD4+P7+/v4eHv7+/v7+/v7+/v7+/vj4AAAAAAAAAAAAAPz8/BwcHBwcHBwcHBwcHAAAAPz8/ODg4AAAAAAAAPz8/AAAAODg4BwcHBwcHBwcHODg4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4ODg4AAAAP///////wAA//////////////////8AAAAAAAAAAAAA////ODg4ODg4ODg4AAAAAAAA////BwcHODg4wMDA////AAAAAAAAAAAAwMDAODg4BwcHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD+/v7+AAD+/v7+AAD/////AAAAHx9/f39/eHh5eXl5eXl5eX9/f38fHwAAAAAAAAAAAAB/f38AAAAAAAAAAAAAAAAAAAB/f38AAAAAAAAPDw9/f38AAABwcHB+fn5xcXFwcHBwcHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8PDw8AAADERERERERERERERERERERERETEBATERERERERERERERERERERERETEBATERERERERERERERERERERERETEBATERERERERERERERERERERERETEBATERERERERERERERERERERERETEBATERERERERERERERERERERERETEAAAAAI+IiIiIiIiIiIiIiIiIiIiIiI8AAI+IiIiIiIiIiIiIiIiIiIiIiI8AAI+IiIiIiIiIiIiIiIiIiIiIiI8AAI+IiIiIiIiIiIiIiIiIiIiIiI8AAI+IiIiIiIiIiIiIiIiIiIiIiI8AAI+IiIiIiIiIiIiIiIiIiIiIiI8AAAAAHxAQEBAQEBAQEBAQEBAQEBAQHwAAHxAQEBAQEBAQEBAQEBAQEBAQHwAAHxAQEBAQEBAQEBAQEBAQEBAQHwAAHxAQEBAQEBAQEBAQEBAQEBAQHwAAHxAQEBAQEBAQEBAQEBAQEBAQHwAAHxAQEBAQEBAQEBAQEBAQEBAQHwAAAAA/ISEhISEhISEhISEhISEhISE/AAA/ISEhISEhISEhISEhISEhISE/AAA/ISEhISEhISEhISEhISEhISE/AAA/ISEhISEhISEhISEhISEhISE/AAA/ISEhISEhISEhISEhISEhISE/AAA/ISEhISEhISEhISEhISEhISE/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH5CQkJCQkJCQkJCQkJCQkJCQn4AAH5CQkJCQkJCQkJCQkJCQkJCQn4AAH5CQkJCQkJCQkJCQkJCQkJCQn4AAA=="],"R":["AAD4+P7+/v4eHp6enp6enn5+/v7+/vj4AAAAAAAAAAAAAPz8/BwcHBwcHBwcHODg4AAAAODg4BwcHBwcHBwcHODg4AAAAODg4BwcHBwcHBwcHBwcHAAAAPz8/BwcHBwcHBwcHBwcHAAAAAAAAAAA4ODg4AAAAAAAAAAAAAAAAAAAAP///////wAA5+eHh2dn+Pj///////8AAAAAAAAAAAAA////ODg4ODg4ODg4x8fHAAAA////ODg4ODg4ODg4////AAAABwcHODg4ODg4ODg4wMDAAAAA////ODg4ODg4ODg4AAAAAAAAAAAAAAD/////AAD+/v7+AAD+/v7+AAAAHx9/f39/eHh/f39/fn55eX9/f38fHwAAAAAAAAAAAAB/f39wcHBwcHBwcHAPDw8AAAB/f38AAAAAAAAAAAB/f38AAABwcHBwcHBwcHBwcHAPDw8AAAB/f39wcHBwcHBwcHBwcHAAAAAAAAAAAA8PDw8AAAAAAAAAAAAAAAAAAADERERERERERERERERERERERETEBATERERERERERERERERERERERETEBATERERERERERERERERERERERETEBATERERERERERERERERERERERETEBATERERERERERERERERERERERETEBATERERERERERERERERERERERETEAAAAAI+IiIiIiIiIiIiIiIiIiIiIiI8AAI+IiIiIiIiIiIiIiIiIiIiIiI8AAI+IiIiIiIiIiIiIiIiIiIiIiI8AAI+IiIiIiIiIiIiIiIiIiIiIiI8AAI+IiIiIiIiIiIiIiIiIiIiIiI8AAI+IiIiIiIiIiIiIiIiIiIiIiI8AAAAAHxAQEBAQEBAQEBAQEBAQEBAQHwAAHxAQEBAQEBAQEBAQEBAQEBAQHwAAHxAQEBAQEBAQEBAQEBAQEBAQHwAAHxAQEBAQEBAQEBAQEBAQEBAQHwAAHxAQEBAQEBAQEBAQEBAQEBAQHwAAHxAQEBAQEBAQEBAQEBAQEBAQHwAAAAA/ISEhISEhISEhISEhISEhISE/AAA/ISEhISEhISEhISEhISEhISE/AAA/ISEhISEhISEhISEhISEhISE/AAA/ISEhISEhISEhISEhISEhISE/AAA/ISEhISEhISEhISEhISEhISE/AAA/ISEhISEhISEhISEhISEhISE/AAAAAH5CQkJCQkJCQkJCQkJCQkJCQn4AAH5CQkJCQkJCQkJCQkJCQkJCQn4AAH5CQkJCQkJCQkJCQkJCQkJCQn4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==","AAD4+P7+/v4eHp6enp6enn5+/v7+/vj4AAAAAAAAAAAAAPz8/BwcHBwcHBwcHBwcHAAAAPz8/ODg4AAAAAAAAPz8/AAAAAAAAODg4Pz8/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4ODg4AAAAAAAAAAAAP///////wAA5+eHh2dn+Pj///////8AAAAAAAAAAAAA////ODg4ODg4ODg4AAAAAAAA////BwcHODg4wMDA////AAAAAAAAAAAA////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD+/v7+AAD/////AAD+/v7+AAAAHx9/f39/eHh/f39/fn55eX9/f38fHwAAAAAAAAAAAAB/f38AAAAAAAAAAAAAAAAAAAB/f38AAAAAAAAPDw9/f38AAAAAAABwcHB/f39wcHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8PDw8AAAAAAAAAAADERERERERERERERERERERERETEBATERERERERERERERERERERERETEBATERERERERERERERERERERERETEBATERERERERERERERERERERERETEBATERERERERERERERERERERERETEBATERERERERERERERERERERERETEAAAAAI+IiIiIiIiIiIiIiIiIiIiIiI8AAI+IiIiIiIiIiIiIiIiIiIiIiI8AAI+IiIiIiIiIiIiIiIiIiIiIiI8AAI+IiIiIiIiIiIiIiIiIiIiIiI8AAI+IiIiIiIiIiIiIiIiIiIiIiI8AAI+IiIiIiIiIiIiIiIiIiIiIiI8AAAAAHxAQEBAQEBAQEBAQEBAQEBAQHwAAHxAQEBAQEBAQEBAQEBAQEBAQHwAAHxAQEBAQEBAQEBAQEBAQEBAQHwAAHxAQEBAQEBAQEBAQEBAQEBAQHwAAHxAQEBAQEBAQEBAQEBAQEBAQHwAAHxAQEBAQEBAQEBAQEBAQEBAQHwAAAAA/ISEhISEhISEhISEhISEhISE/AAA/ISEhISEhISEhISEhISEhISE/AAA/ISEhISEhISEhISEhISEhISE/AAA/ISEhISEhISEhISEhISEhISE/AAA/ISEhISEhISEhISEhISEhISE/AAA/ISEhISEhISEhISEhISEhISE/AAAAAH5CQkJCQkJCQkJCQkJCQkJCQn4AAH5CQkJCQkJCQkJCQkJCQkJCQn4AAH5CQkJCQkJCQkJCQkJCQkJCQn4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==","AAD4+P7+/v4eHp6enp6enn5+/v7+/vj4AAAAAAAAAAAAAPz8/BwcHBwcHBwcHBwcHAAAAPz8/ODg4AAAAAAAAPz8/AAAAODg4BwcHBwcHBwcHODg4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4ODg4AAAAP///////wAA5+eHh2dn+Pj///////8AAAAAAAAAAAAA////ODg4ODg4ODg4AAAAAAAA////BwcHODg4wMDA////AAAAAAAAAAAAwMDAODg4BwcHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD+/v7+AAD+/v7+AAD/////AAAAHx9/f39/eHh/f39/fn55eX9/f38fHwAAAAAAAAAAAAB/f38AAAAAAAAAAAAAAAAAAAB/f38AAAAAAAAPDw9/f38AAABwcHB+fn5xcXFwcHBwcHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8PDw8AAADERERERERERERERERERERERETEBATERERERERERERERERERERERETEBATERERERERERERERERERERERETEBATERERERERERERERERERERERETEBATERERERERERERERERERERERETEBATERERERERERERERERERERERETEAAAAAI+IiIiIiIiIiIiIiIiIiIiIiI8AAI+IiIiIiIiIiIiIiIiIiIiIiI8AAI+IiIiIiIiIiIiIiIiIiIiIiI8AAI+IiIiIiIiIiIiIiIiIiIiIiI8AAI+IiIiIiIiIiIiIiIiIiIiIiI8AAI+IiIiIiIiIiIiIiIiIiIiIiI8AAAAAHxAQEBAQEBAQEBAQEBAQEBAQHwAAHxAQEBAQEBAQEBAQEBAQEBAQHwAAHxAQEBAQEBAQEBAQEBAQEBAQHwAAHxAQEBAQEBAQEBAQEBAQEBAQHwAAHxAQEBAQEBAQEBAQEBAQEBAQHwAAHxAQEBAQEBAQEBAQEBAQEBAQHwAAAAA/ISEhISEhISEhISEhISEhISE/AAA/ISEhISEhISEhISEhISEhISE/AAA/ISEhISEhISEhISEhISEhISE/AAA/ISEhISEhISEhISEhISEhISE/AAA/ISEhISEhISEhISEhISEhISE/AAA/ISEhISEhISEhISEhISEhISE/AAAAAH5CQkJCQkJCQkJCQkJCQkJCQn4AAH5CQkJCQkJCQkJCQkJCQkJCQn4AAH5CQkJCQkJCQkJCQkJCQkJCQn4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="]}};
+</script>
+<script>
+'use strict'
+// Local u is outward on either hand, y is away from the typist.
+// Board hardware, pin maps and laminate length are fixed for every configuration.
+const ReachFit = (() => {
+  const rad = Math.PI / 180,
+    span = 7.2,
+    root = 9.2
+  const round = (x) => Math.round(10 * x) / 10
+  const clamp = (x, a, b) => Math.max(a, Math.min(b, x))
+  const coordinate = (h, u) => (h === 'L' ? 184 - u : u)
+  function frame(v, k) {
+    const sign = 1 - k
+    if (!sign) return { y: 0, z: 0, a: 0, r: Infinity }
+    const a = v[k === 0 ? 2 : 3] * rad,
+      r = span / a
+    return {
+      y: sign * (root * (1 + Math.cos(a)) + r * Math.sin(a)),
+      z: root * Math.sin(a) + r * (1 - Math.cos(a)),
+      a: a * sign,
+      r,
+    }
+  }
+  const local = (v, k, x, y, z) => {
+    const q = frame(v, k)
+    return [x, q.y + y * Math.cos(q.a) - z * Math.sin(q.a), q.z + y * Math.sin(q.a) + z * Math.cos(q.a)]
+  }
+  const origin = (h, j, v) => [
+    coordinate(h, (j === 6 ? 63 : 55 + 22 * j) + v[0]),
+    (j === 6 ? -69 : 0) + v[1],
+    28,
+  ]
+  function place(h, j, v, k, z = 19.34) {
+    const p = origin(h, j, v),
+      d = local(v, k, 0, 0, z)
+    return [p[0] - (j === 6 ? d[1] : 0), p[1] + (j === 6 ? 0 : d[1]), p[2] + d[2]]
+  }
+  const code = (h, j, k) => (j === 6 ? (h === 'L' ? 37 : 40) + k : (h === 'L' ? 6 - j : 7 + j) + k * 12)
+  const horizontal = (v, k) => Math.abs(local(v, k, 0, 0, 19.34)[1])
+  function bounds(array, i) {
+    if (i === 6) return [-5, 5]
+    return [
+      i === 0 ? -6 : round(Math.max(-6, array[i - 1][0] - 2.4)),
+      i === 5 ? 6 : round(Math.min(6, array[i + 1][0] + 2.4)),
+    ]
+  }
+  function set(v, i, axis, value) {
+    const [low, high] = axis === 0 ? bounds(v, i) : axis === 1 ? (i === 6 ? [-4, 4] : [-5, 5]) : [6, 18]
+    const next = round(clamp(value, low, high))
+    v[i][axis] = next
+    return Math.abs(next - value) > 0.051
+  }
+  function gap(v, i) {
+    if (i === 6) return 0
+    const g = []
+    if (i > 0) g.push(22 + v[i][0] - v[i - 1][0])
+    if (i < 5) g.push(22 + v[i + 1][0] - v[i][0])
+    return round(Math.min(...g))
+  }
+  function applyPitch(a, pitch) {
+    if (!Number.isFinite(pitch) || pitch < 19.6 || pitch > 24.4) throw Error('pitch')
+    for (let i = 0; i < 6; i++) a[i][0] = round((i - 2.5) * (pitch - 22))
+  }
+  function validate(data) {
+    if (!data || data.model !== 'Grove42-Reach' || data.version !== 1) throw Error('model')
+    const out = { model: data.model, version: 1 }
+    for (const h of ['L', 'R']) {
+      const a = data[h]
+      if (!Array.isArray(a) || a.length !== 7) throw Error('hand')
+      out[h] = a.map((v, i) => {
+        if (
+          !Array.isArray(v) ||
+          v.length !== 4 ||
+          !v.every((q) => Number.isFinite(q) && Math.abs(round(q) - q) < 1e-7)
+        )
+          throw Error('resolution')
+        if (
+          Math.abs(v[0]) > (i === 6 ? 5 : 6) ||
+          Math.abs(v[1]) > (i === 6 ? 4 : 5) ||
+          v[2] < 6 ||
+          v[3] < 6 ||
+          v[2] > 18 ||
+          v[3] > 18
+        )
+          throw Error('range')
+        if (i > 0 && i < 6 && v[0] - a[i - 1][0] < -2.400001) throw Error('spacing')
+        return [...v]
+      })
+    }
+    const m = data.mount === undefined ? REACH.profile.mount : data.mount
+    out.mount = {}
+    for (const h of 'LR') {
+      const row = m?.[h]
+      if (!Array.isArray(row) || row.length !== 5 || !row.every(Number.isInteger)) throw Error('mount')
+      const [c, a, t, d, u] = row
+      if (
+        ![0, 5, 10, 15, 20].includes(t) ||
+        a < -4 ||
+        a > 20 ||
+        d < 0 ||
+        d > 20 ||
+        ![-6, 0, 6].includes(u)
+      )
+        throw Error('mount')
+      const [lo, hi] = REACH.limits[t][a + 4]
+      if (c < lo || c > hi) throw Error('pivot')
+      out.mount[h] = row.slice()
+    }
+    return out
+  }
+  function pixels(db, h, layer, sw = 0) {
+    const bytes = Uint8Array.from(atob(db.panels[h][layer]), (c) => c.charCodeAt(0))
+    if (sw) {
+      const k = sw <= 36 ? Math.floor((sw - 1) / 12) : 3
+      const c = k === 3 ? sw - 37 + (h === 'L' ? 3 : -3) : (sw - 1) % 6
+      if (
+        k < 3
+          ? (h === 'L') === (sw - 1) % 12 < 6
+          : sw >= 37 && sw <= 42 && (h === 'L' ? sw < 40 : sw > 39)
+      ) {
+        for (let j = 31 + 9 * k; j < 35 + 9 * k; j++)
+          for (let i = 3 + 21 * c; i < 20 + 21 * c; i++) bytes[(j >> 3) * 128 + i] |= 1 << (j % 8)
+      }
+    }
+    return bytes
+  }
+  function draw(cv, db, h, layer, sw) {
+    const b = pixels(db, h, layer, sw),
+      g = cv.getContext('2d')
+    const img = g.createImageData(128, 64)
+    for (let y = 0; y < 64; y++)
+      for (let x = 0; x < 128; x++) {
+        const on = b[(y >> 3) * 128 + x] & (1 << (y % 8))
+        const z = (128 * y + x) * 4
+        img.data[z] = on ? 218 : 8
+        img.data[z + 1] = on ? 247 : 22
+        img.data[z + 2] = on ? 254 : 33
+        img.data[z + 3] = 255
+      }
+    g.putImageData(img, 0, 0)
+  }
+  return {
+    frame,
+    local,
+    origin,
+    place,
+    code,
+    horizontal,
+    bounds,
+    set,
+    gap,
+    applyPitch,
+    validate,
+    pixels,
+    draw,
+  }
+})()
+
+</script>
+<script>
+'use strict'
+// Side-by-side orthographic plan. Reuse the Reach contact model and native firmware pixels.
+// The files saved by this editor contain the same 42 bindings on both hardware variants.
+const GROVE = (() => {
+  const w = 406,
+    h = 142
+  let fit = REACH.profile,
+    custom = false,
+    lastClick = 0
+  function init(redraw) {
+    function adopt() {
+      fit = REACH.profile
+      custom = false
+      try {
+        const raw = localStorage.getItem('cedar.reach.v1')
+        if (raw) {
+          fit = ReachFit.validate(JSON.parse(raw))
+          custom = !['L', 'R'].every(
+            (side) => JSON.stringify(fit[side]) === JSON.stringify(REACH.profile[side]),
+          )
+        }
+      } catch {}
+    }
+    adopt()
+    window.addEventListener('storage', (event) => {
+      if (event.key === 'cedar.reach.v1' || event.key === null) {
+        adopt()
+        redraw()
+      }
+    })
+  }
+  function slots(config) {
+    const slots = []
+    for (const side of 'LR') {
+      const ox = side === 'L' ? 8 : 214
+      for (const [j, v] of config[side].entries())
+        for (let k = 0; k < 3; k++) {
+          const n = ReachFit.code(side, j, k)
+          const [x, y] = ReachFit.place(side, j, v, k)
+          slots[n - 1] = { side, j, k, x: x + ox - 3, y: 48 - y - 3, turn: 0 }
+        }
+    }
+    return slots
+  }
+  function plan(m, en) {
+    const svg = document.createDocumentFragment()
+    const art = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+    art.setAttribute('class', 'desk-plan')
+    art.setAttribute('viewBox', '0 0 ' + w + ' ' + h)
+    art.setAttribute('aria-hidden', 'true')
+    const positions = slots(fit)
+    let scene = ''
+    svg.append(art)
+    for (const side of 'LR') {
+      const left = side === 'L',
+        ox = left ? 8 : 214,
+        screen = ox + (left ? 161 : 23)
+      scene += `<g transform="translate(${ox},3)"><rect width="184" height="134" rx="12" fill="var(--kbd)"/><rect x="3" y="3" width="178" height="128" rx="10" fill="var(--plate)"/></g>`
+      for (const [j, v] of fit[side].entries()) {
+        const [x, y] = ReachFit.origin(side, j, v)
+        const xc = x + ox,
+          yc = 48 - y
+        scene += `<rect x="${xc - 9.52}" y="${yc - 33.6}" width="19.04" height="67.2" rx="3" fill="var(--kbd)" transform="rotate(${j === 6 ? 90 : 0} ${xc} ${yc})"/>`
+      }
+      scene += `<rect x="${screen - 19}" y="11" width="38" height="40" rx="5" fill="var(--kbd)"/><rect x="${screen - 17}" y="21" width="34" height="19" rx="1.6" fill="#081621"/><text x="${screen}" y="64" text-anchor="middle" font-size="5.5" font-weight="700" letter-spacing=".6" fill="var(--key)">${left ? 'LEFT' : 'RIGHT'}</text>`
+      const cv = document.createElement('canvas')
+      cv.width = 128
+      cv.height = 64
+      cv.setAttribute('aria-label', side + ' · ' + ['BASE', 'FN1', 'FN2'][layer])
+      Object.assign(cv.style, {
+        position: 'absolute',
+        left: ((screen - 15.5) * 100) / w + '%',
+        top: (22.75 * 100) / h + '%',
+        width: (31 * 100) / w + '%',
+        height: (15.5 * 100) / h + '%',
+        imageRendering: 'pixelated',
+        pointerEvents: 'none',
+      })
+      ReachFit.draw(cv, REACH, side, layer, testing ? lastClick : selection + 1)
+      svg.append(cv)
+    }
+    art.innerHTML = scene
+    $('mapPose').textContent = custom
+      ? tr('本機指列位置', 'Local finger positions')
+      : tr('預設指列位置', 'Stock finger positions')
+    $('mapNote').textContent = testing
+      ? tr('螢幕亮格顯示最後試按的位置。', 'Displays highlight the most recent tap.')
+      : tr('螢幕亮格顯示選取的鍵。', 'Displays highlight the selected key.')
+    return { svg, positions, w, h }
+  }
+  function explain(i) {
+    const { side, j, k } = slots(fit)[i]
+    const title = tr(
+      ['食指內側', '食指', '中指', '無名指', '小指', '小指外側', '拇指'][j],
+      ['Inner index', 'Index', 'Middle', 'Ring', 'Little', 'Outer little', 'Thumb'][j],
+    )
+    const row =
+      j === 6
+        ? tr(['左', '中', '右'][k], ['left', 'middle', 'right'][k])
+        : tr(['遠端', '中間', '近端'][k], ['far', 'middle', 'near'][k])
+    $('matrix').textContent =
+      (side === 'L' ? tr('左手', 'Left') : tr('右手', 'Right')) + ' · ' + title + ' · ' + row
+    $('posInfo').textContent = 'SW' + (i + 1) + '   /   Reach  ' + side + ' · J' + (j + 1)
+  }
+  return {
+    init,
+    plan,
+    slots,
+    explain,
+    hit(i) {
+      lastClick = i
+    },
+  }
+})()
+
+</script>
+<script>
+'use strict'
+const $ = (id) => document.getElementById(id)
+const models = CEDAR.models,
+  clone = (x) => JSON.parse(JSON.stringify(x))
+const word = {
+  arcHint: ['凹面軟板，預組版可免焊換軸。', 'Swap MX switches on a preassembled keywell.'],
+  arcOpen: ['自訂弧度 ↗', 'Fit ↗'],
+  slideOpen: ['調掌托 ↗','Desk fit ↗'],
+  snapOpen: ['3D 換軸 ↗', '3D swap ↗'],
+  flexOpen: ['Flex 直焊 ↗', 'Flex ↗'],
+  oldFlex: ['Flex 直焊版', 'Soldered Flex'],
+  oldArc: ['Arc 接線版', 'Wired Arc'],
+  flatKit: ['平面版套件', 'Flat kit'],
+  palmTitle: ['掌托凹槽', 'Palm contour'],
+  palmDesc: [
+    '32 mm 的凹面先緩降 4 mm，再回升 1.5 mm。移動滑桿查看接觸面的高度與坡角。',
+    'The 32 mm contour drops 4 mm and rises 1.5 mm. Slide along it to read the height and slope.',
+  ],
+  palmFile: ['試印小樣 STL', 'Test piece STL'],
+  palmDrawing: ['看剖面 PDF', 'Profile PDF'],
+  palmKit: ['外殼升級包', 'Case upgrade'],
+  palmNote: [
+    '四種鍵區共用 Rev D 底殼和斜座。Snap 需用自己的軟板、定位架、底托和格架。',
+    'All four use Rev D trays and cradles. Match each switch deck to its circuit.',
+  ],
+  palmZLabel: ['離底面高度', 'Height above base'],
+  palmAngleLabel: ['局部坡角', 'Local slope'],
+  palmFrom: ['靠鍵盤側', 'Keys'],
+  palmTo: ['靠手掌側', 'Palm'],
+  palmCursorLabel: ['沿著剖面移動', 'Explore the profile'],
+  palmFigure: [
+    '掌側曲面示意。外緣半徑 3.4 mm，內緣 1.2 mm，兩個前角各 24 mm。',
+    'Palm-side render. The outer roll has a 3.4 mm radius, the inner edge 1.2 mm and the front corners 24 mm.',
+  ],
+  deskGap: ['左右預留間距', 'Clear gap'],
+  deskYaw: ['每側外轉', 'Angle per half'],
+  deskTilt: ['內側墊高', 'Tenting'],
+  deskFlat: ['平放', 'Flat'],
+  deskNote: [
+    '擺位示意不寫入鍵位檔。排線要留餘長。',
+    'Pose is a preview only. Leave slack in the cable.',
+  ],
+  deskReset: ['重設擺位', 'Reset pose'],
+  deskPaper: ['指尖試放圖 ↗', '1:1 hand fit ↗'],
+  angleFigure: ['Grove42 裝上 10° 斜座時的正面示意圖。', 'Front view of Grove42 on the 10° cradles.'],
+  large: ['放大檢視 ↗', 'Open render ↗'],
+  mockup: [
+    '組裝圖依各款機構模型繪製，鍵帽及電子零件為簡化外形。圖中為預設配置，尚未打樣。',
+    'Render of the default assembly. Keycaps and electronics are simplified envelopes. No physical prototype has been built.',
+  ],
+  title: ['兩手共用一份鍵位表','One keymap for both hands'],
+  summary: ['點鍵帽再選功能。下載後，把同一份 keymap.json 分別放進左右手，保留各自的 hardware.py。','Pick a key and a function. Copy the same keymap.json to both halves. Keep each side’s own hardware.py.'],
+  mapFit: ['調手型 ↗','Adjust fit ↗'],
+  guide: ['組裝指南', 'Build guide'],
+  load: ['匯入設定', 'Import'],
+  save: ['下載 keymap.json', 'Get keymap.json'],
+  mainLayer: ['主層', 'Base'],
+  mapMode: ['改鍵', 'Edit'],
+  testMode: ['試打', 'Try'],
+  undo: ['↶ 復原', '↶ Undo'],
+  redo: ['↷ 重做', '↷ Redo'],
+  reset: ['還原此款預設', 'Reset layout'],
+  assign: ['指定功能', 'Assign a key'],
+  apply: ['套用', 'Apply'],
+  shortcut: ['組合鍵', 'Shortcut'],
+  sandbox: ['鍵位試打區', 'Typing sandbox'],
+  clear: ['清除', 'Clear'],
+  sandboxHint: [
+    '用上方鍵盤試打。點一下 Fn 或修飾鍵會鎖住，再點一次解除。僅模擬美式鍵位，不會向系統送出快捷鍵。',
+    'Tap the keyboard above. Fn and modifiers stay on until tapped again. This US-layout preview never sends shortcuts to your system.',
+  ],
+  hallTitle: ['磁軸觸發', 'Hall effect'],
+  rapid: ['快速觸發', 'Rapid trigger'],
+  hallDesc: [
+    '百分比對應每顆感測器的校正訊號範圍，不代表毫米。快速觸發依轉向後的訊號差距判定。',
+    'Percentages refer to the calibrated sensor signal, not travel in mm. Rapid trigger follows relative movement.',
+  ],
+  sim: ['試按一顆磁軸', 'Try a Hall switch'],
+  depthHint: ['來回拖曳，觀察觸發和釋放。', 'Drag both ways to test the thresholds.'],
+  buildHead: ['從螢幕到桌面', 'BUILD YOUR BOARD'],
+  limits: [
+    '工程原型，尚未打樣。下單前請核對實體軸腳、校正、外殼與製造廠規則。',
+    'Unbuilt engineering prototype. Check fit, pinout, calibration and fabrication rules on samples before ordering.',
+  ],
+  bundle: ['↓ 硬體＋韌體套件', '↓ Board kit'],
+  flash: ['↓ 韌體', '↓ Firmware'],
+  fit: ['↓ 原尺寸 A4 圖', '↓ A4 fit check'],
+  manual: ['硬體與校正手冊 ↗', 'Build and calibration ↗'],
+  privacy: ['不連接鍵盤，不上傳輸入內容。', 'Offline editor. No keyboard connection or data upload.'],
+}
+const layouts = {
+  Classic61: ['60% 錯列', '60% ANSI'],
+  Classic87: ['無數字區', 'Tenkeyless'],
+  Classic104: ['全尺寸', 'Full size'],
+  Swap12: ['熱插拔小鍵盤', 'Hot-swap pad'],
+  Swap48: ['熱插拔', 'Hot-swap'],
+  Touch12: ['電容觸控', 'Touch pad'],
+  Duo48: ['分體鍵盤', 'Split MX'],
+  Grove42: ['人體工學分體', 'Ergonomic split'],
+  Cedar12: ['快捷鍵盤', 'Shortcut pad'],
+  Cedar16: ['數字鍵盤', 'Number pad'],
+  Cedar48: ['精簡直列', 'Compact MX'],
+  Cedar60: ['獨立數字列', 'Number row'],
+  Cedar72: ['功能鍵列', 'Function row'],
+  Breeze48: ['矮軸', 'Low profile'],
+  Flux12: ['磁軸小鍵盤', 'Hall pad'],
+  Flux48: ['磁軸直列', 'Hall effect'],
+  Flux61: ['60% 磁軸', '60% Hall'],
+}
+const swatches = [
+  ['杉林', 'Cedar', ['#f4eddc', '#b6cbb6', '#245242', '#f58b51', '#2b5148', '#6c8f7c']],
+  ['暮藍', 'Twilight', ['#e4ecf0', '#b1c5dd', '#303e67', '#f2b356', '#273858', '#607793']],
+  ['玫瑰', 'Rose', ['#fff4ea', '#ecc4c3', '#65374a', '#fc9679', '#8d5767', '#b97a83']],
+  ['石墨', 'Graphite', ['#e5e4df', '#c5c7c8', '#2a3039', '#cadf78', '#353941', '#75797b']],
+]
+const legend = {
+  ESC: 'Esc',
+  BSP: '⌫',
+  TAB: 'Tab',
+  ENTER: 'Enter',
+  SPACE: 'Space',
+  SHIFT: 'Shift',
+  RSHIFT: 'RShift',
+  CTRL: 'Ctrl',
+  RCTRL: 'RCtrl',
+  ALT: 'Alt',
+  RALT: 'RAlt',
+  GUI: 'GUI',
+  RGUI: 'RGUI',
+  FN1: 'Fn 1',
+  FN2: 'Fn 2',
+  CAPS: 'Caps',
+  DEL: 'Del',
+  INS: 'Ins',
+  HOME: 'Home',
+  END: 'End',
+  LEFT: '←',
+  UP: '↑',
+  RIGHT: '→',
+  DOWN: '↓',
+  MINUS: '-',
+  EQUAL: '=',
+  LB: '[',
+  RB: ']',
+  BSL: '\\',
+  SEMI: ';',
+  QUOTE: "'",
+  GRAVE: String.fromCharCode(96),
+  COMMA: ',',
+  DOT: '.',
+  SLASH: '/',
+  EXCL: '!',
+  AT: '@',
+  HASH: '#',
+  DOLLAR: '$',
+  PERCENT: '%',
+  CARET: '^',
+  AMP: '&',
+  STAR: '*',
+  LP: '(',
+  RP: ')',
+  UNDER: '_',
+  PLUS: '+',
+  LC: '{',
+  RC: '}',
+  PIPE: '|',
+  COLON: ':',
+  DQUOTE: '"',
+  TILDE: '~',
+  LT: '<',
+  GT: '>',
+  QMARK: '?',
+  PRT: 'Prt',
+  SCROLL: 'Scr',
+  PAUSE: 'Pause',
+  PGUP: 'PgUp',
+  PGDN: 'PgDn',
+  TRNS: '▽',
+  NONE: '—',
+  NDIV: 'N/',
+  NMUL: 'N*',
+  NSUB: 'N-',
+  NADD: 'N+',
+  NENTER: 'N↵',
+  NDOT: 'N.',
+  NUM: 'Num',
+}
+let english = false,
+  model = 'Cedar48',
+  layer = 0,
+  selection = 13,
+  testing = false,
+  theme = 0,
+  category = 0,
+  held = new Set(),
+  combo = new Set(),
+  cfg,
+  history = [],
+  redo = [],
+  saved = true
+const tr = (a, b) => (english ? b : a)
+function label(key) {
+  return key
+    .split('+')
+    .map((k) => legend[k] || k)
+    .join('+')
+}
+function short(key) {
+  if (!key.includes('+')) return label(key)
+  return key
+    .split('+')
+    .map(
+      (k) =>
+        ({ CTRL: '⌃', SHIFT: '⇧', ALT: '⌥', GUI: '⌘', RCTRL: '⌃', RSHIFT: '⇧', RALT: '⌥', RGUI: '⌘' })[
+          k
+        ] || label(k),
+    )
+    .join('')
+}
+const commons = 'ESC TAB BSP ENTER SPACE DEL SHIFT CTRL ALT GUI CAPS FN1 FN2 NONE TRNS'.split(' ')
+const groupCodes = [
+  commons,
+  'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'.split(''),
+  'MINUS EQUAL LB RB BSL SEMI QUOTE GRAVE COMMA DOT SLASH'.split(' ').concat(Object.keys(CEDAR.shifted)),
+  'UP LEFT DOWN RIGHT HOME END PGUP PGDN INS PRT SCROLL PAUSE APP RSHIFT RCTRL RALT RGUI'.split(' '),
+  Array.from({ length: 12 }, (_, i) => 'F' + (i + 1)),
+  'NUM NDIV NMUL NSUB NADD NENTER N7 N8 N9 N4 N5 N6 N1 N2 N3 N0 NDOT'.split(' '),
+]
+const flat = Array.from(new Set(groupCodes.flat()))
+const allowed = new Set(flat)
+function wellFormed(key) {
+  if (typeof key !== 'string' || key.length > 50) return false
+  if (allowed.has(key)) return true
+  const names = key.split('+'),
+    last = names.pop()
+  if (Object.hasOwn(CEDAR.mods, last)) names.push(last)
+  else if (!Object.hasOwn(CEDAR.simple, last)) return false
+  return (
+    names.length > 0 &&
+    new Set(names).size === names.length &&
+    names.every((k) => Object.hasOwn(CEDAR.mods, k))
+  )
+}
+function checkConfig(raw, tag) {
+  const bad = () => {
+    throw Error(tr('檔案格式、鍵數或型號不符。', 'Invalid file, mapping or board.'))
+  }
+  if (
+    !raw ||
+    !models[tag] ||
+    !Object.hasOwn(models, tag) ||
+    raw.schema !== 1 ||
+    raw.model !== tag ||
+    !Array.isArray(raw.layers) ||
+    raw.layers.length !== 3
+  )
+    bad()
+  let m = models[tag]
+  for (const [i, l] of raw.layers.entries()) {
+    if (
+      !Array.isArray(l) ||
+      l.length !== m.hw.key_count ||
+      l.some((k) => !wellFormed(k) || (!i ? k === 'TRNS' : k === 'FN1' || k === 'FN2'))
+    )
+      bad()
+  }
+  for (let f of ['FN1', 'FN2'])
+    if (!raw.layers[0].includes(f))
+      throw Error(
+        tr(
+          '主層需保留 Fn 1 和 Fn 2。先在新位置加入，再改舊位置。',
+          'Keep both Fn keys. Assign the new position before changing the original.',
+        ),
+      )
+  if (m.family === 'Ergo' || m.family === 'Split') {
+    const left = (i) => (m.family === 'Ergo' ? m.positions[i].side === 'L' : i % 12 < 6)
+    if (
+      ![true, false].every((side) =>
+        raw.layers[0].some((k, i) => left(i) === side && ['FN1', 'FN2'].includes(k)),
+      )
+    )
+      throw Error(tr('雙 USB-C 版左右手各需保留一個 Fn。', 'Keep an Fn key on each USB-C half.'))
+  }
+  const thresholds = (h) => {
+    if (
+      !h ||
+      typeof h.rapid !== 'boolean' ||
+      !Number.isInteger(h.press) ||
+      !Number.isInteger(h.release) ||
+      !Number.isInteger(h.delta) ||
+      h.press < 15 ||
+      h.press > 95 ||
+      h.release < 2 ||
+      h.release > 90 ||
+      h.release >= h.press ||
+      h.delta < 4 ||
+      h.delta > 45
+    )
+      bad()
+    return { press: h.press, release: h.release, rapid: h.rapid, delta: h.delta }
+  }
+  const hall = thresholds(raw.hall)
+  const overrides = raw.hall.keys
+  if (overrides !== undefined) {
+    if (!overrides || Array.isArray(overrides) || typeof overrides !== 'object') bad()
+    for (const [name, opt] of Object.entries(overrides)) {
+      if (
+        !m.hw.analog ||
+        !/^[1-9][0-9]{0,2}$/.test(name) ||
+        +name > m.hw.key_count ||
+        !opt ||
+        Object.keys(opt).length !== 4
+      )
+        bad()
+      hall.keys ??= {}
+      hall.keys[name] = thresholds(opt)
+    }
+  }
+  return { schema: 1, model: tag, layers: clone(raw.layers), hall }
+}
+function press(el, on) {
+  el.setAttribute('aria-pressed', String(on))
+}
+function button(text, fn, title = text) {
+  let b = document.createElement('button')
+  b.type = 'button'
+  b.textContent = text
+  b.title = title
+  b.addEventListener('click', fn)
+  return b
+}
+function notify(msg, bad = false) {
+  $('notice').textContent = msg
+  $('notice').dataset.bad = bad
+}
+function store() {
+  try {
+    localStorage.setItem('cedar.v1.' + model, JSON.stringify(cfg))
+    localStorage.setItem('cedar.reach.studio.settings', JSON.stringify({ model, theme, english }))
+    saved = true
+  } catch {
+    saved = false
+  }
+}
+function status() {
+  notify(
+    saved
+      ? tr(
+          '✓ 已存於此裝置。複製設定檔到鍵盤後生效。',
+          '✓ Saved locally. Copy the downloaded file to apply changes.',
+        )
+      : tr('無法儲存在此裝置，請先下載設定。', 'Storage unavailable. Download your changes.'),
+    !saved,
+  )
+}
+function clearHeld() {
+  held.clear()
+  $('held').textContent = ''
+  $('typed').textContent = ''
+}
+function change(data) {
+  try {
+    const valid = checkConfig(data, model)
+    if (JSON.stringify(valid) === JSON.stringify(cfg)) return
+    history.push(clone(cfg))
+    if (history.length > 100) history.shift()
+    redo = []
+    cfg = valid
+    clearHeld()
+    store()
+    render()
+    status()
+  } catch (e) {
+    notify(e.message, true)
+  }
+}
+function switchModel(tag) {
+  if (!Object.hasOwn(models, tag)) return
+  $('view').classList.remove('zoomed')
+  press($('zoom'), false)
+  model = tag
+  if (!window.CEDAR_OFFLINE && ['http:', 'https:'].includes(location.protocol)) {
+    try {
+      const url = new URL(location.href)
+      url.searchParams.set('model', tag)
+      window.history.replaceState(null, '', url)
+    } catch {}
+  }
+  cfg = clone(models[model].keymap)
+  let problem = false
+  try {
+    let s = localStorage.getItem('cedar.v1.' + model)
+    if (s) cfg = checkConfig(JSON.parse(s), model)
+  } catch {
+    problem = true
+  }
+  history = []
+  redo = []
+  layer = 0
+  selection =
+    tag === 'Grove42'
+      ? 37
+      : models[tag].positions
+        ? models[tag].positions.findIndex((k) => k.code === 'A')
+        : models[tag].columns === 12
+          ? (models[tag].rows - 3) * 12 + 1
+          : 0
+  testing = false
+  clearHeld()
+  combo.clear()
+  $('search').value = ''
+  $('pad').value = ''
+  category = 0
+  if (!problem) store()
+  else saved = false
+  render()
+  status()
+}
+function styleBoard() {
+  const one = swatches[theme][2]
+  ;['key', 'key2', 'fn', 'hot', 'kbd', 'plate'].forEach((v, i) =>
+    document.documentElement.style.setProperty('--' + v, one[i]),
+  )
+  $('themes').replaceChildren()
+  swatches.forEach((c, i) => {
+    let b = button(
+      '',
+      () => {
+        theme = i
+        styleBoard()
+        store()
+      },
+      tr(c[0], c[1]),
+    )
+    b.className = 'swatch'
+    b.style.background =
+      'linear-gradient(130deg,' + c[2][2] + ' 0% 52%,' + c[2][0] + ' 52% 76%,' + c[2][3] + ' 76%)'
+    b.setAttribute('aria-label', b.title)
+    press(b, i === theme)
+    $('themes').append(b)
+  })
+}
+function boardUI() {
+  const m = models[model],
+    split = m.family === 'Split',
+    touch = m.family === 'Touch',
+    ergo = m.family === 'Ergo',
+    classic = !!m.positions && !ergo,
+    pose = ergo ? GROVE.plan(m, english) : null,
+    w = ergo ? pose.w : split ? 369.4 : m.w + 6,
+    h = ergo ? pose.h : m.h + 6,
+    b = $('board')
+  b.classList.toggle('ergo-board', ergo)
+  $('desk').hidden = !ergo
+  b.classList.toggle('split-board', split)
+  b.classList.toggle('touch-board', touch)
+  b.classList.toggle('classic-board', classic)
+  b.style.setProperty('--enlarged', Math.ceil(w * 2.6) + 'px')
+  const width = classic || ergo ? 1090 : split ? 1020 : m.columns > 6 ? 940 : Math.round(w * 4.05)
+  b.style.width = 'min(100%,' + width + 'px)'
+  b.style.setProperty('--ratio', w + '/' + h)
+  b.style.setProperty('--small-label', Math.min(1.3, (45 / w) * 5.7) + 'cqw')
+  b.replaceChildren()
+  const toX = (x) => ((x + 3) / w) * 100 + '%',
+    toY = (y) => ((y + 3) / h) * 100 + '%'
+  if (ergo) b.append(pose.svg)
+  else {
+    const deck = document.createElement('div')
+    deck.className = 'deck'
+    b.append(deck)
+    if (split) {
+      deck.style.left = '0'
+      deck.style.width = (173.7 / w) * 100 + '%'
+      deck.style.top = '0'
+      deck.style.bottom = '0'
+      const second = deck.cloneNode()
+      second.style.left = ((w - 173.7) / w) * 100 + '%'
+      second.style.width = (173.7 / w) * 100 + '%'
+      b.append(second)
+    }
+    const marker = document.createElement('div')
+    marker.className = 'boardlabel'
+    marker.textContent = model.replace(/(\D)(\d)/, '$1  /  $2').toUpperCase()
+    Object.assign(marker.style, { left: toX(12), top: toY(7.6), fontSize: (100 * 2.95) / w + 'cqw' })
+    b.append(marker)
+    for (const [x, y] of split
+      ? [0, 195.7].flatMap((dx) =>
+          [
+            [21, 4.5],
+            [137.2, 4.5],
+            [5, 95.5],
+            [137.2, 95.5],
+            [161.7, 95.5],
+          ].map(([x, y]) => [x + dx, y]),
+        )
+      : m.mounts) {
+      let p = document.createElement('i')
+      p.className = 'screw'
+      Object.assign(p.style, { width: (100 * 4.9) / w + '%', left: toX(x), top: toY(y) })
+      b.append(p)
+    }
+    let ctrl = document.createElement('div')
+    ctrl.className = 'cpu'
+    ctrl.setAttribute('aria-hidden', 'true')
+    Object.assign(ctrl.style, {
+      width: (100 * (classic ? 21 : 17.78)) / w + '%',
+      height: (100 * (classic ? 51 : 33.02)) / h + '%',
+      top: toY(classic ? 0.53 : 0.63),
+      left: toX((split ? 350.4 : m.ctrl) - (classic ? 10.5 : 8.89)),
+    })
+    ctrl.innerHTML = '<span class="usb"></span><span class="chip"></span><i></i><i></i>'
+    b.append(ctrl)
+    if (split) {
+      const first = ctrl.cloneNode(true)
+      first.style.left = toX(154.7 - 8.89)
+      b.append(first)
+    }
+  }
+  const side = 17.93
+  for (let i = 0; i < m.hw.key_count; i++) {
+    const pos = ergo ? pose.positions[i] : m.positions?.[i],
+      r = pos?.r ?? Math.floor(i / m.columns),
+      c = pos?.c ?? i % m.columns,
+      keyW = side + m.pitch * ((pos?.u ?? 1) - 1),
+      keyH = side + m.pitch * ((pos?.v ?? 1) - 1),
+      cx = pos?.x ?? (split ? 32.2 + (c >= 6 ? 195.7 : 0) + (c % 6) * m.pitch : m.xy[0] + c * m.pitch),
+      cy = pos?.y ?? m.xy[1] + r * m.pitch,
+      top = cfg.layers[0][i],
+      fn = top === 'FN1' || top === 'FN2'
+    const val = cfg.layers[layer][i],
+      src = fn || val === 'TRNS' ? top : val,
+      t = short(src)
+    const cap = button(
+      '',
+      () => clickKey(i, src),
+      (classic || ergo ? 'SW' + (i + 1) : [r + 1, c + 1].join('·')) + '　' + label(src),
+    )
+    let color = fn
+      ? 'fn'
+      : src === 'ENTER' || src === 'NENTER' || src === 'ESC'
+        ? 'hot'
+        : /^[A-Z0-9]$/.test(src) || src === 'SPACE' || src === 'NONE' || /^N\d$/.test(src)
+          ? ''
+          : 'mod'
+    if (ergo && !fn && [37, 40].includes(i)) color = 'hot'
+    let span = document.createElement('span')
+    span.textContent = t
+    let selected = !testing && selection === i
+    cap.className =
+      'key ' +
+      color +
+      (selected ? ' picked' : '') +
+      (held.has(src) || (fn && layer === Number(src[2])) ? ' held' : '') +
+      (val === 'TRNS' && !fn ? ' inherit' : '')
+    if (cfg.hall.keys?.[i + 1]) {
+      cap.classList.add('tuned')
+      cap.title += tr(' · 獨立磁軸設定', ' · Per-key Hall settings')
+    }
+    cap.dataset.index = i
+    cap.setAttribute('aria-label', cap.title)
+    press(cap, testing ? held.has(src) : selected)
+    let typeSize = Math.min(5.6, Math.max(1.8, (keyW - 0.33) / Math.max(1, t.length)))
+    cap.style.setProperty('--fs', (typeSize * 100) / w + 'cqw')
+    Object.assign(cap.style, {
+      left: toX(cx - keyW / 2),
+      top: toY(cy - keyH / 2),
+      width: (keyW * 100) / w + '%',
+      height: (keyH * 100) / h + '%',
+    })
+    if (ergo) {
+      cap.style.rotate = pos.turn + 'deg'
+      if ([16, 19].includes(i)) cap.classList.add('ridge')
+    }
+    cap.append(span)
+    b.append(cap)
+  }
+  $('name').textContent = model.replace(/(\D)(\d)/, '$1 $2')
+  $('desc').textContent =
+    (classic || ergo ? m.hw.key_count + tr(' 鍵', ' keys') : m.rows + ' × ' + m.columns) +
+    '  /  ' +
+    {
+      Classic: 'ANSI MX',
+      Ergo: tr('人體工學分體', 'Ergonomic split'),
+      MX: tr('MX 焊接式', 'Soldered MX'),
+      Hall: tr('磁軸 · 類比感測', 'Magnetic · Hall'),
+      Choc: 'Choc V1',
+      Socket: tr('MX 熱插拔', 'MX hot-swap'),
+      Touch: tr('電容感應', 'Capacitive'),
+      Split: tr('分體 MX', 'Split MX'),
+    }[m.family] +
+    (ergo || split ? '  /  2 × USB-C' : '  /  USB-C')
+  for (const btn of $('layers').children) press(btn, layer === Number(btn.dataset.layer))
+  $('zoom').hidden = m.columns <= 6
+  $('modeHint').textContent = testing
+    ? tr('點選鍵帽試打', 'Tap keycaps to preview')
+    : tr('選取鍵帽，再指定新功能', 'Select a keycap, then assign a function')
+}
+function clickKey(i, src) {
+  GROVE.hit(i+1)
+  if (testing) {
+    preview(src)
+    boardUI()
+  } else {
+    selection = i
+    hallPanel()
+    boardUI()
+    editor()
+    notify(
+      tr(
+        '已選擇第 ' + (i + 1) + ' 鍵，從下方指定功能。',
+        'Key ' + (i + 1) + ' selected. Pick a function below.',
+      ),
+    )
+  }
+  const current = $('board').querySelector('[data-index="' + i + '"]')
+  if (current) current.focus({ preventScroll: true })
+}
+function assign(code) {
+  const v = clone(cfg)
+  if (layer && ['FN1', 'FN2'].includes(v.layers[0][selection])) {
+    notify(tr('Fn 為跨層共用，請在主層調整。', 'Change the Fn key on the base layer.'), true)
+    return
+  }
+  v.layers[layer][selection] = code
+  change(v)
+}
+function palette() {
+  const names = tr(
+    ['常用', '英數', '符號', '方向及控制', '功能鍵', '數字區'],
+    ['Basic', 'Letters', 'Symbols', 'Navigation', 'Function', 'Numpad'],
+  )
+  $('categories').replaceChildren()
+  names.forEach((name, i) => {
+    let b = button(name, () => {
+      category = i
+      $('search').value = ''
+      palette()
+    })
+    press(b, category === i && !$('search').value)
+    $('categories').append(b)
+  })
+  let query = $('search').value.toLowerCase().trim()
+  let keys = query
+    ? flat.filter((k) => [k, label(k)].some((v) => v.toLowerCase().includes(query)))
+    : groupCodes[category]
+  $('codes').replaceChildren()
+  for (let k of keys) {
+    if ((!layer && k === 'TRNS') || (layer && ['FN1', 'FN2'].includes(k))) continue
+    let b = button(
+      k === 'TRNS' ? tr('沿用主層', 'Inherit') : k === 'NONE' ? tr('停用', 'Disabled') : label(k),
+      () => assign(k),
+      k,
+    )
+    b.dataset.code = k
+    b.classList.toggle('active', k === cfg.layers[layer][selection])
+    $('codes').append(b)
+  }
+  if (!$('codes').children.length) $('codes').textContent = tr('沒有符合的按鍵', 'No matches')
+  $('mods').replaceChildren()
+  for (let k of ['CTRL', 'SHIFT', 'ALT', 'GUI']) {
+    let b = button(label(k), () => {
+      if (combo.has(k)) combo.delete(k)
+      else combo.add(k)
+      press(b, combo.has(k))
+    })
+    press(b, combo.has(k))
+    $('mods').append(b)
+  }
+}
+function editor() {
+  const m = models[model],
+    s = selection,
+    x = cfg.layers[layer][s],
+    base = cfg.layers[0][s],
+    scan = m.positions?.[s]?.scan ?? s,
+    columns = m.hw.column_pins?.length ?? m.columns,
+    r = Math.floor(scan / columns),
+    c = scan % columns
+  $('which').textContent =
+    tr('第 ' + (s + 1) + ' 鍵', 'KEY ' + (s + 1)) + ' / ' + (layer ? 'Fn ' + layer : tr('主層', 'BASE'))
+  $('selectedKey').textContent = label(x === 'TRNS' || base.startsWith('FN') ? base : x)
+  $('action').textContent =
+    x === 'TRNS'
+      ? tr('沿用主層', 'Inherit')
+      : x === 'NONE'
+        ? tr('停用', 'Disabled')
+        : base.startsWith('FN')
+          ? label(base)
+          : x
+  GROVE.explain(s)
+  $('fnHint').textContent = tr(
+    'GUI 是 ⌘ 或 Windows 鍵。移動 Fn 時請先設定新位置，再改掉原位置。',
+    'GUI means ⌘ or Windows. Assign Fn at its new location before removing the original.',
+  )
+  palette()
+}
+function preview(code) {
+  let stream = $('pad')
+  if (code === 'FN1' || code === 'FN2') {
+    layer = layer === +code[2] ? 0 : +code[2]
+    return
+  }
+  const pieces = code.split('+')
+  if (pieces.length === 1 && Object.hasOwn(CEDAR.mods, code)) {
+    if (held.has(code)) held.delete(code)
+    else held.add(code)
+    $('held').textContent = [...held].join(' + ')
+    return
+  }
+  const last = pieces.pop()
+  const mods = new Set([...held, ...pieces])
+  $('typed').textContent = [...mods, last].join(' + ')
+  let text = stream.value
+  if ([...mods].some((s) => !['SHIFT', 'RSHIFT'].includes(s))) return
+  const shifted = mods.size > 0
+  const digits = '1234567890',
+    symbols = '!@#$%^&*()'
+  if (/^[A-Z]$/.test(last)) text += shifted ? last : last.toLowerCase()
+  else if (/^[0-9]$/.test(last)) text += shifted ? symbols[digits.indexOf(last)] : last
+  else if (/^N[0-9]$/.test(last)) text += last[1]
+  else if (Object.hasOwn(CEDAR.shifted, last)) text += legend[last]
+  else if (['ENTER', 'NENTER'].includes(last)) text += '\n'
+  else if (last === 'BSP') text = text.slice(0, -1)
+  else if (last === 'SPACE') text += ' '
+  else if (last === 'TAB') text += '    '
+  else if (last === 'ESC') clearHeld()
+  else if (['NDIV', 'NADD', 'NSUB', 'NMUL', 'NDOT'].includes(last)) text += legend[last].slice(1)
+  else if (groupCodes[2].includes(last)) {
+    const extra = Object.entries(CEDAR.shifted).find((x) => x[1] === last)
+    text += shifted && extra ? legend[extra[0]] : legend[last]
+  }
+  stream.value = text.slice(-8000)
+  stream.scrollTop = stream.scrollHeight
+}
+let he = { on: false, armed: false, hi: 0, lo: 0 }
+function hallMove() {
+  const v = Number($('depth').value),
+    o = activeHall(cfg)
+  if (he.on) {
+    he.hi = Math.max(v, he.hi)
+    if (v <= 2 || (o.rapid ? he.hi - v >= o.delta : v <= o.release)) {
+      he = { on: false, hi: v, lo: v, armed: v > 2 }
+    }
+  } else {
+    he.lo = Math.min(v, he.lo)
+    if (v <= 2) he.armed = false
+    if (o.rapid && he.armed ? v - he.lo >= o.delta : v >= o.press)
+      he = { on: true, hi: v, lo: v, armed: true }
+  }
+  $('led').dataset.on = he.on
+  $('led').textContent = he.on ? tr('已觸發', 'Down') : tr('已釋放', 'Up')
+  $('depthText').textContent = tr('訊號 ', 'Signal ') + v + '%'
+  $('stem').setAttribute('transform', 'translate(0 ' + v * 0.275 + ')')
+}
+function activeHall(d) {
+  return d.hall.keys?.[selection + 1] ?? d.hall
+}
+function hallPanel() {
+  $('hall').hidden = !models[model].hw.analog
+  if ($('hall').hidden) return
+  const opt = activeHall(cfg)
+  const specific = opt !== cfg.hall
+  const binding = 'SW' + (selection + 1) + ' · ' + label(cfg.layers[0][selection])
+  $('specific').checked = specific
+  $('focusHall').textContent = tr('單獨調整 ' + binding, 'Tune only ' + binding)
+  $('scopeHall').textContent = specific
+    ? tr(
+        '這顆鍵的設定會跨層套用。取消勾選就能跟回共用值。',
+        'This switch uses its own values on all layers. Uncheck to inherit the defaults.',
+      )
+    : tr(
+        '正在調整共用值。已有獨立設定的鍵不受影響。',
+        'Editing shared values. Individual settings stay unchanged.',
+      )
+  $('tuneCount').textContent = tr('已自訂 ', 'Custom keys ') + Object.keys(cfg.hall.keys ?? {}).length
+  $('rapid').checked = opt.rapid
+  $('sliders').replaceChildren()
+  for (let [k, name, min, max] of [
+    ['press', tr('初次觸發', 'Actuation'), 15, 95],
+    ['release', tr('固定釋放', 'Release'), 2, 90],
+    ['delta', tr('回彈與重按', 'Retrigger'), 4, 45],
+  ]) {
+    if ((k === 'release' && opt.rapid) || (k === 'delta' && !opt.rapid)) continue
+    let label = document.createElement('label'),
+      slider = document.createElement('input'),
+      v = document.createElement('output')
+    slider.type = 'range'
+    slider.min = min
+    slider.max = k === 'release' ? Math.min(max, opt.press - 1) : max
+    slider.value = opt[k]
+    slider.id = 'hall-' + k
+    v.textContent = opt[k] + '%'
+    slider.oninput = () => {
+      v.textContent = slider.value + '%'
+    }
+    slider.onchange = () => {
+      let d = clone(cfg)
+      const opt = activeHall(d)
+      opt[k] = +slider.value
+      if (opt.release >= opt.press) opt.release = opt.press - 1
+      change(d)
+    }
+    label.append(name, slider, v)
+    $('sliders').append(label)
+  }
+  he = { on: false, armed: false, hi: 0, lo: 0 }
+  $('depth').value = 0
+  hallMove()
+}
+function render() {
+  document.documentElement.lang = english ? 'en' : 'zh-Hant'
+  document.title = 'Grove42 Reach / ' + tr('鍵盤工坊', 'Keymap Studio')
+  for (const node of document.querySelectorAll('[data-t]'))
+    node.textContent = word[node.dataset.t][+english]
+  $('lang').textContent = tr('EN', '中文')
+  $('manualLink').href =
+    'https://github.com/bally65/cedar-keyboards/blob/main/' + (english ? 'REACH.md' : 'REACH.zh-TW.md')
+  $('search').placeholder = tr('搜尋按鍵或代碼', 'Search keys')
+  $('zoom').textContent = $('view').classList.contains('zoomed') ? tr('縮回', 'Fit') : tr('放大', 'Zoom')
+  $('undo').disabled = history.length === 0
+  $('redo').disabled = redo.length === 0
+  $('testPanel').hidden = !testing
+  $('editPanel').hidden = testing
+  press($('mapMode'), !testing)
+  press($('testMode'), testing)
+  styleBoard()
+  boardUI()
+  editor()
+  hallPanel()
+}
+function download() {
+  try {
+    const text = JSON.stringify(checkConfig(cfg, model), null, 2) + '\n'
+    const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }))
+    let a = document.createElement('a')
+    a.href = url
+    a.download = 'keymap.json'
+    document.body.append(a)
+    a.click()
+    a.remove()
+    setTimeout(() => URL.revokeObjectURL(url), 30000)
+    notify(tr('已匯出 ' + model + ' 的 keymap.json。', 'Exported keymap.json for ' + model + '.'))
+  } catch (e) {
+    notify(e.message, true)
+  }
+}
+$('zoom').onclick = () => {
+  let zoom = $('view').classList.toggle('zoomed')
+  press($('zoom'), zoom)
+  $('zoom').textContent = zoom ? tr('縮回', 'Fit') : tr('放大', 'Zoom')
+  $('view').scrollLeft = 0
+}
+$('lang').onclick = () => {
+  english = !english
+  render()
+  store()
+  status()
+}
+$('save').onclick = download
+$('load').onclick = () => $('importFile').click()
+$('importFile').onchange = async (e) => {
+  const f = e.target.files[0]
+  e.target.value = ''
+  if (!f) return
+  try {
+    if (f.size > 50000) throw Error(tr('設定檔超過 50 KB。', 'File exceeds 50 KB.'))
+    const raw = JSON.parse(await f.text())
+    if (raw.model !== model)
+      throw Error(
+        tr('請選 Grove42 的 keymap.json。手型設定請用調手型頁面。', 'Choose Grove42 keymap.json. Use Adjust fit for mechanical profiles.'),
+      )
+    change(checkConfig(raw, model))
+    notify(tr('已匯入設定，可用復原返回。', 'Layout imported. Undo to revert.'))
+  } catch (err) {
+    notify(err instanceof SyntaxError ? tr('無法解析 JSON 檔案。', 'Invalid JSON.') : err.message, true)
+  }
+}
+$('undo').onclick = () => {
+  if (!history.length) return
+  redo.push(cfg)
+  cfg = history.pop()
+  store()
+  clearHeld()
+  render()
+  status()
+}
+$('redo').onclick = () => {
+  if (!redo.length) return
+  history.push(cfg)
+  cfg = redo.pop()
+  store()
+  clearHeld()
+  render()
+  status()
+}
+$('reset').onclick = () => {
+  layer = 0
+  change(clone(models[model].keymap))
+  clearHeld()
+  render()
+  notify(tr('已套用預設。若有變更，可按復原。', 'Defaults selected. You can undo changes.'))
+}
+$('search').oninput = palette
+for (let b of $('layers').children)
+  b.onclick = () => {
+    layer = Number(b.dataset.layer)
+    boardUI()
+    editor()
+  }
+$('mapMode').onclick = () => {
+  testing = false
+  clearHeld()
+  render()
+  status()
+}
+$('testMode').onclick = () => {
+  testing = true
+  GROVE.hit(0)
+  clearHeld()
+  render()
+  notify(tr('試打只顯示在這個頁面，不會寫入裝置。', 'Preview stays in this tab.'))
+}
+$('clear').onclick = () => {
+  $('pad').value = ''
+  clearHeld()
+  layer = 0
+  GROVE.hit(0)
+  boardUI()
+}
+$('assignChord').onclick = () => assign([...combo, $('chordKey').value].join('+'))
+for (let key of Object.keys(CEDAR.simple)) $('chordKey').add(new Option(label(key), key))
+$('chordKey').value = 'C'
+$('rapid').onchange = () => {
+  const d = clone(cfg)
+  activeHall(d).rapid = $('rapid').checked
+  change(d)
+}
+$('specific').onchange = () => {
+  const d = clone(cfg)
+  if ($('specific').checked) {
+    const { press, release, rapid, delta } = d.hall
+    d.hall.keys ??= {}
+    d.hall.keys[selection + 1] = { press, release, rapid, delta }
+  } else if (d.hall.keys) {
+    delete d.hall.keys[selection + 1]
+    if (!Object.keys(d.hall.keys).length) delete d.hall.keys
+  }
+  change(d)
+}
+$('depth').oninput = hallMove
+english = !!navigator.language && !navigator.language.toLowerCase().startsWith('zh')
+try {
+  const s = JSON.parse(localStorage.getItem('cedar.reach.studio.settings') || '{}')
+  if (typeof s.english === 'boolean') english = s.english
+  if (Number.isInteger(s.theme) && s.theme >= 0 && s.theme < swatches.length) theme = s.theme
+  if (Object.hasOwn(models, s.model)) model = s.model
+} catch {}
+GROVE.init(boardUI)
+const requested = 'Grove42'
+if (requested && Object.hasOwn(models, requested)) model = requested
+switchModel(model)
+
+</script>
+</body></html>

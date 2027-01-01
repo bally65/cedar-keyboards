@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<meta name="referrer" content="no-referrer">
+<title>Grove42 Reach · 調整每根手指的鍵位</title>
+<meta name="description" content="直接拖動凹面鍵盤的指列，試前後位置、左右間距和兩端角度。含雙 OLED、熱插拔、可鎖定滑軌與開源製作檔。">
+<link rel="stylesheet" href="flex.css">
+<link rel="stylesheet" href="reach.css">
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="gallery.html"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#174556"/><path d="M17 4 8.5 15h4L6.5 23h9v6h3v-6h9l-6-8h4Z" fill="#fff7dc"/><circle cx="25.5" cy="8.5" r="3" fill="#ffa059"/></svg>Cedar Keys</a>
+<nav><a href="#oled">OLED</a><a href="reach-map.html" data-en="Remap">改鍵</a><a href="#build" data-en="Files">下載</a><button id="lang">EN</button></nav>
+</div></header>
+<main class="wrap">
+<div class="intro"><div><div class="micro">GROVE42 REACH　/　REV H</div>
+<h1 data-en="Fit one finger at a time">每根手指，都有自己的位置</h1>
+<p data-en="Drag a column, then shape its curve from the side. Your changes use the same switch boards.">拖動任一列，再從側面調整弧度。換手型不用換電路板。</p></div>
+<div class="toplinks"><button id="card" data-en="Setup PDF ↓">鎖點表 PDF ↓</button><button class="solid" id="save" data-en="Save fit ↓">儲存手型 ↓</button></div></div>
+<section class="bench">
+<div class="stage">
+<div class="modebar"><div class="pills" id="mode">
+<button data-view="hand" data-en="Hand">單手</button><button data-view="pair" data-en="Both">雙手</button><button data-view="top" data-en="Top">俯視</button><button data-view="side" data-en="Curve">側看弧度</button><button data-view="bottom" data-en="Locks">底面鎖點</button></div>
+<span id="focus"></span></div>
+<div class="viewport">
+<canvas id="scene" aria-label="Grove42 Reach assembly"></canvas>
+<svg id="plan" viewBox="-120 -122 240 254" hidden aria-label="Reach fit diagram"></svg>
+<div class="hud" id="hud"></div>
+<div id="camera"><button data-camera="plus" aria-label="Zoom in">＋</button><button data-camera="minus" aria-label="Zoom out">−</button><button data-camera="reset" data-en="Reset">復位</button></div>
+<div id="degree" hidden></div>
+</div>
+<div id="tip"></div>
+<div class="stats"><div><span data-en="Nearest column">最近橫向指距</span><output id="pitch"></output></div><div><span id="firstTip"></span><output id="d1"></output></div><div><span id="secondTip"></span><output id="d2"></output></div></div>
+</div>
+<aside id="edit">
+<div class="line"><div class="pills"><button data-hand="L" data-en="Left">左手</button><button data-hand="R" data-en="Right">右手</button></div>
+<label class="sync"><input id="together" type="checkbox"><span data-en="Mirror edits">同步另一手</span></label></div>
+<div class="colpick"><label for="selected" data-en="Key group">調整哪一組</label><select id="selected"></select></div>
+<div class="line pitch"><span data-en="Six columns">六列間距</span>
+<div class="pills"><button data-pitch="19.6" data-en="Close">窄</button><button data-pitch="22" data-en="Regular">標準</button><button data-pitch="24.4" data-en="Wide">寬</button></div></div>
+<div class="divider"></div>
+<div class="range"><label for="dx" data-en="Lateral shift">左右移動</label><output id="xv"></output><input type="range" id="dx" min="-6" max="6" step=".1"></div>
+<div class="range"><label for="dy" data-en="Fore / aft">前後移動</label><output id="yv"></output><input type="range" id="dy" min="-5" max="5" step=".1"></div>
+<div class="range"><label for="far" id="farName">遠端角度</label><output id="av"></output><input type="range" id="far" min="6" max="18" step=".1"></div>
+<div class="range"><label for="near" id="nearName">近端角度</label><output id="bv"></output><input type="range" id="near" min="6" max="18" step=".1"></div>
+<div class="line action"><button id="restore" data-en="Reset group">重設這組</button><button id="all" data-en="Defaults">預設手型</button><input type="file" accept=".json" id="file" hidden><button id="load" data-en="Load fit">載入手型</button></div>
+<div id="status" role="status"></div>
+</aside>
+</section>
+<details class="mount-panel" id="stand">
+<summary><span data-en="Adjust the whole hand and palm support">整手間距、角度與掌托</span><span id="mountSummary"></span></summary>
+<div id="rails">
+<div class="range"><label for="mc" data-en="Hand pivot to centerline">軸心距中線</label><output id="mcVal"></output><input id="mc" type="range" min="94" max="188"></div>
+<div class="range"><label for="ma" data-en="Outward turn">整手外轉</label><output id="maVal"></output><input id="ma" type="range" min="-4" max="20"></div>
+<div class="range"><label for="mt" data-en="Tenting shoe">內側斜座</label><output id="mtVal"></output><input id="mt" type="range" min="0" max="20" step="5"></div>
+<div class="range"><label for="md" data-en="Palm travel">掌托行程</label><output id="mdVal"></output><input id="md" type="range" min="0" max="20"></div>
+<div class="range"><label for="mu" data-en="Palm offset">掌托橫移</label><output id="muVal"></output><input id="mu" type="range" min="-6" max="6" step="6"></div>
+</div><p data-en="Pivot and turn lock with two M5 screws. Change the shoe for tenting. The palm support uses two M3 screws. These positions are included in the setup PDF.">兩顆 M5 鎖住軸心及外轉角。內側抬高靠換斜座，掌托由兩顆 M3 固定。這些位置會一併存入鎖點表。</p>
+</details>
+<section class="screenbar" id="oled">
+<div class="display"><canvas id="pixels" height="64" width="128" aria-label="128 × 64 OLED"></canvas><span id="caption"></span></div>
+<div class="introtext"><div class="micro">128 × 64　/　OLED</div><h2 data-en="See the layer and the held key">看鍵層，也看按住哪一顆</h2>
+<p data-en="Press a key in the model. The matching tile lights up. Tap the layer buttons for a preview. The hardware has no position or angle sensors.">在模型按住鍵帽，亮起的格子就會對應該鍵。右側按鈕可預覽不同鍵層。實體螢幕顯示鍵層與按鍵狀態，沒有位置或角度感測器。</p></div>
+<div class="pills"><button data-layer="0">BASE</button><button data-layer="1">FN 1</button><button data-layer="2">FN 2</button></div></section>
+<section class="indexcard">
+<div class="line"><h2 data-en="Position record">鎖定前的核對表</h2><span class="micro">mm　/　°</span></div>
+<p data-en="Positive lateral shift goes toward the little finger. Positive fore/aft goes toward the screen. In the thumb group, end A is the left key and B is the right.">左右正值往小指，前後正值往螢幕。一般指列 A 是遠端、B 是近端。橫向拇指組的 A 是左鍵、B 是右鍵。</p>
+<div id="sheets"></div></section>
+<section class="feature">
+<img src="images/Grove42-Reach-cassette.png" alt="One three-key carriage with four bronze angle locks" width="1512" height="1165" loading="lazy">
+<div><div class="micro">01　/　REACH3</div>
+<h2 data-en="Three keys on one sliding unit">三顆鍵，兩種鎖點</h2>
+<p data-en="Loosen two underside M3 screws to position the whole column. The center key stays level. Two M2 cross-locks set each end angle. Disconnect both cables before adjustments.">先拔除兩條 USB-C。底部兩支 M3 控制整列位置，中間鍵維持水平。兩端各有兩支 M2 橫向螺絲，沿短槽移動後鎖住角度。</p>
+<p data-en="Read the angle from the switch seat. The projected distance within a column follows the chosen angle. Closely packed columns need service clearance. Unplug the five-pin harness by its housing when removing a unit.">角度以開關座為準。同一列內的前後鍵距會跟著角度改變。旁邊太窄時先取出模組再調，拆插頭要握住五芯接頭外殼，勿拉線或硬折軟板。</p></div>
+</section>
+<section class="feature flip">
+<img src="images/Grove42-Reach-oled.png" alt="Snap retrofit with a flush display inside the rear cover" width="1512" height="1180" loading="lazy">
+<div><div class="micro">02　/　SNAP DISPLAY</div>
+<h2 data-en="A screen for the original Snap">只加螢幕也可以</h2>
+<p data-en="For an existing Snap build, keep both Rev G boards and the two KB2040s. Use the dedicated deck reliefs, OLED holders, masks and firmware in the display pack.">如果你已經有 Snap，保留舊軟板和兩顆主控，使用加裝包裡有讓線槽的上架、螢幕座、遮光框、鏡片及專用韌體。</p>
+<p data-en="Moving columns require the new Reach architecture once. After that, adjust the locks and keep every board.">要讓指列能移動，需先換成 Reach 的模組架構。完成後調手型只需調鎖點，無須重製電路板。</p></div></section>
+<section id="build" class="files"><div class="micro">OPEN HARDWARE　/　MIT</div><h2 data-en="Choose the matching files">選擇對應的製作檔</h2>
+<p data-en="The new keyboard and the retrofit use different scan maps. Keep each side's hardware.py. The fit file is for setup only.">新鍵盤和舊版加裝包的掃描順序不同，請保留各手的 hardware.py。手型檔只記錄機構位置，不寫入鍵盤。</p>
+<div class="links">
+<a href="downloads/Grove42-Reach-kit.zip" data-en="Complete Reach kit ↓">Reach 完整製作包 ↓</a>
+<a href="downloads/Grove42-Snap-OLED.zip" data-en="Snap display upgrade ↓">Snap 螢幕加裝包 ↓</a>
+<a href="downloads/Grove42-Reach-guide.pdf" data-en="Adjustment guide ↗">調整圖解 ↗</a>
+<a href="reach-map.html" download="Cedar-Keys-Offline.html" data-en="Offline keymap editor ↓">離線改鍵頁 ↓</a>
+<a href="downloads/Grove42-Reach-Offline.html" download data-en="Offline studio ↓">離線調整頁 ↓</a>
+<a href="https://github.com/bally65/cedar-keyboards/blob/main/REACH.md" data-en="Build manual ↗">製作手冊 ↗</a></div>
+<p class="warn" data-en="Engineering prototypes. Check fit, stiffness, cable routing, screen, lock retention, contact quality and wear on samples. The overlay and preview are illustrations.">尚未製作實物。軸座、線材、螢幕、鎖緊力與耐用度都需要樣機驗證。圖像為設計渲染，量測數值為模型計算。</p></section>
+<footer><span>Cedar Keys　/　Grove42 Reach</span><a href="snap.html">Snap</a><a href="slide.html">Slide</a><a href="https://github.com/bally65/cedar-keyboards/releases/tag/rev-h">GitHub ↗</a><a href="three-LICENSE.txt">Three.js</a></footer>
+</main>
+<script src="reach-data.js"></script>
+<script src="reach-core.js"></script>
+<script src="reach-view.js"></script>
+<script src="reach-ui.js"></script>
+</body></html>

@@ -4,7 +4,27 @@
 
 **17 款有線鍵盤的開源設計。** 選一把鍵盤就能試排三層鍵位、下載韌體、列印原尺寸核對圖或取得整套硬體設計檔。Flux 系列可為每一顆磁軸單獨設定觸發、釋放和快速觸發。
 
-**Rev G · Engineering prototypes.** The collection includes three Hall-effect designs, three traditional ANSI MX sizes, ortholinear boards, hot-swap and low-profile versions, two split keyboards and a capacitive touch pad. Every recommended keyboard build uses a native USB-C port. See [controller and cable choices](TYPEC.md).
+**Rev H · Engineering prototypes.** The collection includes three Hall-effect designs, three traditional ANSI MX sizes, ortholinear boards, hot-swap and low-profile versions, two split keyboards and a capacitive touch pad. Every recommended keyboard build uses a native USB-C port. See [controller and cable choices](TYPEC.md).
+
+## Grove42 Reach · 手指的位置能改，電路板留著用
+
+[拖動指列 · Try Reach](https://bally65.github.io/cedar-keyboards/reach.html)　·　[改鍵與螢幕預覽 · Remap](https://bally65.github.io/cedar-keyboards/reach-map.html)　·　[七頁圖解](docs/downloads/Grove42-Reach-guide.pdf)　·　[中文手冊](REACH.zh-TW.md)　·　[English](REACH.md)
+
+![Reach split keyboard with thumb groups, two inset OLEDs and two curved palm supports](docs/images/Grove42-Reach-assembly.png)
+
+把左手食指放在 F，試著碰 R 和 V。若三鍵都太遠，鬆開底面兩顆 M3，整列一起移近。若只有 V 不好按，只調近端的弧度，再鎖回兩顆 M2。每側六列手指鍵和一組拇指鍵都可分開調。兩個端座各調 6° 到 18°，同列內鍵距會隨角度改變。預組後可斷電抽換相容的 MX 機械軸。
+
+| 需求 | 下載 | 相容性 |
+| --- | --- | --- |
+| 初次製作，指列能移動 | [Reach 完整製作包](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Reach-kit.zip) · [電路、機構與驗證](hardware/reach/) | 左右各一片新主板，14 片相同三鍵軟板。做完之後換手型不用重製板子 |
+| 沿用標準 Snap，只加螢幕 | [Snap OLED 加裝包](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Snap-OLED.zip) | 保留 Rev G 的兩張軟板和主控。更換有走線槽的上架、護蓋與韌體，鍵距維持固定 |
+| 更新 Reach 韌體 | [左右手韌體](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Reach-firmware.zip) · [原始碼](firmware/reach/) | 僅供 Reach。Snap OLED 的掃描接腳不同，請用加裝包內的韌體 |
+
+![An inset status screen in the former blank Snap controller cover](docs/images/Grove42-Reach-oled.png)
+
+Each side has its own rear USB-C data connection and a recessed 128 × 64 OLED behind a flush window. The display shows the hand, Fn layer and held positions. Both controllers remain concealed. Use two host or hub ports. For a new build, start with **one three-key module and one screen stack**. Moving the keys requires the Reach boards once. Only the OLED upgrade reuses standard Snap electronics. The original 42-key layout and the same keymap.json work on both variants.
+
+**尚未實體打樣。** 圖片為 CAD 渲染。先看[首件驗收與料件來源](hardware/reach/ORDER.md)及[設計檢查](VALIDATION.md)，並實測線材、鎖點、插拔力、掌托與螢幕。專案提供原始檔與製作資料，未販售成品。
 
 ## Grove42 Snap + Slide · 凹面熱插拔，左右手分開調
 
@@ -88,7 +108,7 @@ Rev D keeps the existing PCB, switch plate and firmware. The 32 mm concave secti
 
 | Model | Layout | Input | Kit & scale drawing |
 | --- | --- | --- | --- |
-| [Grove42](https://bally65.github.io/cedar-keyboards/?model=Grove42) | 人體工學分體 · 21 + 21 | Hot-swap MX · USB-C × 2 | [Snap](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Snap-kit.zip) · [Slide](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Slide-kit.zip) · [Flex](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Flex-kit.zip) · [Arc](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Arc-kit.zip) · [Flat](https://bally65.github.io/cedar-keyboards/downloads/Grove42-kit.zip) · [Arc A4](docs/downloads/Grove42-Arc-layout.pdf) |
+| [Grove42](https://bally65.github.io/cedar-keyboards/?model=Grove42) | 人體工學分體 · 21 + 21 | Hot-swap MX · USB-C × 2 | [Reach](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Reach-kit.zip) · [Snap](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Snap-kit.zip) · [Slide](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Slide-kit.zip) · [Flex](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Flex-kit.zip) · [Arc](https://bally65.github.io/cedar-keyboards/downloads/Grove42-Arc-kit.zip) · [Flat](https://bally65.github.io/cedar-keyboards/downloads/Grove42-kit.zip) · [Arc A4](docs/downloads/Grove42-Arc-layout.pdf) |
 | [Flux12](https://bally65.github.io/cedar-keyboards/?model=Flux12) | 磁軸試驗小板 · 3 × 4 | Analog Hall | [ZIP](https://bally65.github.io/cedar-keyboards/downloads/Flux12-kit.zip) · [A4](docs/downloads/Flux12-fit.pdf) |
 | [Flux48](https://bally65.github.io/cedar-keyboards/?model=Flux48) | 磁軸直列 · 4 × 12 | Analog Hall | [ZIP](https://bally65.github.io/cedar-keyboards/downloads/Flux48-kit.zip) · [A4](docs/downloads/Flux48-fit.pdf) |
 | [Flux61](https://bally65.github.io/cedar-keyboards/?model=Flux61) | 磁軸錯列 · ANSI 60% | Analog Hall | [ZIP](https://bally65.github.io/cedar-keyboards/downloads/Flux61-TypeC-kit.zip) · [A4](docs/downloads/Flux61-TypeC-fit.pdf) |
